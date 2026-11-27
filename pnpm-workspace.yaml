@@ -24,6 +24,6 @@ catalog:
   astro: ^4.15.0
   "@astrojs/react": ^3.6.3
   "@wyw-in-js/vite": ^1.1.0
-  i18next: ^26.4.2
-  react-i18next: ^17.0.15
+  i18next: ^27.2.9
+  react-i18next: ^18.0.3
   firebase: ^13.4.0

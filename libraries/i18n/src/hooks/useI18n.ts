@@ -59,7 +59,13 @@ export const useI18n = (ns?: string): UseI18nReturn => {
 				}
 			}
 
-			const result = translateRaw ? translateRaw(key, options) : activeI18n.t(key, options);
+			const result = options
+				? translateRaw
+					? translateRaw(key, options)
+					: activeI18n.t(key, options)
+				: translateRaw
+					? translateRaw(key)
+					: activeI18n.t(key);
 			if (result === key && typeof key === 'string') {
 				const normalized = key
 					.split('.')
