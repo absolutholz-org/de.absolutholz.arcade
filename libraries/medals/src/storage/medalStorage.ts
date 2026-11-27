@@ -1,4 +1,4 @@
-import { type GameStorage, createGameStorage } from '@arcade/lib-storage';
+import { createGameStorage, type GameStorage } from '@arcade/lib-storage';
 import type {
 	BaseGameStats,
 	BridgesDifficultyStats,

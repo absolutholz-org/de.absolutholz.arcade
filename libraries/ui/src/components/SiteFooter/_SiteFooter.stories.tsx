@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SiteFooter } from '.';
 import packageJson from '../../../package.json';
 import { Theme } from '../Theme';
+import { SiteFooter } from '.';
 
 const meta = {
 	component: SiteFooter,

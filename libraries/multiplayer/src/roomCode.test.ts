@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
-	ROOM_NAMESPACE,
 	extractRoomCode,
 	generateRoomCode,
 	getOrCreatePersistentPeerId,
+	ROOM_NAMESPACE,
 	toPeerId,
 } from './roomCode.ts';
 

@@ -3,8 +3,8 @@ import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
 import { getSharedUserService, resetSharedUserService } from '@arcade/lib-user';
 import { act } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { HeaderUserMenu } from '.';
 import { render } from '../../test-utils';
+import { HeaderUserMenu } from '.';
 
 describe('HeaderUserMenu', () => {
 	beforeEach(() => {

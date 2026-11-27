@@ -13,6 +13,7 @@ import { Icon } from '@arcade/lib-ui/components/Icon';
 import { PauseDialog } from '@arcade/lib-ui/components/PauseDialog';
 import { SegmentedControl, type SegmentedControlOption } from '@arcade/lib-ui/components/SegmentedControl';
 import { Timer } from '@arcade/lib-ui/components/Timer';
+import { VisuallyHidden } from '@arcade/lib-ui/components/VisuallyHidden';
 import { useGameWakeLock } from '@arcade/lib-ui/hooks/useGameWakeLock';
 import { GameLayout } from '@arcade/lib-ui/layouts/GameLayout';
 import { type JSX, type ReactNode, useState } from 'react';
@@ -74,11 +75,12 @@ export function MinesweeperGame({
 			}
 			status={
 				<div className={S.statusBar}>
-					<span className={S.statusMetric} aria-label={`${game.minesLeft} ${t('status.minesLeft')}`}>
+					<span className={S.statusMetric}>
 						<span aria-hidden="true">
 							<MineIcon />
 						</span>
 						<span>{game.minesLeft}</span>
+						<VisuallyHidden> {t('status.minesLeft')}</VisuallyHidden>
 					</span>
 
 					<Timer

@@ -6,9 +6,9 @@ import { Stack } from '@arcade/lib-ui/components/Stack';
 import { Toolbar } from '@arcade/lib-ui/components/Toolbar';
 import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { PLAYER_CONFIGS } from './constants';
 import * as S from './TableCompass.styles';
 import type { CompassHistoryEntry, Direction, Seat } from './TableCompass.types';
-import { PLAYER_CONFIGS } from './constants';
 
 interface CompassViewProps {
 	seats: Seat[];

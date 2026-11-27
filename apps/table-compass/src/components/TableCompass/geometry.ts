@@ -1,5 +1,5 @@
-import type { PickMode, Seat } from './TableCompass.types.ts';
 import { MAX_PLAYERS, MIN_PLAYERS, PLAYER_CONFIGS } from './constants.ts';
+import type { PickMode, Seat } from './TableCompass.types.ts';
 
 export function calculateAngleDeg(dx: number, dy: number): number {
 	const rad = Math.atan2(dy, dx);

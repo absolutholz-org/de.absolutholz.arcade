@@ -2,16 +2,16 @@ import { createGameStorage } from '@arcade/lib-storage';
 import { MemoryStorageDriver } from '@arcade/lib-storage/drivers/memoryDriver';
 import type { User as FirebaseUser } from 'firebase/auth';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { CloudAdapter, mapFirebaseUserToProfile } from '../internal/adapters/cloudAdapter.js';
+import { mapFirebaseUserToProfile } from '../internal/adapters/cloudAdapter.js';
 import { LocalAdapter } from '../internal/adapters/localAdapter.js';
 import {
 	DEFAULT_PLAYER_AVATAR,
 	DEFAULT_PLAYER_NAME,
+	hydratePlayerProfile,
+	isValidSingleGraphemeEmoji,
 	MAX_DISPLAY_NAME_LENGTH,
 	type PlayerAvatar,
 	type PlayerProfile,
-	hydratePlayerProfile,
-	isValidSingleGraphemeEmoji,
 	resolveCurrentDataTier,
 	sanitizeDisplayName,
 	sanitizePlayerAvatar,

@@ -1,7 +1,7 @@
 import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { HeaderUserMenu } from '.';
 import { Theme } from '../Theme';
+import { HeaderUserMenu } from '.';
 
 const meta = {
 	component: HeaderUserMenu,

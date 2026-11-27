@@ -1,9 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+	createEmptyGameStats,
 	type GameStats,
 	type GameStorage,
-	type StatsSyncAdapter,
-	createEmptyGameStats,
 	getAggregatedGameStats,
 	getGameStats,
 	mergeGameStats,
@@ -11,6 +10,7 @@ import {
 	reconcileGameStats,
 	recordGameStats,
 	registerStatsSyncAdapter,
+	type StatsSyncAdapter,
 } from '../createGameStorage.js';
 
 class MockMemoryStorage implements GameStorage {

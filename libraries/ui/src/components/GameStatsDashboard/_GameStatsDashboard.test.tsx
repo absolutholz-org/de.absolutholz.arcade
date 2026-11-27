@@ -1,5 +1,5 @@
-import * as libStorage from '@arcade/lib-storage';
 import type { GameStats } from '@arcade/lib-storage';
+import * as libStorage from '@arcade/lib-storage';
 import { act } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render } from '../../test-utils';

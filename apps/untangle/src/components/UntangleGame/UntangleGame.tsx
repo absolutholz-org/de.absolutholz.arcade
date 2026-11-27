@@ -91,7 +91,6 @@ function UntangleGameInner({
 							className={S.statusMetric}
 							data-intersecting={crossingCount > 0 ? 'true' : 'false'}
 							data-solved={game.isComplete ? 'true' : 'false'}
-							aria-label={crossingsLabel}
 						>
 							<span>{crossingsLabel}</span>
 						</span>

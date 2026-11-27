@@ -1,11 +1,11 @@
 import {
 	type ConsentPreferences,
 	type ConsentUpdatedEventDetail,
-	type UserDataTier,
 	loadConsentPreferences,
 	resolveUserDataTier,
 	saveConsentPreferences,
 	subscribeToConsent,
+	type UserDataTier,
 } from '@arcade/lib-consent';
 import type { UserSession } from '@arcade/lib-user';
 import { useCallback, useEffect, useState } from 'react';

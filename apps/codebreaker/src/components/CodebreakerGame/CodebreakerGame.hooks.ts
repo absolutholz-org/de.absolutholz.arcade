@@ -4,10 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CODEBREAKER_MEDAL_DEFINITIONS } from '../../config/medals';
 import { generateSecretCode } from '../../engine/generator';
 import {
-	type DraftHistoryState,
 	canRedoDraft,
 	canUndoDraft,
 	createDraftHistory,
+	type DraftHistoryState,
 	pushDraftState,
 	redoDraftState,
 	undoDraftState,
@@ -31,8 +31,8 @@ import {
 	type GameStatus,
 	type GuessRow,
 	type HintResult,
-	type PegColorId,
 	isDifficulty,
+	type PegColorId,
 } from '../../engine/types';
 
 function parseDifficultyParam(raw: string | null, fallback: Difficulty): Difficulty {
@@ -246,7 +246,7 @@ export function useCodebreakerGame(initialDifficulty: Difficulty = 'easy') {
 					if (nextEmptyAfter !== -1) {
 						nextSlot = nextEmptyAfter;
 					} else {
-						const firstEmpty = nextDraft.findIndex((peg) => peg === null);
+						const firstEmpty = nextDraft.indexOf(null);
 						if (firstEmpty !== -1) {
 							nextSlot = firstEmpty;
 						}
@@ -409,7 +409,7 @@ export function useCodebreakerGame(initialDifficulty: Difficulty = 'easy') {
 			setDraftHistory((prev) => {
 				const nextDraft = [...prev.present.draft];
 				nextDraft[result.slotIndex] = result.colorId;
-				const nextEmpty = nextDraft.findIndex((peg) => peg === null);
+				const nextEmpty = nextDraft.indexOf(null);
 				const nextSlot = nextEmpty === -1 ? result.slotIndex : nextEmpty;
 				return pushDraftState(prev, nextDraft, nextSlot);
 			});

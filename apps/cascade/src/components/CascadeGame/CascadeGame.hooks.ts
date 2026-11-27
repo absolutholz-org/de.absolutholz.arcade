@@ -10,20 +10,14 @@ import {
 import { recordGameResult } from '@arcade/lib-medals';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CASCADE_MEDAL_DEFINITIONS } from '../../config/medals';
-import {
-	calculateClusterScore,
-	countRemainingTiles,
-	executeMove,
-	findCluster,
-	findOrphanTiles,
-} from '../../engine/board';
+import { calculateClusterScore, executeMove, findCluster, findOrphanTiles } from '../../engine/board';
 import { generateBoard } from '../../engine/generator';
 import {
-	type MoveHistory,
 	canRedo as checkCanRedo,
 	canUndo as checkCanUndo,
 	createHistory,
 	getCurrentSnapshot,
+	type MoveHistory,
 	pushHistory,
 	redoHistory,
 	undoHistory,

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
-	GAME_STATS_STORAGE_KEY,
 	createEmptyDifficultyBucketStats,
 	createEmptyGameStats,
 	createGameStorage,
+	GAME_STATS_STORAGE_KEY,
 	getGameStats,
 	mergeGameStats,
 	recordGameStats,

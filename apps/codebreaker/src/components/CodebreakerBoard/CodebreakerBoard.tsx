@@ -1,4 +1,5 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
+import { VisuallyHidden } from '@arcade/lib-ui/components/VisuallyHidden';
 import { type JSX, type KeyboardEvent, useEffect, useRef } from 'react';
 import {
 	type DraftRow,
@@ -169,7 +170,8 @@ export function CodebreakerBoard({
 					{slots.map((slotPos) => {
 						const peg = secret[slotPos];
 						return isRevealVisible && peg !== undefined ? (
-							<span key={`secret-pos-${slotPos}`} aria-label={getSlotAriaLabel(slotPos, peg)}>
+							<span key={`secret-pos-${slotPos}`}>
+								<VisuallyHidden>{getSlotAriaLabel(slotPos, peg)}</VisuallyHidden>
 								<PegBadge
 									colorId={peg}
 									size="sm"

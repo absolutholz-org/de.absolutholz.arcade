@@ -1,8 +1,8 @@
 import { playDrop, playRegression, playTap, triggerHaptic } from '@arcade/lib-audio';
 import { recordGameResult } from '@arcade/lib-medals';
 import { recordGameStats } from '@arcade/lib-storage';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, MouseEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { TENTS_MEDAL_DEFINITIONS } from '../../config/medals.ts';
 import { generateTentsPuzzle } from '../../engine/generator.ts';
 import {
@@ -32,7 +32,6 @@ import {
 	type BoardState,
 	type CellCoord,
 	DEFAULT_SETTINGS,
-	DIFFICULTY_GRID_SIZES,
 	DIFFICULTY_LEVELS,
 	type DifficultyLevel,
 	type HistoryState,
@@ -45,7 +44,6 @@ import {
 	areChebyshevTouching,
 	checkColClues,
 	checkRowClues,
-	coordKey,
 	createBoardFromPuzzle,
 	evaluateBoard,
 } from '../../engine/validator.ts';
@@ -104,7 +102,7 @@ export function useTentsGame(initialDifficulty: DifficultyLevel = 'easy', initia
 	const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 	const [isNewBestTime, setIsNewBestTime] = useState(false);
 	const [settings, setSettings] = useState<TentsSettings>(DEFAULT_SETTINGS);
-	const [progress, setProgress] = useState<ProgressMap>({});
+	const [_progress, setProgress] = useState<ProgressMap>({});
 	const [isLoaded, setIsLoaded] = useState(false);
 
 	const evaluation: BoardEvaluation = useMemo(() => evaluateBoard(board), [board]);
@@ -292,7 +290,7 @@ export function useTentsGame(initialDifficulty: DifficultyLevel = 'easy', initia
 			placedCol: number,
 		): { row: number; col: number; mark: PlayerMark }[] => {
 			const grassCells: { row: number; col: number; mark: PlayerMark }[] = [];
-			const tentCoord = { row: placedRow, col: placedCol };
+			const _tentCoord = { row: placedRow, col: placedCol };
 
 			// 1. Surround placed tent with grass in all 8 surrounding cells
 			for (let dr = -1; dr <= 1; dr++) {

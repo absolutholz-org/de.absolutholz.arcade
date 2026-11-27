@@ -1,5 +1,5 @@
 import { addLogEntry } from './storage.js';
-import type { LogEntry, LogLevel, LoggerInstance } from './types.js';
+import type { LogEntry, LoggerInstance, LogLevel } from './types.js';
 
 type SerializedError = NonNullable<LogEntry['error']>;
 

@@ -97,10 +97,7 @@ export async function loadLastConfig(): Promise<{
 	}
 }
 
-export async function saveLastConfig(config: {
-	size: BoardSizeId;
-	difficulty: DifficultyId;
-}): Promise<void> {
+export async function saveLastConfig(config: { size: BoardSizeId; difficulty: DifficultyId }): Promise<void> {
 	try {
 		await saveLastGameConfig('minesweeper', config, storage);
 	} catch {

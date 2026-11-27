@@ -1,4 +1,4 @@
-import { type ComponentPropsWithRef, type ElementType, type ForwardedRef, type MouseEvent, forwardRef } from 'react';
+import { type ComponentPropsWithRef, type ElementType, type ForwardedRef, forwardRef, type MouseEvent } from 'react';
 import { VisuallyHidden } from '../VisuallyHidden';
 import * as S from './_Badge.styles';
 import type { BadgeProps, ButtonBadgeProps, LinkBadgeProps, StaticBadgeProps } from './_Badge.types';

@@ -314,7 +314,7 @@ export function getTransformedShape(pieceId: PieceId, rotation: Rotation = 0, fl
 				return { row: colAfterFlip, col: -rowAfterFlip };
 			case 180:
 				return { row: -rowAfterFlip, col: -colAfterFlip };
-			case 270:
+			default:
 				return { row: -colAfterFlip, col: rowAfterFlip };
 		}
 	});

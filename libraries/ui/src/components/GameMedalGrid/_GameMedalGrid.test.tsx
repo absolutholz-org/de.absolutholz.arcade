@@ -1,5 +1,5 @@
-import * as libMedals from '@arcade/lib-medals';
 import type { MedalDefinition } from '@arcade/lib-medals';
+import * as libMedals from '@arcade/lib-medals';
 import { act } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render } from '../../test-utils';

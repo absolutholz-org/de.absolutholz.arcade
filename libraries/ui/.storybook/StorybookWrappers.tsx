@@ -38,13 +38,7 @@ const storybookCanvasOverrides = `
 	}
 `;
 
-const ThemeWrapper = ({
-	scheme,
-	children,
-}: {
-	scheme: 'light' | 'dark' | 'system';
-	children: React.ReactNode;
-}) => {
+const ThemeWrapper = ({ scheme, children }: { scheme: 'light' | 'dark' | 'system'; children: React.ReactNode }) => {
 	useEffect(() => {
 		const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 

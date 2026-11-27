@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-	LAST_GAME_CONFIG_STORAGE_KEY,
 	createGameStorage,
 	getLastGameConfig,
+	LAST_GAME_CONFIG_STORAGE_KEY,
 	saveLastGameConfig,
 } from '../createGameStorage.js';
 import { MemoryStorageDriver } from '../drivers/memoryDriver.js';

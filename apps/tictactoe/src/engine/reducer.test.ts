@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
-	ROOM_NAMESPACE,
 	extractRoomCode,
 	generateRoomCode,
+	ROOM_NAMESPACE,
 	toPeerId,
 } from '../../../../libraries/multiplayer/src/roomCode.ts';
 import { checkWinner, createInitialState, getNextTurn, isValidMove, reduce } from './reducer.ts';

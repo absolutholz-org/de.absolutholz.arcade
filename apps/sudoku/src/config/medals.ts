@@ -5,9 +5,10 @@ const MEDIUM_PRESETS = ['medium-1', 'medium-2', 'medium-3', 'medium-4', 'medium-
 const HARD_PRESETS = ['hard-1', 'hard-2', 'hard-3', 'hard-4', 'hard-5', 'hard-6'] as const;
 const VERY_HARD_PRESETS = ['veryHard-1', 'veryHard-2', 'veryHard-3', 'veryHard-4', 'veryHard-5', 'veryHard-6'] as const;
 
-function getDifficultyFromResult(result: { levelKey?: string; roundContext?: Record<string, unknown> }):
-	| string
-	| undefined {
+function getDifficultyFromResult(result: {
+	levelKey?: string;
+	roundContext?: Record<string, unknown>;
+}): string | undefined {
 	return (result.roundContext?.difficulty ?? result.roundContext?.originalDifficulty ?? result.levelKey) as
 		| string
 		| undefined;

@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DiceTray } from '.';
 import { render } from '../../test-utils';
+import { DiceTray } from '.';
 
 function getTrayAnnouncer(container: HTMLElement): Element | undefined {
 	const announcers = container.querySelectorAll('[aria-live="polite"]');

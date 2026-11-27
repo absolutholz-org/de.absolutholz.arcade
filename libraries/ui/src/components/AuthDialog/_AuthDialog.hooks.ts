@@ -1,6 +1,6 @@
-import { type IUserService, getSharedUserService } from '@arcade/lib-user';
+import { getSharedUserService, type IUserService } from '@arcade/lib-user';
 import { type FormEvent, useCallback, useEffect, useState } from 'react';
-import type { AuthDialogMode, AuthDialogProps } from './_AuthDialog.types';
+import type { AuthDialogMode } from './_AuthDialog.types';
 
 export interface UseAuthDialogProps {
 	isOpen: boolean;

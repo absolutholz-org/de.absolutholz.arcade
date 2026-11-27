@@ -1,10 +1,10 @@
 import {
 	type ConsentPreferences,
-	type TransitionWarning,
 	evaluateTransitionWarning,
 	loadConsentPreferences,
 	resolveUserDataTier,
 	saveConsentPreferences,
+	type TransitionWarning,
 } from '@arcade/lib-consent';
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import type React from 'react';

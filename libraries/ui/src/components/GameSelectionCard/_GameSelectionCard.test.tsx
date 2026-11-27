@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { GameSelectionCard } from '.';
 import { render } from '../../test-utils';
+import { GameSelectionCard } from '.';
 
 describe('GameSelectionCard', () => {
 	it('renders title and children', () => {

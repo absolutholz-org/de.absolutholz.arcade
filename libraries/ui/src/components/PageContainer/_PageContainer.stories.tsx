@@ -1,8 +1,8 @@
 import { styled } from '@linaria/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { PageContainer } from '.';
 import { Text } from '../Text';
 import { Theme } from '../Theme';
+import { PageContainer } from '.';
 import { PAGE_CONTAINER_PADDINGS, PAGE_CONTAINER_VARIANTS } from './_PageContainer.constants';
 
 const meta = {

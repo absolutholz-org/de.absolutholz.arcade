@@ -1,6 +1,6 @@
 import { SUPPORTED_LANGUAGES } from '@arcade/lib-i18n/constants/languages';
 import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
-import { Children, type JSX, isValidElement } from 'react';
+import { Children, isValidElement, type JSX } from 'react';
 import { Button } from '../Button';
 import { Dialog } from '../Dialog';
 import { SegmentedControl } from '../SegmentedControl';

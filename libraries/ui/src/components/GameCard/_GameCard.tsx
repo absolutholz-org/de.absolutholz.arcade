@@ -1,4 +1,4 @@
-import { type ElementType, type ForwardedRef, type ReactNode, forwardRef } from 'react';
+import { type ElementType, type ForwardedRef, forwardRef, type ReactNode } from 'react';
 import { Badge } from '../Badge';
 import { ClickableCard } from '../ClickableCard';
 import type { ClickableCardProps } from '../ClickableCard/_ClickableCard.types';

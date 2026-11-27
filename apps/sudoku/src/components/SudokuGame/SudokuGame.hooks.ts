@@ -1,5 +1,5 @@
 import { playDrop, playRegression, playTap, triggerHaptic } from '@arcade/lib-audio';
-import { type SudokuDifficulty, recordGameResult } from '@arcade/lib-medals';
+import { recordGameResult, type SudokuDifficulty } from '@arcade/lib-medals';
 import { createGameStorage, recordGameStats } from '@arcade/lib-storage';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SUDOKU_MEDAL_DEFINITIONS } from '../../config/medals';

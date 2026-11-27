@@ -1,7 +1,8 @@
 import { indexedDbDriver } from './drivers/indexedDbDriver.js';
-import { localStorageDriver } from './drivers/localStorageDriver.js';
 import type { GameStorage, GameStorageOptions, StorageDriver } from './types/storage.types.js';
+
 export type { GameStorage, GameStorageOptions, StorageDriver } from './types/storage.types.js';
+
 import { buildStorageKey, parseStorageKey } from './utils/namespace.js';
 
 class ScopedGameStorage implements GameStorage {
@@ -82,6 +83,54 @@ export function createGameStorage(appName: string, options?: GameStorageOptions)
 	return new ScopedGameStorage(appName, options);
 }
 
+export {
+	getLastGameConfig,
+	LAST_GAME_CONFIG_STORAGE_KEY,
+	saveLastGameConfig,
+} from './config.js';
+export {
+	type ArcadeGlobalSettings,
+	DEFAULT_GLOBAL_SETTINGS,
+	GAME_SETTINGS_STORAGE_KEY,
+	GLOBAL_SETTINGS_APP_SCOPE,
+	GLOBAL_SETTINGS_STORAGE_KEY,
+	getGameSettings,
+	getGlobalSettings,
+	getGlobalSettingsSync,
+	saveGameSettings,
+	saveGlobalSettings,
+} from './settings.js';
+export {
+	AGGREGATED_STATS_STORAGE_KEY,
+	createInitialAggregatedGameStats,
+	getGameStats as getAggregatedGameStats,
+	getGlobalStats,
+	recordGameSession,
+	STATS_UPDATED_EVENT,
+	subscribeToStatsUpdated,
+	updateAggregatedGameStats,
+} from './stats/store.js';
+export {
+	getStatsSyncAdapter,
+	registerStatsSyncAdapter,
+	type StatsSyncAdapter,
+} from './stats/sync.js';
+export type {
+	AggregatedGameStats,
+	GameSessionResult,
+	HubGlobalStats,
+} from './stats/types.js';
+export {
+	createEmptyDifficultyBucketStats,
+	createEmptyGameStats,
+	GAME_STATS_STORAGE_KEY,
+	getGameStats,
+	mergeGameStats,
+	reconcileAllGameStats,
+	reconcileGameStats,
+	recordGameStats,
+	updateStatsWithRound,
+} from './stats.js';
 export type {
 	DifficultyBucketStats,
 	FastestRunEntry,
@@ -91,51 +140,3 @@ export type {
 	RoundStatsInput,
 	TopScoreEntry,
 } from './types/stats.types.js';
-export {
-	GAME_STATS_STORAGE_KEY,
-	createEmptyDifficultyBucketStats,
-	createEmptyGameStats,
-	getGameStats,
-	mergeGameStats,
-	reconcileAllGameStats,
-	reconcileGameStats,
-	recordGameStats,
-	updateStatsWithRound,
-} from './stats.js';
-export {
-	type StatsSyncAdapter,
-	getStatsSyncAdapter,
-	registerStatsSyncAdapter,
-} from './stats/sync.js';
-export {
-	GAME_SETTINGS_STORAGE_KEY,
-	GLOBAL_SETTINGS_APP_SCOPE,
-	GLOBAL_SETTINGS_STORAGE_KEY,
-	DEFAULT_GLOBAL_SETTINGS,
-	type ArcadeGlobalSettings,
-	getGlobalSettingsSync,
-	getGlobalSettings,
-	saveGlobalSettings,
-	getGameSettings,
-	saveGameSettings,
-} from './settings.js';
-export {
-	LAST_GAME_CONFIG_STORAGE_KEY,
-	getLastGameConfig,
-	saveLastGameConfig,
-} from './config.js';
-export type {
-	AggregatedGameStats,
-	GameSessionResult,
-	HubGlobalStats,
-} from './stats/types.js';
-export {
-	STATS_UPDATED_EVENT,
-	AGGREGATED_STATS_STORAGE_KEY,
-	createInitialAggregatedGameStats,
-	updateAggregatedGameStats,
-	recordGameSession,
-	getGlobalStats,
-	subscribeToStatsUpdated,
-	getGameStats as getAggregatedGameStats,
-} from './stats/store.js';

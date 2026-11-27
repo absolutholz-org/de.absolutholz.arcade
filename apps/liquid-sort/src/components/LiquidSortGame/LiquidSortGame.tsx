@@ -55,7 +55,7 @@ function GameContent({
 			}
 			status={
 				<div className={S.statusBar}>
-					<span className={S.statusMetric} aria-label={t('status.moves', { count: game.moves })}>
+					<span className={S.statusMetric}>
 						<span>{t('status.moves', { count: game.moves })}</span>
 					</span>
 					<Timer

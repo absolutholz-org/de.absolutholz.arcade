@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { STATIC_PUZZLES, createBoardFromPuzzle } from './puzzles.ts';
+import { createBoardFromPuzzle, STATIC_PUZZLES } from './puzzles.ts';
 import { countTracksSolutions, hasUniqueSolution, solveTracksPuzzle } from './solver.ts';
 import { DIFFICULTY_LEVELS } from './types.ts';
 import { checkVictory } from './validator.ts';

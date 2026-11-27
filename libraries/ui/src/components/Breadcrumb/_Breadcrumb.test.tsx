@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { Breadcrumb } from '.';
 import { render } from '../../test-utils';
+import { Breadcrumb } from '.';
 import type { BreadcrumbItem } from './_Breadcrumb.types';
 
 const SAMPLE_ITEMS: BreadcrumbItem[] = [

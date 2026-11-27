@@ -1,8 +1,8 @@
-import { type ReactElement, act } from 'react';
+import { act, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
 
 // Configure React act environment for Vitest/happy-dom
-// @ts-ignore
+// @ts-expect-error
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 export function render(ui: ReactElement) {

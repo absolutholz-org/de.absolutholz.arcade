@@ -1,4 +1,4 @@
-import { type GameStorage, createGameStorage } from '../createGameStorage.js';
+import { createGameStorage, type GameStorage } from '../createGameStorage.js';
 import type { AggregatedGameStats, GameSessionResult, HubGlobalStats } from './types.js';
 
 export const STATS_UPDATED_EVENT = 'arcade:stats-updated';

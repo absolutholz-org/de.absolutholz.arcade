@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { CSSProperties } from 'react';
-import { Icon } from '.';
 import { Text } from '../Text';
 import { Theme } from '../Theme';
+import { Icon } from '.';
 import { ICON_CATALOG, ICON_SIZES } from './_Icon.constants';
 
 const meta = {

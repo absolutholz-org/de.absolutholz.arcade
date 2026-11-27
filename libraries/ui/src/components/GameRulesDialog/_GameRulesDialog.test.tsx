@@ -1,8 +1,8 @@
 import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
 import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { GameRulesDialog } from '.';
 import { render } from '../../test-utils';
+import { GameRulesDialog } from '.';
 
 describe('GameRulesDialog', () => {
 	it('renders dialog with two-line header hierarchy (Rules + gameTitle)', () => {

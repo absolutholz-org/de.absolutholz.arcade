@@ -1,12 +1,12 @@
 import { createGameStorage } from '@arcade/lib-storage';
 import {
 	DEFAULT_PLAYER_AVATAR,
+	hydratePlayerProfile,
 	type IStorageAdapter,
 	type PlayerProfile,
 	type StorageMode,
-	type UserPreferences,
-	hydratePlayerProfile,
 	serializePlayerProfile,
+	type UserPreferences,
 } from '../../types.js';
 
 type GameStorage = ReturnType<typeof createGameStorage>;

@@ -1,7 +1,7 @@
-export { GameControlButton, GameControls, GameControlStrip } from './_GameControlStrip';
+export { GameControlButton, GameControlStrip, GameControls } from './_GameControlStrip';
 export type {
 	GameActionBarProps,
-	GameControlsProps,
 	GameControlStripAlign,
 	GameControlStripProps,
+	GameControlsProps,
 } from './_GameControlStrip.types';

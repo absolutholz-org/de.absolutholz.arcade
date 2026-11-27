@@ -1,14 +1,7 @@
 import { getPuzzlesByDifficulty } from './puzzles.ts';
-import { ORTHOGONAL_OFFSETS, isValidRegionLayout } from './regionLayout.ts';
+import { isValidRegionLayout, ORTHOGONAL_OFFSETS } from './regionLayout.ts';
 import { countSolutions, findSolutions } from './solver.ts';
-import {
-	type Difficulty,
-	GRID_SIZES,
-	type QueenPlacement,
-	type QueensPuzzle,
-	type StarBattlePuzzle,
-	type StarPlacement,
-} from './types.ts';
+import { type Difficulty, GRID_SIZES, type QueenPlacement, type StarBattlePuzzle } from './types.ts';
 
 export type RandomSource = () => number;
 
@@ -252,7 +245,7 @@ function countSingleCellRegions(regions: number[][], size: number): number {
 }
 
 /** Region ids in reading order, so ids never reveal which row a region's queen sits in. */
-function renumberRegionsByAppearance(regions: number[][], size: number): number[][] {
+function renumberRegionsByAppearance(regions: number[][], _size: number): number[][] {
 	const newIdByOldId = new Map<number, number>();
 	return regions.map((row) =>
 		row.map((oldId) => {

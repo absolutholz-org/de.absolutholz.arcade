@@ -1,2 +1,2 @@
-export { UntangleGame } from './UntangleGame';
 export type { UntangleGameProps } from './UntangleGame';
+export { UntangleGame } from './UntangleGame';

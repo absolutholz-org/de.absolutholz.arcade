@@ -158,13 +158,7 @@ export function AnagramGame({
 				}
 				status={
 					<div className={S.statusBar}>
-						<span
-							className={S.statusMetric}
-							aria-label={t('hud.wordsFound', {
-								found: String(game.foundWords.length),
-								total: String(game.round.words.length),
-							})}
-						>
+						<span className={S.statusMetric}>
 							<span>
 								{t('hud.wordsFound', {
 									found: String(game.foundWords.length),
@@ -181,7 +175,7 @@ export function AnagramGame({
 							showIcon={true}
 							aria-label={t('hud.timeLeft', { time: formatClock(displaySeconds) })}
 						/>
-						<span className={S.statusMetric} aria-label={t('hud.score', { score: String(game.score) })}>
+						<span className={S.statusMetric}>
 							<span>{t('hud.score', { score: String(game.score) })}</span>
 						</span>
 					</div>

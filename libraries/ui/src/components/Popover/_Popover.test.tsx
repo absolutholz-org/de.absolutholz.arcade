@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Popover } from '.';
 import { render } from '../../test-utils';
+import { Popover } from '.';
 
 describe('Popover', () => {
 	beforeEach(() => {

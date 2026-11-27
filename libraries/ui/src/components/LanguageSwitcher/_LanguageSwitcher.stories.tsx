@@ -1,10 +1,10 @@
 import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { LanguageSwitcher } from '.';
 import { BUTTON_SIZES } from '../Button/_Button.constants';
 import { COLLAPSIBLE_LISTBOX_VARIANTS } from '../CollapsibleListbox/_CollapsibleListbox.constants';
 import { POPOVER_ALIGNMENTS } from '../Popover/_Popover.constants';
 import { Theme } from '../Theme';
+import { LanguageSwitcher } from '.';
 
 const meta = {
 	component: LanguageSwitcher,

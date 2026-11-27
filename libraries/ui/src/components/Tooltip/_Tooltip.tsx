@@ -1,4 +1,4 @@
-import { Children, type FocusEvent, type MouseEvent, type ReactElement, cloneElement } from 'react';
+import { Children, cloneElement, type FocusEvent, type MouseEvent } from 'react';
 import { useTooltip } from './_Tooltip.hooks';
 import * as S from './_Tooltip.styles';
 import type { TooltipProps } from './_Tooltip.types';

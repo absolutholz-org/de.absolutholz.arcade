@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { GameSegmentedControl } from '.';
 import { render } from '../../test-utils';
+import { GameSegmentedControl } from '.';
 import type { GameSegmentedOption } from './_GameSegmentedControl.types';
 
 const SAMPLE_OPTIONS: GameSegmentedOption[] = [

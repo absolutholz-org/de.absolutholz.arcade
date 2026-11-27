@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { describe, expect, it } from 'vitest';
-import { FavoriteButton } from '.';
 import { render } from '../../test-utils';
+import { FavoriteButton } from '.';
 
 describe('FavoriteButton', () => {
 	it('renders Button component with properly interpolated game title in aria-label and title', async () => {

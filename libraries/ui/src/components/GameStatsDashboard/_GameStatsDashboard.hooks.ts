@@ -1,10 +1,10 @@
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '@arcade/lib-i18n/constants/languages';
 import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
 import {
+	createEmptyDifficultyBucketStats,
 	type DifficultyBucketStats,
 	type GameId,
 	type GameStats,
-	createEmptyDifficultyBucketStats,
 	getGameStats,
 	subscribeToStatsUpdated,
 } from '@arcade/lib-storage';

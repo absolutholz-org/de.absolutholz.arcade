@@ -113,10 +113,7 @@ export async function loadLastConfig(): Promise<{
 	}
 }
 
-export async function saveLastConfig(config: {
-	difficulty: DifficultyId;
-	puzzleId: string;
-}): Promise<void> {
+export async function saveLastConfig(config: { difficulty: DifficultyId; puzzleId: string }): Promise<void> {
 	try {
 		await saveLastGameConfig('nonogram', config, storage);
 	} catch {

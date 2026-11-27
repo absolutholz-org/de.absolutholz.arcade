@@ -10,6 +10,7 @@ import { GameSettingsDialog } from '@arcade/lib-ui/components/GameSettingsDialog
 import { GameSettingsPanel } from '@arcade/lib-ui/components/GameSettingsPanel';
 import { PauseDialog } from '@arcade/lib-ui/components/PauseDialog';
 import { Timer } from '@arcade/lib-ui/components/Timer';
+import { VisuallyHidden } from '@arcade/lib-ui/components/VisuallyHidden';
 import { useGameWakeLock } from '@arcade/lib-ui/hooks/useGameWakeLock';
 import { GameLayout } from '@arcade/lib-ui/layouts/GameLayout';
 import { type JSX, useState } from 'react';
@@ -59,15 +60,15 @@ export function StarBattleGame({
 			}
 			status={
 				<div className={S.statusBar}>
-					<span
-						className={S.statusMetric}
-						aria-label={t('status.tokensPlaced', {
-							current: game.tokenCount,
-							total: game.puzzle.size,
-						})}
-					>
+					<span className={S.statusMetric}>
 						<StarIcon />
-						<span>
+						<VisuallyHidden>
+							{t('status.tokensPlaced', {
+								current: game.tokenCount,
+								total: game.puzzle.size,
+							})}
+						</VisuallyHidden>
+						<span aria-hidden="true">
 							{game.tokenCount} / {game.puzzle.size}
 						</span>
 					</span>

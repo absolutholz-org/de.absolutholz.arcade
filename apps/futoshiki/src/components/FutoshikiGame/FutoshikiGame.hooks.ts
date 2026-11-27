@@ -4,10 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FUTOSHIKI_MEDAL_DEFINITIONS } from '../../config/medals';
 import { generatePuzzle } from '../../engine/generator';
 import {
-	type HistoryState,
 	canRedo as checkCanRedo,
 	canUndo as checkCanUndo,
 	createHistory,
+	type HistoryState,
 	pushHistory,
 	redoHistory,
 	undoHistory,

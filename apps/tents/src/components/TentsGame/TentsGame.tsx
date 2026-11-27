@@ -61,13 +61,7 @@ export function TentsGame({
 			}
 			status={
 				<div className={S.statusBar}>
-					<span
-						className={S.statusMetric}
-						aria-label={t('status.tentsRemaining', {
-							current: game.placedTents,
-							total: game.totalTrees,
-						})}
-					>
+					<span className={S.statusMetric}>
 						<TentIcon />
 						<span>
 							{t('status.tentsRemaining', {

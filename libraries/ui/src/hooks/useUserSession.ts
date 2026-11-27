@@ -1,4 +1,4 @@
-import { type IUserService, type UserSession, getSharedUserService } from '@arcade/lib-user';
+import { getSharedUserService, type IUserService, type UserSession } from '@arcade/lib-user';
 import { useEffect, useState } from 'react';
 
 export interface UseUserSessionReturn {

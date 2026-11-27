@@ -5,10 +5,10 @@ import { NET_MEDAL_DEFINITIONS } from '../../config/medals.js';
 import { DEFAULT_NET_SETTINGS, type NetSettings } from '../../config/settings.ts';
 import { createBoardFromSnapshot, generateNetPuzzle } from '../../engine/generator.ts';
 import {
-	type HistoryState,
 	canRedo as checkCanRedo,
 	canUndo as checkCanUndo,
 	createHistory,
+	type HistoryState,
 	pushMove,
 	redoMove,
 	undoMove,
@@ -25,7 +25,7 @@ import {
 } from '../../engine/storage.ts';
 import type { Board, Difficulty, GameSnapshot, Move } from '../../engine/types.ts';
 import { DIFFICULTY_CONFIGS, isDifficulty, resolveInitialDifficulty } from '../../engine/types.ts';
-import { type ValidationResult, updateBoardPoweredState, validateBoard } from '../../engine/validator.ts';
+import { updateBoardPoweredState, validateBoard } from '../../engine/validator.ts';
 
 export interface UseNetGameOptions {
 	initialDifficulty?: Difficulty;

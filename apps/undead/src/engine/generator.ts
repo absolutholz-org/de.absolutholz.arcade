@@ -3,8 +3,8 @@ import { countSolutions } from './solver.ts';
 import {
 	DIFFICULTY_CONFIG,
 	type Difficulty,
-	MONSTER_TYPES,
 	type MirrorType,
+	MONSTER_TYPES,
 	type MonsterCounts,
 	type MonsterType,
 	type UndeadPuzzle,

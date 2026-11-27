@@ -2,8 +2,8 @@ import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
 import type { SupportedLanguageCode, TranslationKey } from '@arcade/lib-i18n/types/i18n.types';
 import {
-	type MedalUnlockedEventDetail,
 	getMedalDefinitionsForGame,
+	type MedalUnlockedEventDetail,
 	subscribeToMedalUnlocked,
 } from '@arcade/lib-medals';
 import { useEffect } from 'react';

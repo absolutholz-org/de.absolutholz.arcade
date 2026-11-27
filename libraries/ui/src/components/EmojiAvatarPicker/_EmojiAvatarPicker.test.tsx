@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { EmojiAvatarPicker } from '.';
 import { render } from '../../test-utils';
+import { EmojiAvatarPicker } from '.';
 import { ARCADE_AVATAR_EMOJIS, GRID_COLUMNS } from './_EmojiAvatarPicker.constants';
 
 describe('EmojiAvatarPicker', () => {

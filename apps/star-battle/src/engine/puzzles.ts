@@ -1,4 +1,4 @@
-import { type EncodedPuzzle, decodePuzzle } from './puzzleCodec.ts';
+import { decodePuzzle, type EncodedPuzzle } from './puzzleCodec.ts';
 import puzzlesData from './puzzles.data.json' with { type: 'json' };
 import type { Difficulty, StarBattlePuzzle } from './types.ts';
 

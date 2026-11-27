@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { SegmentedControl } from '.';
 import { render } from '../../test-utils';
+import { SegmentedControl } from '.';
 import type { SegmentedControlItem } from './_SegmentedControl.types';
 
 const items: SegmentedControlItem[] = [

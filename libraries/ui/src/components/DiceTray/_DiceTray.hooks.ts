@@ -1,4 +1,4 @@
-import { type DieState, type RollDiceResult, createDice, resetDice, rollDice, toggleDieHold } from '@arcade/lib-dice';
+import { createDice, type DieState, type RollDiceResult, resetDice, rollDice, toggleDieHold } from '@arcade/lib-dice';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { playDiceRollSound as defaultPlayDiceRollSound } from '../../audio/diceAudio';
 import { DEFAULT_TRAY_DICE, MAX_TRAY_DICE, MIN_TRAY_DICE } from './_DiceTray.constants';

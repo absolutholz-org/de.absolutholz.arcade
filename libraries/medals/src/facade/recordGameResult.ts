@@ -4,7 +4,7 @@ import { evaluateAchievements } from '../engine/evaluator.js';
 import { getMedalDefinitionsForGame, registerMedalDefinitions } from '../engine/registry.js';
 import { dispatchMedalUnlockedEvent } from '../events/medalEvents.js';
 import { getGameMedalState, setGameMedalState } from '../storage/medalStorage.js';
-import { type MedalSyncAdapter, getMedalSyncAdapter } from '../sync/syncAdapter.js';
+import { getMedalSyncAdapter, type MedalSyncAdapter } from '../sync/syncAdapter.js';
 import { enqueueMedalSync, flushMedalSyncQueue } from '../sync/syncQueue.js';
 import type {
 	AchievementDefinition,

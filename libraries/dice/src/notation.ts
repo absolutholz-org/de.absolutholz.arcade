@@ -1,9 +1,9 @@
 import {
+	isStandardDieSides,
 	MAX_DICE_COUNT,
 	MIN_DICE_COUNT,
 	type ParsedDiceNotation,
 	STANDARD_DIE_SIDES,
-	isStandardDieSides,
 } from './types';
 
 const DICE_NOTATION_PATTERN = /^(\d+)[dD](\d+)(?:\s*([+-])\s*(\d+))?$/;

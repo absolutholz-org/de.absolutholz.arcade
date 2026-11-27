@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { MarkdownContent } from '.';
 import { Theme } from '../Theme';
+import { MarkdownContent } from '.';
 import { MARKDOWN_CONTENT_VARIANTS } from './_MarkdownContent.constants';
 
 const meta = {

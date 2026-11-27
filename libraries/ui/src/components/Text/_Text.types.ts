@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
-import type { SEMANTIC_VARIANTS, TEXT_WRAP_OPTIONS, fontWeights, typographyScale } from './_Text.constants';
+import type { fontWeights, SEMANTIC_VARIANTS, TEXT_WRAP_OPTIONS, typographyScale } from './_Text.constants';
 
 export type TypographyScaleKey = keyof typeof typographyScale;
 export type TypographyWeightKey = keyof typeof fontWeights;

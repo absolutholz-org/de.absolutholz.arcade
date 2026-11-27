@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.4/schema.json",
 	"vcs": {
 		"enabled": true,
 		"clientKind": "git",
@@ -7,7 +7,12 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"ignore": ["**/dist/**", "**/out/**", "**/node_modules/**", "**/.astro/**", "**/storybook-static/**"]
+		"includes": ["**", "!**/dist", "!**/out", "!**/node_modules", "!**/.astro", "!**/storybook-static"]
+	},
+	"markdown": {
+		"formatter": {
+			"enabled": false
+		}
 	},
 	"formatter": {
 		"enabled": true,
@@ -21,7 +26,7 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true
+			"preset": "recommended"
 		}
 	},
 	"javascript": {
@@ -32,14 +37,18 @@
 	},
 	"overrides": [
 		{
-			"include": ["apps/**/*.ts", "apps/**/*.tsx"],
+			"includes": ["**/apps/**/*.ts", "**/apps/**/*.tsx"],
 			"linter": {
 				"rules": {
 					"style": {
 						"noRestrictedGlobals": {
 							"level": "error",
 							"options": {
-								"deniedGlobals": ["localStorage", "sessionStorage", "indexedDB"]
+								"deniedGlobals": {
+									"localStorage": "Use @arcade/lib-storage (createGameStorage) instead of raw browser storage APIs.",
+									"sessionStorage": "Use @arcade/lib-storage (createGameStorage) instead of raw browser storage APIs.",
+									"indexedDB": "Use @arcade/lib-storage (createGameStorage) instead of raw browser storage APIs."
+								}
 							}
 						}
 					}
@@ -47,9 +56,9 @@
 			}
 		},
 		{
-			"include": [
-				"apps/hub/src/components/CoinFlipper/CoinFlipper.tsx",
-				"apps/table-compass/src/components/TableCompass/useTableCompass.ts"
+			"includes": [
+				"**/apps/hub/src/components/CoinFlipper/CoinFlipper.tsx",
+				"**/apps/table-compass/src/components/TableCompass/useTableCompass.ts"
 			],
 			"linter": {
 				"rules": {

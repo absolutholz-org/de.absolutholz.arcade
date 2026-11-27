@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
-import { Timer } from '.';
 import { Button } from '../Button';
 import { Stack } from '../Stack';
+import { Timer } from '.';
 import { TIMER_FORMATS, TIMER_SIZES, TIMER_VARIANTS } from './_Timer.constants';
 import { useTimer } from './_Timer.hooks';
 import type { TimerProps } from './_Timer.types';

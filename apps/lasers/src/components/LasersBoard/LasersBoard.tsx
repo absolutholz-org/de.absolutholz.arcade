@@ -2,14 +2,14 @@ import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { type JSX, type KeyboardEvent, useEffect, useRef } from 'react';
 import {
 	type BeamColor,
-	COLOR_SYMBOLS,
 	type CellCoord,
+	COLOR_SYMBOLS,
 	type Direction,
+	isRotatableCell,
 	type LaserCell,
 	type LaserGrid,
 	type RaytraceResult,
 	type TargetStatus,
-	isRotatableCell,
 } from '../../engine/types';
 import * as S from './LasersBoard.styles';
 
@@ -66,7 +66,7 @@ function renderCellGraphic(
 
 	if (cell.kind === 'emitter' && cell.color && cell.direction) {
 		const angle = EMITTER_ANGLE[cell.direction];
-		const symbol = COLOR_SYMBOLS[cell.color];
+		const _symbol = COLOR_SYMBOLS[cell.color];
 		return (
 			<S.CellGraphic viewBox="0 0 100 100" aria-hidden="true">
 				<title>Emitter</title>

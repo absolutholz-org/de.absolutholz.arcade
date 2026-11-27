@@ -68,7 +68,7 @@ export function NonogramGame({
 			}
 			status={
 				<div className={S.statusBar}>
-					<span className={S.statusMetric} aria-label={`${t('status.moves')}: ${game.moves}`}>
+					<span className={S.statusMetric}>
 						<span>
 							{t('status.moves')}: {game.moves}
 						</span>

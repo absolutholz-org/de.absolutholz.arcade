@@ -1,14 +1,14 @@
 import { playDrop, playRegression, playTap, triggerHaptic } from '@arcade/lib-audio';
 import { recordGameResult } from '@arcade/lib-medals';
 import { recordGameStats } from '@arcade/lib-storage';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, MouseEvent, PointerEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { STAR_BATTLE_MEDAL_DEFINITIONS } from '../../config/medals';
 import type { StarBattleSettings } from '../../config/settings';
 import { getAutoCrossCells } from '../../engine/autoCross';
 import { generateStarBattlePuzzle } from '../../engine/generator';
 import { cloneBoard } from '../../engine/history';
-import { STAR_BATTLE_PUZZLES, getNextPuzzle, getPuzzleById, getPuzzlesByDifficulty } from '../../engine/puzzles';
+import { getNextPuzzle, getPuzzleById, getPuzzlesByDifficulty, STAR_BATTLE_PUZZLES } from '../../engine/puzzles';
 import {
 	clearActiveGame,
 	loadActiveGame,
@@ -199,7 +199,7 @@ export function useStarBattleGame(initialDifficulty: Difficulty = 'easy', initia
 					const queryPuzzle = params.get('puzzle');
 					const queryDiff = params.get('difficulty') as Difficulty | null;
 
-					let isRandom = false;
+					let _isRandom = false;
 					if (queryPuzzle) {
 						const found = getPuzzleById(queryPuzzle);
 						if (found) requestedPuzzle = found;
@@ -208,7 +208,7 @@ export function useStarBattleGame(initialDifficulty: Difficulty = 'easy', initia
 						params.get('procedural') === 'true' ||
 						params.get('new') === 'true'
 					) {
-						isRandom = true;
+						_isRandom = true;
 						const targetDiff =
 							queryDiff && ['easy', 'medium', 'hard', 'expert'].includes(queryDiff)
 								? queryDiff

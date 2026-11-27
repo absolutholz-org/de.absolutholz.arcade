@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Banner } from '.';
 import { Button } from '../Button';
+import { Banner } from '.';
 import { BANNER_VARIANTS } from './_Banner.constants';
 
 const meta = {

@@ -1,4 +1,4 @@
-import type { GameId, GameMetadata, GamePlayMode, GamePlayers } from './types.js';
+import type { GameId, GameMetadata, GamePlayMode } from './types.js';
 
 /**
  * Supported game play modes.

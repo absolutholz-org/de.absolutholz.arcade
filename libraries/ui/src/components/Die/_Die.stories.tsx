@@ -1,8 +1,8 @@
 import type { DieState } from '@arcade/lib-dice';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { Die } from '.';
 import { Button } from '../Button';
+import { Die } from '.';
 
 const meta = {
 	title: 'Components/Die',

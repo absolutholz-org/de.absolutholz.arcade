@@ -1,4 +1,4 @@
-import { Children, type ReactElement, cloneElement } from 'react';
+import { Children, cloneElement, type ReactElement } from 'react';
 import { usePopover } from './_Popover.hooks';
 import * as S from './_Popover.styles';
 import type { PopoverProps } from './_Popover.types';

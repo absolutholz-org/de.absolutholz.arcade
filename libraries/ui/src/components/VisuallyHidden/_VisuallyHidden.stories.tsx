@@ -1,9 +1,9 @@
 import { styled } from '@linaria/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { VisuallyHidden } from '.';
 import { Icon } from '../Icon';
 import { Text } from '../Text';
 import { Theme } from '../Theme';
+import { VisuallyHidden } from '.';
 
 const meta = {
 	component: VisuallyHidden,

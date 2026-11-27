@@ -1,8 +1,8 @@
 import { playDrop, playRegression, playTap, triggerHaptic } from '@arcade/lib-audio';
 import { recordGameResult } from '@arcade/lib-medals';
 import { recordGameStats } from '@arcade/lib-storage';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, MouseEvent, PointerEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { TRACKS_MEDAL_DEFINITIONS } from '../../config/medals.js';
 import { generateTracksPuzzle } from '../../engine/generator.js';
 import {
@@ -42,16 +42,16 @@ import {
 } from '../../engine/types.js';
 import {
 	ALL_TRACK_TYPES,
-	DIRECTION_DELTA,
-	OPPOSITE_DIRECTION,
-	TRACK_DIRECTIONS,
 	applyDragStep,
 	autoOrientBoardTracks,
+	DIRECTION_DELTA,
 	evaluateBoard,
 	evaluateLines,
 	getFixedCell,
 	inferCellTrackType,
 	isTrackType,
+	OPPOSITE_DIRECTION,
+	TRACK_DIRECTIONS,
 } from '../../engine/validator.js';
 
 function getWallCollisionsCount(board: BoardState): number {

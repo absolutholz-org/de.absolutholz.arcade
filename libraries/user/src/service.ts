@@ -6,7 +6,6 @@ import {
 } from '@arcade/lib-consent';
 import {
 	clearMedalSyncQueue,
-	flushMedalSyncQueue,
 	initOfflineSyncBridge,
 	reconcileAllGameMedals,
 	registerMedalSyncAdapter,
@@ -21,11 +20,11 @@ import {
 	type PlayerProfile,
 	type ProfileUpdates,
 	type StorageMode,
+	sanitizeDisplayName,
+	sanitizePlayerAvatar,
 	type Unsubscribe,
 	type UserServiceOptions,
 	type UserSession,
-	sanitizeDisplayName,
-	sanitizePlayerAvatar,
 } from './types.js';
 
 /**

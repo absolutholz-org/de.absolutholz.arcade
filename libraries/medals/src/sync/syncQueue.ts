@@ -1,6 +1,6 @@
-import { type GameStorage, createGameStorage } from '@arcade/lib-storage';
+import { createGameStorage, type GameStorage } from '@arcade/lib-storage';
 import type { GameId, GameMedalState } from '../types/index.js';
-import { type MedalSyncAdapter, getMedalSyncAdapter } from './syncAdapter.js';
+import { getMedalSyncAdapter, type MedalSyncAdapter } from './syncAdapter.js';
 
 export interface SyncQueueItem {
 	readonly gameId: GameId;
@@ -42,7 +42,7 @@ export async function flushMedalSyncQueue(
 	},
 ): Promise<{ syncedCount: number; remainingCount: number }> {
 	const adapter = adapterOverride ?? getMedalSyncAdapter();
-	if (!adapter || !adapter.isSyncEnabled()) {
+	if (!adapter?.isSyncEnabled()) {
 		return { syncedCount: 0, remainingCount: 0 };
 	}
 

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Hero } from '.';
 import { Logo } from '../Logo';
 import { PageContainer } from '../PageContainer';
 import { Theme } from '../Theme';
+import { Hero } from '.';
 import { HERO_HEADING_LEVELS } from './_Hero.constants';
 
 const meta = {

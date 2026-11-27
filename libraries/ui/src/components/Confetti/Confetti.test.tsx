@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Confetti } from '.';
 import { render } from '../../test-utils';
+import { Confetti } from '.';
 
 describe('Confetti', () => {
 	let originalMatchMedia: typeof window.matchMedia;

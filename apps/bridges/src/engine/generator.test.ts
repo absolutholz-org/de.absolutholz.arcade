@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { generatePuzzle } from './generator.ts';
-import { STATIC_PUZZLES, getNextPuzzle, getPuzzleById, getPuzzlesByDifficulty, getStaticPuzzle } from './puzzles.ts';
+import { getNextPuzzle, getPuzzleById, getPuzzlesByDifficulty, getStaticPuzzle, STATIC_PUZZLES } from './puzzles.ts';
 import { DIFFICULTY_GRID_SIZES, type DifficultyLevel } from './types.ts';
 
 const DIFFICULTIES: DifficultyLevel[] = ['beginner', 'easy', 'medium', 'hard', 'expert'];

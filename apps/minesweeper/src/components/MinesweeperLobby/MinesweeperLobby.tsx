@@ -8,15 +8,15 @@ import { GameLandingTemplate } from '@arcade/lib-ui/layouts/GameLandingTemplate'
 import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
 import {
-	BOARD_SIZES,
 	BOARD_SIZE_LIST,
+	BOARD_SIZES,
 	type BoardSizeId,
 	DIFFICULTIES,
 	DIFFICULTY_LIST,
 	type DifficultyId,
 	type GameSnapshot,
-	type HighScoreEntry,
 	getMineCount,
+	type HighScoreEntry,
 	loadActiveGame,
 	loadHighScores,
 	loadLastConfig,
@@ -136,7 +136,7 @@ function LobbyContent(): JSX.Element {
 				<S.DifficultyGrid aria-label={t('difficulty.label')}>
 					{DIFFICULTY_LIST.map((diffConfig) => {
 						const fieldCount = BOARD_SIZES[selectedSize].fieldCount;
-						const mineCount = getMineCount(fieldCount, diffConfig.id);
+						const _mineCount = getMineCount(fieldCount, diffConfig.id);
 						const bestScore = highScores
 							.filter((s) => s.size === selectedSize && s.difficulty === diffConfig.id)
 							.sort((a, b) => a.seconds - b.seconds)[0];

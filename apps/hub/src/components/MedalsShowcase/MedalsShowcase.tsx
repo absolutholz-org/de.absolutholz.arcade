@@ -6,12 +6,12 @@ import { getGameTitle } from '@arcade/lib-i18n/utils/gameTitle';
 import {
 	type AchievementType,
 	type GameId,
+	getGameMedalState,
 	type MedalProgress,
 	type MedalTier,
-	getGameMedalState,
 	subscribeToMedalUnlocked,
 } from '@arcade/lib-medals';
-import { GameSegmentedControl, type GameSegmentedOption } from '@arcade/lib-ui/components/GameSegmentedControl';
+import { GameSegmentedControl } from '@arcade/lib-ui/components/GameSegmentedControl';
 import { MedalCard } from '@arcade/lib-ui/components/MedalCard';
 import { useCallback, useEffect, useState } from 'react';
 import { getHubMedalDefinitionsForGame } from '../../config/medals';

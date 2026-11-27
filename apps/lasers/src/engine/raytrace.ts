@@ -3,13 +3,13 @@ import {
 	type BeamSegment,
 	COLOR_MASKS,
 	type Direction,
+	isRotatableCell,
 	type LaserCell,
 	type LaserGrid,
 	MASK_TO_COLOR,
 	type MirrorOrientation,
 	type RaytraceResult,
 	type TargetStatus,
-	isRotatableCell,
 	toggleOrientation,
 } from './types.ts';
 

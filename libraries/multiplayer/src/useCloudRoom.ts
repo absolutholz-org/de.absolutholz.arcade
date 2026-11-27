@@ -1,4 +1,4 @@
-import { Timestamp, doc, onSnapshot, runTransaction } from 'firebase/firestore';
+import { doc, onSnapshot, runTransaction, Timestamp } from 'firebase/firestore';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ensureMultiplayerUid, getMultiplayerFirebase } from './firebase.js';
 import type { CloudRoomDocument, PlayerRole, RoomConnectionStatus, RoomParticipant } from './types.js';

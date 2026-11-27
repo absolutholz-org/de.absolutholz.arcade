@@ -4,10 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { COLOR_MAP_MEDAL_DEFINITIONS } from '../../config/medals';
 import { generatePuzzle } from '../../engine/generator';
 import {
-	type HistoryState,
 	canRedo as checkCanRedo,
 	canUndo as checkCanUndo,
 	createHistory,
+	type HistoryState,
 	pushHistory,
 	redoHistory,
 	undoHistory,
@@ -41,8 +41,8 @@ function createInitialBoardState(puzzle: ColorMapPuzzle): ColorMapBoardState {
 }
 
 function findFirstUnlockedRegion(puzzle: ColorMapPuzzle): number {
-	const idx = puzzle.givens.findIndex((g) => g === null);
-	return idx >= 0 ? idx : 0;
+	const idx = puzzle.givens.indexOf(null);
+	return Math.max(idx, 0);
 }
 
 function parseDifficultyParam(raw: string | null, fallback: Difficulty): Difficulty {

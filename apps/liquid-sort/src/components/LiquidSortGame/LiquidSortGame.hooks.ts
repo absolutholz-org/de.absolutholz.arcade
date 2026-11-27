@@ -6,7 +6,7 @@ import { LIQUID_SORT_MEDAL_DEFINITIONS } from '../../config/medals.js';
 import { DEFAULT_LIQUID_SORT_SETTINGS, type LiquidSortSettings } from '../../config/settings.js';
 import { generatePuzzle } from '../../engine/generator.js';
 import { canRedo, canUndo, createHistory, pushState, redo, reset, undo } from '../../engine/history.js';
-import { type PresetPuzzleDefinition, getPreset, getPresetById } from '../../engine/presets/index.js';
+import { getPreset, getPresetById, type PresetPuzzleDefinition } from '../../engine/presets/index.js';
 import { suggestHint } from '../../engine/solver.js';
 import {
 	clearActiveGame,

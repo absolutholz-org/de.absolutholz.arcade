@@ -1,4 +1,4 @@
-import { type DieState, createDice, rollDice } from '@arcade/lib-dice';
+import { createDice, type DieState, rollDice } from '@arcade/lib-dice';
 import { DEFAULT_LANGUAGE } from '@arcade/lib-i18n/constants/languages';
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
@@ -27,7 +27,6 @@ import { evaluateRoundFeats } from '../../engine/medals.ts';
 import {
 	clearActiveGame,
 	loadActiveGame,
-	loadLastDifficulty,
 	loadSettings,
 	recordDiceBingoRoundResult,
 	saveActiveGame,

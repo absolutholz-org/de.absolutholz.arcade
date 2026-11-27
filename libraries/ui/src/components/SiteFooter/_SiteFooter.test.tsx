@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { SiteFooter } from '.';
 import { render } from '../../test-utils';
+import { SiteFooter } from '.';
 
 describe('SiteFooter', () => {
 	it('renders landmark footer with accessible label', () => {

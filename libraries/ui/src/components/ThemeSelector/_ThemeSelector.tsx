@@ -9,13 +9,7 @@ import type { ThemeSelectorProps } from './_ThemeSelector.types';
 
 const THEMES_PREVIEW_LINK_ID = 'arcade-themes-preview-css';
 
-function ThemeSelectorInner({
-	className,
-	hideHeader = false,
-}: {
-	className?: string;
-	hideHeader?: boolean;
-}) {
+function ThemeSelectorInner({ className, hideHeader = false }: { className?: string; hideHeader?: boolean }) {
 	const { t, language } = useI18n('common');
 	const [activeThemeset, setActiveThemeset] = useThemeset();
 

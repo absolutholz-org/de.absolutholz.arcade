@@ -4,13 +4,9 @@ import path from 'node:path';
 import { describe, it } from 'node:test';
 import { ALL_GAMES, GAME_IDS, GAME_REGISTRY } from '../../libraries/games/src/registry.ts';
 import {
+	assertValidGameMetadata,
 	GAME_CATEGORIES,
 	INPUT_TAGS,
-	MECHANIC_TAGS,
-	MODE_TAGS,
-	PACING_TAGS,
-	SESSION_LENGTH_TAGS,
-	assertValidGameMetadata,
 	isGameCategory,
 	isGameId,
 	isGameInputTag,
@@ -19,6 +15,10 @@ import {
 	isGamePacingTag,
 	isGameSessionLengthTag,
 	isValidGameMetadata,
+	MECHANIC_TAGS,
+	MODE_TAGS,
+	PACING_TAGS,
+	SESSION_LENGTH_TAGS,
 	validateGameMetadata,
 	validateGameRegistry,
 } from '../../libraries/games/src/taxonomy.ts';

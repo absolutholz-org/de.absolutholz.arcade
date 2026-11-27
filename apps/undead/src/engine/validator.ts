@@ -3,6 +3,7 @@ import {
 	type ClueEvaluation,
 	type ClueStatus,
 	EDGE_SIDES,
+	getClueId,
 	type MonsterCounts,
 	type MonsterType,
 	type RayPath,
@@ -10,7 +11,6 @@ import {
 	type UndeadCell,
 	type UndeadPuzzle,
 	type ValidationResult,
-	getClueId,
 } from './types.ts';
 
 export function createBoardFromPuzzle(

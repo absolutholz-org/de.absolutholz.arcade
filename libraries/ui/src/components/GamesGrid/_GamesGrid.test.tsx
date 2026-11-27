@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { GamesGrid } from '.';
 import { render } from '../../test-utils';
+import { GamesGrid } from '.';
 
 describe('GamesGrid', () => {
 	it('renders children within grid container', () => {

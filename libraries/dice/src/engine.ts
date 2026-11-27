@@ -4,13 +4,13 @@ import {
 	DEFAULT_DIE_SIDES,
 	type DiceStats,
 	type DieState,
+	isStandardDieSides,
 	MAX_DICE_COUNT,
 	MIN_DICE_COUNT,
 	type RandomGenerator,
 	type RollDiceResult,
 	STANDARD_DIE_SIDES,
 	type StandardDieSides,
-	isStandardDieSides,
 } from './types';
 
 const INITIAL_DIE_VALUE = 1;

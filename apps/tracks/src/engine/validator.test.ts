@@ -1,22 +1,20 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
-	STATIC_PUZZLES,
 	createBoardFromPuzzle,
 	getNextPuzzle,
 	getPuzzleById,
 	getPuzzlesByDifficulty,
 	getStaticPuzzle,
+	STATIC_PUZZLES,
 } from './puzzles.ts';
 import { DIFFICULTY_LEVELS } from './types.ts';
 import {
 	ALL_TRACK_TYPES,
-	DIRECTION_DELTA,
-	OPPOSITE_DIRECTION,
-	TRACK_DIRECTIONS,
 	applyDragStep,
 	autoOrientBoardTracks,
 	checkVictory,
+	DIRECTION_DELTA,
 	evaluateBoard,
 	evaluateLines,
 	getDirectionBetween,
@@ -25,6 +23,8 @@ import {
 	inferCellTrackType,
 	isTrackOrCandidate,
 	isTrackType,
+	OPPOSITE_DIRECTION,
+	TRACK_DIRECTIONS,
 } from './validator.ts';
 
 describe('Tracks Validator', () => {

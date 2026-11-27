@@ -2,9 +2,9 @@ import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { Dialog } from '@arcade/lib-ui/components/Dialog';
 import { Stack } from '@arcade/lib-ui/components/Stack';
 import { TextField } from '@arcade/lib-ui/components/TextField';
+import { PLAYER_CONFIGS } from './constants';
 import * as S from './TableCompass.styles';
 import type { Seat } from './TableCompass.types';
-import { PLAYER_CONFIGS } from './constants';
 
 interface PlayerNamingDialogProps {
 	isOpen: boolean;

@@ -1,5 +1,5 @@
 import type { Direction, PathStep, StaticPuzzleDefinition, TrackType } from './types.ts';
-import { DIRECTION_DELTA, OPPOSITE_DIRECTION, TRACK_DIRECTIONS, getTrackTypeFromDirections } from './validator.ts';
+import { DIRECTION_DELTA, getTrackTypeFromDirections, OPPOSITE_DIRECTION, TRACK_DIRECTIONS } from './validator.ts';
 
 type SolvablePuzzle = Pick<StaticPuzzleDefinition, 'size' | 'rowClues' | 'colClues' | 'start' | 'end' | 'fixedCells'>;
 

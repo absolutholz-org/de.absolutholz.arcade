@@ -1,8 +1,8 @@
 import { css } from '@linaria/core';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Theme } from '.';
 import { themeColor } from '../../styles/theme/theme.utils';
 import { Text } from '../Text';
+import { Theme } from '.';
 import { THEME_NAMES } from './_Theme.constants';
 
 const cardStyle = css`

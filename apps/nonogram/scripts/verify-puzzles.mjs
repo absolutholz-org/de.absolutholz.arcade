@@ -1,4 +1,4 @@
-import { PUZZLES_BY_DIFFICULTY, PUZZLE_CATALOG } from '../src/engine/puzzles.ts';
+import { PUZZLE_CATALOG } from '../src/engine/puzzles.ts';
 import { isUniquelySolvable } from '../src/engine/solver.ts';
 
 console.log('Verifying Nonogram puzzle catalog...');

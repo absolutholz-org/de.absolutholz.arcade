@@ -61,13 +61,7 @@ export function TracksGame({
 			}
 			status={
 				<div className={S.statusBar}>
-					<span
-						className={S.statusMetric}
-						aria-label={t('status.linesSatisfied', {
-							current: game.evaluation.satisfiedLines,
-							total: game.evaluation.totalLines,
-						})}
-					>
+					<span className={S.statusMetric}>
 						<TrackStraightHorizontal />
 						<span>
 							{t('status.linesSatisfied', {

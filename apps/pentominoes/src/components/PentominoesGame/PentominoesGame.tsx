@@ -73,6 +73,7 @@ import {
 	ColCoordBadge,
 	CoordCornerCell,
 	CoordinateHeaderRow,
+	cellButtonClass,
 	KeyboardHelpText,
 	RowCoordBadge,
 	SrOnlyLiveRegion,
@@ -80,9 +81,8 @@ import {
 	TrayGrid,
 	TrayPieceLabel,
 	TraySection,
-	WorkspaceWrapper,
-	cellButtonClass,
 	trayItemButtonClass,
+	WorkspaceWrapper,
 } from './PentominoesGame.styles.ts';
 import { PieceGlyph } from './PieceGlyph.tsx';
 
@@ -129,7 +129,7 @@ function resolveInitialLevel(): {
 	return { level: CURATED_LEVELS[0], mode: 'curated', seed: 1 };
 }
 
-function formatTimer(seconds: number): string {
+function _formatTimer(seconds: number): string {
 	const mins = Math.floor(seconds / 60);
 	const secs = seconds % 60;
 	return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
@@ -732,6 +732,7 @@ function PentominoesGameInner({
 												: t('a11y.cellEmpty', { row: rowNumber, col: colNumber });
 
 										return (
+											// biome-ignore lint/a11y/useSemanticElements: Gridcell role required for WAI-ARIA grid pattern
 											<button
 												key={`pentominoes-cell-${rowNumber}-${colNumber}`}
 												ref={(el) => {
@@ -742,7 +743,6 @@ function PentominoesGameInner({
 													}
 												}}
 												type="button"
-												// biome-ignore lint/a11y/useSemanticElements: Gridcell role required for WAI-ARIA grid pattern
 												role="gridcell"
 												aria-colindex={colNumber}
 												className={cellButtonClass}

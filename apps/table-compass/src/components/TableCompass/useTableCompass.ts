@@ -1,8 +1,8 @@
 import { playPickup, playTap, playVictoryFanfare, triggerHaptic } from '@arcade/lib-audio';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { AppPhase, CompassHistoryEntry, Direction, PickMode, Seat, TableCompassState } from './TableCompass.types';
 import { MIN_PLAYERS, PLAYER_CONFIGS, STORAGE_KEY } from './constants';
 import { generateSeatsForCount } from './geometry';
+import type { AppPhase, CompassHistoryEntry, Direction, PickMode, Seat, TableCompassState } from './TableCompass.types';
 
 export { generateSeatsForCount };
 

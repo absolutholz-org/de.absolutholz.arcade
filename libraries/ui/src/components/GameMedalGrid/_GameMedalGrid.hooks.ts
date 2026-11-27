@@ -3,10 +3,10 @@ import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
 import {
 	type GameId,
 	type GameMedalState,
-	type MedalDefinition,
 	getGameMedalState,
-	subscribeToMedalUnlocked,
+	type MedalDefinition,
 	subscribeToMedalsReconciled,
+	subscribeToMedalUnlocked,
 } from '@arcade/lib-medals';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { GameMedalSummaryCounts, HydratedGameMedalItem } from './_GameMedalGrid.types';

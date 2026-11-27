@@ -8,7 +8,7 @@ import { GameLandingTemplate } from '@arcade/lib-ui/layouts/GameLandingTemplate'
 import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
 import type { CSSProperties, JSX } from 'react';
 import { useEffect, useState } from 'react';
-import { PUZZLES_BY_DIFFICULTY, getDefaultPuzzle, getPuzzleById } from '../../engine/puzzles';
+import { getDefaultPuzzle, getPuzzleById, PUZZLES_BY_DIFFICULTY } from '../../engine/puzzles';
 import { loadActiveGame, loadLastConfig, loadSolvedPuzzles, saveLastConfig } from '../../engine/storage';
 import type { DifficultyId, GameSnapshot, NonogramPuzzle, PuzzleRecord } from '../../engine/types';
 import { PuzzleIcon } from '../NonogramIcons';

@@ -1,22 +1,21 @@
+export { getAudioContext } from './context';
+
+export { type HapticType, triggerHaptic } from './haptics';
+
 export {
-	playTap,
-	playPickup,
+	type AudioSyncOptions,
+	initAudioSync,
+	isHapticsEnabled,
+	isSoundEnabled,
+	setHapticsEnabled,
+	setSoundEnabled,
+} from './settings-bridge';
+export {
 	playDrop,
+	playMedalChime,
+	playPickup,
 	playProgress,
 	playRegression,
+	playTap,
 	playVictoryFanfare,
-	playMedalChime,
 } from './sfx';
-
-export { triggerHaptic, type HapticType } from './haptics';
-
-export {
-	initAudioSync,
-	setSoundEnabled,
-	setHapticsEnabled,
-	isSoundEnabled,
-	isHapticsEnabled,
-	type AudioSyncOptions,
-} from './settings-bridge';
-
-export { getAudioContext } from './context';

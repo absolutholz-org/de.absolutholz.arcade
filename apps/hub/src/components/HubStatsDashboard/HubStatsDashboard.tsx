@@ -1,13 +1,12 @@
-import { ALL_GAMES, type GameDefinition } from '@arcade/lib-games';
+import { ALL_GAMES } from '@arcade/lib-games';
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
-import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
 import { getGameTitle } from '@arcade/lib-i18n/utils/gameTitle';
-import { getGameMedalState, subscribeToMedalUnlocked, subscribeToMedalsReconciled } from '@arcade/lib-medals';
+import { getGameMedalState, subscribeToMedalsReconciled, subscribeToMedalUnlocked } from '@arcade/lib-medals';
 import {
 	type AggregatedGameStats,
-	type HubGlobalStats,
 	getGlobalStats,
+	type HubGlobalStats,
 	subscribeToStatsUpdated,
 } from '@arcade/lib-storage';
 import { ClickableCard } from '@arcade/lib-ui/components/ClickableCard';
@@ -195,25 +194,22 @@ function HubStatsDashboardContent({ lang }: HubStatsDashboardProps) {
 		<div className={S.Container}>
 			{/* Overview / Global KPI Summary Deck */}
 			<section className={S.KpiGrid} aria-label={t('stats.title')}>
-				<div className={S.KpiCard} aria-label={`${t('stats.gamesWon')}: ${globalStats.totalGamesWon}`}>
+				<div className={S.KpiCard}>
 					<span className={S.KpiValue}>{globalStats.totalGamesWon}</span>
 					<span className={S.KpiLabel}>{t('stats.gamesWon')}</span>
 				</div>
 
-				<div className={S.KpiCard} aria-label={`${t('stats.totalPlayTime')}: ${formattedTotalTime}`}>
+				<div className={S.KpiCard}>
 					<span className={S.KpiValue}>{formattedTotalTime}</span>
 					<span className={S.KpiLabel}>{t('stats.totalPlayTime')}</span>
 				</div>
 
-				<div className={S.KpiCard} aria-label={`${t('stats.winRate')}: ${globalWinRate}%`}>
+				<div className={S.KpiCard}>
 					<span className={S.KpiValue}>{globalWinRate}%</span>
 					<span className={S.KpiLabel}>{t('stats.winRate')}</span>
 				</div>
 
-				<div
-					className={S.KpiCard}
-					aria-label={`${tMedals('showcase.trophiesSummary')}: ${totalMedalsUnlocked}`}
-				>
+				<div className={S.KpiCard}>
 					<span className={S.KpiValue}>{totalMedalsUnlocked}</span>
 					<span className={S.KpiLabel}>{tMedals('showcase.trophiesSummary')}</span>
 				</div>
@@ -375,10 +371,7 @@ function HubStatsDashboardContent({ lang }: HubStatsDashboardProps) {
 							{selectedGame.statsOutcomeModel === 'win-loss' && (
 								<>
 									{/* Played & Won (with Win Rate %) */}
-									<div
-										className={S.KpiCard}
-										aria-label={`${t('stats.gamesWon')}: ${selectedGameStats?.totalWon ?? 0} of ${selectedGameStats?.totalPlayed ?? 0}`}
-									>
+									<div className={S.KpiCard}>
 										<span className={S.KpiValue}>
 											{selectedGameStats?.totalWon ?? 0} / {selectedGameStats?.totalPlayed ?? 0}
 										</span>
@@ -393,10 +386,7 @@ function HubStatsDashboardContent({ lang }: HubStatsDashboardProps) {
 									</div>
 
 									{/* Current Streak & Max Streak */}
-									<div
-										className={S.KpiCard}
-										aria-label={`${t('stats.currentStreak')}: ${selectedGameStats?.currentStreak ?? 0}`}
-									>
+									<div className={S.KpiCard}>
 										<span className={S.KpiValue}>{selectedGameStats?.currentStreak ?? 0}</span>
 										<span className={S.KpiLabel}>{t('stats.currentStreak')}</span>
 										<span className={S.KpiSubline}>
@@ -407,10 +397,7 @@ function HubStatsDashboardContent({ lang }: HubStatsDashboardProps) {
 							)}
 
 							{selectedGame.statsOutcomeModel === 'no-loss' && (
-								<div
-									className={S.KpiCard}
-									aria-label={`${t('stats.gamesCompleted')}: ${selectedGameStats?.totalPlayed ?? 0}`}
-								>
+								<div className={S.KpiCard}>
 									<span className={S.KpiValue}>{selectedGameStats?.totalPlayed ?? 0}</span>
 									<span className={S.KpiLabel}>{t('stats.gamesCompleted')}</span>
 									<span className={S.KpiSubline}>{t('stats.overall')}</span>
@@ -419,18 +406,12 @@ function HubStatsDashboardContent({ lang }: HubStatsDashboardProps) {
 
 							{selectedGame.statsOutcomeModel === 'match-draw' && (
 								<>
-									<div
-										className={S.KpiCard}
-										aria-label={`${t('stats.matchesPlayed')}: ${selectedGameStats?.totalPlayed ?? 0}`}
-									>
+									<div className={S.KpiCard}>
 										<span className={S.KpiValue}>{selectedGameStats?.totalPlayed ?? 0}</span>
 										<span className={S.KpiLabel}>{t('stats.matchesPlayed')}</span>
 										<span className={S.KpiSubline}>{t('stats.overall')}</span>
 									</div>
-									<div
-										className={S.KpiCard}
-										aria-label={`${t('stats.decisiveWins')}: ${selectedGameStats?.totalWon ?? 0}`}
-									>
+									<div className={S.KpiCard}>
 										<span className={S.KpiValue}>{selectedGameStats?.totalWon ?? 0}</span>
 										<span className={S.KpiLabel}>{t('stats.decisiveWins')}</span>
 										<span className={S.KpiSubline}>
@@ -447,10 +428,7 @@ function HubStatsDashboardContent({ lang }: HubStatsDashboardProps) {
 
 							{/* Best Time (omitted for match-draw games) */}
 							{selectedGame.statsOutcomeModel !== 'match-draw' && (
-								<div
-									className={S.KpiCard}
-									aria-label={`${t('stats.bestTime')}: ${formatBestTime(selectedGameStats?.bestTimeMs)}`}
-								>
+								<div className={S.KpiCard}>
 									<span className={S.KpiValue}>{formatBestTime(selectedGameStats?.bestTimeMs)}</span>
 									<span className={S.KpiLabel}>{t('stats.bestTime')}</span>
 									<span className={S.KpiSubline}>
@@ -460,10 +438,7 @@ function HubStatsDashboardContent({ lang }: HubStatsDashboardProps) {
 							)}
 
 							{/* Total Time Played */}
-							<div
-								className={S.KpiCard}
-								aria-label={`${t('stats.totalPlayTime')}: ${formatDuration(selectedGameStats?.totalTimeMs ?? 0)}`}
-							>
+							<div className={S.KpiCard}>
 								<span className={S.KpiValue}>
 									{formatDuration(selectedGameStats?.totalTimeMs ?? 0)}
 								</span>

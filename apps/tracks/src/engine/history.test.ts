@@ -11,7 +11,7 @@ import {
 	resetBoardState,
 	undo,
 } from './history.ts';
-import { STATIC_PUZZLES, createBoardFromPuzzle } from './puzzles.ts';
+import { createBoardFromPuzzle, STATIC_PUZZLES } from './puzzles.ts';
 
 describe('Tracks History', () => {
 	it('manages immutable undo, redo, and reset operations while preserving fixedCells', () => {

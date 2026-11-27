@@ -1,9 +1,9 @@
 import {
+	createGameStorage,
 	type DifficultyBucketStats,
 	GAME_STATS_STORAGE_KEY,
 	type GameStats,
 	STATS_UPDATED_EVENT,
-	createGameStorage,
 } from '@arcade/lib-storage';
 
 function hasLegacyMetrics(bucket: DifficultyBucketStats): boolean {

@@ -2,7 +2,7 @@ import { ALL_GAMES, type GameMetadata } from '@arcade/lib-games';
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
 import { getGameDescription, getGameTitle } from '@arcade/lib-i18n/utils/gameTitle';
-import { getCategoryLabel, getPlayModeLabel, getPlayersLabel } from '@arcade/lib-i18n/utils/taxonomy';
+import { getCategoryLabel, getPlayersLabel, getPlayModeLabel } from '@arcade/lib-i18n/utils/taxonomy';
 import { GameCard } from '@arcade/lib-ui/components/GameCard';
 import { GamesGrid } from '@arcade/lib-ui/components/GamesGrid';
 import { Text } from '@arcade/lib-ui/components/Text';

@@ -1,8 +1,8 @@
 import { saveConsentPreferences } from '@arcade/lib-consent';
 import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ConsentDialog } from '.';
 import { render } from '../../test-utils';
+import { ConsentDialog } from '.';
 
 describe('ConsentDialog', () => {
 	beforeEach(() => {

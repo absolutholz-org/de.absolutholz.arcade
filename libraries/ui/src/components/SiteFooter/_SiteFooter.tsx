@@ -121,7 +121,7 @@ export function SiteFooter({
 	const resolvedAboutAriaLabel = aboutAriaLabel ?? resourcesAriaLabel ?? t('navigation.about');
 	const resolvedAboutHeading = aboutHeading ?? t('navigation.about');
 	const resolvedLegalAriaLabel = legalAriaLabel ?? t('navigation.legal');
-	const resolvedCopyrightAriaLabel = copyrightAriaLabel ?? 'Copyright notice';
+	const _resolvedCopyrightAriaLabel = copyrightAriaLabel ?? 'Copyright notice';
 
 	const hasGames = gamesLinks.length > 0;
 	const hasArcade = arcadeLinks.length > 0;
@@ -249,7 +249,7 @@ export function SiteFooter({
 					{hasIdentity ? (
 						<div className="site-footer-identity">
 							{copyright !== false ? (
-								<span className="site-footer-copyright" aria-label={resolvedCopyrightAriaLabel}>
+								<span className="site-footer-copyright">
 									{typeof copyright === 'string' ? (
 										copyright
 									) : (
@@ -266,11 +266,7 @@ export function SiteFooter({
 									)}
 								</span>
 							) : null}
-							{version ? (
-								<span className="site-footer-version" aria-label={`Version ${version}`}>
-									v{version}
-								</span>
-							) : null}
+							{version ? <span className="site-footer-version">v{version}</span> : null}
 						</div>
 					) : null}
 

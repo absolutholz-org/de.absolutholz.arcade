@@ -1,5 +1,5 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
-import { type LogTimeRange, clearAllLogs, exportLogsAsJson } from '@arcade/lib-logger';
+import { clearAllLogs, exportLogsAsJson, type LogTimeRange } from '@arcade/lib-logger';
 import { useId, useMemo, useState } from 'react';
 import type { CollapsibleListboxOption } from '../CollapsibleListbox';
 import { DEFAULT_LOG_RANGE, LOG_RANGE_OPTIONS } from './_DiagnosticsSettingsSection.constants';

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { PRESET_PUZZLES, getPresetById } from './presets/index.ts';
+import { getPresetById, PRESET_PUZZLES } from './presets/index.ts';
 import { solveTents } from './solver.ts';
 import type { PuzzleDefinition } from './types.ts';
 

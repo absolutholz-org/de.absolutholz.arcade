@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { GameLandingTemplate } from '.';
 import { Icon } from '../../components/Icon';
+import { GameLandingTemplate } from '.';
 import { GAME_LANDING_CONTENT_WIDTHS } from './_GameLandingTemplate.constants';
 
 const meta = {

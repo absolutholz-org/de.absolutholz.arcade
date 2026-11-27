@@ -1,7 +1,7 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
 import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
-import { type MedalProgress, type MedalTier, getGameMedalState, subscribeToMedalUnlocked } from '@arcade/lib-medals';
+import { getGameMedalState, type MedalProgress, type MedalTier, subscribeToMedalUnlocked } from '@arcade/lib-medals';
 import { Button } from '@arcade/lib-ui/components/Button';
 import { MedalCard } from '@arcade/lib-ui/components/MedalCard';
 import { type JSX, useCallback, useEffect, useState } from 'react';

@@ -5,9 +5,9 @@ import { Icon } from '@arcade/lib-ui/components/Icon';
 import { SegmentedControl } from '@arcade/lib-ui/components/SegmentedControl';
 import { Stack } from '@arcade/lib-ui/components/Stack';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { COUNTDOWN_DURATION_MS, MAX_PLAYERS, MIN_PLAYERS, PLAYER_CONFIGS } from './constants';
 import * as S from './TableCompass.styles';
 import type { Seat, TouchPoint } from './TableCompass.types';
-import { COUNTDOWN_DURATION_MS, MAX_PLAYERS, MIN_PLAYERS, PLAYER_CONFIGS } from './constants';
 import { generateSeatsForCount } from './useTableCompass';
 
 interface TouchArenaProps {

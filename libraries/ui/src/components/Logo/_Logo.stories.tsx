@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Logo } from '.';
 import { Theme } from '../Theme';
+import { Logo } from '.';
 import { LOGO_SIZES } from './_Logo.constants';
 
 const meta = {

@@ -9,8 +9,8 @@ import {
 	DEFAULT_PLAYER_NAME,
 	type PlayerAvatar,
 	type PlayerProfile,
-	type UserSession,
 	resolveCurrentDataTier,
+	type UserSession,
 } from '@arcade/lib-user';
 import { useCallback, useEffect, useState } from 'react';
 import { useUserSession } from '../../hooks/useUserSession';

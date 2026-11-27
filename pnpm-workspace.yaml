@@ -26,4 +26,4 @@ catalog:
   "@wyw-in-js/vite": ^1.1.0
   i18next: ^26.4.2
   react-i18next: ^17.0.15
-  firebase: ^11.10.0
+  firebase: ^13.4.0

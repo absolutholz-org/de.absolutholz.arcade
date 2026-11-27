@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { Coin } from '.';
 import { Button } from '../Button';
+import { Coin } from '.';
 import { COIN_FACES, COIN_SIZES, COIN_STYLES } from './_Coin.constants';
 import type { CoinFace, CoinSpinVariant } from './_Coin.types';
 

@@ -1,8 +1,8 @@
 import type React from 'react';
 import { Text } from '../../../components/Text';
 import {
-	SEMANTIC_VARIANTS,
 	fontWeights,
+	SEMANTIC_VARIANTS,
 	typographyCssTokensCompact,
 	typographyCssTokensExpanded,
 	typographyScale,

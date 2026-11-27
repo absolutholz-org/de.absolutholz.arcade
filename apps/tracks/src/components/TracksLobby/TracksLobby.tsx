@@ -7,7 +7,7 @@ import { SegmentedControl, type SegmentedControlItem } from '@arcade/lib-ui/comp
 import { formatTime } from '@arcade/lib-ui/components/Timer';
 import { GameLandingTemplate } from '@arcade/lib-ui/layouts/GameLandingTemplate';
 import { type JSX, useEffect, useState } from 'react';
-import { STATIC_PUZZLES, getPuzzleById, getPuzzlesByDifficulty } from '../../engine/puzzles.js';
+import { getPuzzleById, getPuzzlesByDifficulty, STATIC_PUZZLES } from '../../engine/puzzles.js';
 import { loadActiveGame, loadLastConfig, loadProgress, saveLastConfig } from '../../engine/storage.js';
 import {
 	DIFFICULTY_GRID_SIZES,

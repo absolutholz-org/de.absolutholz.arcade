@@ -1,8 +1,8 @@
 import { playDrop, playPickup, playRegression, playTap, triggerHaptic } from '@arcade/lib-audio';
 import { recordGameResult } from '@arcade/lib-medals';
 import { recordGameStats } from '@arcade/lib-storage';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 const DIRECTION_BY_KEY: Record<string, 'up' | 'down' | 'left' | 'right'> = {
 	ArrowUp: 'up',
@@ -51,6 +51,7 @@ function findNearestIslandInDirection(
 
 	return candidates[0];
 }
+
 import { BRIDGES_MEDAL_DEFINITIONS } from '../../config/medals.js';
 import { generatePuzzle } from '../../engine/generator.js';
 import { createHistory, pushState, redo, reset, undo } from '../../engine/history.js';
@@ -83,13 +84,7 @@ import {
 	type IslandEvaluation,
 	type ProgressMap,
 } from '../../engine/types.js';
-import {
-	canConnect,
-	checkVictory,
-	getIslandStatus,
-	getOrthogonalRaycasts,
-	toggleBridge,
-} from '../../engine/validator.js';
+import { canConnect, checkVictory, getIslandStatus, toggleBridge } from '../../engine/validator.js';
 
 function checkIsolatedLoop(board: BoardState): boolean {
 	if (board.islands.length < 3 || board.bridges.length < 3) return false;

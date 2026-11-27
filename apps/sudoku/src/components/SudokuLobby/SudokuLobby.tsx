@@ -7,7 +7,7 @@ import { SegmentedControl, type SegmentedControlItem } from '@arcade/lib-ui/comp
 import { formatTime } from '@arcade/lib-ui/components/Timer';
 import { GameLandingTemplate } from '@arcade/lib-ui/layouts/GameLandingTemplate';
 import { type JSX, useEffect, useState } from 'react';
-import { SUDOKU_PUZZLES, getPuzzlesByDifficulty } from '../../engine/puzzles';
+import { getPuzzlesByDifficulty, SUDOKU_PUZZLES } from '../../engine/puzzles';
 import { loadActiveGame, loadLastConfig, loadProgress, saveLastConfig } from '../../engine/storage';
 import { DIFFICULTY_LEVELS, type Difficulty, type GameSnapshot, type ProgressMap } from '../../engine/types';
 import * as S from './SudokuLobby.styles';

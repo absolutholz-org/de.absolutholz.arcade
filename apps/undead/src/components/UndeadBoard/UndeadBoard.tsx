@@ -3,13 +3,13 @@ import { type JSX, type KeyboardEvent, type MouseEvent, useMemo, useRef, useStat
 import {
 	type Direction,
 	type EdgeSide,
+	getClueId,
 	MONSTER_TYPES,
 	type MonsterType,
 	type RayPath,
 	type UndeadBoard as UndeadBoardModel,
 	type UndeadSettings,
 	type ValidationResult,
-	getClueId,
 } from '../../engine/types';
 import { MirrorIcon, MonsterIcon } from '../MonsterIcon/MonsterIcon';
 import * as S from './UndeadBoard.styles';

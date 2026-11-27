@@ -1,4 +1,4 @@
-import { type ForwardedRef, type JSX, forwardRef } from 'react';
+import { type ForwardedRef, forwardRef, type JSX } from 'react';
 import { useSegmentedControlNavigation } from './_SegmentedControl.hooks';
 import * as S from './_SegmentedControl.styles';
 import type { SegmentedControlOption, SegmentedControlProps } from './_SegmentedControl.types';

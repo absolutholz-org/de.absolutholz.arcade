@@ -1,4 +1,5 @@
 import { Timer } from '../Timer';
+import { VisuallyHidden } from '../VisuallyHidden';
 import * as S from './_GameStatusStrip.styles';
 import type { GameStatusStripProps } from './_GameStatusStrip.types';
 
@@ -24,8 +25,15 @@ export function GameStatusStrip({
 	return (
 		<S.GameStatusStrip className={className}>
 			{statusText !== undefined && statusText !== null && (
-				<span className="game-status-metric" data-state={statusState} aria-label={statusAriaLabel}>
-					<span>{statusText}</span>
+				<span className="game-status-metric" data-state={statusState}>
+					{statusAriaLabel ? (
+						<>
+							<VisuallyHidden>{statusAriaLabel}</VisuallyHidden>
+							<span aria-hidden="true">{statusText}</span>
+						</>
+					) : (
+						<span>{statusText}</span>
+					)}
 				</span>
 			)}
 

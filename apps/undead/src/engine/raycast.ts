@@ -3,11 +3,11 @@ import {
 	EDGE_SIDES,
 	type EdgeClues,
 	type EdgeSide,
+	getClueId,
 	type MirrorType,
 	type MonsterType,
 	type RayPath,
 	type RayStep,
-	getClueId,
 } from './types.ts';
 
 const DIR_DELTA: Readonly<Record<Direction, { readonly dr: number; readonly dc: number }>> = {

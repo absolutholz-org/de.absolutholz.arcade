@@ -2,12 +2,12 @@ import type { GameStorage } from '@arcade/lib-storage';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
 	type GameMedalState,
-	type MedalSyncAdapter,
-	SUPPORTED_GAME_IDS,
 	getGameMedalState,
+	type MedalSyncAdapter,
 	reconcileAllGameMedals,
 	reconcileGameMedals,
 	registerMedalSyncAdapter,
+	SUPPORTED_GAME_IDS,
 	setGameMedalState,
 } from '../index.js';
 

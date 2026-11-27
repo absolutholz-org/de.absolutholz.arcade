@@ -3,8 +3,8 @@ import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
 import type { UserSession } from '@arcade/lib-user';
 import { act } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { PlayerProfileView } from '.';
 import { render } from '../../test-utils';
+import { PlayerProfileView } from '.';
 
 describe('PlayerProfileView', () => {
 	const mockSessionGuest: UserSession = {

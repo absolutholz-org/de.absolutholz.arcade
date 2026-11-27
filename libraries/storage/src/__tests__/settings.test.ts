@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
+	createGameStorage,
 	DEFAULT_GLOBAL_SETTINGS,
 	GAME_SETTINGS_STORAGE_KEY,
 	GLOBAL_SETTINGS_APP_SCOPE,
 	GLOBAL_SETTINGS_STORAGE_KEY,
-	createGameStorage,
 	getGameSettings,
 	getGlobalSettings,
-	getGlobalSettingsSync,
 	saveGameSettings,
 	saveGlobalSettings,
 } from '../createGameStorage.js';

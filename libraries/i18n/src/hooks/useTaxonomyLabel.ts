@@ -1,12 +1,12 @@
 import { useCallback, useMemo } from 'react';
 import type { SupportedLanguageCode } from '../types/i18n.types.js';
 import {
-	type TaxonomyCategoryKey,
-	type TaxonomyFacetKey,
-	type TaxonomyTagKey,
 	getCategoryLabel,
 	getGameAttributesAriaLabel,
 	getTagLabel,
+	type TaxonomyCategoryKey,
+	type TaxonomyFacetKey,
+	type TaxonomyTagKey,
 } from '../utils/taxonomy.js';
 import { useI18n } from './useI18n.js';
 

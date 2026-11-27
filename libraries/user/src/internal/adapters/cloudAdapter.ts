@@ -1,13 +1,13 @@
 import { SUPPORTED_GAME_IDS } from '@arcade/lib-medals';
 import {
 	type User as FirebaseUser,
-	GoogleAuthProvider,
 	createUserWithEmailAndPassword as firebaseCreateUserWithEmailAndPassword,
 	sendPasswordResetEmail as firebaseSendPasswordResetEmail,
 	signInAnonymously as firebaseSignInAnonymously,
 	signInWithEmailAndPassword as firebaseSignInWithEmailAndPassword,
 	signOut as firebaseSignOut,
 	updateProfile as firebaseUpdateProfile,
+	GoogleAuthProvider,
 	onAuthStateChanged,
 	signInWithPopup,
 } from 'firebase/auth';
@@ -18,10 +18,10 @@ import {
 	type PlayerAvatar,
 	type PlayerProfile,
 	type ProfileUpdates,
-	type Unsubscribe,
-	type UserPreferences,
 	sanitizeDisplayName,
 	sanitizePlayerAvatar,
+	type Unsubscribe,
+	type UserPreferences,
 } from '../../types.js';
 import { type FirebaseServices, getFirebaseServices } from '../firebase.js';
 

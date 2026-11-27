@@ -2,7 +2,7 @@ import { loadConsentPreferences } from '@arcade/lib-consent';
 import { CloudAdapter, type ServerSyncStorageAdapter } from './internal/adapters/cloudAdapter.js';
 import { LocalAdapter, type LocalStorageAdapter } from './internal/adapters/localAdapter.js';
 import { getSharedUserService } from './service.js';
-import { type Unsubscribe, resolveCurrentDataTier } from './types.js';
+import { resolveCurrentDataTier, type Unsubscribe } from './types.js';
 
 export const FAVORITES_UPDATED_EVENT = 'arcade::favorites::updated';
 

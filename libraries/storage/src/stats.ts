@@ -2,8 +2,8 @@ import { createGameStorage } from './createGameStorage.js';
 import {
 	AGGREGATED_STATS_STORAGE_KEY,
 	DEFAULT_REGISTERED_GAMES,
-	STATS_UPDATED_EVENT,
 	recordGameSession,
+	STATS_UPDATED_EVENT,
 } from './stats/store.js';
 import { getStatsSyncAdapter } from './stats/sync.js';
 import type { AggregatedGameStats } from './stats/types.js';
@@ -293,7 +293,7 @@ export async function getGameStats<
 	const storage = resolveGameStorage(gameId, storageOrOptions);
 	const rawStats = await storage.get<GameStats<TBucketKey, TCustomMetrics>>(GAME_STATS_STORAGE_KEY);
 
-	if (!rawStats || rawStats.schemaVersion !== 1) {
+	if (rawStats?.schemaVersion !== 1) {
 		return createEmptyGameStats<TBucketKey, TCustomMetrics>(gameId);
 	}
 
@@ -487,13 +487,13 @@ export async function reconcileGameStats(
 	const localStats = await getGameStats(gameId, storage);
 	const adapter = getStatsSyncAdapter();
 
-	if (!adapter || !adapter.isSyncEnabled()) {
+	if (!adapter?.isSyncEnabled()) {
 		return localStats;
 	}
 
 	try {
 		const remoteStats = await adapter.fetchGameStats(gameId);
-		if (!remoteStats || !remoteStats.overall) {
+		if (!remoteStats?.overall) {
 			if ((localStats.overall.gamesPlayed ?? 0) > 0) {
 				await adapter.syncGameStats(gameId, localStats);
 			}

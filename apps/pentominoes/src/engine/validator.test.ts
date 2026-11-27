@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { PENTOMINO_IDS, TETROMINO_IDS, TROMINO_IDS, getPlacementCells, getUniqueOrientations } from './pieces.ts';
+import { getPlacementCells, getUniqueOrientations, PENTOMINO_IDS, TETROMINO_IDS, TROMINO_IDS } from './pieces.ts';
 import { findPlacementAtCell, isPuzzleComplete, placePiece, removePiece, validatePlacement } from './validator.ts';
 
 describe('Polyomino piece geometry and symmetries', () => {

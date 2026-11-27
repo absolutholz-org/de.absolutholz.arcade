@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { Collapsible } from '.';
 import { render } from '../../test-utils';
+import { Collapsible } from '.';
 
 describe('Collapsible', () => {
 	it('renders title, count badge, and children', () => {

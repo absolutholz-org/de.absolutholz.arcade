@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { EmojiAvatar } from '.';
 import { render } from '../../test-utils';
+import { EmojiAvatar } from '.';
 
 describe('EmojiAvatar', () => {
 	it('renders default fallback avatar when value is empty or default', () => {

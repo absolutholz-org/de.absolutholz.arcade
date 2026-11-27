@@ -1,11 +1,11 @@
 export {
-	STATS_UPDATED_EVENT,
 	AGGREGATED_STATS_STORAGE_KEY,
-	DEFAULT_REGISTERED_GAMES,
 	createInitialAggregatedGameStats,
-	updateAggregatedGameStats,
+	DEFAULT_REGISTERED_GAMES,
 	getGameStats,
-	recordGameSession,
 	getGlobalStats,
+	recordGameSession,
+	STATS_UPDATED_EVENT,
 	subscribeToStatsUpdated,
+	updateAggregatedGameStats,
 } from '../../../../libraries/storage/src/stats/store.js';

@@ -1,9 +1,9 @@
 import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SchemeSwitcher } from '.';
 import { BUTTON_SIZES, BUTTON_VARIANTS } from '../Button/_Button.constants';
 import { POPOVER_ALIGNMENTS } from '../Popover/_Popover.constants';
 import { Theme } from '../Theme';
+import { SchemeSwitcher } from '.';
 
 const meta = {
 	component: SchemeSwitcher,

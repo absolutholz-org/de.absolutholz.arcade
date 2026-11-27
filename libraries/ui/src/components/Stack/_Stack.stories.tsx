@@ -1,9 +1,9 @@
 import { styled } from '@linaria/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Stack } from '.';
 import { spacingKeys } from '../../styles/spacing';
 import { Text } from '../Text';
 import { Theme } from '../Theme';
+import { Stack } from '.';
 import { STACK_ALIGNS, STACK_DIRECTIONS, STACK_JUSTIFIES } from './_Stack.constants';
 
 const meta = {

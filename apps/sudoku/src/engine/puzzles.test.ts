@@ -1,12 +1,12 @@
 import assert from 'node:assert';
 import test, { describe } from 'node:test';
 import {
-	SUDOKU_PUZZLES,
 	createGridFromClues,
 	decodeBoardString,
 	getNextPuzzle,
 	getPuzzleById,
 	getPuzzlesByDifficulty,
+	SUDOKU_PUZZLES,
 } from './puzzles.ts';
 import { DIFFICULTY_LEVELS } from './types.ts';
 

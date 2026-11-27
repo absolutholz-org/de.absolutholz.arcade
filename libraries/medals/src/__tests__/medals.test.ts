@@ -4,14 +4,14 @@ import {
 	type AchievementDefinition,
 	type GameId,
 	type GameMedalState,
-	type MedalTier,
-	type MedalUnlockedEventDetail,
-	type SyncQueueItem,
 	getGameMedalState,
 	getMedalDefinitionsForGame,
+	type MedalTier,
+	type MedalUnlockedEventDetail,
 	mergeGameMedalState,
 	recordGameResult,
 	registerMedalDefinitions,
+	type SyncQueueItem,
 	updateBaseStats,
 } from '../index.js';
 

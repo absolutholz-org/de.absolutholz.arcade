@@ -1,16 +1,16 @@
-import { type Prng, createPrng } from './prng.ts';
+import { createPrng, type Prng } from './prng.ts';
 import { DIRECTION_DELTAS, mixBeamColors, reflectDirection, traceBeams } from './raytrace.ts';
 import {
 	type BeamColor,
 	DIFFICULTY_CONFIGS,
 	type Difficulty,
 	type Direction,
+	isRotatableCell,
 	type LaserCell,
 	type LaserGrid,
 	type LaserPuzzle,
 	type MirrorOrientation,
 	type PrimaryColor,
-	isRotatableCell,
 	toggleOrientation,
 } from './types.ts';
 

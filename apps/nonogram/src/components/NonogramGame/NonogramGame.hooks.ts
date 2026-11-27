@@ -4,7 +4,7 @@ import { recordGameStats } from '@arcade/lib-storage';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { NONOGRAM_MEDAL_DEFINITIONS } from '../../config/medals';
 import { isLineCompleted, isPuzzleSolved } from '../../engine/clues';
-import { PUZZLE_CATALOG, getDefaultPuzzle, getPuzzleById } from '../../engine/puzzles';
+import { getDefaultPuzzle, getPuzzleById, PUZZLE_CATALOG } from '../../engine/puzzles';
 import {
 	loadActiveGame,
 	loadLastConfig,

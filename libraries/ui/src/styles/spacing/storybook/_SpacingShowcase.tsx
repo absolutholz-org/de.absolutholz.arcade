@@ -1,4 +1,8 @@
 import type React from 'react';
+import { Text } from '../../../components/Text';
+import { typographyCssTokensCompact, typographyCssTokensExpanded } from '../../../components/Text/_Text.constants';
+import { Theme } from '../../../components/Theme';
+import { themesetBaseProps } from '../../theme/themeset-base.css';
 import {
 	type SpacingKey,
 	spacingCssTokensCompact,
@@ -6,10 +10,6 @@ import {
 	spacingDefinitions,
 	spacingKeys,
 } from '..';
-import { Text } from '../../../components/Text';
-import { typographyCssTokensCompact, typographyCssTokensExpanded } from '../../../components/Text/_Text.constants';
-import { Theme } from '../../../components/Theme';
-import { themesetBaseProps } from '../../theme/themeset-base.css';
 import * as styles from './_SpacingShowcase.css';
 
 const showcaseGlobalStyles = `

@@ -98,7 +98,7 @@ export function NetCanvas({
 	const renderTileGraphic = (cell: Cell) => {
 		const { solutionMask, isPowered, isRoot } = cell;
 		const isEnergized = highlightPowered && isPowered;
-		const shape = getTileShape(solutionMask);
+		const _shape = getTileShape(solutionMask);
 		const ports = countPorts(solutionMask);
 
 		const cableCoreColor = isEnergized ? themeColor('accent') : themeColor('text-3');
@@ -289,9 +289,9 @@ export function NetCanvas({
 
 	return (
 		<div className={S.gridWrapper}>
+			{/* biome-ignore lint/a11y/useSemanticElements: Net is an interactive 2D grid widget adhering to WAI-ARIA Grid pattern */}
 			<div
 				ref={gridRef}
-				// biome-ignore lint/a11y/useSemanticElements: Net is an interactive 2D grid widget adhering to WAI-ARIA Grid pattern
 				role="grid"
 				aria-label={ariaLabel}
 				aria-rowcount={rows}
@@ -307,10 +307,10 @@ export function NetCanvas({
 						{rowCells.map((cell, c) => {
 							const isFocused = focusedRow === r && focusedCol === c;
 							return (
+								// biome-ignore lint/a11y/useSemanticElements: Gridcell role required for WAI-ARIA grid pattern
 								<button
 									key={cell.id}
 									type="button"
-									// biome-ignore lint/a11y/useSemanticElements: Gridcell role required for WAI-ARIA grid pattern
 									role="gridcell"
 									data-row={r}
 									data-col={c}

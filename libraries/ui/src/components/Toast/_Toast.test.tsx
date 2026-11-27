@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ToastContainer, toast } from '.';
 import { render } from '../../test-utils';
+import { ToastContainer, toast } from '.';
 import { toastStore } from './_Toast.functions';
 
 describe('Toast Notification System', () => {
@@ -157,7 +157,7 @@ describe('Toast Notification System', () => {
 				toast.warning('Check your connection', { duration: 6000 });
 			});
 
-			const toastItem = container.querySelector('[data-variant]') as HTMLElement;
+			const _toastItem = container.querySelector('[data-variant]') as HTMLElement;
 			const dismissBtn = container.querySelector(
 				'button[aria-label="Dismiss notification"]',
 			) as HTMLButtonElement;

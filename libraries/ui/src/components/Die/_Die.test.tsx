@@ -1,8 +1,8 @@
 import type { DieState } from '@arcade/lib-dice';
 import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { Die } from '.';
 import { render } from '../../test-utils';
+import { Die } from '.';
 
 function createMockDie(overrides: Partial<DieState> = {}): DieState {
 	return {

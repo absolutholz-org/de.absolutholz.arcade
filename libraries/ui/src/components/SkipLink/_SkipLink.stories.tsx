@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SkipLink } from '.';
 import { Theme } from '../Theme';
+import { SkipLink } from '.';
 
 const meta = {
 	component: SkipLink,

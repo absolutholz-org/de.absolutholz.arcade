@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CoinTray } from '.';
 import { COIN_STYLES } from '../Coin/_Coin.constants';
+import { CoinTray } from '.';
 
 const meta = {
 	title: 'Components/CoinTray',

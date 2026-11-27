@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { QuickPlayCard } from '.';
 import { render } from '../../test-utils';
+import { QuickPlayCard } from '.';
 
 describe('QuickPlayCard', () => {
 	it('renders default title when title is omitted', () => {

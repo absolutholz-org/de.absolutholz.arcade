@@ -29,14 +29,14 @@ import {
 } from '../../engine/types.ts';
 
 export {
+	type BoardState,
 	DEFAULT_UNTANGLE_SETTINGS,
 	DIFFICULTY_LEVELS,
-	type BoardState,
 	type DifficultyLevel,
 	type Edge,
 	type IntersectionSummary,
-	type UntangleSettings,
 	UNTANGLE_SETTINGS_CONFIG,
+	type UntangleSettings,
 	type Vertex,
 };
 

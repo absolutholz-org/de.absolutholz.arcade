@@ -69,11 +69,11 @@ export function createBaseConfig(overrides: ArcadeBaseConfigOptions = {}): Astro
 	};
 }
 
-export { vitePluginArcadeManifest } from './plugins/vitePluginArcadeManifest.js';
 export type {
 	ArcadeManifest,
 	ArcadeManifestAsset,
 	ArcadeManifestOptions,
 } from './plugins/vitePluginArcadeManifest.js';
-export { vitePluginArcadeThemes } from './plugins/vitePluginArcadeThemes.js';
+export { vitePluginArcadeManifest } from './plugins/vitePluginArcadeManifest.js';
 export type { ArcadeThemesPluginOptions, ThemesModule } from './plugins/vitePluginArcadeThemes.js';
+export { vitePluginArcadeThemes } from './plugins/vitePluginArcadeThemes.js';

@@ -1,8 +1,8 @@
 import { act } from 'react';
 import { describe, expect, it } from 'vitest';
-import { HeaderActions } from '.';
 import { render } from '../../test-utils';
 import { getFocusableItems } from '../Toolbar/_Toolbar.functions';
+import { HeaderActions } from '.';
 
 describe('HeaderActions', () => {
 	it('renders a role="toolbar" container encompassing controls', async () => {

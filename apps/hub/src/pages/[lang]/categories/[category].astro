@@ -1,5 +1,5 @@
 ---
-import { ALL_GAMES, type ActiveCategoryEntry, getActiveCategories } from '@arcade/lib-games';
+import { type ActiveCategoryEntry, ALL_GAMES, getActiveCategories } from '@arcade/lib-games';
 import { resources } from '@arcade/lib-i18n/config/i18n';
 import { SUPPORTED_LANGUAGES } from '@arcade/lib-i18n/constants/languages';
 import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
@@ -7,8 +7,8 @@ import { getGameDescription, getGameTitle } from '@arcade/lib-i18n/utils/gameTit
 import {
 	getCategoryDescription,
 	getCategoryLabel,
-	getPlayModeLabel,
 	getPlayersLabel,
+	getPlayModeLabel,
 } from '@arcade/lib-i18n/utils/taxonomy';
 import { Breadcrumb } from '@arcade/lib-ui/components/Breadcrumb';
 import { GameCard } from '@arcade/lib-ui/components/GameCard';
