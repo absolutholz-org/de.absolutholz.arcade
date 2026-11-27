@@ -1,7 +1,8 @@
+import type { ReactElement } from 'react';
 import * as S from './_Coin.styles';
 import type { CoinFace, CoinProps, CoinStyle } from './_Coin.types';
 
-function TokenFaceSvg({ side }: { readonly side: CoinFace; readonly label: string }): JSX.Element {
+function TokenFaceSvg({ side }: { readonly side: CoinFace; readonly label: string }): ReactElement {
 	const isHeads = side === 'heads';
 	return (
 		<svg viewBox="0 0 120 120" aria-hidden="true">
@@ -45,7 +46,7 @@ function TokenFaceSvg({ side }: { readonly side: CoinFace; readonly label: strin
 	);
 }
 
-function ClassicFaceSvg({ side, label }: { readonly side: CoinFace; readonly label: string }): JSX.Element {
+function ClassicFaceSvg({ side, label }: { readonly side: CoinFace; readonly label: string }): ReactElement {
 	const isHeads = side === 'heads';
 	return (
 		<svg viewBox="0 0 120 120" aria-hidden="true">
@@ -125,7 +126,7 @@ function ClassicFaceSvg({ side, label }: { readonly side: CoinFace; readonly lab
 	);
 }
 
-function MinimalFaceSvg({ side, label }: { readonly side: CoinFace; readonly label: string }): JSX.Element {
+function MinimalFaceSvg({ side, label }: { readonly side: CoinFace; readonly label: string }): ReactElement {
 	const isHeads = side === 'heads';
 	return (
 		<svg viewBox="0 0 120 120" aria-hidden="true">
@@ -169,7 +170,7 @@ function CoinFaceContent({
 	readonly side: CoinFace;
 	readonly styleVariant: CoinStyle;
 	readonly label: string;
-}): JSX.Element {
+}): ReactElement {
 	if (styleVariant === 'classic') {
 		return <ClassicFaceSvg side={side} label={label} />;
 	}
@@ -190,7 +191,7 @@ export function Coin({
 	onClick,
 	disabled = false,
 	ariaLabel,
-}: CoinProps): JSX.Element {
+}: CoinProps): ReactElement {
 	const defaultLabel = face === 'heads' ? 'Flip coin (Heads)' : 'Flip coin (Tails)';
 
 	return (

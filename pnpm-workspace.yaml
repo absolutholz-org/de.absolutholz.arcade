@@ -15,15 +15,17 @@ allowBuilds:
   sharp: true
 
 catalog:
-  react: ^18.3.1
-  react-dom: ^18.3.1
-  "@types/react": ^18.3.3
-  "@types/react-dom": ^18.3.0
-  "@linaria/core": ^6.2.0
-  "@linaria/react": ^6.2.0
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  "@types/react": ^19.3.3
+  "@types/react-dom": ^19.3.0
+  "@linaria/core": ^8.3.0
+  "@linaria/react": ^8.3.0
   astro: ^4.15.0
   "@astrojs/react": ^3.6.3
-  "@wyw-in-js/vite": ^1.1.0
+  "@wyw-in-js/vite": ^2.7.2
+  "@babel/preset-react": ^8.0.1
+  "@babel/preset-typescript": ^8.0.7
   i18next: ^27.2.9
   react-i18next: ^18.0.3
   firebase: ^13.4.0

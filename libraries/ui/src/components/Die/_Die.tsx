@@ -1,4 +1,4 @@
-import type { KeyboardEvent, MouseEvent } from 'react';
+import type { KeyboardEvent, MouseEvent, ReactElement } from 'react';
 import { DIE_FACES, type DieFaceValue, FACE_PIP_SLOTS } from './_Die.constants';
 import * as S from './_Die.styles';
 import type { DieProps } from './_Die.types';
@@ -13,7 +13,7 @@ export function Die({
 	isRolling,
 	isSelectable = true,
 	className,
-}: DieProps): JSX.Element {
+}: DieProps): ReactElement {
 	const activeRolling = isRolling ?? state.isRolling;
 	const tumbleVariant = ((((tumbleIndex ?? index ?? 0) % 6) + 6) % 6).toString();
 	const dieNumber = typeof index === 'number' ? index + 1 : undefined;

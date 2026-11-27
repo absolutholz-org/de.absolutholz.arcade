@@ -7,7 +7,7 @@ import { type CoinFlipResult, CoinTray, type CoinTrayHandle } from '@arcade/lib-
 import { ShakeToggle } from '@arcade/lib-ui/components/ShakeToggle';
 import { WakeLockToggleButton } from '@arcade/lib-ui/components/WakeLockToggleButton';
 import { useWakeLock } from '@arcade/lib-ui/hooks/useWakeLock';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { type ReactElement, useCallback, useEffect, useRef, useState } from 'react';
 import * as S from './CoinFlipper.styles';
 import type { CoinFlipperProps, CoinHistoryEntry, CoinPreferences } from './CoinFlipper.types';
 
@@ -62,7 +62,7 @@ function writeStoredPreferences(prefs: CoinPreferences): void {
 	}
 }
 
-function CoinFlipperContent(): JSX.Element {
+function CoinFlipperContent(): ReactElement {
 	const { t } = useI18n();
 
 	const [prefs, setPrefs] = useState<CoinPreferences>(DEFAULT_PREFS);
@@ -198,7 +198,7 @@ function CoinFlipperContent(): JSX.Element {
 	);
 }
 
-export function CoinFlipper({ lang }: CoinFlipperProps): JSX.Element {
+export function CoinFlipper({ lang }: CoinFlipperProps): ReactElement {
 	return (
 		<I18nProvider language={lang}>
 			<CoinFlipperContent />

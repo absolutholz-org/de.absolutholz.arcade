@@ -9,12 +9,15 @@ export function Popover({ align = 'bottom', children, onOpenChange }: PopoverPro
 		onOpenChange,
 	});
 
-	const [trigger, popoverContent] = Children.toArray(children) as [ReactElement, ReactElement];
+	const [trigger, popoverContent] = Children.toArray(children) as [
+		ReactElement<Record<string, unknown>>,
+		ReactElement,
+	];
 
 	return (
 		<>
 			{cloneElement(trigger, {
-				popovertarget: id,
+				popoverTarget: id,
 				ref: createMergedRef(trigger),
 			})}
 			<S.PopoverContent id={id} popover="auto" ref={popoverRef} onClick={handleContentClick}>

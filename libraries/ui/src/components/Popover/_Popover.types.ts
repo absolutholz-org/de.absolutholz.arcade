@@ -17,13 +17,3 @@ export interface PopoverProps {
 	 */
 	onOpenChange?: (isOpen: boolean) => void;
 }
-
-declare module 'react' {
-	interface HTMLAttributes<T> {
-		popover?: '' | 'auto' | 'manual';
-	}
-	interface ButtonHTMLAttributes<T> {
-		popovertarget?: string;
-		popovertargetaction?: 'toggle' | 'show' | 'hide';
-	}
-}

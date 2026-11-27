@@ -6,7 +6,7 @@ import { DiceTray, type DiceTrayHandle, type DiceTrayProps } from '@arcade/lib-u
 import { ShakeToggle } from '@arcade/lib-ui/components/ShakeToggle';
 import { WakeLockToggleButton } from '@arcade/lib-ui/components/WakeLockToggleButton';
 import { useWakeLock } from '@arcade/lib-ui/hooks/useWakeLock';
-import { useCallback, useRef, useState } from 'react';
+import { type ReactElement, useCallback, useRef, useState } from 'react';
 import * as S from './DiceRoller.styles';
 import type { DiceRollerProps } from './DiceRoller.types';
 
@@ -20,7 +20,7 @@ interface DiceHistoryEntry {
 	readonly values: readonly number[];
 }
 
-function DiceRollerContent(_props: DiceRollerProps): JSX.Element {
+function DiceRollerContent(_props: DiceRollerProps): ReactElement {
 	const { t } = useI18n();
 	const trayRef = useRef<DiceTrayHandle>(null);
 	const [history, setHistory] = useState<DiceHistoryEntry[]>([]);
@@ -119,7 +119,7 @@ function DiceRollerContent(_props: DiceRollerProps): JSX.Element {
 	);
 }
 
-export function DiceRoller({ lang }: DiceRollerProps): JSX.Element {
+export function DiceRoller({ lang }: DiceRollerProps): ReactElement {
 	return (
 		<I18nProvider language={lang}>
 			<DiceRollerContent lang={lang} />

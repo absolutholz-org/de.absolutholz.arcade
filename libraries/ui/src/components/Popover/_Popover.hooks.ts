@@ -99,10 +99,7 @@ export function usePopover({ align = 'bottom', onOpenChange }: UsePopoverOptions
 	const createMergedRef = useCallback(
 		(triggerElement: ReactElement) => (node: HTMLElement | null) => {
 			triggerRef.current = node;
-			const childElement = triggerElement as ReactElement & {
-				ref?: Ref<HTMLElement>;
-			};
-			const childRef = childElement.ref;
+			const childRef = (triggerElement.props as { ref?: Ref<HTMLElement> }).ref;
 			if (typeof childRef === 'function') {
 				childRef(node);
 			} else if (childRef && typeof childRef === 'object') {

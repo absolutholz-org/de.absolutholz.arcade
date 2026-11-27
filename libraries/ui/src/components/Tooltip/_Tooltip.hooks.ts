@@ -107,11 +107,7 @@ export function useTooltip({ content, position = 'top' }: UseTooltipOptions = {}
 	const createMergedRef = useCallback(
 		(childElement: ReactElement) => (node: HTMLElement | null) => {
 			triggerRef.current = node;
-			const childRef = (
-				childElement as ReactElement & {
-					ref?: Ref<HTMLElement>;
-				}
-			).ref;
+			const childRef = (childElement.props as { ref?: Ref<HTMLElement> }).ref;
 			if (typeof childRef === 'function') {
 				childRef(node);
 			} else if (childRef && typeof childRef === 'object') {

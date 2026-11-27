@@ -1,4 +1,4 @@
-import { Children, cloneElement, type FocusEvent, type MouseEvent } from 'react';
+import { Children, cloneElement, type FocusEvent, type MouseEvent, type ReactElement } from 'react';
 import { useTooltip } from './_Tooltip.hooks';
 import * as S from './_Tooltip.styles';
 import type { TooltipProps } from './_Tooltip.types';
@@ -8,7 +8,7 @@ export function Tooltip({ children, content, position = 'top' }: TooltipProps) {
 		return children;
 	}
 
-	const child = Children.only(children);
+	const child = Children.only(children) as ReactElement<Record<string, unknown>>;
 	const { createMergedRef, hideTooltip, id, popoverRef, showTooltip } = useTooltip({
 		content,
 		position,

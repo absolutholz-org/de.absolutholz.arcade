@@ -1,4 +1,4 @@
-import { type ForwardedRef, forwardRef, useImperativeHandle } from 'react';
+import { type ForwardedRef, forwardRef, type ReactElement, useImperativeHandle } from 'react';
 import { Button } from '../Button';
 import { Die } from '../Die';
 import { NumberStepper } from '../NumberStepper';
@@ -27,7 +27,7 @@ function DiceTrayInner(
 		totalLabel = 'Total:',
 	}: DiceTrayProps,
 	ref: ForwardedRef<DiceTrayHandle>,
-): JSX.Element {
+): ReactElement {
 	const {
 		activeDice,
 		activeCount,

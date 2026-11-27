@@ -1,4 +1,4 @@
-import { type ForwardedRef, forwardRef, useImperativeHandle } from 'react';
+import { type ForwardedRef, forwardRef, type ReactElement, useImperativeHandle } from 'react';
 import { Button } from '../Button';
 import { Coin, type CoinFace } from '../Coin';
 import { NumberStepper } from '../NumberStepper';
@@ -32,7 +32,7 @@ function CoinTrayInner(
 		batchResultFormatter,
 	}: CoinTrayProps,
 	ref: ForwardedRef<CoinTrayHandle>,
-): JSX.Element {
+): ReactElement {
 	const { activeCount, coins, isFlipping, summary, announcement, handleCountChange, handleFlip, handleReset } =
 		useCoinTray({
 			defaultCount,

@@ -25,10 +25,10 @@
 		"react-dom": "catalog:"
 	},
 	"devDependencies": {
-		"@babel/preset-react": "^7.29.7",
-		"@babel/preset-typescript": "^7.29.7",
+		"@babel/preset-react": "catalog:",
+		"@babel/preset-typescript": "catalog:",
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",
-		"@wyw-in-js/vite": "^1.1.0"
+		"@wyw-in-js/vite": "catalog:"
 	}
 }

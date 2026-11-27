@@ -57,9 +57,6 @@ export function createBaseConfig(overrides: ArcadeBaseConfigOptions = {}): Astro
 			plugins: [
 				wywPlugin({
 					include: ['**/*.{ts,tsx,js,jsx}'],
-					babelOptions: {
-						presets: ['@babel/preset-typescript', '@babel/preset-react'],
-					},
 				}) as VitePluginOption,
 				vitePluginArcadeManifest({ base: restOverrides.base }) as VitePluginOption,
 				vitePluginArcadeThemes({ themes, targets: lightningTargets }) as VitePluginOption,

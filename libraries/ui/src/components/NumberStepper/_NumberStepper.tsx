@@ -3,6 +3,7 @@ import {
 	type ForwardedRef,
 	forwardRef,
 	type KeyboardEvent,
+	type ReactElement,
 	useCallback,
 	useEffect,
 	useId,
@@ -30,7 +31,7 @@ function NumberStepperInner(
 		unitFormatter,
 	}: NumberStepperProps,
 	ref: ForwardedRef<HTMLDivElement>,
-): JSX.Element {
+): ReactElement {
 	const inputId = useId();
 	const [draft, setDraft] = useState<string>(() => String(value));
 	const [announcement, setAnnouncement] = useState<string>('');

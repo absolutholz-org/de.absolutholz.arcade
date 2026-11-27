@@ -36,16 +36,13 @@ const config: StorybookConfig = {
 		config.plugins.push(
 			wyw({
 				include: ['**/*.{ts,tsx,js,jsx}'],
-				babelOptions: {
-					presets: ['@babel/preset-typescript', '@babel/preset-react'],
-				},
 			}),
 			{
 				name: 'storybook-arcade-themes',
 				configureServer(server) {
 					server.middlewares.use(async (req, res, next) => {
 						const rawUrl = req.url?.split('?')[0];
-						if (!rawUrl || !rawUrl.startsWith('/themes/') || !rawUrl.endsWith('.css')) {
+						if (!rawUrl?.startsWith('/themes/') || !rawUrl.endsWith('.css')) {
 							next();
 							return;
 						}
