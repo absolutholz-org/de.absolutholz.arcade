@@ -1,5 +1,5 @@
 ---
-import { getEntry } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import { resources } from '@arcade/lib-i18n/config/i18n';
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '@arcade/lib-i18n/constants/languages';
 import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
@@ -14,7 +14,7 @@ export function getStaticPaths() {
 
 const { lang } = Astro.params;
 const entry = (await getEntry('pages', `${lang}/rules`)) ?? (await getEntry('pages', `${DEFAULT_LANGUAGE}/rules`));
-const rendered = entry ? await entry.render() : null;
+const rendered = entry ? await render(entry) : null;
 const Content = rendered?.Content;
 
 const currentStarBattle = resources[lang as SupportedLanguageCode]?.['star-battle'] ?? resources.en['star-battle'];

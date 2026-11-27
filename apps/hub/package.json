@@ -18,7 +18,7 @@
 		"@arcade/lib-ui": "workspace:*",
 		"@arcade/lib-user": "workspace:*",
 		"@arcade/table-compass": "workspace:*",
-		"@astrojs/react": "^3.6.3",
+		"@astrojs/react": "catalog:",
 		"astro": "catalog:",
 		"react": "catalog:",
 		"react-dom": "catalog:",

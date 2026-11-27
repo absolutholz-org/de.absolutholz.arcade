@@ -1,5 +1,5 @@
 ---
-import { type CollectionEntry, getCollection } from 'astro:content';
+import { type CollectionEntry, getCollection, render } from 'astro:content';
 import { resources } from '@arcade/lib-i18n/config/i18n';
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '@arcade/lib-i18n/constants/languages';
 import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
@@ -17,7 +17,7 @@ export async function getStaticPaths() {
 	const allSlugs = new Set<string>();
 
 	for (const entry of allPages) {
-		const [lang, ...slugParts] = entry.slug.split('/');
+		const [lang, ...slugParts] = entry.id.split('/');
 		const slug = slugParts.join('/');
 		pageMap.set(`${lang}/${slug}`, entry);
 		allSlugs.add(slug);
@@ -51,7 +51,7 @@ const { entry, redirectTo } = Astro.props as Props;
 const { lang, slug } = Astro.params;
 const currentCommon = resources[lang as SupportedLanguageCode]?.common ?? resources.en.common;
 
-const rendered = entry ? await entry.render() : null;
+const rendered = entry ? await render(entry) : null;
 const Content = rendered?.Content;
 ---
 

@@ -21,8 +21,8 @@ catalog:
   "@types/react-dom": ^19.3.0
   "@linaria/core": ^8.3.0
   "@linaria/react": ^8.3.0
-  astro: ^4.15.0
-  "@astrojs/react": ^3.6.3
+  astro: ^7.4.13
+  "@astrojs/react": ^7.1.9
   "@wyw-in-js/vite": ^2.7.2
   "@babel/preset-react": ^8.0.1
   "@babel/preset-typescript": ^8.0.7

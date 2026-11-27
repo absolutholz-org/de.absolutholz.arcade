@@ -1,5 +1,5 @@
 ---
-import { getEntry } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import { resources } from '@arcade/lib-i18n/config/i18n';
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '@arcade/lib-i18n/constants/languages';
 import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
@@ -24,7 +24,7 @@ const parsedSeed = rawSeed !== null ? Number.parseInt(rawSeed, 10) : Number.NaN;
 const initialSeed = !Number.isNaN(parsedSeed) && parsedSeed > 0 ? parsedSeed : undefined;
 
 const rulesEntry = (await getEntry('pages', `${lang}/rules`)) ?? (await getEntry('pages', `${DEFAULT_LANGUAGE}/rules`));
-const renderedRules = rulesEntry ? await rulesEntry.render() : null;
+const renderedRules = rulesEntry ? await render(rulesEntry) : null;
 const RulesContent = renderedRules?.Content;
 ---
 
