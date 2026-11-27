@@ -12,7 +12,6 @@
 		"declarationMap": true,
 		"sourceMap": true,
 		"composite": true,
-		"baseUrl": ".",
 		"paths": {
 			"react": ["../../node_modules/@types/react"]
 		},
