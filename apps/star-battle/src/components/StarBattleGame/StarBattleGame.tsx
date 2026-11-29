@@ -83,6 +83,7 @@ export function StarBattleGame({
 					/>
 				</div>
 			}
+			controls={<StarBattleControls inputMode={game.inputMode} onToggleMode={game.setInputMode} />}
 			toolbar={
 				<GameControls
 					canUndo={game.canUndo && !game.isPaused && !game.isComplete}
@@ -115,10 +116,6 @@ export function StarBattleGame({
 				onDragEnd={game.handleDragEnd}
 				onKeyDown={game.handleKeyDown}
 			/>
-
-			<S.ControlsWrapper>
-				<StarBattleControls inputMode={game.inputMode} onToggleMode={game.setInputMode} />
-			</S.ControlsWrapper>
 
 			<PauseDialog
 				isOpen={game.isPaused && !game.isComplete && !game.isSettingsOpen && !game.isRulesOpen}

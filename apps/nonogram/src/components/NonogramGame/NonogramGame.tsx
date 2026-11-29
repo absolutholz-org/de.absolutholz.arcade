@@ -84,6 +84,13 @@ export function NonogramGame({
 					/>
 				</div>
 			}
+			controls={
+				<NonogramControls
+					interactionMode={game.interactionMode}
+					onToggleMode={game.handleToggleMode}
+					onSetMode={game.setInteractionMode}
+				/>
+			}
 			toolbar={
 				<GameControls
 					canUndo={game.canUndo && !game.isPaused && !game.isGameOver}
@@ -112,14 +119,6 @@ export function NonogramGame({
 				onUndo={game.handleUndo}
 				onRedo={game.handleRedo}
 			/>
-
-			<S.ControlsWrapper>
-				<NonogramControls
-					interactionMode={game.interactionMode}
-					onToggleMode={game.handleToggleMode}
-					onSetMode={game.setInteractionMode}
-				/>
-			</S.ControlsWrapper>
 
 			<PauseDialog
 				isOpen={game.isPaused && !game.isGameOver && !game.isSettingsOpen && !game.isRulesOpen}

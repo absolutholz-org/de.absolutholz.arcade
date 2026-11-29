@@ -241,6 +241,23 @@ function CodebreakerGameInner({
 					isComplete={game.isComplete}
 				/>
 			}
+			controls={
+				<ColorPalette
+					colorCount={game.config.colorCount}
+					draft={game.draft}
+					selectedSlot={game.selectedSlot}
+					allowDuplicates={game.allowDuplicates}
+					showColorShapes={game.settings.showColorShapes}
+					showColorNumbers={game.settings.showColorNumbers}
+					canSubmit={game.canSubmit}
+					canClear={game.canClear}
+					disabled={game.isPaused || game.isComplete}
+					onPlaceColor={game.handlePlaceColor}
+					onClearSlot={game.handleClearSlot}
+					onHint={handleHintWithAnnouncement}
+					onSubmitGuess={handleSubmitWithAnnouncement}
+				/>
+			}
 		>
 			<S.PlayfieldStack>
 				{hintBannerInfo && (
@@ -275,22 +292,6 @@ function CodebreakerGameInner({
 					onUndo={game.handleUndo}
 					onRedo={game.handleRedo}
 					onTogglePause={game.handleTogglePause}
-				/>
-
-				<ColorPalette
-					colorCount={game.config.colorCount}
-					draft={game.draft}
-					selectedSlot={game.selectedSlot}
-					allowDuplicates={game.allowDuplicates}
-					showColorShapes={game.settings.showColorShapes}
-					showColorNumbers={game.settings.showColorNumbers}
-					canSubmit={game.canSubmit}
-					canClear={game.canClear}
-					disabled={game.isPaused || game.isComplete}
-					onPlaceColor={game.handlePlaceColor}
-					onClearSlot={game.handleClearSlot}
-					onHint={handleHintWithAnnouncement}
-					onSubmitGuess={handleSubmitWithAnnouncement}
 				/>
 			</S.PlayfieldStack>
 

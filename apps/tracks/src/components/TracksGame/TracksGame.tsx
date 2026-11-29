@@ -81,6 +81,9 @@ export function TracksGame({
 					/>
 				</div>
 			}
+			controls={
+				<TracksControls inputMode={game.inputMode} onToggleMode={game.setInputMode} onHint={game.handleHint} />
+			}
 			toolbar={
 				<GameControls
 					canUndo={game.canUndo && !game.isPaused && !game.isComplete}
@@ -113,10 +116,6 @@ export function TracksGame({
 					onKeyDown={game.handleKeyDown}
 				/>
 			</div>
-
-			<S.ControlsWrapper>
-				<TracksControls inputMode={game.inputMode} onToggleMode={game.setInputMode} onHint={game.handleHint} />
-			</S.ControlsWrapper>
 
 			<PauseDialog
 				isOpen={game.isPaused && !game.isComplete && !game.isSettingsOpen && !game.isRulesOpen}

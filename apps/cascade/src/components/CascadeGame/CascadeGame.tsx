@@ -97,7 +97,6 @@ function CascadeGameInner({
 
 	return (
 		<GameLayout
-			containerWidth="wide"
 			header={
 				<GameHeader
 					backHref={`/cascade/${activeLang}/`}

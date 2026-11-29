@@ -1,20 +1,5 @@
 import { styled } from '@linaria/react';
 
-export const PlayfieldStack = styled.div`
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 0.625rem;
-	width: 100%;
-	min-height: 0;
-	flex: 1 1 auto;
-
-	@media (min-width: 640px) {
-		gap: 0.875rem;
-	}
-`;
-
 export const LiveRegion = styled.output`
 	position: absolute;
 	width: 1px;

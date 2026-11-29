@@ -106,7 +106,6 @@ function LasersGameInner({
 
 	return (
 		<GameLayout
-			containerWidth="wide"
 			header={
 				<GameHeader
 					backHref={`/lasers/${activeLang}/`}

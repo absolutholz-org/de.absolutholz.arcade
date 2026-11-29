@@ -104,6 +104,16 @@ export function MinesweeperGame({
 					</Button>
 				</div>
 			}
+			controls={
+				<S.ModeRow>
+					<SegmentedControl
+						options={modeOptions}
+						value={game.interactionMode}
+						onChange={game.handleToggleInteractionMode}
+						size="sm"
+					/>
+				</S.ModeRow>
+			}
 			toolbar={
 				<GameControls
 					canUndo={game.canUndo && !game.isPaused && !game.isGameOver}
@@ -134,17 +144,6 @@ export function MinesweeperGame({
 					onChord={game.handleChord}
 				/>
 			</div>
-
-			<S.ControlsContainer>
-				<S.ModeRow>
-					<SegmentedControl
-						options={modeOptions}
-						value={game.interactionMode}
-						onChange={game.handleToggleInteractionMode}
-						size="sm"
-					/>
-				</S.ModeRow>
-			</S.ControlsContainer>
 
 			<PauseDialog
 				isOpen={game.isPaused && !game.isGameOver && !game.isSettingsOpen && !game.isRulesOpen}

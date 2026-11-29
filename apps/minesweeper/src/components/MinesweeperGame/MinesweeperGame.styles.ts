@@ -1,4 +1,3 @@
-import { focusVisibleRing } from '@arcade/lib-ui/styles/focus.css';
 import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
 import { css } from '@linaria/core';
 import { styled } from '@linaria/react';
@@ -40,17 +39,6 @@ export const statusMetric = css`
 		height: 1.125em;
 		color: ${themeColor('text-2')};
 	}
-`;
-
-export const ControlsContainer = styled.div`
-	width: 100%;
-	max-width: 34rem;
-	margin-top: var(--space-md);
-	margin-inline: auto;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 0.75rem;
 `;
 
 export const ModeRow = styled.div`

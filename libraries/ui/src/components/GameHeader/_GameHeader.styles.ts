@@ -3,7 +3,6 @@ import { themeColor } from '../../styles/theme/theme.utils';
 
 export const Header = styled.header`
 	--game-header-height: 3.5rem;
-	width: 100%;
 	padding-top: env(safe-area-inset-top, 0px);
 	height: calc(var(--game-header-height) + env(safe-area-inset-top, 0px));
 	min-height: calc(var(--game-header-height) + env(safe-area-inset-top, 0px));

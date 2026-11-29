@@ -64,6 +64,17 @@ export function SudokuGame({ initialDifficulty = 'easy', lang, rulesContent }: S
 					/>
 				</S.StatusBar>
 			}
+			controls={
+				<SudokuKeypad
+					digitCounts={game.digitCounts}
+					isNotesMode={game.isNotesMode}
+					layout="auto"
+					tokenMode={game.settings.tokenMode}
+					onDigitPress={game.handleDigitPress}
+					onToggleNotes={game.handleToggleNotes}
+					onErase={game.handleErase}
+				/>
+			}
 			toolbar={
 				<GameControls
 					onUndo={game.handleUndo}
@@ -86,18 +97,6 @@ export function SudokuGame({ initialDifficulty = 'easy', lang, rulesContent }: S
 				settings={game.settings}
 				onSelectCell={game.selectCell}
 			/>
-
-			<S.KeypadWrapper>
-				<SudokuKeypad
-					digitCounts={game.digitCounts}
-					isNotesMode={game.isNotesMode}
-					layout="auto"
-					tokenMode={game.settings.tokenMode}
-					onDigitPress={game.handleDigitPress}
-					onToggleNotes={game.handleToggleNotes}
-					onErase={game.handleErase}
-				/>
-			</S.KeypadWrapper>
 
 			<PauseDialog
 				isOpen={game.isPaused && !game.isComplete && !game.isSettingsOpen && !game.isRulesOpen}

@@ -132,6 +132,18 @@ function ColorMapGameInner({
 					onTogglePause={game.handleTogglePause}
 				/>
 			}
+			controls={
+				<ColorMapPalette
+					activeTool={game.activeTool}
+					isPencilMode={game.isPencilMode}
+					highlightConflicts={game.settings.highlightConflicts}
+					showColorblindShapes={game.settings.showColorblindShapes}
+					disabled={game.isPaused || game.isComplete}
+					onSelectTool={game.setActiveTool}
+					onTogglePencilMode={game.handleTogglePencilMode}
+					onToggleHighlightConflicts={game.handleToggleHighlightConflicts}
+				/>
+			}
 			toolbar={
 				<GameControls
 					onUndo={game.handleUndo}
@@ -147,41 +159,26 @@ function ColorMapGameInner({
 				/>
 			}
 		>
-			<S.PlayfieldStack>
-				<ColorMapBoard
-					puzzle={game.puzzle}
-					colors={game.colors}
-					candidates={game.candidates}
-					conflicts={game.conflicts}
-					settings={game.settings}
-					focusedRegionId={game.focusedRegionId}
-					isPencilMode={game.isPencilMode}
-					isPaused={game.isPaused}
-					isComplete={game.isComplete}
-					onFocusRegion={game.setFocusedRegionId}
-					onTapRegion={handleTapRegion}
-					onApplyColor={announceApplyColor}
-					onToggleCandidate={announceToggleCandidate}
-					onEraseRegion={announceErase}
-					onTogglePencilMode={game.handleTogglePencilMode}
-					onUndo={game.handleUndo}
-					onRedo={game.handleRedo}
-					onTogglePause={game.handleTogglePause}
-				/>
-
-				<S.PaletteWrapper>
-					<ColorMapPalette
-						activeTool={game.activeTool}
-						isPencilMode={game.isPencilMode}
-						highlightConflicts={game.settings.highlightConflicts}
-						showColorblindShapes={game.settings.showColorblindShapes}
-						disabled={game.isPaused || game.isComplete}
-						onSelectTool={game.setActiveTool}
-						onTogglePencilMode={game.handleTogglePencilMode}
-						onToggleHighlightConflicts={game.handleToggleHighlightConflicts}
-					/>
-				</S.PaletteWrapper>
-			</S.PlayfieldStack>
+			<ColorMapBoard
+				puzzle={game.puzzle}
+				colors={game.colors}
+				candidates={game.candidates}
+				conflicts={game.conflicts}
+				settings={game.settings}
+				focusedRegionId={game.focusedRegionId}
+				isPencilMode={game.isPencilMode}
+				isPaused={game.isPaused}
+				isComplete={game.isComplete}
+				onFocusRegion={game.setFocusedRegionId}
+				onTapRegion={handleTapRegion}
+				onApplyColor={announceApplyColor}
+				onToggleCandidate={announceToggleCandidate}
+				onEraseRegion={announceErase}
+				onTogglePencilMode={game.handleTogglePencilMode}
+				onUndo={game.handleUndo}
+				onRedo={game.handleRedo}
+				onTogglePause={game.handleTogglePause}
+			/>
 
 			<S.LiveRegion aria-live="polite" aria-atomic="true">
 				{game.liveAnnouncement}

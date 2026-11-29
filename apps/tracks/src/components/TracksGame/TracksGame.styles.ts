@@ -1,6 +1,5 @@
 import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
 import { css } from '@linaria/core';
-import { styled } from '@linaria/react';
 
 export const boardArea = css`
 	position: relative;
@@ -38,10 +37,4 @@ export const statusMetric = css`
 		height: 1.125em;
 		color: ${themeColor('text-2')};
 	}
-`;
-
-export const ControlsWrapper = styled.div`
-	margin-top: var(--space-md);
-	margin-inline: auto;
-	width: 100%;
 `;

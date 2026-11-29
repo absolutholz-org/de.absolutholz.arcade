@@ -9,9 +9,3 @@ export const StatusBar = styled.div`
 	width: 100%;
 	background-color: transparent;
 `;
-
-export const KeypadWrapper = styled.div`
-	margin-top: var(--space-md);
-	margin-inline: auto;
-	width: 100%;
-`;

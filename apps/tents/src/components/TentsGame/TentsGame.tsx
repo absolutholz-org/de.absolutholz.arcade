@@ -81,6 +81,9 @@ export function TentsGame({
 					/>
 				</div>
 			}
+			controls={
+				<TentsControls inputMode={game.inputMode} onToggleMode={game.setInputMode} onHint={game.handleHint} />
+			}
 			toolbar={
 				<GameControls
 					canUndo={game.canUndo && !game.isPaused && !game.isComplete}
@@ -111,10 +114,6 @@ export function TentsGame({
 					onKeyDown={game.handleKeyDown}
 				/>
 			</div>
-
-			<S.ControlsWrapper>
-				<TentsControls inputMode={game.inputMode} onToggleMode={game.setInputMode} onHint={game.handleHint} />
-			</S.ControlsWrapper>
 
 			<PauseDialog
 				isOpen={game.isPaused && !game.isComplete && !game.isSettingsOpen && !game.isRulesOpen}

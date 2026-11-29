@@ -392,6 +392,15 @@ function ColorFloodGameInner({
 					isComplete={boardState.isWon || boardState.isLost}
 				/>
 			}
+			controls={
+				<ColorDock
+					currentColor={boardState.currentColor}
+					colors={boardState.activeColors}
+					onSelectColor={handleSelectColor}
+					disabled={!isInteractive}
+					showColorblindShapes={settings.showColorblindShapes}
+				/>
+			}
 		>
 			<PlayfieldArea>
 				<GridBoard
@@ -400,14 +409,6 @@ function ColorFloodGameInner({
 					showColorblindShapes={settings.showColorblindShapes}
 					currentColor={boardState.currentColor}
 					floodedCluster={boardState.floodedCluster}
-				/>
-
-				<ColorDock
-					currentColor={boardState.currentColor}
-					colors={boardState.activeColors}
-					onSelectColor={handleSelectColor}
-					disabled={!isInteractive}
-					showColorblindShapes={settings.showColorblindShapes}
 				/>
 			</PlayfieldArea>
 

@@ -81,6 +81,19 @@ function UndeadGameInner({
 					onTogglePause={game.handleTogglePause}
 				/>
 			}
+			controls={
+				<MonsterPalette
+					inventory={game.board.inventory}
+					placedCounts={game.validation.placedCounts}
+					overLimit={game.validation.overLimit}
+					selectedMonster={game.selectedMonster}
+					isNotesMode={game.isNotesMode}
+					disabled={game.isPaused || game.isComplete}
+					onMonsterPress={(m) => game.handleMonsterInput(m)}
+					onToggleNotes={game.handleToggleNotes}
+					onErase={game.handleErase}
+				/>
+			}
 			toolbar={
 				<GameControls
 					onUndo={game.handleUndo}
@@ -96,38 +109,24 @@ function UndeadGameInner({
 				/>
 			}
 		>
-			<S.PlayfieldStack>
-				<UndeadBoard
-					board={game.board}
-					rays={game.rays}
-					validation={game.validation}
-					activeCell={game.activeCell}
-					completedClues={game.completedClues}
-					settings={game.settings}
-					isPaused={game.isPaused}
-					onSelectCell={game.handleSelectCell}
-					onMonsterInput={game.handleMonsterInput}
-					onRightClickCell={game.handleRightClickCell}
-					onErase={game.handleErase}
-					onToggleNotes={game.handleToggleNotes}
-					onToggleClueDone={game.handleToggleClueDone}
-					onUndo={game.handleUndo}
-					onRedo={game.handleRedo}
-					onTogglePause={game.handleTogglePause}
-				/>
-
-				<MonsterPalette
-					inventory={game.board.inventory}
-					placedCounts={game.validation.placedCounts}
-					overLimit={game.validation.overLimit}
-					selectedMonster={game.selectedMonster}
-					isNotesMode={game.isNotesMode}
-					disabled={game.isPaused || game.isComplete}
-					onMonsterPress={(m) => game.handleMonsterInput(m)}
-					onToggleNotes={game.handleToggleNotes}
-					onErase={game.handleErase}
-				/>
-			</S.PlayfieldStack>
+			<UndeadBoard
+				board={game.board}
+				rays={game.rays}
+				validation={game.validation}
+				activeCell={game.activeCell}
+				completedClues={game.completedClues}
+				settings={game.settings}
+				isPaused={game.isPaused}
+				onSelectCell={game.handleSelectCell}
+				onMonsterInput={game.handleMonsterInput}
+				onRightClickCell={game.handleRightClickCell}
+				onErase={game.handleErase}
+				onToggleNotes={game.handleToggleNotes}
+				onToggleClueDone={game.handleToggleClueDone}
+				onUndo={game.handleUndo}
+				onRedo={game.handleRedo}
+				onTogglePause={game.handleTogglePause}
+			/>
 
 			<S.LiveRegion aria-live="polite" aria-atomic="true">
 				{game.liveAnnouncement}

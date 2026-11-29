@@ -1,31 +1,24 @@
 import type { ReactNode } from 'react';
-import type { PageContainerVariant } from '../../components/PageContainer/_PageContainer.types';
-import type { BaseLayoutProps } from '../BaseLayout/_BaseLayout.types';
 
-export interface GameLayoutProps extends BaseLayoutProps {
+export interface GameLayoutProps {
 	/**
 	 * Top navigation header zone. Typically receives <GameHeader />.
 	 */
-	header?: ReactNode;
+	header: ReactNode;
 	/**
-	 * Optional sub-bar for board-level counters, hearts, or status meters.
+	 * Optional informational bar above the board (e.g. timer, counters, status meters).
 	 */
 	status?: ReactNode;
 	/**
-	 * Main interactive board/canvas content area.
+	 * Main interactive game board/canvas area.
 	 */
 	children: ReactNode;
 	/**
-	 * Bottom dock for high-frequency game controls (e.g. numeric keypad, action buttons).
+	 * Optional game-specific controls rendered below the board (e.g. keypad, action buttons).
+	 */
+	controls?: ReactNode;
+	/**
+	 * Bottom dock for common game controls (e.g. Undo, Redo, Restart, New Game).
 	 */
 	toolbar?: ReactNode;
-	/**
-	 * Optional subtle footer row.
-	 */
-	footer?: ReactNode;
-	/**
-	 * Layout width variant constraining container width on wide screens.
-	 * @default 'standard'
-	 */
-	containerWidth?: PageContainerVariant;
 }

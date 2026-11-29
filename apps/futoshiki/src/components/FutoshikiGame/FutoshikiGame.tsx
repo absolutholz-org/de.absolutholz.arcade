@@ -89,6 +89,18 @@ function FutoshikiGameInner({
 					onTogglePause={game.handleTogglePause}
 				/>
 			}
+			controls={
+				<FutoshikiKeypad
+					size={game.board.size}
+					digitCounts={game.digitCounts}
+					isNotesMode={game.isNotesMode}
+					disabled={game.isPaused || game.isComplete}
+					onDigitPress={game.handleDigitPress}
+					onToggleNotes={game.handleToggleNotes}
+					onErase={game.handleErase}
+					onHint={handleHintWithAnnouncement}
+				/>
+			}
 			toolbar={
 				<GameControls
 					onUndo={game.handleUndo}
@@ -104,37 +116,22 @@ function FutoshikiGameInner({
 				/>
 			}
 		>
-			<S.PlayfieldStack>
-				<FutoshikiBoard
-					board={game.board}
-					activeCell={game.activeCell}
-					conflicts={game.conflicts}
-					settings={game.settings}
-					isPaused={game.isPaused}
-					hintedCell={game.hintedCell}
-					onSelectCell={game.handleSelectCell}
-					onDigitInput={game.handleDigitPress}
-					onErase={game.handleErase}
-					onToggleNotes={game.handleToggleNotes}
-					onHint={handleHintWithAnnouncement}
-					onUndo={game.handleUndo}
-					onRedo={game.handleRedo}
-					onTogglePause={game.handleTogglePause}
-				/>
-
-				<S.KeypadWrapper>
-					<FutoshikiKeypad
-						size={game.board.size}
-						digitCounts={game.digitCounts}
-						isNotesMode={game.isNotesMode}
-						disabled={game.isPaused || game.isComplete}
-						onDigitPress={game.handleDigitPress}
-						onToggleNotes={game.handleToggleNotes}
-						onErase={game.handleErase}
-						onHint={handleHintWithAnnouncement}
-					/>
-				</S.KeypadWrapper>
-			</S.PlayfieldStack>
+			<FutoshikiBoard
+				board={game.board}
+				activeCell={game.activeCell}
+				conflicts={game.conflicts}
+				settings={game.settings}
+				isPaused={game.isPaused}
+				hintedCell={game.hintedCell}
+				onSelectCell={game.handleSelectCell}
+				onDigitInput={game.handleDigitPress}
+				onErase={game.handleErase}
+				onToggleNotes={game.handleToggleNotes}
+				onHint={handleHintWithAnnouncement}
+				onUndo={game.handleUndo}
+				onRedo={game.handleRedo}
+				onTogglePause={game.handleTogglePause}
+			/>
 
 			<S.LiveRegion aria-live="polite" aria-atomic="true">
 				{game.liveAnnouncement}

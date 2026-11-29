@@ -43,17 +43,6 @@ export interface DiceBingoGameProps {
 	rulesContent?: ReactNode;
 }
 
-const PlayfieldWrapper = styled.div`
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 1rem;
-	width: 100%;
-	max-width: 28rem;
-	margin: 0 auto;
-	padding: 0.25rem 0.5rem;
-`;
-
 const RollControlRow = styled.div`
 	display: flex;
 	align-items: center;
@@ -407,33 +396,7 @@ function GameContent({
 				/>
 			}
 			status={<GameStatusStrip statusText={statusText} statusState={statusState} />}
-			toolbar={
-				<GameControlStrip
-					onRestart={handleRestart}
-					canRestart={snapshot.currentTurn > 0 && !isPaused}
-					onNewGame={() => {
-						window.location.href = `/dice-bingo/${activeLang}/`;
-					}}
-					canNewGame={!isPaused}
-					hasActiveProgress={snapshot.currentTurn > 0}
-					isComplete={snapshot.isComplete}
-				/>
-			}
-		>
-			<PlayfieldWrapper>
-				<DiceBingoBoard
-					board={snapshot.board}
-					focusedCoord={focusedCoord}
-					hoveredCoord={hoveredCoord}
-					highlightedCoords={highlightedCoords}
-					pendingRollSum={snapshot.currentRoll?.sum ?? null}
-					isPlacing={snapshot.phase === 'placing'}
-					onCellClick={handleCellClick}
-					onCellFocus={setFocusedCoord}
-					onCellHover={setHoveredCoord}
-					boardLabel={t('game.boardLabel')}
-				/>
-
+			controls={
 				<RollControlRow>
 					<DicePairContainer aria-label="Dice">
 						{dice.map((die, idx) => (
@@ -458,7 +421,32 @@ function GameContent({
 						🎲 {t('game.rollDice')}
 					</Button>
 				</RollControlRow>
-			</PlayfieldWrapper>
+			}
+			toolbar={
+				<GameControlStrip
+					onRestart={handleRestart}
+					canRestart={snapshot.currentTurn > 0 && !isPaused}
+					onNewGame={() => {
+						window.location.href = `/dice-bingo/${activeLang}/`;
+					}}
+					canNewGame={!isPaused}
+					hasActiveProgress={snapshot.currentTurn > 0}
+					isComplete={snapshot.isComplete}
+				/>
+			}
+		>
+			<DiceBingoBoard
+				board={snapshot.board}
+				focusedCoord={focusedCoord}
+				hoveredCoord={hoveredCoord}
+				highlightedCoords={highlightedCoords}
+				pendingRollSum={snapshot.currentRoll?.sum ?? null}
+				isPlacing={snapshot.phase === 'placing'}
+				onCellClick={handleCellClick}
+				onCellFocus={setFocusedCoord}
+				onCellHover={setHoveredCoord}
+				boardLabel={t('game.boardLabel')}
+			/>
 
 			{/* In-game Rules Dialog */}
 			<GameRulesDialog isOpen={isRulesOpen} onClose={() => setIsRulesOpen(false)} gameTitle={t('title')}>

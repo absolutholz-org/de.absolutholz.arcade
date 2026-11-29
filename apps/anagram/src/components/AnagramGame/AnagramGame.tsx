@@ -190,6 +190,19 @@ export function AnagramGame({
 						isComplete={game.isEnded}
 					/>
 				}
+				controls={
+					<AnagramControls
+						canSubmit={game.stagedIds.length > 0}
+						isDisabled={!game.isInteractive}
+						isEnded={game.isEnded}
+						hasClearedBaseline={game.hasClearedBaseline}
+						showReveal={mode === 'zen'}
+						onShuffle={game.shuffle}
+						onClear={game.clearStaged}
+						onSubmit={game.submit}
+						onReveal={game.reveal}
+					/>
+				}
 			>
 				<div className={S.boardArea}>
 					<AnagramSlots
@@ -208,18 +221,6 @@ export function AnagramGame({
 						feedbackKind={game.feedback?.kind ?? 'idle'}
 						onStageTile={game.stageTile}
 						onRecallTile={game.recallTile}
-					/>
-
-					<AnagramControls
-						canSubmit={game.stagedIds.length > 0}
-						isDisabled={!game.isInteractive}
-						isEnded={game.isEnded}
-						hasClearedBaseline={game.hasClearedBaseline}
-						showReveal={mode === 'zen'}
-						onShuffle={game.shuffle}
-						onClear={game.clearStaged}
-						onSubmit={game.submit}
-						onReveal={game.reveal}
 					/>
 				</div>
 
