@@ -81,7 +81,7 @@ function NetGameInner({
 				<GameHeader
 					backHref={`/net/${activeLang}/`}
 					backLabel={t('controls.backToLobby')}
-					difficulty={difficultyLabel}
+					title={difficultyLabel}
 					onOpenRules={game.openRules}
 					rulesLabel={tCommon('navigation.rules')}
 					onOpenSettings={game.openSettings}
@@ -126,18 +126,16 @@ function NetGameInner({
 				{game.liveAnnouncement}
 			</VisuallyHidden>
 
-			<div className={S.boardArea}>
-				<NetCanvas
-					board={game.board}
-					disabled={game.isPaused || game.isComplete}
-					highlightPowered={game.settings.highlightPowered}
-					ariaLabel={t('aria.board')}
-					getCellAriaLabel={getCellAriaLabel}
-					onRotateCW={game.handleRotateCW}
-					onRotateCCW={game.handleRotateCCW}
-					onToggleLock={game.handleToggleLock}
-				/>
-			</div>
+			<NetCanvas
+				board={game.board}
+				disabled={game.isPaused || game.isComplete}
+				highlightPowered={game.settings.highlightPowered}
+				ariaLabel={t('aria.board')}
+				getCellAriaLabel={getCellAriaLabel}
+				onRotateCW={game.handleRotateCW}
+				onRotateCCW={game.handleRotateCCW}
+				onToggleLock={game.handleToggleLock}
+			/>
 
 			<PauseDialog
 				isOpen={game.isPaused && !game.isComplete && !game.isSettingsOpen && !game.isRulesOpen}

@@ -59,7 +59,7 @@ export function NonogramGame({
 				<GameHeader
 					backHref={`/nonogram/${activeLang}/`}
 					backLabel={t('victory.viewLobby')}
-					difficulty={difficultyLabel}
+					title={difficultyLabel}
 					onOpenRules={game.openRules}
 					rulesLabel={tCommon('navigation.rules')}
 					onOpenSettings={game.openSettings}

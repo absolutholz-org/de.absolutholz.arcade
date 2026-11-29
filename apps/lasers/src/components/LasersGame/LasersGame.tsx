@@ -110,7 +110,7 @@ function LasersGameInner({
 				<GameHeader
 					backHref={`/lasers/${activeLang}/`}
 					backLabel={t('controls.backToLobby')}
-					difficulty={t(`difficulty.${game.difficulty}`)}
+					title={t(`difficulty.${game.difficulty}`)}
 					onOpenRules={game.openRules}
 					rulesLabel={tCommon('navigation.rules')}
 					onOpenSettings={game.openSettings}

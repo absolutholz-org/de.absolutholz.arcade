@@ -3,7 +3,6 @@ import { Badge } from '../../components/Badge';
 import { Button } from '../../components/Button';
 import { GameHeader } from '../../components/GameHeader';
 import { Icon } from '../../components/Icon';
-import { Timer } from '../../components/Timer';
 import { GameLayout } from './_GameLayout';
 
 const meta = {
@@ -85,15 +84,7 @@ function SudokuKeypadToolbar() {
 
 export const SudokuGame: Story = {
 	args: {
-		header: (
-			<GameHeader
-				backHref="/lobby"
-				backLabel="Lobby"
-				difficulty="Medium"
-				timer={<Timer seconds={222} isPaused={false} />}
-				onOpenSettings={() => {}}
-			/>
-		),
+		header: <GameHeader backHref="/lobby" backLabel="Lobby" title="Medium" onOpenSettings={() => {}} />,
 		children: <SudokuBoardPlaceholder />,
 		toolbar: <SudokuKeypadToolbar />,
 	},
@@ -101,15 +92,7 @@ export const SudokuGame: Story = {
 
 export const WithStatusSubBar: Story = {
 	args: {
-		header: (
-			<GameHeader
-				backHref="/lobby"
-				backLabel="Lobby"
-				difficulty="Hard"
-				timer={<Timer seconds={84} isPaused={false} />}
-				onOpenSettings={() => {}}
-			/>
-		),
+		header: <GameHeader backHref="/lobby" backLabel="Lobby" title="Hard" onOpenSettings={() => {}} />,
 		status: (
 			<div
 				style={{
@@ -146,15 +129,7 @@ export const MobileViewport: Story = {
 		},
 	},
 	args: {
-		header: (
-			<GameHeader
-				backHref="/lobby"
-				backLabel="Lobby"
-				difficulty="Easy"
-				timer={<Timer seconds={42} isPaused={false} />}
-				onOpenSettings={() => {}}
-			/>
-		),
+		header: <GameHeader backHref="/lobby" backLabel="Lobby" title="Easy" onOpenSettings={() => {}} />,
 		children: <SudokuBoardPlaceholder />,
 		toolbar: <SudokuKeypadToolbar />,
 	},

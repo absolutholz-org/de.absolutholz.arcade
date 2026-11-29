@@ -46,7 +46,7 @@ function GameContent({
 				<GameHeader
 					backHref={`/liquid-sort/${activeLang}/`}
 					backLabel={t('controls.backToLobby')}
-					difficulty={difficultyLabel}
+					title={difficultyLabel}
 					onOpenRules={game.onOpenRules}
 					rulesLabel={tCommon('navigation.rules')}
 					onOpenSettings={game.onOpenSettings}

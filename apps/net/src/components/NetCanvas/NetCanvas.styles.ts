@@ -2,31 +2,21 @@ import { focusVisibleRing } from '@arcade/lib-ui/styles/focus.css';
 import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
 import { css } from '@linaria/core';
 
-export const gridWrapper = css`
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	width: 100%;
-	padding: 0.5rem;
-	touch-action: manipulation;
-`;
-
 export const grid = css`
 	display: grid;
 	grid-template-columns: repeat(var(--grid-cols, 5), minmax(0, 1fr));
 	grid-template-rows: repeat(var(--grid-rows, 5), minmax(0, 1fr));
-	gap: 0.375rem;
-	width: min(85vw, min(70vh, 560px));
-	height: min(85vw, min(70vh, 560px));
-	max-width: 560px;
-	max-height: 560px;
+	gap: 0.25rem;
+	width: min(100%, 70dvh, 35rem);
 	aspect-ratio: 1 / 1;
+	margin-inline: auto;
 	background: ${themeColor('surface')};
-	padding: 0.5rem;
-	border-radius: var(--radius-xl);
+	padding: 0.25rem;
+	border-radius: var(--radius-lg);
 	border: 1px solid ${themeColor('container-2')};
 	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
 	user-select: none;
+	touch-action: manipulation;
 `;
 
 export const row = css`
@@ -35,9 +25,7 @@ export const row = css`
 
 export const tileButton = css`
 	position: relative;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	display: block;
 	width: 100%;
 	height: 100%;
 	padding: 0;
@@ -48,8 +36,6 @@ export const tileButton = css`
 	cursor: pointer;
 	outline: none;
 	transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-	min-width: 28px;
-	min-height: 28px;
 
 	&:hover:not(:disabled) {
 		background: ${themeColor('container-2')};

@@ -11,9 +11,6 @@ export const StatusZone = styled(PageContainer)`
 `;
 
 export const BoardZone = styled.div`
-	align-items: center;
-	display: flex;
-	flex-direction: column;
 	padding-inline: ${space('xs')};
 `;
 

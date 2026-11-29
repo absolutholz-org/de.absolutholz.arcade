@@ -51,7 +51,7 @@ export function StarBattleGame({
 				<GameHeader
 					backHref={`/star-battle/${activeLang}/`}
 					backLabel={t('controls.backToLobby')}
-					difficulty={t(`difficulty.${game.puzzle.difficulty}`)}
+					title={t(`difficulty.${game.puzzle.difficulty}`)}
 					onOpenRules={game.openRules}
 					rulesLabel={tCommon('navigation.rules')}
 					onOpenSettings={game.openSettings}

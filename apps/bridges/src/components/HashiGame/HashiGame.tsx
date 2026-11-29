@@ -70,7 +70,7 @@ export function HashiGame({
 					backHref={`/bridges/${activeLang}/`}
 					backLabel={t('controls.backToLobby')}
 					onBackClick={() => game.recordSurrender()}
-					difficulty={difficultyLabel}
+					title={difficultyLabel}
 					onOpenRules={game.openRules}
 					rulesLabel={tCommon('navigation.rules')}
 					onOpenSettings={game.openSettings}

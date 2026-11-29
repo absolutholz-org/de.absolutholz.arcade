@@ -288,71 +288,69 @@ export function NetCanvas({
 	};
 
 	return (
-		<div className={S.gridWrapper}>
-			{/* biome-ignore lint/a11y/useSemanticElements: Net is an interactive 2D grid widget adhering to WAI-ARIA Grid pattern */}
-			<div
-				ref={gridRef}
-				role="grid"
-				aria-label={ariaLabel}
-				aria-rowcount={rows}
-				aria-colcount={cols}
-				className={S.grid}
-				style={{ '--grid-cols': cols, '--grid-rows': rows } as Record<string, number>}
-			>
-				{grid.map((rowCells, r) => (
-					// biome-ignore lint/suspicious/noArrayIndexKey: Fixed 2D grid coordinates serve as stable keys
-					// biome-ignore lint/a11y/useSemanticElements: Row role required for WAI-ARIA grid pattern
-					// biome-ignore lint/a11y/useFocusableInteractive: Row element in ARIA grid delegates focus to cell children via roving tabIndex
-					<div key={`net-row-${r}`} role="row" aria-rowindex={r + 1} className={S.row}>
-						{rowCells.map((cell, c) => {
-							const isFocused = focusedRow === r && focusedCol === c;
-							return (
-								// biome-ignore lint/a11y/useSemanticElements: Gridcell role required for WAI-ARIA grid pattern
-								<button
-									key={cell.id}
-									type="button"
-									role="gridcell"
-									data-row={r}
-									data-col={c}
-									data-powered={cell.isPowered ? 'true' : 'false'}
-									data-locked={cell.isLocked ? 'true' : 'false'}
-									data-root={cell.isRoot ? 'true' : 'false'}
-									aria-colindex={c + 1}
-									aria-label={getCellAriaLabel(cell)}
-									tabIndex={isFocused ? 0 : -1}
-									disabled={disabled}
-									className={S.tileButton}
-									onClick={() => {
-										if (cell.isLocked || disabled) return;
-										setFocusedRow(r);
-										setFocusedCol(c);
-										onRotateCW(r, c);
-									}}
-									onContextMenu={(e) => {
-										e.preventDefault();
-										if (disabled) return;
-										setFocusedRow(r);
-										setFocusedCol(c);
-										onToggleLock(r, c);
-									}}
-									onKeyDown={(e) => handleKeyDown(e, r, c)}
-								>
-									{renderTileGraphic(cell)}
+		/* biome-ignore lint/a11y/useSemanticElements: Net is an interactive 2D grid widget adhering to WAI-ARIA Grid pattern */
+		<div
+			ref={gridRef}
+			role="grid"
+			aria-label={ariaLabel}
+			aria-rowcount={rows}
+			aria-colcount={cols}
+			className={S.grid}
+			style={{ '--grid-cols': cols, '--grid-rows': rows } as Record<string, number>}
+		>
+			{grid.map((rowCells, r) => (
+				// biome-ignore lint/suspicious/noArrayIndexKey: Fixed 2D grid coordinates serve as stable keys
+				// biome-ignore lint/a11y/useSemanticElements: Row role required for WAI-ARIA grid pattern
+				// biome-ignore lint/a11y/useFocusableInteractive: Row element in ARIA grid delegates focus to cell children via roving tabIndex
+				<div key={`net-row-${r}`} role="row" aria-rowindex={r + 1} className={S.row}>
+					{rowCells.map((cell, c) => {
+						const isFocused = focusedRow === r && focusedCol === c;
+						return (
+							// biome-ignore lint/a11y/useSemanticElements: Gridcell role required for WAI-ARIA grid pattern
+							<button
+								key={cell.id}
+								type="button"
+								role="gridcell"
+								data-row={r}
+								data-col={c}
+								data-powered={cell.isPowered ? 'true' : 'false'}
+								data-locked={cell.isLocked ? 'true' : 'false'}
+								data-root={cell.isRoot ? 'true' : 'false'}
+								aria-colindex={c + 1}
+								aria-label={getCellAriaLabel(cell)}
+								tabIndex={isFocused ? 0 : -1}
+								disabled={disabled}
+								className={S.tileButton}
+								onClick={() => {
+									if (cell.isLocked || disabled) return;
+									setFocusedRow(r);
+									setFocusedCol(c);
+									onRotateCW(r, c);
+								}}
+								onContextMenu={(e) => {
+									e.preventDefault();
+									if (disabled) return;
+									setFocusedRow(r);
+									setFocusedCol(c);
+									onToggleLock(r, c);
+								}}
+								onKeyDown={(e) => handleKeyDown(e, r, c)}
+							>
+								{renderTileGraphic(cell)}
 
-									{cell.isLocked && (
-										<span className={S.lockBadge} aria-hidden="true">
-											<svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%">
-												<title>Locked</title>
-												<path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
-											</svg>
-										</span>
-									)}
-								</button>
-							);
-						})}
-					</div>
-				))}
-			</div>
+								{cell.isLocked && (
+									<span className={S.lockBadge} aria-hidden="true">
+										<svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%">
+											<title>Locked</title>
+											<path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+										</svg>
+									</span>
+								)}
+							</button>
+						);
+					})}
+				</div>
+			))}
 		</div>
 	);
 }

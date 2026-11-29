@@ -149,7 +149,7 @@ export function AnagramGame({
 					<GameHeader
 						backHref={`/anagram/${activeLang}/?difficulty=${difficulty}&mode=${mode}&vocab=${vocabLanguage}`}
 						backLabel={t('navigation.lobby')}
-						difficulty={difficultyLabel}
+						title={difficultyLabel}
 						onOpenRules={openRules}
 						rulesLabel={tCommon('navigation.rules')}
 						onOpenSettings={openSettings}

@@ -52,7 +52,7 @@ export function TentsGame({
 				<GameHeader
 					backHref={`/tents/${activeLang}/`}
 					backLabel={t('controls.backToLobby')}
-					difficulty={difficultyLabel}
+					title={difficultyLabel}
 					onOpenRules={game.openRules}
 					rulesLabel={tCommon('navigation.rules')}
 					onOpenSettings={game.openSettings}

@@ -26,15 +26,6 @@ export const statusMetric = css`
 	}
 `;
 
-export const boardArea = css`
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	width: 100%;
-	margin: 0 auto;
-	padding: 0.5rem;
-`;
-
 export const RulesContainer = styled.div`
 	padding: 1rem;
 	max-height: 60vh;

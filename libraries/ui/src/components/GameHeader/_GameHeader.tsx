@@ -6,21 +6,19 @@ import {
 	DEFAULT_HEADER_ARIA_LABEL,
 	DEFAULT_RULES_ARIA_LABEL,
 	DEFAULT_SETTINGS_ARIA_LABEL,
+	DEFAULT_TOOLBAR_ARIA_LABEL,
 } from './_GameHeader.constants';
 import * as S from './_GameHeader.styles';
 import type { GameHeaderProps } from './_GameHeader.types';
 
 /**
  * Top landmark organism for active gameplay.
- * Guarantees mathematical centering for the timer slot regardless
- * of asymmetric actions between left and right zones.
  */
 export function GameHeader({
 	backHref,
 	backLabel,
 	onBackClick,
-	difficulty,
-	timer,
+	title,
 	onOpenRules,
 	rulesLabel,
 	onOpenSettings,
@@ -32,11 +30,12 @@ export function GameHeader({
 	const resolvedBackLabel = backLabel ?? t('actions.back') ?? DEFAULT_BACK_ARIA_LABEL;
 	const resolvedRulesLabel = rulesLabel ?? t('navigation.rules') ?? DEFAULT_RULES_ARIA_LABEL;
 	const resolvedSettingsLabel = settingsLabel ?? t('navigation.settings') ?? DEFAULT_SETTINGS_ARIA_LABEL;
+	const resolvedToolbarLabel = t('switchers.toolbarLabel') ?? DEFAULT_TOOLBAR_ARIA_LABEL;
 
 	return (
 		<S.Header role="banner" aria-label={DEFAULT_HEADER_ARIA_LABEL}>
-			<div className="game-header-grid">
-				<div className="game-header-left">
+			<S.Grid>
+				<S.LeftTrack>
 					{backHref ? (
 						<Button
 							as="a"
@@ -62,19 +61,10 @@ export function GameHeader({
 						/>
 					) : null}
 
-					{difficulty && (
-						<span
-							className="game-header-difficulty"
-							title={typeof difficulty === 'string' ? difficulty : undefined}
-						>
-							{difficulty}
-						</span>
-					)}
-				</div>
+					{title && <S.Title title={typeof title === 'string' ? title : undefined}>{title}</S.Title>}
+				</S.LeftTrack>
 
-				<div className="game-header-center">{timer}</div>
-
-				<div className="game-header-right">
+				<S.RightTrack variant="ghost" size="sm" aria-label={resolvedToolbarLabel}>
 					{actions}
 					{onOpenRules ? (
 						<Button
@@ -100,8 +90,8 @@ export function GameHeader({
 							leadingIcon={<Icon name="settings" size="sm" />}
 						/>
 					) : null}
-				</div>
-			</div>
+				</S.RightTrack>
+			</S.Grid>
 		</S.Header>
 	);
 }

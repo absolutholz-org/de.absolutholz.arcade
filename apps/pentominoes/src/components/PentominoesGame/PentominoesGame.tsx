@@ -625,7 +625,7 @@ function PentominoesGameInner({
 				<GameHeader
 					backHref={`/pentominoes/${activeLang}/`}
 					backLabel={t('controls.backToLobby')}
-					difficulty={difficultyLabel}
+					title={difficultyLabel}
 					onOpenRules={() => setIsRulesOpen(true)}
 					rulesLabel={tCommon('navigation.rules')}
 					onOpenSettings={() => setIsSettingsOpen(true)}

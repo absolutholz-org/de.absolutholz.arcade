@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Timer } from '../Timer';
 import { GameHeader } from './_GameHeader';
 
 const meta = {
@@ -17,8 +16,7 @@ export const Default: Story = {
 	args: {
 		backHref: '/lobby',
 		backLabel: 'Lobby',
-		difficulty: 'Easy',
-		timer: <Timer seconds={222} isPaused={false} />,
+		title: 'Easy',
 		onOpenSettings: () => {},
 	},
 };
@@ -32,13 +30,12 @@ export const CompactMinimal: Story = {
 	},
 };
 
-export const LongDifficultyTruncated: Story = {
-	name: 'Long Difficulty / Truncated',
+export const LongTitleTruncated: Story = {
+	name: 'Long Title / Truncated',
 	args: {
 		backHref: '/lobby',
 		backLabel: 'Lobby',
-		difficulty: 'English • 15x15 Expert Master Challenge Mode • Timed',
-		timer: <Timer seconds={222} isPaused={false} />,
+		title: 'English • 15x15 Expert Master Challenge Mode • Timed',
 		onOpenRules: () => {},
 		onOpenSettings: () => {},
 	},

@@ -117,7 +117,7 @@ App shell chrome, global navigation landmarks, and user identity controls.
 | Component | Export Path | Primary Purpose | Key Props & Patterns |
 | :--- | :--- | :--- | :--- |
 | **`SiteHeader`** | `@arcade/lib-ui/components/SiteHeader` | Global landmark header bar containing brand logo, title, and action slots. | `currentSlug`, `variant="default" \| "minimal"`. |
-| **`GameHeader`** | `@arcade/lib-ui` | Top landmark organism for active gameplay with strictly centered timer slot and balanced action tracks. | `backHref`, `backLabel`, `onBackClick`, `difficulty`, `timer`, `onOpenRules`, `onOpenSettings`, `actions`. |
+| **`GameHeader`** | `@arcade/lib-ui` | Top landmark organism for active gameplay with back navigation, title, and action toolbar. | `backHref`, `backLabel`, `onBackClick`, `title`, `onOpenRules`, `onOpenSettings`, `actions`. |
 | **`GameStatusStrip`** | `@arcade/lib-ui/components/GameStatusStrip` | Standardized status bar organism for `GameLayout`'s `status` slot above the gameboard, combining semantic status text (`default`, `warning`, `danger`, `solved`) with an integrated inline `<Timer>`. | `statusText`, `statusState`, `elapsedSeconds`, `isPaused`, `onTogglePause`, `hideTimer`, `timer`, `children`. |
 | **`SiteFooter`** | `@arcade/lib-ui/components/SiteFooter` | Structured 2-tier landmark footer with 4-column grid (brand, games taxonomy, arcade profile/tools, platform resources) and legal utility bar. | `gamesLinks`, `arcadeLinks`, `aboutLinks`, `legalLinks`, `copyright`, `version`. |
 | **`Breadcrumb`** | `@arcade/lib-ui/components/Breadcrumb` | W3C APG compliant breadcrumb trail. | `items`, `lang`. |

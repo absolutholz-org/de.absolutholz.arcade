@@ -14,13 +14,9 @@ export interface GameHeaderProps {
 	 */
 	onBackClick?: () => void;
 	/**
-	 * Optional difficulty or level indicator string or node (e.g. 'Easy', 'Hard').
+	 * Optional title or context indicator string or node (e.g. 'Easy', 'Room ABC').
 	 */
-	difficulty?: ReactNode;
-	/**
-	 * Slot or node for elapsed timer, strictly centered.
-	 */
-	timer?: ReactNode;
+	title?: ReactNode;
 	/**
 	 * Trigger callback for opening game rules dialog.
 	 */

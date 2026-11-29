@@ -587,7 +587,7 @@ function GameInner({
 				<GameHeader
 					backHref={`/tictactoe/${lang}/`}
 					backLabel={t('controls.backToLobby')}
-					difficulty={isOnlineMode ? t('online.roomCode', { code: roomId.toUpperCase() }) : t('title')}
+					title={isOnlineMode ? t('online.roomCode', { code: roomId.toUpperCase() }) : t('title')}
 					onOpenRules={() => setIsRulesOpen(true)}
 					rulesLabel={tCommon('navigation.rules')}
 					onOpenSettings={() => setIsSettingsOpen(true)}

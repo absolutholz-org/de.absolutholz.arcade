@@ -44,7 +44,7 @@ export function SudokuGame({ initialDifficulty = 'easy', lang, rulesContent }: S
 				<GameHeader
 					backHref={`/sudoku/${activeLang}/`}
 					backLabel={t('controls.backToLobby')}
-					difficulty={t(`difficulty.${game.difficulty}`)}
+					title={t(`difficulty.${game.difficulty}`)}
 					onOpenRules={game.openRules}
 					rulesLabel={tCommon('navigation.rules')}
 					onOpenSettings={game.openSettings}

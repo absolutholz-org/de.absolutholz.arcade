@@ -116,7 +116,7 @@ function ColorMapGameInner({
 				<GameHeader
 					backHref={`/color-map/${activeLang}/`}
 					backLabel={t('controls.backToLobby')}
-					difficulty={t(`difficulty.${game.difficulty}`)}
+					title={t(`difficulty.${game.difficulty}`)}
 					onOpenRules={game.openRules}
 					rulesLabel={tCommon('navigation.rules')}
 					onOpenSettings={game.openSettings}
