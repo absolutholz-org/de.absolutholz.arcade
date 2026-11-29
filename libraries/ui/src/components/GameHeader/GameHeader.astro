@@ -7,6 +7,4 @@ type Props = GameHeaderProps;
 const props = Astro.props;
 ---
 
-<ReactGameHeader client:load {...props}>
-	<slot />
-</ReactGameHeader>
+<ReactGameHeader client:load {...props} />

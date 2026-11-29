@@ -1,8 +1,6 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { Button } from '../Button';
-import { FavoriteButton } from '../FavoriteButton';
 import { Icon } from '../Icon';
-import { SchemeSwitcher } from '../SchemeSwitcher';
 import {
 	DEFAULT_BACK_ARIA_LABEL,
 	DEFAULT_HEADER_ARIA_LABEL,
@@ -26,25 +24,17 @@ export function GameHeader({
 	onOpenRules,
 	rulesLabel,
 	onOpenSettings,
-	settingsHref,
 	settingsLabel,
-	showSchemeSwitcher = false,
 	actions,
-	hasBorder = true,
-	'aria-label': ariaLabel = DEFAULT_HEADER_ARIA_LABEL,
-	gameId,
-	gameTitle,
-	children,
 }: GameHeaderProps) {
 	const { t } = useI18n('common');
 
 	const resolvedBackLabel = backLabel ?? t('actions.back') ?? DEFAULT_BACK_ARIA_LABEL;
 	const resolvedRulesLabel = rulesLabel ?? t('navigation.rules') ?? DEFAULT_RULES_ARIA_LABEL;
 	const resolvedSettingsLabel = settingsLabel ?? t('navigation.settings') ?? DEFAULT_SETTINGS_ARIA_LABEL;
-	const centerSlot = timer ?? children;
 
 	return (
-		<S.Header role="banner" aria-label={ariaLabel} data-has-border={hasBorder ? 'true' : 'false'}>
+		<S.Header role="banner" aria-label={DEFAULT_HEADER_ARIA_LABEL}>
 			<div className="game-header-grid">
 				<div className="game-header-left">
 					{backHref ? (
@@ -82,11 +72,9 @@ export function GameHeader({
 					)}
 				</div>
 
-				<div className="game-header-center">{centerSlot}</div>
+				<div className="game-header-center">{timer}</div>
 
 				<div className="game-header-right">
-					{gameId && <FavoriteButton gameId={gameId} gameTitle={gameTitle ?? ''} size="md" />}
-					{showSchemeSwitcher && <SchemeSwitcher size="md" variant="ghost" />}
 					{actions}
 					{onOpenRules ? (
 						<Button
@@ -100,19 +88,7 @@ export function GameHeader({
 							leadingIcon={<Icon name="info" size="sm" />}
 						/>
 					) : null}
-					{settingsHref ? (
-						<Button
-							as="a"
-							href={settingsHref}
-							onClick={onOpenSettings}
-							variant="ghost"
-							size="md"
-							isIconOnly
-							aria-label={resolvedSettingsLabel}
-							title={resolvedSettingsLabel}
-							leadingIcon={<Icon name="settings" size="sm" />}
-						/>
-					) : onOpenSettings ? (
+					{onOpenSettings ? (
 						<Button
 							type="button"
 							onClick={onOpenSettings}

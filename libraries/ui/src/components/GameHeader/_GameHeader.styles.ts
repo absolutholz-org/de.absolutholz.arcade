@@ -9,10 +9,6 @@ export const Header = styled.header`
 	border-bottom: 1px solid ${themeColor('container-2')};
 	background-color: ${themeColor('surface')};
 
-	&[data-has-border='false'] {
-		border-bottom: none;
-	}
-
 	.game-header-grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
