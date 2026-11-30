@@ -75,10 +75,6 @@ export const frUntangle = {
 		title: 'Paramètres du jeu',
 		gameplayTab: 'Jeu',
 		siteTab: 'Préférences',
-		casualMode: {
-			label: 'Mode détente',
-			description: 'Jouez à votre rythme sans pression du chronomètre.',
-		},
 		highlightIntersectingEdges: {
 			label: 'Surligner les arêtes qui se croisent',
 			description: 'Mettre en évidence visuellement les arêtes qui coupent actuellement d’autres arêtes.',
@@ -103,7 +99,6 @@ export const frUntangle = {
 		nodePinnedAriaLabel: 'Nœud {{index}} (épinglé) : {{connections}} connexions, {{crossings}} croisements',
 		liveCrossings: '{{count}} arêtes qui se croisent restantes. {{moves}} coups joués.',
 		solvedAnnouncement: 'Puzzle résolu ! Aucune arête qui se croise restante.',
-		casualMode: 'Mode détente',
 		bestTime: 'Record : {{time}}',
 		bestMoves: 'Record : {{moves}} coups',
 		newBestTime: 'Nouveau meilleur temps !',

@@ -74,10 +74,6 @@ export const ptUntangle = {
 		title: 'Configurações do Jogo',
 		gameplayTab: 'Jogabilidade',
 		siteTab: 'Preferências',
-		casualMode: {
-			label: 'Modo Casual',
-			description: 'Jogue no seu próprio ritmo sem pressão de cronômetro.',
-		},
 		highlightIntersectingEdges: {
 			label: 'Destacar Arestas Cruzadas',
 			description: 'Destacar visualmente as arestas que cruzam outras arestas no momento.',
@@ -102,7 +98,6 @@ export const ptUntangle = {
 		nodePinnedAriaLabel: 'Nó {{index}} (fixado): {{connections}} conexões, {{crossings}} cruzamentos',
 		liveCrossings: '{{count}} arestas cruzadas restantes. {{moves}} movimentos feitos.',
 		solvedAnnouncement: 'Quebra-cabeça resolvido! Nenhuma aresta cruzada restante.',
-		casualMode: 'Modo Casual',
 		bestTime: 'Melhor: {{time}}',
 		bestMoves: 'Recorde: {{moves}} movimentos',
 		newBestTime: 'Novo Melhor Tempo!',

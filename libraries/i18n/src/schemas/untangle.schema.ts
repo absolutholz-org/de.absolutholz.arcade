@@ -72,10 +72,6 @@ export const untangleSchema = {
 		title: 'settings.title',
 		gameplayTab: 'settings.gameplayTab',
 		siteTab: 'settings.siteTab',
-		casualMode: {
-			label: 'settings.casualMode.label',
-			description: 'settings.casualMode.description',
-		},
 		highlightIntersectingEdges: {
 			label: 'settings.highlightIntersectingEdges.label',
 			description: 'settings.highlightIntersectingEdges.description',
@@ -100,7 +96,6 @@ export const untangleSchema = {
 		nodePinnedAriaLabel: 'status.nodePinnedAriaLabel',
 		liveCrossings: 'status.liveCrossings',
 		solvedAnnouncement: 'status.solvedAnnouncement',
-		casualMode: 'status.casualMode',
 		bestTime: 'status.bestTime',
 		bestMoves: 'status.bestMoves',
 		newBestTime: 'status.newBestTime',

@@ -73,10 +73,6 @@ export const enUntangle = {
 		title: 'Game Settings',
 		gameplayTab: 'Gameplay',
 		siteTab: 'Preferences',
-		casualMode: {
-			label: 'Casual Mode',
-			description: 'Play in a relaxed mode without timer pressure.',
-		},
 		highlightIntersectingEdges: {
 			label: 'Highlight Intersecting Edges',
 			description: 'Visually highlight edges that currently cross other edges.',
@@ -101,7 +97,6 @@ export const enUntangle = {
 		nodePinnedAriaLabel: 'Node {{index}} (pinned): {{connections}} connections, {{crossings}} crossings',
 		liveCrossings: '{{count}} intersecting edges remaining. {{moves}} moves made.',
 		solvedAnnouncement: 'Puzzle solved! Zero intersecting edges remaining.',
-		casualMode: 'Casual Mode',
 		bestTime: 'Best: {{time}}',
 		bestMoves: 'Record: {{moves}} moves',
 		newBestTime: 'New Best Time!',

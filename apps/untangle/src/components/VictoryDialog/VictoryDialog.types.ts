@@ -9,6 +9,5 @@ export interface VictoryDialogProps {
 	onNextPuzzle?: () => void;
 	onPlayAgain?: () => void;
 	onClose: () => void;
-	gameMode?: 'standard' | 'casual';
 	difficulty?: DifficultyLevel;
 }

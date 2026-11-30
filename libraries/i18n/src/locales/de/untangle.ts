@@ -74,10 +74,6 @@ export const deUntangle = {
 		title: 'Spieleinstellungen',
 		gameplayTab: 'Spielmechanik',
 		siteTab: 'Darstellung',
-		casualMode: {
-			label: 'Entspannter Modus',
-			description: 'Spiele entspannt im eigenen Tempo ohne Zeitdruck.',
-		},
 		highlightIntersectingEdges: {
 			label: 'Schneidende Kanten hervorheben',
 			description: 'Kanten, die sich aktuell mit anderen Kanten kreuzen, farblich hervorheben.',
@@ -102,7 +98,6 @@ export const deUntangle = {
 		nodePinnedAriaLabel: 'Knoten {{index}} (fixiert): {{connections}} Verbindungen, {{crossings}} Kreuzungen',
 		liveCrossings: '{{count}} schneidende Kanten übrig. {{moves}} Züge ausgeführt.',
 		solvedAnnouncement: 'Rätsel gelöst! Keine schneidenden Kanten mehr übrig.',
-		casualMode: 'Entspannter Modus',
 		bestTime: 'Bestzeit: {{time}}',
 		bestMoves: 'Rekord: {{moves}} Züge',
 		newBestTime: 'Neue Bestzeit!',
