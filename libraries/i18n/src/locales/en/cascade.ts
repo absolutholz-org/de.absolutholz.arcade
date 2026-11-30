@@ -25,7 +25,7 @@ export const enCascade = {
 	},
 	shapes: {
 		s0: 'Circle',
-		s1: 'Triangle',
+		s1: 'Hexagon',
 		s2: 'Square',
 		s3: 'Diamond',
 		s4: 'Star',
@@ -55,7 +55,7 @@ export const enCascade = {
 		},
 		showTileShapes: {
 			label: 'Unique Tile Shapes',
-			description: 'Give each color its own outer shape (Circle, Triangle, Square, Diamond, Star).',
+			description: 'Give each color its own outer shape (Circle, Hexagon, Square, Diamond, Star).',
 		},
 		showHoverPreview: {
 			label: 'Hover Cluster Preview',

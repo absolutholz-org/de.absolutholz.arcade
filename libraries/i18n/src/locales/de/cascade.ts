@@ -25,7 +25,7 @@ export const deCascade = {
 	},
 	shapes: {
 		s0: 'Kreis',
-		s1: 'Dreieck',
+		s1: 'Sechseck',
 		s2: 'Quadrat',
 		s3: 'Raute',
 		s4: 'Stern',
@@ -55,7 +55,7 @@ export const deCascade = {
 		},
 		showTileShapes: {
 			label: 'Eindeutige Steinformen',
-			description: 'Gibt jeder Farbe eine eigene äußere Form (Kreis, Dreieck, Quadrat, Raute, Stern).',
+			description: 'Gibt jeder Farbe eine eigene äußere Form (Kreis, Sechseck, Quadrat, Raute, Stern).',
 		},
 		showHoverPreview: {
 			label: 'Gruppenvorschau beim Zeigen',

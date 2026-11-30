@@ -25,7 +25,7 @@ export const ptCascade = {
 	},
 	shapes: {
 		s0: 'Círculo',
-		s1: 'Triângulo',
+		s1: 'Hexágono',
 		s2: 'Quadrado',
 		s3: 'Losango',
 		s4: 'Estrela',
@@ -55,7 +55,7 @@ export const ptCascade = {
 		},
 		showTileShapes: {
 			label: 'Formas únicas de peças',
-			description: 'Dá a cada cor sua própria forma externa (Círculo, Triângulo, Quadrado, Losango, Estrela).',
+			description: 'Dá a cada cor sua própria forma externa (Círculo, Hexágono, Quadrado, Losango, Estrela).',
 		},
 		showHoverPreview: {
 			label: 'Prévia ao passar o cursor',

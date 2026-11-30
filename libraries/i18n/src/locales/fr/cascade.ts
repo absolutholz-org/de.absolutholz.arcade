@@ -25,7 +25,7 @@ export const frCascade = {
 	},
 	shapes: {
 		s0: 'Cercle',
-		s1: 'Triangle',
+		s1: 'Hexagone',
 		s2: 'Carré',
 		s3: 'Losange',
 		s4: 'Étoile',
@@ -56,7 +56,7 @@ export const frCascade = {
 		showTileShapes: {
 			label: 'Formes de tuiles uniques',
 			description:
-				'Donne à chaque couleur sa propre forme extérieure (Cercle, Triangle, Carré, Losange, Étoile).',
+				'Donne à chaque couleur sa propre forme extérieure (Cercle, Hexagone, Carré, Losange, Étoile).',
 		},
 		showHoverPreview: {
 			label: 'Aperçu au survol',

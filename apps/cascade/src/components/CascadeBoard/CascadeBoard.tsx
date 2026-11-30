@@ -56,7 +56,7 @@ function renderTileGeometry(color: TileColor): JSX.Element {
 		case 0:
 			return <circle cx="12" cy="12" r="10.5" />;
 		case 1:
-			return <path d="M10.6 2.2a1.6 1.6 0 0 1 2.8 0l9 16.5A1.6 1.6 0 0 1 21 21H3a1.6 1.6 0 0 1-1.4-2.3Z" />;
+			return <polygon points="6.75,2.9 17.25,2.9 22.5,12 17.25,21.1 6.75,21.1 1.5,12" strokeLinejoin="round" />;
 		case 2:
 			return <rect x="1.5" y="1.5" width="21" height="21" rx="4.5" />;
 		case 3:
@@ -78,7 +78,9 @@ function renderTileSymbol(color: TileColor, shapeName: string): JSX.Element {
 		<S.TileSymbol viewBox="0 0 24 24" aria-hidden="true">
 			<title>{shapeName}</title>
 			{color === 0 && <circle cx="12" cy="12" r="6.5" />}
-			{color === 1 && <polygon points="12,4.5 19.5,18.5 4.5,18.5" />}
+			{color === 1 && (
+				<polygon points="8.25,5.5 15.75,5.5 19.5,12 15.75,18.5 8.25,18.5 4.5,12" strokeLinejoin="round" />
+			)}
 			{color === 2 && <rect x="6" y="6" width="12" height="12" rx="1.5" />}
 			{color === 3 && <polygon points="12,4 20,12 12,20 4,12" />}
 			{color === 4 && (
