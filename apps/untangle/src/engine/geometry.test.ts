@@ -103,4 +103,31 @@ describe('findIntersections', () => {
 		assert.equal(targetSummary.intersectingEdgeIndices.size, 0);
 		assert.equal(targetSummary.nodeCrossingCounts.v0, 0);
 	});
+
+	it('ignores opposite-layer crossings in dualLayer mode while flagging same-layer crossings', () => {
+		const layeredEdges: readonly Edge[] = [
+			['v0', 'v1', 0],
+			['v2', 'v3', 1],
+			['v0', 'v2', 0],
+		];
+
+		// Opposite-layer edges [v0,v1] (L0) and [v2,v3] (L1) cross geometrically, but are allowed in dualLayer mode
+		const dualSummary = findIntersections(vertices, layeredEdges, false, true);
+		assert.equal(dualSummary.intersectionCount, 0);
+		assert.equal(dualSummary.isSolved, true);
+
+		// Classic mode ignores layers and still flags the geometric crossing
+		const classicSummary = findIntersections(vertices, layeredEdges, false, false);
+		assert.equal(classicSummary.intersectionCount, 1);
+		assert.equal(classicSummary.isSolved, false);
+
+		// Same-layer crossing on Layer 1 is still flagged in dualLayer mode
+		const sameLayerEdges: readonly Edge[] = [
+			['v0', 'v1', 1],
+			['v2', 'v3', 1],
+		];
+		const sameLayerSummary = findIntersections(vertices, sameLayerEdges, false, true);
+		assert.equal(sameLayerSummary.intersectionCount, 1);
+		assert.equal(sameLayerSummary.isSolved, false);
+	});
 });

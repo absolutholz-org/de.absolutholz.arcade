@@ -17,11 +17,18 @@ Verschiebe die Knoten auf dem Spielfeld so, dass sich **keine einzigen Kanten me
 
 ## Schwierigkeitsgrade
 
-Wähle zwischen drei Schwierigkeitsstufen mit steigender Knoten- und Kantenanzahl:
+Wähle zwischen fünf Schwierigkeitsstufen mit steigender Knoten- und Kantenanzahl:
 
 - **Anfänger (Leicht):** **6–8 Knoten** — Ideal zum Kennenlernen grundlegender planarer Strukturen.
-- **Fortgeschritten (Mittel):** **10–14 Knoten** — Mitteldichte Netze, die ein schrittweises Freilegen der Außenkanten erfordern.
-- **Experte (Schwer):** **16–22 Knoten** — Komplexe planare Dreiecksnetze für anspruchsvolles Entwirren.
+- **Mittelstufe (Mittel):** **10–14 Knoten** — Mitteldichte Netze, die ein schrittweises Freilegen der Außenkanten erfordern.
+- **Fortgeschritten (Schwer):** **16–22 Knoten** — Komplexe planare Dreiecksnetze für anspruchsvolles Entwirren.
+- **Experte:** **26–32 Knoten** — Dichte planare Netze (~48–60 Kanten) mit dynamisch skalierten Knoten.
+- **Meister:** **36–44 Knoten** — Große Marathon-Graphen (~65–85 Kanten) für maximale Übersicht und räumliche Planung.
+
+## Modi & Varianten
+
+- **Zweilagige Platine (Dual-Layer PCB):** Die Kanten verteilen sich auf zwei Leiterbahnebenen – **Ebene A** (einfache Linie) und **Ebene B** (**Doppelschiene** in Sekundärfarbe). Kanten **derselben Ebene** dürfen sich nicht kreuzen, während Kanten **verschiedener Ebenen** sich frei überschneiden dürfen.
+- **Fixierte Knoten:** Verankert 2–6 Ankerknoten fest auf dem Spielfeld (erkennbar an einem gedrehten **Rauten-Ankerrahmen**). Fixierte Knoten lassen sich nicht verschieben – du musst die beweglichen Ketten um sie herum entwirren.
 
 ## Visuelle Hinweise
 

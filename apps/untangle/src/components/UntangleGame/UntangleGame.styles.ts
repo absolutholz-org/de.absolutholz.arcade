@@ -3,34 +3,6 @@ import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
 import { css } from '@linaria/core';
 import { styled } from '@linaria/react';
 
-export const statusBar = css`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-lg);
-  padding-inline: 0;
-  padding-block: 0;
-  width: 100%;
-  background-color: transparent;
-`;
-
-export const statusMetric = css`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: ${themeColor('text-1')};
-
-  &[data-intersecting='true'] {
-    color: ${themeColor('status-danger')};
-  }
-
-  &[data-solved='true'] {
-    color: ${themeColor('status-success')};
-  }
-`;
-
 export const boardArea = css`
   display: flex;
   justify-content: center;

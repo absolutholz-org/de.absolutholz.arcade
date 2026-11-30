@@ -12,6 +12,24 @@ export const deUntangle = {
 		mediumDesc: '10–14 Knoten, ~18–24 Kanten',
 		hard: 'Fortgeschritten',
 		hardDesc: '16–22 Knoten, ~30–40 Kanten',
+		expert: 'Experte',
+		expertDesc: '26–32 Knoten, ~48–60 Kanten',
+		master: 'Meister',
+		masterDesc: '36–44 Knoten, ~65–85 Kanten',
+	},
+	modes: {
+		label: 'Spielmodus',
+		classic: 'Klassisch',
+		classicDesc: 'Eine Ebene — keine Kanten dürfen sich kreuzen.',
+		dualLayer: 'Zweilagige Platine',
+		dualLayerShort: 'Zweilagig',
+		dualLayerDesc:
+			'Zwei Leiterbahnebenen — nur Kanten derselben Ebene kollidieren; verschiedene Ebenen dürfen sich kreuzen.',
+	},
+	twists: {
+		pinnedLabel: 'Fixierte Knoten',
+		pinnedShort: 'Fixiert',
+		pinnedDesc: 'Einige Ankerknoten sind fest verankert, sodass du Ketten um feste Pfeiler herumführen musst.',
 	},
 	lobby: {
 		title: 'Entwirren',
@@ -81,6 +99,7 @@ export const deUntangle = {
 		crossingsZero: '0 Kreuzungen übrig — Gelöst!',
 		solved: 'Rätsel gelöst! Keine Kreuzungen mehr übrig.',
 		nodeAriaLabel: 'Knoten {{index}}: {{connections}} Verbindungen, {{crossings}} Kreuzungen',
+		nodePinnedAriaLabel: 'Knoten {{index}} (fixiert): {{connections}} Verbindungen, {{crossings}} Kreuzungen',
 		liveCrossings: '{{count}} schneidende Kanten übrig. {{moves}} Züge ausgeführt.',
 		solvedAnnouncement: 'Rätsel gelöst! Keine schneidenden Kanten mehr übrig.',
 		casualMode: 'Entspannter Modus',
@@ -100,6 +119,7 @@ export const deUntangle = {
 		instructions:
 			'Nutze Tab zum Fokussieren eines Knotens, Eingabe oder Leertaste zum Auswählen und die Pfeiltasten (Umschalttaste für größere Schritte) zum Bewegen.',
 		nodeAriaLabel: 'Knoten {{index}}: {{connections}} Verbindungen, {{crossings}} Kreuzungen',
+		nodePinnedAriaLabel: 'Knoten {{index}} (fixiert): {{connections}} Verbindungen, {{crossings}} Kreuzungen',
 		liveCrossings: '{{count}} schneidende Kanten übrig. {{moves}} Züge ausgeführt.',
 		solvedAnnouncement: 'Rätsel gelöst! Keine schneidenden Kanten mehr übrig.',
 	},

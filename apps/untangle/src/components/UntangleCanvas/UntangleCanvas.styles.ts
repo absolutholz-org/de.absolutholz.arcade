@@ -36,9 +36,30 @@ export const EdgeLine = styled.line`
 	stroke-dasharray: none;
 	opacity: 0.78;
 
+	&[data-dense='true'] {
+		stroke-width: 2.6;
+	}
+
+	/* Layer B (PCB bottom trace): secondary color + wider base for double-rail cutout */
+	&[data-layer='1'] {
+		stroke: ${themeColor('status-info')};
+		stroke-width: 7.5;
+		opacity: 0.85;
+	}
+
+	&[data-layer='1'][data-dense='true'] {
+		stroke-width: 6;
+	}
+
 	&[data-connected='true'] {
 		stroke: ${themeColor('accent')};
 		stroke-width: 5;
+		opacity: 1;
+	}
+
+	&[data-layer='1'][data-connected='true'] {
+		stroke: ${themeColor('accent')};
+		stroke-width: 8.5;
 		opacity: 1;
 	}
 
@@ -49,10 +70,24 @@ export const EdgeLine = styled.line`
 		opacity: 0.92;
 	}
 
+	&[data-layer='1'][data-intersecting='true'] {
+		stroke: ${themeColor('status-danger')};
+		stroke-width: 8;
+		stroke-dasharray: 12 6;
+		opacity: 0.94;
+	}
+
 	&[data-intersecting='true'][data-connected='true'] {
 		stroke: ${themeColor('status-danger')};
 		stroke-width: 5.5;
 		stroke-dasharray: 10 6;
+		opacity: 1;
+	}
+
+	&[data-layer='1'][data-intersecting='true'][data-connected='true'] {
+		stroke: ${themeColor('status-danger')};
+		stroke-width: 9;
+		stroke-dasharray: 12 6;
 		opacity: 1;
 	}
 
@@ -65,10 +100,21 @@ export const EdgeLine = styled.line`
 			stroke-width: 5;
 		}
 
+		&[data-layer='1'][data-connected='true'] {
+			stroke: Highlight;
+			stroke-width: 8.5;
+		}
+
 		&[data-intersecting='true'] {
 			stroke: Mark;
 			stroke-width: 4.5;
 			stroke-dasharray: 10 6;
+		}
+
+		&[data-layer='1'][data-intersecting='true'] {
+			stroke: Mark;
+			stroke-width: 8;
+			stroke-dasharray: 12 6;
 		}
 
 		&[data-intersecting='true'][data-connected='true'] {
@@ -76,6 +122,28 @@ export const EdgeLine = styled.line`
 			stroke-width: 5.5;
 			stroke-dasharray: 10 6;
 		}
+
+		&[data-layer='1'][data-intersecting='true'][data-connected='true'] {
+			stroke: Mark;
+			stroke-width: 9;
+			stroke-dasharray: 12 6;
+		}
+	}
+`;
+
+/* Inner cutout line giving Layer B edges a non-color double-rail PCB appearance */
+export const EdgeRailCutout = styled.line`
+	stroke-linecap: round;
+	pointer-events: none;
+	stroke: ${themeColor('surface')};
+	stroke-width: 2.8;
+
+	&[data-dense='true'] {
+		stroke-width: 2;
+	}
+
+	@media (forced-colors: active) {
+		stroke: Canvas;
 	}
 `;
 
@@ -88,12 +156,32 @@ export const VertexGroup = styled.g`
 		cursor: default;
 	}
 
+	&[data-pinned='true'] {
+		cursor: not-allowed;
+	}
+
 	&[data-dragging='true'] {
 		cursor: grabbing;
 	}
 
 	&:focus-visible > circle[data-focus-ring='true'] {
 		opacity: 1;
+	}
+`;
+
+export const PinnedAnchorFrame = styled.rect`
+	fill: none;
+	stroke: ${themeColor('text-1')};
+	stroke-width: 3.5;
+	pointer-events: none;
+
+	&[data-dense='true'] {
+		stroke-width: 2.5;
+	}
+
+	@media (forced-colors: active) {
+		stroke: CanvasText;
+		stroke-width: 3.5;
 	}
 `;
 
@@ -128,11 +216,24 @@ export const VertexCircle = styled.circle`
 	stroke-dasharray: none;
 	transition: fill 120ms ease, stroke 120ms ease, transform 120ms ease;
 
+	&[data-pinned='true'] {
+		fill: ${themeColor('container-2')};
+		stroke: ${themeColor('text-1')};
+		stroke-width: 4.5;
+	}
+
 	/* Non-color crossing cue: thicker dashed ring around vertices with intersecting edges */
 	&[data-has-crossings='true'] {
 		fill: oklch(from ${themeColor('status-danger')} calc(l - 0.15) c h);
 		stroke: ${themeColor('text-1')};
 		stroke-width: 5.5;
+		stroke-dasharray: 6 4;
+	}
+
+	&[data-pinned='true'][data-has-crossings='true'] {
+		fill: oklch(from ${themeColor('status-danger')} calc(l - 0.25) calc(c * 0.6) h);
+		stroke: ${themeColor('text-1')};
+		stroke-width: 5;
 		stroke-dasharray: 6 4;
 	}
 
@@ -177,6 +278,22 @@ export const VertexLabel = styled.text`
 	pointer-events: none;
 	user-select: none;
 
+	&[data-size='md'] {
+		font-size: 1.375rem;
+	}
+
+	&[data-size='sm'] {
+		font-size: 1.125rem;
+	}
+
+	&[data-size='xs'] {
+		font-size: 0.9375rem;
+	}
+
+	&[data-pinned='true'] {
+		fill: ${themeColor('text-1')};
+	}
+
 	&[data-active='true'] {
 		fill: ${themeColor('accent-contrast')};
 	}
@@ -184,6 +301,7 @@ export const VertexLabel = styled.text`
 	@media (forced-colors: active) {
 		fill: CanvasText;
 
+		&[data-pinned='true'],
 		&[data-active='true'] {
 			fill: CanvasText;
 		}

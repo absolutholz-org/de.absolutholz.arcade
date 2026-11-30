@@ -76,11 +76,13 @@ export function euclideanDistance(a: Point, b: Point): number {
 
 /**
  * Computes all edge crossings and per-vertex degree/crossing telemetry.
+ * When `dualLayer` is enabled, only edges on the same layer (`edge[2] ?? 0`) count as crossings.
  */
 export function findIntersections(
 	vertices: readonly Vertex[],
 	edges: readonly Edge[],
 	useTargetCoords = false,
+	dualLayer = false,
 ): IntersectionSummary {
 	const vertexMap = new Map<string, Point>();
 	const nodeCrossingSets = new Map<string, Set<number>>();
@@ -104,15 +106,21 @@ export function findIntersections(
 	let intersectionCount = 0;
 
 	for (let i = 0; i < edges.length; i += 1) {
-		const [u1, v1] = edges[i];
+		const edge1 = edges[i];
+		const [u1, v1] = edge1;
 		if (u1 === v1) continue;
+		const layer1 = edge1[2] ?? 0;
 		const p1 = vertexMap.get(u1);
 		const p2 = vertexMap.get(v1);
 		if (!p1 || !p2) continue;
 
 		for (let j = i + 1; j < edges.length; j += 1) {
-			const [u2, v2] = edges[j];
+			const edge2 = edges[j];
+			const [u2, v2] = edge2;
 			if (u2 === v2) continue;
+			if (dualLayer && layer1 !== (edge2[2] ?? 0)) {
+				continue;
+			}
 			if (u1 === u2 || u1 === v2 || v1 === u2 || v1 === v2) {
 				continue;
 			}

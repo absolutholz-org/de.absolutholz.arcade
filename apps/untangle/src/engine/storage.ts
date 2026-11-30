@@ -109,15 +109,21 @@ export async function saveSettings(settings: UntangleSettings): Promise<void> {
 	}
 }
 
-export async function loadLastConfig(): Promise<{ difficulty: DifficultyLevel } | null> {
+export interface UntangleLastConfig {
+	readonly difficulty: DifficultyLevel;
+	readonly dualLayer?: boolean;
+	readonly pinnedVertices?: boolean;
+}
+
+export async function loadLastConfig(): Promise<UntangleLastConfig | null> {
 	try {
-		return await getLastGameConfig<{ difficulty: DifficultyLevel }>('untangle', storage);
+		return await getLastGameConfig<UntangleLastConfig>('untangle', storage);
 	} catch {
 		return null;
 	}
 }
 
-export async function saveLastConfig(config: { difficulty: DifficultyLevel }): Promise<void> {
+export async function saveLastConfig(config: UntangleLastConfig): Promise<void> {
 	try {
 		await saveLastGameConfig('untangle', config, storage);
 	} catch {

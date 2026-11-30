@@ -66,11 +66,15 @@ function resolveInitialParams(
 ): {
 	difficulty: DifficultyLevel;
 	seed?: number;
+	dualLayer?: boolean;
+	pinnedVertices?: boolean;
 	forceNew: boolean;
 	forceResume: boolean;
 } {
 	let difficulty: DifficultyLevel = defaultDifficulty;
 	let seed: number | undefined = parseSeedNumber(defaultSeed);
+	let dualLayer: boolean | undefined;
+	let pinnedVertices: boolean | undefined;
 	let forceNew = false;
 	let forceResume = false;
 
@@ -85,6 +89,16 @@ function resolveInitialParams(
 		if (querySeed && querySeed.trim().length > 0) {
 			seed = parseSeedNumber(querySeed);
 		}
+		if (params.get('mode') === 'dualLayer' || params.get('dualLayer') === 'true') {
+			dualLayer = true;
+		} else if (params.get('mode') === 'classic') {
+			dualLayer = false;
+		}
+		if (params.get('pinned') === 'true') {
+			pinnedVertices = true;
+		} else if (params.get('pinned') === 'false') {
+			pinnedVertices = false;
+		}
 		if (params.get('new') === 'true') {
 			forceNew = true;
 		}
@@ -93,7 +107,7 @@ function resolveInitialParams(
 		}
 	}
 
-	return { difficulty, seed, forceNew, forceResume };
+	return { difficulty, seed, dualLayer, pinnedVertices, forceNew, forceResume };
 }
 
 export interface UseUntangleGameOptions {
@@ -115,8 +129,12 @@ export function useUntangleGame({
 	);
 
 	const initialGeneratedBoard = useMemo(
-		() => generatePlanarGraph(initialParams.difficulty, initialParams.seed),
-		[initialParams.difficulty, initialParams.seed],
+		() =>
+			generatePlanarGraph(initialParams.difficulty, initialParams.seed, {
+				dualLayer: initialParams.dualLayer,
+				pinnedVertices: initialParams.pinnedVertices,
+			}),
+		[initialParams.difficulty, initialParams.seed, initialParams.dualLayer, initialParams.pinnedVertices],
 	);
 
 	const [history, setHistory] = useState<HistoryState>(() => createInitialHistory(initialGeneratedBoard));
@@ -142,6 +160,9 @@ export function useUntangleGame({
 	const elapsedRef = useRef(elapsedSeconds);
 	elapsedRef.current = elapsedSeconds;
 
+	const settingsRef = useRef(settings);
+	settingsRef.current = settings;
+
 	const undoUsedRef = useRef(undoUsed);
 	undoUsedRef.current = undoUsed;
 
@@ -153,10 +174,11 @@ export function useUntangleGame({
 	const previousCrossingsRef = useRef(0);
 
 	const board = history.present;
+	const isDualLayer = Boolean(board.dualLayer);
 
 	const intersectionSummary = useMemo(
-		() => findIntersections(board.vertices, board.edges),
-		[board.vertices, board.edges],
+		() => findIntersections(board.vertices, board.edges, false, isDualLayer),
+		[board.vertices, board.edges, isDualLayer],
 	);
 
 	const intersectingEdgeKeys = useMemo(() => {
@@ -253,29 +275,45 @@ export function useUntangleGame({
 
 				if (!mounted) return;
 
+				const resolvedDualLayerSetting = Boolean(
+					savedSettings?.dualLayer ?? savedSettings?.boardMode === 'dualLayer',
+				);
+				const resolvedPinnedSetting = Boolean(savedSettings?.pinnedVertices);
+
 				if (savedSettings) {
-					const casual = Boolean(savedSettings.casualMode ?? savedSettings.gameMode === 'casual');
-					setSettings({
+					const normalizedSettings: UntangleSettings = {
 						...DEFAULT_UNTANGLE_SETTINGS,
 						...savedSettings,
-						casualMode: casual,
-						gameMode: casual ? 'casual' : 'standard',
-					});
+						dualLayer: resolvedDualLayerSetting,
+						pinnedVertices: resolvedPinnedSetting,
+					};
+					settingsRef.current = normalizedSettings;
+					setSettings(normalizedSettings);
 				}
 
-				const { difficulty, seed, forceNew, forceResume } = resolveInitialParams(
-					initialDifficulty,
-					initialSeed,
-				);
+				const {
+					difficulty,
+					seed,
+					dualLayer: paramDualLayer,
+					pinnedVertices: paramPinnedVertices,
+					forceNew,
+					forceResume,
+				} = resolveInitialParams(initialDifficulty, initialSeed);
 
-				if (
+				const dualLayer = paramDualLayer ?? resolvedDualLayerSetting;
+				const pinnedVertices = paramPinnedVertices ?? resolvedPinnedSetting;
+
+				const canRestoreSaved =
 					!forceNew &&
 					savedGame &&
 					savedGame.board &&
 					(forceResume ||
 						(savedGame.board.difficulty === difficulty &&
-							(seed === undefined || savedGame.board.seed === seed)))
-				) {
+							Boolean(savedGame.board.dualLayer) === dualLayer &&
+							Boolean(savedGame.board.pinnedVertices) === pinnedVertices &&
+							(seed === undefined || savedGame.board.seed === seed)));
+
+				if (canRestoreSaved && savedGame) {
 					const past = savedGame.historyPast ?? [];
 					const future = savedGame.historyFuture ?? [];
 					const baseBoard = past[0] ?? savedGame.board;
@@ -295,15 +333,21 @@ export function useUntangleGame({
 					undoUsedRef.current = Boolean(savedGame.undoUsed);
 					setIsPaused(Boolean(forceResume));
 					hasRecordedWinRef.current = false;
-					const initSummary = findIntersections(baseBoard.vertices, baseBoard.edges);
-					const currentSummary = findIntersections(savedGame.board.vertices, savedGame.board.edges);
+					const savedDual = Boolean(savedGame.board.dualLayer);
+					const initSummary = findIntersections(baseBoard.vertices, baseBoard.edges, false, savedDual);
+					const currentSummary = findIntersections(
+						savedGame.board.vertices,
+						savedGame.board.edges,
+						false,
+						savedDual,
+					);
 					initialCrossingsRef.current = initSummary.intersectionCount;
 					previousCrossingsRef.current = currentSummary.intersectionCount;
 					maxCrossingsReducedInSingleMoveRef.current = 0;
 					reachedDoubleInitialCrossingsRef.current = false;
 					onlyDecreasingMovesRef.current = true;
 				} else {
-					const freshBoard = generatePlanarGraph(difficulty, seed);
+					const freshBoard = generatePlanarGraph(difficulty, seed, { dualLayer, pinnedVertices });
 					initialBoardRef.current = freshBoard;
 					const freshHistory = createInitialHistory(freshBoard);
 					historyRef.current = freshHistory;
@@ -313,23 +357,23 @@ export function useUntangleGame({
 					undoUsedRef.current = false;
 					setIsPaused(false);
 					hasRecordedWinRef.current = false;
-					const freshSummary = findIntersections(freshBoard.vertices, freshBoard.edges);
+					const freshSummary = findIntersections(
+						freshBoard.vertices,
+						freshBoard.edges,
+						false,
+						Boolean(freshBoard.dualLayer),
+					);
 					initialCrossingsRef.current = freshSummary.intersectionCount;
 					previousCrossingsRef.current = freshSummary.intersectionCount;
 					maxCrossingsReducedInSingleMoveRef.current = 0;
 					reachedDoubleInitialCrossingsRef.current = false;
 					onlyDecreasingMovesRef.current = true;
 				}
+				const activeBoard = canRestoreSaved && savedGame ? savedGame.board : null;
 				void saveLastConfig({
-					difficulty:
-						!forceNew &&
-						savedGame &&
-						savedGame.board &&
-						(forceResume ||
-							(savedGame.board.difficulty === difficulty &&
-								(seed === undefined || savedGame.board.seed === seed)))
-							? savedGame.board.difficulty
-							: difficulty,
+					difficulty: activeBoard ? activeBoard.difficulty : difficulty,
+					dualLayer: activeBoard ? Boolean(activeBoard.dualLayer) : dualLayer,
+					pinnedVertices: activeBoard ? Boolean(activeBoard.pinnedVertices) : pinnedVertices,
 				});
 			} catch {
 				// Fallback to initial board
@@ -346,7 +390,7 @@ export function useUntangleGame({
 	}, [initialDifficulty, initialSeed]);
 
 	useEffect(() => {
-		if (!isLoaded || isPaused || isComplete || settings.casualMode) {
+		if (!isLoaded || isPaused || isComplete) {
 			return;
 		}
 		const intervalId = window.setInterval(() => {
@@ -354,7 +398,7 @@ export function useUntangleGame({
 		}, 1000);
 
 		return () => window.clearInterval(intervalId);
-	}, [isLoaded, isPaused, isComplete, settings.casualMode]);
+	}, [isLoaded, isPaused, isComplete]);
 
 	useEffect(() => {
 		if (!isLoaded || isComplete) return;
@@ -374,6 +418,8 @@ export function useUntangleGame({
 
 	const handleDragStart = useCallback((vertexId: string) => {
 		if (hasRecordedWinRef.current) return;
+		const vertex = historyRef.current.present.vertices.find((v) => v.id === vertexId);
+		if (vertex?.pinned) return;
 		dragStartBoardRef.current = historyRef.current.present;
 		setDraggingVertexId(vertexId);
 		setSelectedVertexId(vertexId);
@@ -425,8 +471,14 @@ export function useUntangleGame({
 			playDrop();
 			triggerHaptic('light');
 
-			const prevCrossings = findIntersections(baseBoard.vertices, baseBoard.edges).intersectionCount;
-			const summary = findIntersections(nextBoardWithMove.vertices, nextBoardWithMove.edges);
+			const dualLayer = Boolean(nextBoardWithMove.dualLayer);
+			const prevCrossings = findIntersections(
+				baseBoard.vertices,
+				baseBoard.edges,
+				false,
+				dualLayer,
+			).intersectionCount;
+			const summary = findIntersections(nextBoardWithMove.vertices, nextBoardWithMove.edges, false, dualLayer);
 			const diff = prevCrossings - summary.intersectionCount;
 			if (diff > maxCrossingsReducedInSingleMoveRef.current) {
 				maxCrossingsReducedInSingleMoveRef.current = diff;
@@ -465,8 +517,14 @@ export function useUntangleGame({
 			historyRef.current = nextHistory;
 			setHistory(nextHistory);
 
-			const prevCrossings = findIntersections(currentBoard.vertices, currentBoard.edges).intersectionCount;
-			const summary = findIntersections(nextBoard.vertices, nextBoard.edges);
+			const dualLayer = Boolean(nextBoard.dualLayer);
+			const prevCrossings = findIntersections(
+				currentBoard.vertices,
+				currentBoard.edges,
+				false,
+				dualLayer,
+			).intersectionCount;
+			const summary = findIntersections(nextBoard.vertices, nextBoard.edges, false, dualLayer);
 			const diff = prevCrossings - summary.intersectionCount;
 			if (diff > maxCrossingsReducedInSingleMoveRef.current) {
 				maxCrossingsReducedInSingleMoveRef.current = diff;
@@ -501,7 +559,12 @@ export function useUntangleGame({
 		undoUsedRef.current = true;
 		onlyDecreasingMovesRef.current = false;
 
-		const summary = findIntersections(nextHistory.present.vertices, nextHistory.present.edges);
+		const summary = findIntersections(
+			nextHistory.present.vertices,
+			nextHistory.present.edges,
+			false,
+			Boolean(nextHistory.present.dualLayer),
+		);
 		previousCrossingsRef.current = summary.intersectionCount;
 		updateAnnouncement(summary.intersectionCount, nextHistory.present.moveCount, summary.isSolved);
 	}, [isComplete, updateAnnouncement]);
@@ -518,7 +581,12 @@ export function useUntangleGame({
 		setHistory(nextHistory);
 		onlyDecreasingMovesRef.current = false;
 
-		const summary = findIntersections(nextHistory.present.vertices, nextHistory.present.edges);
+		const summary = findIntersections(
+			nextHistory.present.vertices,
+			nextHistory.present.edges,
+			false,
+			Boolean(nextHistory.present.dualLayer),
+		);
 		previousCrossingsRef.current = summary.intersectionCount;
 		updateAnnouncement(summary.intersectionCount, nextHistory.present.moveCount, summary.isSolved);
 	}, [isComplete, updateAnnouncement]);
@@ -537,7 +605,12 @@ export function useUntangleGame({
 		setSelectedVertexId(null);
 		setDraggingVertexId(null);
 
-		const summary = findIntersections(initialBoard.vertices, initialBoard.edges);
+		const summary = findIntersections(
+			initialBoard.vertices,
+			initialBoard.edges,
+			false,
+			Boolean(initialBoard.dualLayer),
+		);
 		initialCrossingsRef.current = summary.intersectionCount;
 		previousCrossingsRef.current = summary.intersectionCount;
 		maxCrossingsReducedInSingleMoveRef.current = 0;
@@ -547,9 +620,19 @@ export function useUntangleGame({
 	}, [updateAnnouncement]);
 
 	const handleNewPuzzle = useCallback(
-		(nextDifficulty?: DifficultyLevel, nextSeed?: string | number) => {
-			const diff = nextDifficulty ?? historyRef.current.present.difficulty;
-			const freshBoard = generatePlanarGraph(diff, parseSeedNumber(nextSeed));
+		(
+			nextDifficulty?: DifficultyLevel,
+			nextSeed?: string | number,
+			overrideOptions?: { dualLayer?: boolean; pinnedVertices?: boolean },
+		) => {
+			const currentBoard = historyRef.current.present;
+			const diff = nextDifficulty ?? currentBoard.difficulty;
+			const dualLayer = overrideOptions?.dualLayer ?? settingsRef.current.dualLayer;
+			const pinnedVertices = overrideOptions?.pinnedVertices ?? settingsRef.current.pinnedVertices;
+			const freshBoard = generatePlanarGraph(diff, parseSeedNumber(nextSeed), {
+				dualLayer,
+				pinnedVertices,
+			});
 			initialBoardRef.current = freshBoard;
 			hasRecordedWinRef.current = false;
 			const freshHistory = createInitialHistory(freshBoard);
@@ -565,7 +648,12 @@ export function useUntangleGame({
 			setSelectedVertexId(null);
 			setDraggingVertexId(null);
 
-			const summary = findIntersections(freshBoard.vertices, freshBoard.edges);
+			const summary = findIntersections(
+				freshBoard.vertices,
+				freshBoard.edges,
+				false,
+				Boolean(freshBoard.dualLayer),
+			);
 			initialCrossingsRef.current = summary.intersectionCount;
 			previousCrossingsRef.current = summary.intersectionCount;
 			maxCrossingsReducedInSingleMoveRef.current = 0;
@@ -580,16 +668,12 @@ export function useUntangleGame({
 		setIsPaused((prev) => !prev);
 	}, []);
 
-	const handleUpdateSettings = useCallback((updated: Record<string, unknown>) => {
-		setSettings((prev) => {
-			const casualMode =
-				typeof updated.casualMode === 'boolean'
-					? updated.casualMode
-					: updated.gameMode === 'casual'
-						? true
-						: updated.gameMode === 'standard'
-							? false
-							: prev.casualMode;
+	const handleUpdateSettings = useCallback(
+		(updated: Record<string, unknown>) => {
+			const prev = settingsRef.current;
+			const dualLayer = typeof updated.dualLayer === 'boolean' ? updated.dualLayer : prev.dualLayer;
+			const pinnedVertices =
+				typeof updated.pinnedVertices === 'boolean' ? updated.pinnedVertices : prev.pinnedVertices;
 			const highlightIntersectingEdges =
 				typeof updated.highlightIntersectingEdges === 'boolean'
 					? updated.highlightIntersectingEdges
@@ -602,15 +686,28 @@ export function useUntangleGame({
 			const next: UntangleSettings = {
 				...prev,
 				...updated,
+				dualLayer,
+				pinnedVertices,
 				highlightIntersectingEdges,
 				showCrossingCounter,
-				casualMode,
-				gameMode: casualMode ? 'casual' : 'standard',
 			};
+			settingsRef.current = next;
+			setSettings(next);
 			void saveSettings(next);
-			return next;
-		});
-	}, []);
+
+			const currentBoard = historyRef.current.present;
+			if (
+				Boolean(currentBoard.dualLayer) !== dualLayer ||
+				Boolean(currentBoard.pinnedVertices) !== pinnedVertices
+			) {
+				handleNewPuzzle(currentBoard.difficulty, undefined, {
+					dualLayer,
+					pinnedVertices,
+				});
+			}
+		},
+		[handleNewPuzzle],
+	);
 
 	return {
 		board,

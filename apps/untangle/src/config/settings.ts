@@ -10,13 +10,23 @@ export const UNTANGLE_SETTINGS_CONFIG: GameSettingsConfig<UntangleSettings> = {
 	wakeLock: { supported: true, defaultEnabled: false },
 	fields: [
 		{
-			key: 'casualMode',
+			key: 'dualLayer',
 			control: 'boolean',
 			defaultValue: false,
 			availableInGame: true,
 			i18n: {
-				labelKey: 'untangle.settings.casualMode.label',
-				descriptionKey: 'untangle.settings.casualMode.description',
+				labelKey: 'untangle.modes.dualLayer',
+				descriptionKey: 'untangle.modes.dualLayerDesc',
+			},
+		},
+		{
+			key: 'pinnedVertices',
+			control: 'boolean',
+			defaultValue: false,
+			availableInGame: true,
+			i18n: {
+				labelKey: 'untangle.twists.pinnedLabel',
+				descriptionKey: 'untangle.twists.pinnedDesc',
 			},
 		},
 		{

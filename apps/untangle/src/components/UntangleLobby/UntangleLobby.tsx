@@ -5,7 +5,7 @@ import { GameSelectionCard } from '@arcade/lib-ui/components/GameSelectionCard';
 import { formatTime } from '@arcade/lib-ui/components/Timer';
 import { GameLandingTemplate } from '@arcade/lib-ui/layouts/GameLandingTemplate';
 import { type JSX, useEffect, useState } from 'react';
-import { loadActiveGame, loadLastConfig, loadProgress, saveLastConfig } from '../../engine/storage.ts';
+import { loadActiveGame, loadProgress, saveLastConfig } from '../../engine/storage.ts';
 import { type ActiveGameSnapshot, DIFFICULTY_LEVELS, type DifficultyLevel } from '../../engine/types.ts';
 import * as S from './UntangleLobby.styles.ts';
 
@@ -23,15 +23,13 @@ function LobbyContent(): JSX.Element {
 		easy: 0,
 		medium: 0,
 		hard: 0,
+		expert: 0,
+		master: 0,
 	});
 
 	useEffect(() => {
 		async function init() {
-			const [savedGame, savedProgress, lastConfig] = await Promise.all([
-				loadActiveGame(),
-				loadProgress(),
-				loadLastConfig(),
-			]);
+			const [savedGame, savedProgress] = await Promise.all([loadActiveGame(), loadProgress()]);
 
 			if (savedGame) {
 				setActiveGame(savedGame);
@@ -50,6 +48,8 @@ function LobbyContent(): JSX.Element {
 					easy: byDiff?.easy ?? mapProgress.easy?.completedCount ?? 0,
 					medium: byDiff?.medium ?? mapProgress.medium?.completedCount ?? 0,
 					hard: byDiff?.hard ?? mapProgress.hard?.completedCount ?? 0,
+					expert: byDiff?.expert ?? mapProgress.expert?.completedCount ?? 0,
+					master: byDiff?.master ?? mapProgress.master?.completedCount ?? 0,
 				});
 			}
 		}
@@ -64,6 +64,10 @@ function LobbyContent(): JSX.Element {
 				return t('difficulty.mediumDesc');
 			case 'hard':
 				return t('difficulty.hardDesc');
+			case 'expert':
+				return t('difficulty.expertDesc');
+			case 'master':
+				return t('difficulty.masterDesc');
 		}
 	};
 
@@ -121,6 +125,7 @@ function LobbyContent(): JSX.Element {
 									void saveLastConfig({ difficulty: diff });
 								}}
 								title={t(`difficulty.${diff}`)}
+								subtitle={getDifficultyDescription(diff)}
 								metadata={solvedCount > 0 ? [`${t('levels.completed')}: ${solvedCount}`] : undefined}
 							/>
 						);

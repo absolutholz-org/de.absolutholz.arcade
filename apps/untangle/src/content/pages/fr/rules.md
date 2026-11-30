@@ -17,11 +17,18 @@ Réorganisez les sommets sur le canevas jusqu'à ce qu'**aucune arête ne se cro
 
 ## Niveaux de difficulté
 
-Trois niveaux de difficulté font varier le nombre de sommets et la densité des arêtes :
+Cinq niveaux de difficulté font varier le nombre de sommets et la densité des arêtes :
 
 - **Débutant (Facile) :** **6 à 8 sommets** — Idéal pour découvrir les motifs planaires de base.
 - **Intermédiaire (Moyen) :** **10 à 14 sommets** — Graphes de densité moyenne nécessitant de dégager progressivement les contours extérieurs.
 - **Avancé (Difficile) :** **16 à 22 sommets** — Réseaux de triangulation complexes demandant une organisation méthodique.
+- **Expert :** **26 à 32 sommets** — Maillages planaires denses (~48 à 60 arêtes) avec mise à l'échelle dynamique des nœuds.
+- **Maître :** **36 à 44 sommets** — Grands graphes marathon (~65 à 85 arêtes) mettant à l'épreuve votre vision spatiale.
+
+## Modes et variantes
+
+- **Circuit double couche (PCB) :** Les arêtes sont réparties sur deux couches : **Couche A** (piste simple) et **Couche B** (piste **double rail** en couleur secondaire). Les arêtes d'une **même couche** ne peuvent pas se croiser, tandis que les arêtes de **couches opposées** peuvent se croiser librement.
+- **Sommets épinglés :** Verrouille 2 à 6 nœuds d'ancrage à des positions fixes (marqués par un **cadre d'ancrage en losange**). Ces nœuds ne peuvent pas être déplacés et servent de piliers fixes autour desquels contourner les chaînes.
 
 ## Repères visuels
 

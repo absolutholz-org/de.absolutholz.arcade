@@ -1,6 +1,13 @@
 import { delaunayTriangulate } from './delaunay.ts';
-import { findIntersections } from './geometry.ts';
-import { type BoardState, DIFFICULTY_CONFIGS, type DifficultyLevel, type Edge, type Vertex } from './types.ts';
+import { doSegmentsIntersect, findIntersections } from './geometry.ts';
+import {
+	type BoardState,
+	DIFFICULTY_CONFIGS,
+	type DifficultyLevel,
+	type Edge,
+	type PuzzleOptions,
+	type Vertex,
+} from './types.ts';
 
 export function createSeededRandom(seed: number): () => number {
 	let state = seed >>> 0;
@@ -148,24 +155,141 @@ function shuffleArray<T>(items: readonly T[], rng: () => number): T[] {
 	return result;
 }
 
+function edgeKey(u: string, v: string): string {
+	return u < v ? `${u}:${v}` : `${v}:${u}`;
+}
+
+function selectPinnedVertices(targetVertices: readonly Vertex[], pinnedCount: number, rng: () => number): Vertex[] {
+	const count = Math.min(pinnedCount, Math.max(0, targetVertices.length - 3));
+	if (count <= 0) {
+		return [...targetVertices];
+	}
+
+	const pinnedIndices = new Set<number>();
+	const firstIdx = Math.floor(rng() * targetVertices.length);
+	pinnedIndices.add(firstIdx);
+
+	// Greedy farthest-point sampling so pinned pillars are well-distributed across the board
+	while (pinnedIndices.size < count) {
+		let bestIdx = -1;
+		let bestMinDist = -1;
+		for (let i = 0; i < targetVertices.length; i++) {
+			if (pinnedIndices.has(i)) continue;
+			const candidate = targetVertices[i];
+			if (!candidate) continue;
+			let minDist = Number.POSITIVE_INFINITY;
+			for (const pIdx of pinnedIndices) {
+				const pinned = targetVertices[pIdx];
+				if (!pinned) continue;
+				const d = Math.hypot(candidate.targetX - pinned.targetX, candidate.targetY - pinned.targetY);
+				if (d < minDist) {
+					minDist = d;
+				}
+			}
+			if (minDist > bestMinDist) {
+				bestMinDist = minDist;
+				bestIdx = i;
+			}
+		}
+		if (bestIdx === -1) break;
+		pinnedIndices.add(bestIdx);
+	}
+
+	return targetVertices.map((vertex, idx) =>
+		pinnedIndices.has(idx)
+			? {
+					...vertex,
+					pinned: true,
+				}
+			: vertex,
+	);
+}
+
+function buildSecondaryLayerEdges(
+	targetVertices: readonly Vertex[],
+	layerAEdges: readonly Edge[],
+	desiredLayerBCount: number,
+	rng: () => number,
+): Edge[] {
+	if (desiredLayerBCount <= 0 || targetVertices.length < 4) {
+		return [];
+	}
+
+	const vertexPos = new Map<string, { x: number; y: number }>();
+	for (const v of targetVertices) {
+		vertexPos.set(v.id, { x: v.targetX, y: v.targetY });
+	}
+
+	const existingKeys = new Set<string>();
+	for (const [u, v] of layerAEdges) {
+		existingKeys.add(edgeKey(u, v));
+	}
+
+	// Build candidate non-Layer-A pairs and bias toward short-to-medium traces for clean PCB routing
+	const candidates: { u: string; v: string; score: number }[] = [];
+	for (let i = 0; i < targetVertices.length; i++) {
+		const va = targetVertices[i];
+		if (!va) continue;
+		for (let j = i + 1; j < targetVertices.length; j++) {
+			const vb = targetVertices[j];
+			if (!vb) continue;
+			if (existingKeys.has(edgeKey(va.id, vb.id))) continue;
+			const dist = Math.hypot(va.targetX - vb.targetX, va.targetY - vb.targetY);
+			// Mix distance with random jitter so Layer B is varied yet avoids excessive long spans
+			candidates.push({ u: va.id, v: vb.id, score: dist + rng() * 0.35 });
+		}
+	}
+	candidates.sort((a, b) => a.score - b.score);
+
+	const layerBEdges: Edge[] = [];
+	for (const { u, v } of candidates) {
+		if (layerBEdges.length >= desiredLayerBCount) break;
+		const p1 = vertexPos.get(u);
+		const p2 = vertexPos.get(v);
+		if (!p1 || !p2) continue;
+
+		let intersectsLayerB = false;
+		for (const [eu, ev] of layerBEdges) {
+			if (u === eu || u === ev || v === eu || v === ev) {
+				continue;
+			}
+			const p3 = vertexPos.get(eu);
+			const p4 = vertexPos.get(ev);
+			if (!p3 || !p4) continue;
+			if (doSegmentsIntersect(p1, p2, p3, p4)) {
+				intersectsLayerB = true;
+				break;
+			}
+		}
+
+		if (!intersectsLayerB) {
+			layerBEdges.push([u, v, 1]);
+		}
+	}
+
+	return layerBEdges;
+}
+
 function scrambleVerticesOnCircle(
 	targetVertices: readonly Vertex[],
 	edges: readonly Edge[],
 	minInitialCrossings: number,
 	rng: () => number,
+	dualLayer = false,
 ): Vertex[] {
-	const count = targetVertices.length;
+	const movableIndices: number[] = [];
+	for (let i = 0; i < targetVertices.length; i++) {
+		if (!targetVertices[i]?.pinned) {
+			movableIndices.push(i);
+		}
+	}
+
+	const count = movableIndices.length;
 	let bestVertices: Vertex[] = [...targetVertices];
 	let bestCrossings = -1;
 
-	// Build an antipodal-chord ordering from BFS to guarantee high crossings if random shuffles fall short
-	const adjacency = new Map<string, string[]>();
-	for (const v of targetVertices) {
-		adjacency.set(v.id, []);
-	}
-	for (const [u, v] of edges) {
-		adjacency.get(u)?.push(v);
-		adjacency.get(v)?.push(u);
+	if (count < 2) {
+		return bestVertices;
 	}
 
 	for (let attempt = 0; attempt < 40; attempt++) {
@@ -193,8 +317,23 @@ function scrambleVerticesOnCircle(
 		}
 
 		const angleOffset = rng() * Math.PI * 2;
+		const movableSlotMap = new Map<number, number>();
+		for (let mIdx = 0; mIdx < movableIndices.length; mIdx++) {
+			const vIdx = movableIndices[mIdx];
+			if (vIdx !== undefined) {
+				movableSlotMap.set(vIdx, permutation[mIdx] ?? mIdx);
+			}
+		}
+
 		const candidateVertices: Vertex[] = targetVertices.map((vertex, idx) => {
-			const circlePos = permutation[idx] ?? idx;
+			if (vertex.pinned) {
+				return {
+					...vertex,
+					x: vertex.targetX,
+					y: vertex.targetY,
+				};
+			}
+			const circlePos = movableSlotMap.get(idx) ?? 0;
 			const angle = angleOffset + (circlePos / count) * Math.PI * 2;
 			const radialJitter = (rng() - 0.5) * 0.03;
 			const radius = 0.38 + radialJitter;
@@ -207,7 +346,7 @@ function scrambleVerticesOnCircle(
 			};
 		});
 
-		const summary = findIntersections(candidateVertices, edges, false);
+		const summary = findIntersections(candidateVertices, edges, false, dualLayer);
 		if (summary.intersectionCount > bestCrossings) {
 			bestCrossings = summary.intersectionCount;
 			bestVertices = candidateVertices;
@@ -223,10 +362,13 @@ function scrambleVerticesOnCircle(
 export function generatePlanarGraph(
 	difficulty: DifficultyLevel,
 	seed: number = Math.floor(Math.random() * 0x7fffffff),
+	options: PuzzleOptions = {},
 ): BoardState {
 	const config = DIFFICULTY_CONFIGS[difficulty];
 	const normalizedSeed = seed >>> 0;
 	const rng = createSeededRandom(normalizedSeed);
+	const dualLayer = Boolean(options.dualLayer);
+	const pinnedVertices = Boolean(options.pinnedVertices);
 
 	const vertexCount = config.minVertices + Math.floor(rng() * (config.maxVertices - config.minVertices + 1));
 
@@ -269,10 +411,13 @@ export function generatePlanarGraph(
 	}
 
 	const candidateOrder = shuffleArray(triangulationEdges, rng);
-	const activeEdges: Edge[] = [...candidateOrder];
+	const layerAEdges: Edge[] = [...candidateOrder];
 
-	for (let i = activeEdges.length - 1; i >= 0 && activeEdges.length > targetEdges; i--) {
-		const edge = activeEdges[i];
+	// In dual-layer mode, prune Layer A slightly sparser to make room for Layer B traces
+	const layerATarget = dualLayer ? Math.max(vertexCount, Math.floor(targetEdges * 0.72)) : targetEdges;
+
+	for (let i = layerAEdges.length - 1; i >= 0 && layerAEdges.length > layerATarget; i--) {
+		const edge = layerAEdges[i];
 		if (!edge) {
 			continue;
 		}
@@ -283,15 +428,35 @@ export function generatePlanarGraph(
 			continue;
 		}
 
-		const remaining = activeEdges.filter((_, idx) => idx !== i);
+		const remaining = layerAEdges.filter((_, idx) => idx !== i);
 		if (isGraphConnected(vertexIds, remaining)) {
-			activeEdges.splice(i, 1);
+			layerAEdges.splice(i, 1);
 			degrees.set(u, degU - 1);
 			degrees.set(v, degV - 1);
 		}
 	}
 
-	const scrambledVertices = scrambleVerticesOnCircle(targetVertices, activeEdges, config.minInitialCrossings, rng);
+	let activeEdges: Edge[];
+	if (dualLayer) {
+		const taggedLayerA: Edge[] = layerAEdges.map(([u, v]) => [u, v, 0]);
+		const desiredLayerBCount = Math.max(4, Math.floor(targetEdges * 0.45));
+		const layerBEdges = buildSecondaryLayerEdges(targetVertices, taggedLayerA, desiredLayerBCount, rng);
+		activeEdges = [...taggedLayerA, ...layerBEdges];
+	} else {
+		activeEdges = layerAEdges;
+	}
+
+	const verticesWithPins = pinnedVertices
+		? selectPinnedVertices(targetVertices, config.pinnedCount, rng)
+		: targetVertices;
+
+	const scrambledVertices = scrambleVerticesOnCircle(
+		verticesWithPins,
+		activeEdges,
+		config.minInitialCrossings,
+		rng,
+		dualLayer,
+	);
 
 	return {
 		difficulty,
@@ -299,6 +464,8 @@ export function generatePlanarGraph(
 		vertices: scrambledVertices,
 		edges: activeEdges,
 		moveCount: 0,
+		...(dualLayer ? { dualLayer: true } : {}),
+		...(pinnedVertices ? { pinnedVertices: true } : {}),
 	};
 }
 
@@ -314,7 +481,7 @@ export function moveVertex(
 
 	let changed = false;
 	const vertices = board.vertices.map((vertex) => {
-		if (vertex.id !== vertexId) {
+		if (vertex.id !== vertexId || vertex.pinned) {
 			return vertex;
 		}
 		if (vertex.x === clampedX && vertex.y === clampedY) {
@@ -328,7 +495,7 @@ export function moveVertex(
 		};
 	});
 
-	if (!changed && !incrementMove) {
+	if (!changed) {
 		return board;
 	}
 

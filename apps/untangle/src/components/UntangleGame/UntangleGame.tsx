@@ -3,13 +3,14 @@ import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
 import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
 import { isSupportedLanguage } from '@arcade/lib-i18n/utils/detection';
+import { Badge } from '@arcade/lib-ui/components/Badge';
 import { GameControlStrip } from '@arcade/lib-ui/components/GameControlStrip';
 import { GameHeader } from '@arcade/lib-ui/components/GameHeader';
 import { GameRulesDialog } from '@arcade/lib-ui/components/GameRulesDialog';
 import { GameSettingsDialog } from '@arcade/lib-ui/components/GameSettingsDialog';
 import { GameSettingsPanel } from '@arcade/lib-ui/components/GameSettingsPanel';
+import { GameStatusStrip } from '@arcade/lib-ui/components/GameStatusStrip';
 import { PauseDialog } from '@arcade/lib-ui/components/PauseDialog';
-import { Timer } from '@arcade/lib-ui/components/Timer';
 import { VisuallyHidden } from '@arcade/lib-ui/components/VisuallyHidden';
 import { useGameWakeLock } from '@arcade/lib-ui/hooks/useGameWakeLock';
 import { GameLayout } from '@arcade/lib-ui/layouts/GameLayout';
@@ -56,9 +57,9 @@ function UntangleGameInner({
 	const wakeLock = useGameWakeLock(UNTANGLE_SETTINGS_CONFIG, !game.isPaused && !game.isComplete, game.settings);
 
 	const getNodeAriaLabel = useCallback(
-		(index: number, connections: number, crossings: number) =>
-			t('status.nodeAriaLabel', {
-				index: index + 1,
+		(index: number, connections: number, crossings: number, pinned = false) =>
+			t(pinned ? 'status.nodePinnedAriaLabel' : 'status.nodeAriaLabel', {
+				index,
 				connections,
 				crossings,
 			}),
@@ -66,6 +67,8 @@ function UntangleGameInner({
 	);
 
 	const difficultyLabel = t(`difficulty.${game.board.difficulty}` as 'difficulty.easy');
+	const isDualLayer = Boolean(game.board.dualLayer);
+	const hasPinnedVertices = Boolean(game.board.pinnedVertices);
 	const crossingCount = game.intersectionSummary.intersectionCount;
 	const crossingsLabel =
 		crossingCount === 0 ? t('status.crossingsZero') : t('status.crossings', { count: crossingCount });
@@ -85,29 +88,25 @@ function UntangleGameInner({
 				/>
 			}
 			status={
-				<div className={S.statusBar}>
-					{game.settings.showCrossingCounter && (
-						<span
-							className={S.statusMetric}
-							data-intersecting={crossingCount > 0 ? 'true' : 'false'}
-							data-solved={game.isComplete ? 'true' : 'false'}
-						>
-							<span>{crossingsLabel}</span>
-						</span>
+				<GameStatusStrip
+					statusText={game.settings.showCrossingCounter ? crossingsLabel : undefined}
+					statusState={game.isComplete ? 'solved' : crossingCount > 0 ? 'danger' : 'default'}
+					elapsedSeconds={game.elapsedSeconds}
+					isPaused={game.isPaused}
+					onTogglePause={game.handleTogglePause}
+					timerAriaLabel={t('status.timer')}
+				>
+					{isDualLayer && (
+						<Badge as="span" size="sm" variant="subtle" tone="info">
+							{t('modes.dualLayerShort')}
+						</Badge>
 					)}
-
-					{!game.settings.casualMode && (
-						<Timer
-							variant="inline"
-							seconds={game.elapsedSeconds}
-							isPaused={game.isPaused}
-							onTogglePause={game.handleTogglePause}
-							size="sm"
-							showIcon={true}
-							aria-label={t('status.timer')}
-						/>
+					{hasPinnedVertices && (
+						<Badge as="span" size="sm" variant="subtle" tone="neutral">
+							{t('twists.pinnedShort')}
+						</Badge>
 					)}
-				</div>
+				</GameStatusStrip>
 			}
 			toolbar={
 				<GameControlStrip
@@ -132,6 +131,7 @@ function UntangleGameInner({
 				<UntangleCanvas
 					vertices={game.board.vertices}
 					edges={game.board.edges}
+					dualLayer={isDualLayer}
 					intersectingEdgeKeys={game.intersectingEdgeKeys}
 					nodeCrossingCounts={game.intersectionSummary.nodeCrossingCounts}
 					nodeDegreeCounts={game.intersectionSummary.nodeDegreeCounts}
@@ -182,7 +182,6 @@ function UntangleGameInner({
 				onNextPuzzle={() => game.handleNewPuzzle()}
 				onPlayAgain={game.handleReset}
 				onClose={game.closeVictory}
-				gameMode={game.settings.gameMode}
 				difficulty={game.board.difficulty}
 			/>
 		</GameLayout>

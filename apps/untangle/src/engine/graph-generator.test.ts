@@ -79,4 +79,53 @@ describe('generatePlanarGraph', () => {
 		assert.equal(moved.y, 0.04);
 		assert.equal(updated.moveCount, 1);
 	});
+
+	it('generates guaranteed-solvable dualLayer PCB boards across difficulties', () => {
+		for (const difficulty of DIFFICULTY_LEVELS) {
+			const board = generatePlanarGraph(difficulty, 20261130, { dualLayer: true });
+			assert.equal(board.dualLayer, true);
+
+			const layerAEdges = board.edges.filter((e) => (e[2] ?? 0) === 0);
+			const layerBEdges = board.edges.filter((e) => e[2] === 1);
+			assert.ok(layerAEdges.length > 0, `Expected Layer A edges for ${difficulty}`);
+			assert.ok(layerBEdges.length > 0, `Expected Layer B edges for ${difficulty}`);
+
+			// No duplicate undirected edges across layers
+			const seen = new Set<string>();
+			for (const [u, v] of board.edges) {
+				const key = u < v ? `${u}:${v}` : `${v}:${u}`;
+				assert.equal(seen.has(key), false, `Duplicate edge ${key} found in dualLayer board`);
+				seen.add(key);
+			}
+
+			// Guaranteed 0 same-layer crossings at target positions
+			const targetSummary = findIntersections(board.vertices, board.edges, true, true);
+			assert.equal(targetSummary.intersectionCount, 0);
+			assert.equal(targetSummary.isSolved, true);
+
+			// Initially tangled on same-layer edges
+			const initialSummary = findIntersections(board.vertices, board.edges, false, true);
+			assert.ok(initialSummary.intersectionCount > 0, `Expected initial same-layer crossings for ${difficulty}`);
+		}
+	});
+
+	it('generates pinned vertices locked at target positions and blocks moving them', () => {
+		const board = generatePlanarGraph('hard', 1337, { pinnedVertices: true });
+		assert.equal(board.pinnedVertices, true);
+
+		const pinned = board.vertices.filter((v) => v.pinned);
+		assert.equal(pinned.length, DIFFICULTY_CONFIGS.hard.pinnedCount);
+
+		for (const vertex of pinned) {
+			assert.equal(vertex.x, vertex.targetX);
+			assert.equal(vertex.y, vertex.targetY);
+
+			const attempt = moveVertex(board, vertex.id, 0.5, 0.5, true);
+			assert.equal(attempt, board);
+		}
+
+		// Target positions remain completely untangled
+		const targetSummary = findIntersections(board.vertices, board.edges, true, false);
+		assert.equal(targetSummary.isSolved, true);
+	});
 });

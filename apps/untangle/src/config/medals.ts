@@ -144,7 +144,11 @@ export const UNTANGLE_MEDAL_DEFINITIONS: readonly AchievementDefinition<'untangl
 		descriptionKey: 'medals.untangle.speed_demon.desc',
 		icon: 'trophy-silver',
 		evaluate: ({ result }) => {
-			const isEligible = result.levelKey === 'medium' || result.levelKey === 'hard';
+			const isEligible =
+				result.levelKey === 'medium' ||
+				result.levelKey === 'hard' ||
+				result.levelKey === 'expert' ||
+				result.levelKey === 'master';
 			return {
 				unlocked: Boolean(
 					result.won && isEligible && result.playTimeSeconds > 0 && result.playTimeSeconds <= 45,
@@ -161,8 +165,10 @@ export const UNTANGLE_MEDAL_DEFINITIONS: readonly AchievementDefinition<'untangl
 		icon: 'trophy-gold',
 		evaluate: ({ result }) => {
 			const undoUsed = Boolean(result.roundContext?.undoUsed);
+			const isEligible =
+				result.levelKey === 'hard' || result.levelKey === 'expert' || result.levelKey === 'master';
 			return {
-				unlocked: Boolean(result.won && result.levelKey === 'hard' && !undoUsed),
+				unlocked: Boolean(result.won && isEligible && !undoUsed),
 			};
 		},
 	},

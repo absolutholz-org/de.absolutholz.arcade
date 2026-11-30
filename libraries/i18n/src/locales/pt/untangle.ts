@@ -12,6 +12,24 @@ export const ptUntangle = {
 		mediumDesc: '10–14 vértices, ~18–24 arestas',
 		hard: 'Avançado',
 		hardDesc: '16–22 vértices, ~30–40 arestas',
+		expert: 'Especialista',
+		expertDesc: '26–32 vértices, ~48–60 arestas',
+		master: 'Mestre',
+		masterDesc: '36–44 vértices, ~65–85 arestas',
+	},
+	modes: {
+		label: 'Modo de tabuleiro',
+		classic: 'Clássico',
+		classicDesc: 'Camada planar única — nenhuma aresta pode se cruzar.',
+		dualLayer: 'PCB de Dupla Camada',
+		dualLayerShort: 'Dupla Camada',
+		dualLayerDesc:
+			'Duas camadas de circuito — apenas trilhas da mesma camada colidem; camadas opostas podem se cruzar.',
+	},
+	twists: {
+		pinnedLabel: 'Vértices Fixados',
+		pinnedShort: 'Fixados',
+		pinnedDesc: 'Bloqueie vários nós-âncora no lugar para contornar pilares fixos ao desembaraçar as conexões.',
 	},
 	lobby: {
 		title: 'Desembaraçar',
@@ -81,6 +99,7 @@ export const ptUntangle = {
 		crossingsZero: '0 cruzamentos restantes — Resolvido!',
 		solved: 'Quebra-cabeça resolvido! Nenhum cruzamento restante.',
 		nodeAriaLabel: 'Nó {{index}}: {{connections}} conexões, {{crossings}} cruzamentos',
+		nodePinnedAriaLabel: 'Nó {{index}} (fixado): {{connections}} conexões, {{crossings}} cruzamentos',
 		liveCrossings: '{{count}} arestas cruzadas restantes. {{moves}} movimentos feitos.',
 		solvedAnnouncement: 'Quebra-cabeça resolvido! Nenhuma aresta cruzada restante.',
 		casualMode: 'Modo Casual',
@@ -100,6 +119,7 @@ export const ptUntangle = {
 		instructions:
 			'Use Tab para focar em um nó, Enter ou Espaço para selecionar e as setas (Shift para passos maiores) para mover.',
 		nodeAriaLabel: 'Nó {{index}}: {{connections}} conexões, {{crossings}} cruzamentos',
+		nodePinnedAriaLabel: 'Nó {{index}} (fixado): {{connections}} conexões, {{crossings}} cruzamentos',
 		liveCrossings: '{{count}} arestas cruzadas restantes. {{moves}} movimentos feitos.',
 		solvedAnnouncement: 'Quebra-cabeça resolvido! Nenhuma aresta cruzada restante.',
 	},

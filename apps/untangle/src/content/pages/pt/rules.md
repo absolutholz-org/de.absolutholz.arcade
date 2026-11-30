@@ -17,11 +17,18 @@ Reposicione os vértices na tela de modo que **nenhuma aresta cruze outra**:
 
 ## Níveis de dificuldade
 
-Escolha entre três níveis de dificuldade que ajustam a quantidade de vértices e conexões:
+Escolha entre cinco níveis de dificuldade que ajustam a quantidade de vértices e conexões:
 
 - **Iniciante (Fácil):** **6 a 8 vértices** — Ideal para aprender os padrões planares básicos e partidas rápidas.
 - **Intermediário (Médio):** **10 a 14 vértices** — Grafos de densidade moderada que exigem isolar primeiro os contornos externos.
 - **Avançado (Difícil):** **16 a 22 vértices** — Redes complexas de triangulação planar que pedem organização estratégica.
+- **Especialista:** **26 a 32 vértices** — Malhas planares densas (~48 a 60 arestas) com nós dimensionados dinamicamente.
+- **Mestre:** **36 a 44 vértices** — Grafos maratona (~65 a 85 arestas) que testam planejamento espacial contínuo.
+
+## Modos e variantes
+
+- **Modo PCB de Dupla Camada:** As arestas são divididas em duas camadas de circuito — **Camada A** (trilha simples) e **Camada B** (trilha **dupla** em cor secundária). Arestas da **mesma camada** não podem se cruzar, enquanto arestas de **camadas opostas** podem se cruzar livremente.
+- **Vértices Fixados:** Bloqueia de 2 a 6 nós-âncora em posições fixas no tabuleiro (marcados com uma **moldura em losango**). Você não pode mover nós fixados e precisa contorná-los com as demais conexões.
 
 ## Indicadores visuais
 

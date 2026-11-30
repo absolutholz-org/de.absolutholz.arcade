@@ -9,13 +9,23 @@ export interface Vertex {
 	readonly y: number;
 	readonly targetX: number;
 	readonly targetY: number;
+	readonly pinned?: boolean;
 }
 
-export type Edge = readonly [string, string];
+export type EdgeLayer = 0 | 1;
 
-export type DifficultyLevel = 'easy' | 'medium' | 'hard';
+export type Edge = readonly [string, string] | readonly [string, string, EdgeLayer];
 
-export const DIFFICULTY_LEVELS: readonly DifficultyLevel[] = ['easy', 'medium', 'hard'];
+export type DifficultyLevel = 'easy' | 'medium' | 'hard' | 'expert' | 'master';
+
+export const DIFFICULTY_LEVELS: readonly DifficultyLevel[] = ['easy', 'medium', 'hard', 'expert', 'master'];
+
+export type UntangleMode = 'classic' | 'dualLayer';
+
+export interface PuzzleOptions {
+	readonly dualLayer?: boolean;
+	readonly pinnedVertices?: boolean;
+}
 
 export interface DifficultyConfig {
 	readonly minVertices: number;
@@ -24,6 +34,7 @@ export interface DifficultyConfig {
 	readonly maxEdges: number;
 	readonly minInitialCrossings: number;
 	readonly minDistance: number;
+	readonly pinnedCount: number;
 }
 
 export const DIFFICULTY_CONFIGS: Record<DifficultyLevel, DifficultyConfig> = {
@@ -34,6 +45,7 @@ export const DIFFICULTY_CONFIGS: Record<DifficultyLevel, DifficultyConfig> = {
 		maxEdges: 12,
 		minInitialCrossings: 3,
 		minDistance: 0.18,
+		pinnedCount: 2,
 	},
 	medium: {
 		minVertices: 10,
@@ -42,6 +54,7 @@ export const DIFFICULTY_CONFIGS: Record<DifficultyLevel, DifficultyConfig> = {
 		maxEdges: 24,
 		minInitialCrossings: 8,
 		minDistance: 0.13,
+		pinnedCount: 3,
 	},
 	hard: {
 		minVertices: 16,
@@ -50,6 +63,25 @@ export const DIFFICULTY_CONFIGS: Record<DifficultyLevel, DifficultyConfig> = {
 		maxEdges: 40,
 		minInitialCrossings: 16,
 		minDistance: 0.095,
+		pinnedCount: 4,
+	},
+	expert: {
+		minVertices: 26,
+		maxVertices: 32,
+		minEdges: 48,
+		maxEdges: 60,
+		minInitialCrossings: 30,
+		minDistance: 0.075,
+		pinnedCount: 5,
+	},
+	master: {
+		minVertices: 36,
+		maxVertices: 44,
+		minEdges: 65,
+		maxEdges: 85,
+		minInitialCrossings: 50,
+		minDistance: 0.06,
+		pinnedCount: 6,
 	},
 };
 
@@ -59,6 +91,8 @@ export interface BoardState {
 	readonly vertices: readonly Vertex[];
 	readonly edges: readonly Edge[];
 	readonly moveCount: number;
+	readonly dualLayer?: boolean;
+	readonly pinnedVertices?: boolean;
 }
 
 export interface IntersectionSummary {
@@ -76,15 +110,15 @@ export interface HistoryState {
 }
 
 export interface UntangleSettings extends Record<string, unknown> {
-	casualMode: boolean;
-	gameMode: 'standard' | 'casual';
+	dualLayer: boolean;
+	pinnedVertices: boolean;
 	highlightIntersectingEdges: boolean;
 	showCrossingCounter: boolean;
 }
 
 export const DEFAULT_UNTANGLE_SETTINGS: UntangleSettings = {
-	casualMode: false,
-	gameMode: 'standard',
+	dualLayer: false,
+	pinnedVertices: false,
 	highlightIntersectingEdges: true,
 	showCrossingCounter: true,
 };

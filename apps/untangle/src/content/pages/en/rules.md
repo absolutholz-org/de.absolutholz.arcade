@@ -17,11 +17,18 @@ Rearrange the vertices on the canvas so that **zero edges cross each other**:
 
 ## Difficulty Presets
 
-Choose from three difficulty tiers that scale the number of vertices and connecting edges:
+Choose from five difficulty tiers that scale the number of vertices and connecting edges:
 
 - **Beginner (Easy):** **6–8 vertices** — Ideal for learning basic planar patterns and quick untangling.
 - **Intermediate (Medium):** **10–14 vertices** — Moderately dense graphs requiring multi-step outer face extraction.
 - **Advanced (Hard):** **16–22 vertices** — Complex planar triangulation networks demanding systematic hub isolation.
+- **Expert:** **26–32 vertices** — Dense planar meshes (~48–60 edges) with scaled vertices for large-scale untangling.
+- **Master:** **36–44 vertices** — Marathon planar graphs (~65–85 edges) testing sustained spatial planning.
+
+## Modes & Twists
+
+- **Dual-Layer PCB Mode:** Edges are split across two circuit layers—**Layer A** (primary single trace) and **Layer B** (secondary **double-rail** trace). Edges on the **same layer** cannot cross, while edges on **opposite layers** are allowed to cross freely. Every puzzle is guaranteed to have a valid simultaneous two-layer layout.
+- **Pinned Vertices:** Locks 2–6 anchor nodes at fixed positions on the board (marked with a rotated **diamond anchor frame**). You cannot move pinned nodes and must route movable chains around them.
 
 ## Visual Cues
 

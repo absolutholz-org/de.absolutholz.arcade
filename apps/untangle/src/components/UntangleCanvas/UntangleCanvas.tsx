@@ -13,6 +13,7 @@ import * as S from './UntangleCanvas.styles.js';
 export interface UntangleCanvasProps {
 	vertices: readonly Vertex[];
 	edges: readonly Edge[];
+	dualLayer?: boolean;
 	intersectingEdgeKeys: ReadonlySet<string>;
 	nodeCrossingCounts: Readonly<Record<string, number>>;
 	nodeDegreeCounts: Readonly<Record<string, number>>;
@@ -21,7 +22,7 @@ export interface UntangleCanvasProps {
 	highlightCrossings: boolean;
 	disabled: boolean;
 	ariaLabel: string;
-	getNodeAriaLabel: (index: number, connections: number, crossings: number) => string;
+	getNodeAriaLabel: (index: number, connections: number, crossings: number, pinned?: boolean) => string;
 	onSelectVertex: (vertexId: string | null) => void;
 	onDragStart: (vertexId: string) => void;
 	onDragMove: (vertexId: string, x: number, y: number) => void;
@@ -29,10 +30,29 @@ export interface UntangleCanvasProps {
 	onKeyNudge: (vertexId: string, dx: number, dy: number) => void;
 }
 
+type VertexSizeTier = 'lg' | 'md' | 'sm' | 'xs';
+
 const VIEWBOX_SIZE = 1000;
-const VERTEX_RADIUS = 32;
-const VERTEX_HIT_RADIUS = 56;
 const PADDING = 40;
+
+function getVertexMetrics(vertexCount: number): {
+	radius: number;
+	hitRadius: number;
+	focusOffset: number;
+	sizeTier: VertexSizeTier;
+	dense: boolean;
+} {
+	if (vertexCount <= 14) {
+		return { radius: 32, hitRadius: 56, focusOffset: 8, sizeTier: 'lg', dense: false };
+	}
+	if (vertexCount <= 22) {
+		return { radius: 27, hitRadius: 48, focusOffset: 7, sizeTier: 'md', dense: false };
+	}
+	if (vertexCount <= 32) {
+		return { radius: 22, hitRadius: 42, focusOffset: 6, sizeTier: 'sm', dense: true };
+	}
+	return { radius: 18, hitRadius: 38, focusOffset: 5, sizeTier: 'xs', dense: true };
+}
 
 function clamp(value: number, min: number, max: number): number {
 	return Math.max(min, Math.min(max, value));
@@ -60,6 +80,7 @@ function isEdgeIntersecting(
 export function UntangleCanvas({
 	vertices,
 	edges,
+	dualLayer = false,
 	intersectingEdgeKeys,
 	nodeCrossingCounts,
 	nodeDegreeCounts,
@@ -79,6 +100,8 @@ export function UntangleCanvas({
 	const activePointerRef = useRef<{ pointerId: number; vertexId: string } | null>(null);
 	const rafIdRef = useRef<number | null>(null);
 	const pendingMoveRef = useRef<{ vertexId: string; x: number; y: number } | null>(null);
+
+	const metrics = useMemo(() => getVertexMetrics(vertices.length), [vertices.length]);
 
 	const isNormalized = useMemo(
 		() => vertices.length > 0 && vertices.every((v) => v.x >= 0 && v.x <= 1 && v.y >= 0 && v.y <= 1),
@@ -148,7 +171,7 @@ export function UntangleCanvas({
 			const fallbackDist = Math.hypot(fx - cx, fy - cy);
 
 			// Only disambiguate overlapping hit halos when the pointer is within the hit radius of the clicked group
-			if (fallbackDist > VERTEX_HIT_RADIUS) {
+			if (fallbackDist > metrics.hitRadius) {
 				return fallbackVertexId;
 			}
 
@@ -165,7 +188,7 @@ export function UntangleCanvas({
 			}
 			return closestId;
 		},
-		[clientToBoardCoords, isNormalized, vertexMap, vertices],
+		[clientToBoardCoords, isNormalized, metrics.hitRadius, vertexMap, vertices],
 	);
 
 	const handleVertexPointerDown = useCallback(
@@ -175,12 +198,18 @@ export function UntangleCanvas({
 			}
 			event.stopPropagation();
 			const targetVertexId = resolveTargetVertexId(event.clientX, event.clientY, vertexId);
+			const targetVertex = vertexMap.get(targetVertexId);
+			if (targetVertex?.pinned) {
+				// Allow selecting a pinned node to inspect its connected edges, but do not initiate drag
+				onSelectVertex(selectedVertexId === targetVertexId ? null : targetVertexId);
+				return;
+			}
 			event.currentTarget.setPointerCapture(event.pointerId);
 			activePointerRef.current = { pointerId: event.pointerId, vertexId: targetVertexId };
 			onSelectVertex(targetVertexId);
 			onDragStart(targetVertexId);
 		},
-		[disabled, onDragStart, onSelectVertex, resolveTargetVertexId],
+		[disabled, onDragStart, onSelectVertex, resolveTargetVertexId, selectedVertexId, vertexMap],
 	);
 
 	const handleVertexPointerMove = useCallback(
@@ -250,6 +279,10 @@ export function UntangleCanvas({
 				return;
 			}
 
+			if (vertexMap.get(vertexId)?.pinned) {
+				return;
+			}
+
 			const step = isNormalized ? (event.shiftKey ? 0.05 : 0.015) : event.shiftKey ? 40 : 12;
 
 			switch (event.key) {
@@ -275,10 +308,24 @@ export function UntangleCanvas({
 					break;
 			}
 		},
-		[disabled, isNormalized, onKeyNudge, onSelectVertex, selectedVertexId],
+		[disabled, isNormalized, onKeyNudge, onSelectVertex, selectedVertexId, vertexMap],
 	);
 
 	const activeVertexId = draggingVertexId ?? selectedVertexId;
+
+	// Render Layer B (bottom PCB traces) before Layer A (top traces) for clear visual stacking
+	const orderedEdges = useMemo(() => {
+		const indexed = edges.map((edge, edgeIndex) => ({
+			edge,
+			edgeIndex,
+			layer: dualLayer ? (edge[2] ?? 0) : 0,
+		}));
+		if (!dualLayer) return indexed;
+		return [...indexed.filter((item) => item.layer === 1), ...indexed.filter((item) => item.layer === 0)];
+	}, [dualLayer, edges]);
+
+	const pinnedFrameSize = metrics.radius * 2 + 12;
+	const pinnedFrameOffset = -pinnedFrameSize / 2;
 
 	return (
 		<S.CanvasContainer>
@@ -295,7 +342,8 @@ export function UntangleCanvas({
 				}}
 			>
 				<g data-layer="edges">
-					{edges.map(([u, v], edgeIndex) => {
+					{orderedEdges.map(({ edge, edgeIndex, layer }) => {
+						const [u, v] = edge;
 						const source = vertexMap.get(u);
 						const target = vertexMap.get(v);
 						if (!source || !target) {
@@ -310,13 +358,39 @@ export function UntangleCanvas({
 						const connectedToActive =
 							activeVertexId !== null && (u === activeVertexId || v === activeVertexId);
 
+						if (layer === 1) {
+							return (
+								<g key={`${u}-${v}-L1`}>
+									<S.EdgeLine
+										x1={x1}
+										y1={y1}
+										x2={x2}
+										y2={y2}
+										data-layer="1"
+										data-dense={metrics.dense ? 'true' : 'false'}
+										data-intersecting={intersecting ? 'true' : 'false'}
+										data-connected={connectedToActive ? 'true' : 'false'}
+									/>
+									<S.EdgeRailCutout
+										x1={x1}
+										y1={y1}
+										x2={x2}
+										y2={y2}
+										data-dense={metrics.dense ? 'true' : 'false'}
+									/>
+								</g>
+							);
+						}
+
 						return (
 							<S.EdgeLine
-								key={`${u}-${v}`}
+								key={`${u}-${v}-L0`}
 								x1={x1}
 								y1={y1}
 								x2={x2}
 								y2={y2}
+								data-layer="0"
+								data-dense={metrics.dense ? 'true' : 'false'}
 								data-intersecting={intersecting ? 'true' : 'false'}
 								data-connected={connectedToActive ? 'true' : 'false'}
 							/>
@@ -334,6 +408,7 @@ export function UntangleCanvas({
 						const crossings = nodeCrossingCounts[vertex.id] ?? 0;
 						const isSelected = selectedVertexId === vertex.id;
 						const isDragging = draggingVertexId === vertex.id;
+						const isPinned = Boolean(vertex.pinned);
 						const hasCrossings = highlightCrossings && crossings > 0;
 
 						return (
@@ -343,9 +418,11 @@ export function UntangleCanvas({
 								// biome-ignore lint/a11y/useSemanticElements: SVG group element cannot be replaced by HTML button
 								role="button"
 								tabIndex={disabled ? -1 : 0}
-								aria-label={getNodeAriaLabel(vertexIndex, degree, crossings)}
+								aria-label={getNodeAriaLabel(vertexIndex, degree, crossings, isPinned)}
 								aria-pressed={isSelected}
+								aria-disabled={isPinned ? 'true' : undefined}
 								data-disabled={disabled ? 'true' : 'false'}
+								data-pinned={isPinned ? 'true' : 'false'}
 								data-dragging={isDragging ? 'true' : 'false'}
 								onPointerDown={(e: ReactPointerEvent<SVGGElement>) =>
 									handleVertexPointerDown(e, vertex.id)
@@ -355,19 +432,35 @@ export function UntangleCanvas({
 								onPointerCancel={finishPointerDrag}
 								onKeyDown={(e: ReactKeyboardEvent<SVGGElement>) => handleVertexKeyDown(e, vertex.id)}
 							>
-								<S.HitCircle r={VERTEX_HIT_RADIUS} />
+								<S.HitCircle r={metrics.hitRadius} />
 								<S.FocusRing
 									data-focus-ring="true"
 									data-visible={isSelected || isDragging ? 'true' : 'false'}
-									r={VERTEX_RADIUS + 8}
+									r={metrics.radius + metrics.focusOffset}
 								/>
+								{isPinned && (
+									<S.PinnedAnchorFrame
+										x={pinnedFrameOffset}
+										y={pinnedFrameOffset}
+										width={pinnedFrameSize}
+										height={pinnedFrameSize}
+										rx={metrics.dense ? 4 : 6}
+										transform="rotate(45)"
+										data-dense={metrics.dense ? 'true' : 'false'}
+									/>
+								)}
 								<S.VertexCircle
-									r={VERTEX_RADIUS}
+									r={metrics.radius}
+									data-pinned={isPinned ? 'true' : 'false'}
 									data-has-crossings={hasCrossings ? 'true' : 'false'}
 									data-selected={isSelected ? 'true' : 'false'}
 									data-dragging={isDragging ? 'true' : 'false'}
 								/>
-								<S.VertexLabel data-active={isSelected || isDragging ? 'true' : 'false'}>
+								<S.VertexLabel
+									data-size={metrics.sizeTier}
+									data-pinned={isPinned ? 'true' : 'false'}
+									data-active={isSelected || isDragging ? 'true' : 'false'}
+								>
 									{vertexIndex}
 								</S.VertexLabel>
 							</S.VertexGroup>

@@ -12,6 +12,25 @@ export const frUntangle = {
 		mediumDesc: '10–14 sommets, ~18–24 arêtes',
 		hard: 'Avancé',
 		hardDesc: '16–22 sommets, ~30–40 arêtes',
+		expert: 'Expert',
+		expertDesc: '26–32 sommets, ~48–60 arêtes',
+		master: 'Maître',
+		masterDesc: '36–44 sommets, ~65–85 arêtes',
+	},
+	modes: {
+		label: 'Mode de plateau',
+		classic: 'Classique',
+		classicDesc: 'Une seule couche planaire — aucune arête ne peut se croiser.',
+		dualLayer: 'Circuit double couche',
+		dualLayerShort: 'Double couche',
+		dualLayerDesc:
+			'Deux couches de circuit — seules les pistes de même couche entrent en conflit ; les couches opposées peuvent se croiser.',
+	},
+	twists: {
+		pinnedLabel: 'Sommets épinglés',
+		pinnedShort: 'Épinglés',
+		pinnedDesc:
+			'Verrouillez plusieurs nœuds d’ancrage en place afin de contourner des piliers fixes avec vos chaînes.',
 	},
 	lobby: {
 		title: 'Démêler',
@@ -81,6 +100,7 @@ export const frUntangle = {
 		crossingsZero: '0 croisement restant — Résolu !',
 		solved: 'Puzzle résolu ! Aucun croisement restant.',
 		nodeAriaLabel: 'Nœud {{index}} : {{connections}} connexions, {{crossings}} croisements',
+		nodePinnedAriaLabel: 'Nœud {{index}} (épinglé) : {{connections}} connexions, {{crossings}} croisements',
 		liveCrossings: '{{count}} arêtes qui se croisent restantes. {{moves}} coups joués.',
 		solvedAnnouncement: 'Puzzle résolu ! Aucune arête qui se croise restante.',
 		casualMode: 'Mode détente',
@@ -100,6 +120,7 @@ export const frUntangle = {
 		instructions:
 			'Utilisez Tab pour cibler un nœud, Entrée ou Espace pour le sélectionner, et les flèches (Maj pour de plus grands pas) pour le déplacer.',
 		nodeAriaLabel: 'Nœud {{index}} : {{connections}} connexions, {{crossings}} croisements',
+		nodePinnedAriaLabel: 'Nœud {{index}} (épinglé) : {{connections}} connexions, {{crossings}} croisements',
 		liveCrossings: '{{count}} arêtes qui se croisent restantes. {{moves}} coups joués.',
 		solvedAnnouncement: 'Puzzle résolu ! Aucune arête qui se croise restante.',
 	},
