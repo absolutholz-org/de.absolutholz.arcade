@@ -1,5 +1,4 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
-import { ColorblindPattern } from '@arcade/lib-ui';
 import type { JSX, MouseEvent, PointerEvent } from 'react';
 import { StarIcon, XMarkIcon } from '../StarBattleIcons';
 import * as S from './StarBattleCell.styles';
@@ -81,6 +80,7 @@ export function StarBattleCell({
 			data-col={col}
 			data-state={state}
 			data-region={String(region % 12)}
+			data-pattern-visible={showPatterns ? 'true' : 'false'}
 			data-focused={isFocused ? 'true' : undefined}
 			data-conflict={hasConflict ? 'true' : 'false'}
 			data-border-top={borderTop}
@@ -95,9 +95,6 @@ export function StarBattleCell({
 			onPointerEnter={handlePointerEnter}
 			onPointerUp={onPointerUp}
 		>
-			<S.PatternLayer data-visible={showPatterns ? 'true' : 'false'} aria-hidden="true">
-				<ColorblindPattern index={region} variant="region" />
-			</S.PatternLayer>
 			{state === 'token' ? <StarIcon /> : state === 'mark' ? <XMarkIcon /> : null}
 		</S.CellButton>
 	);

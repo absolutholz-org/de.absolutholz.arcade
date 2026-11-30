@@ -1,5 +1,4 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
-import { ColorblindPattern } from '@arcade/lib-ui';
 import type { CSSProperties, JSX } from 'react';
 import { TUBE_CAPACITY } from '../../engine/types.js';
 import { isTubeComplete } from '../../engine/validator.js';
@@ -48,17 +47,10 @@ export function LiquidSortTube({
 						// biome-ignore lint/suspicious/noArrayIndexKey: Fixed physical stack order
 						key={segIdx}
 						className={S.segment}
-						data-color={colorId}
+						data-color={String(colorId)}
+						data-pattern-visible={showPatterns ? 'true' : 'false'}
 						data-fluid={fluidAnimations ? 'true' : 'false'}
-					>
-						<span
-							className={S.patternLayer}
-							data-visible={showPatterns ? 'true' : 'false'}
-							aria-hidden="true"
-						>
-							<ColorblindPattern index={colorId} variant="tile" />
-						</span>
-					</div>
+					/>
 				))}
 			</div>
 		</button>

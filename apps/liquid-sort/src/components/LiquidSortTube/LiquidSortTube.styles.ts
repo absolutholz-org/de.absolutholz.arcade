@@ -1,3 +1,4 @@
+import { createPatternOverlay } from '@arcade/lib-ui/styles/patterns/patterns.css';
 import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
 import { css } from '@linaria/core';
 
@@ -203,6 +204,7 @@ export const segment = css`
 	padding: 0;
 	border: none;
 	border-radius: 0;
+	overflow: hidden;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -246,6 +248,8 @@ export const segment = css`
 		z-index: 1;
 	}
 
+	${createPatternOverlay({ pseudo: 'after', attr: 'data-color', variant: 'tile', tileSize: '1.5rem' })}
+
 	@media (forced-colors: active) {
 		background: Canvas;
 		color: CanvasText;
@@ -259,31 +263,6 @@ export const segment = css`
 
 		&::before {
 			display: none;
-		}
-	}
-`;
-
-export const patternLayer = css`
-	position: absolute;
-	inset: 0;
-	display: block;
-	pointer-events: none;
-	color: inherit;
-	z-index: 1;
-
-	&[data-visible='false'] {
-		display: none;
-	}
-
-	/* Forced Colors Mode: keep geometric segment patterns visible even when toggle is off */
-	@media (forced-colors: active) {
-		display: block;
-		opacity: 0.9;
-		color: CanvasText;
-
-		&[data-visible='false'] {
-			display: block;
-			opacity: 0.9;
 		}
 	}
 `;

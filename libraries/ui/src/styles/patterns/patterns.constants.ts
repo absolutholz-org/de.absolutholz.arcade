@@ -4,74 +4,111 @@ export const PATTERN_KEYS = [
 	'horizontal-stripes',
 	'vertical-stripes',
 	'cross-hatch',
-	'fine-dots',
-	'checker-dots',
+	'dots',
+	'rings',
 	'cross-diagonal',
+	'waves',
 	'chevron',
-	'diamond-mesh',
-	'brick',
-	'solid',
+	'triangles',
+	'plus',
 ] as const;
+
+export const PATTERN_COUNT = PATTERN_KEYS.length;
 
 export type PatternKey = (typeof PATTERN_KEYS)[number];
 
-const STROKE_COLOR = 'var(--pattern-color, light-dark(rgba(0, 0, 0, 0.30), rgba(255, 255, 255, 0.28)))';
-const LIGHT_STROKE_COLOR = 'var(--pattern-color-light, light-dark(rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.24)))';
-const DOTS_COLOR = 'var(--pattern-color-dots, light-dark(rgba(0, 0, 0, 0.32), rgba(255, 255, 255, 0.30)))';
-const BRICK_COLOR = 'var(--pattern-color, light-dark(rgba(0, 0, 0, 0.30), rgba(255, 255, 255, 0.28)))';
+/**
+ * Encodes an inline 24x24 SVG body as a CSS `url("data:image/svg+xml,...")` alpha-mask tile.
+ * Uses opaque black strokes/fills on a transparent canvas so CSS `mask-image` tints the pattern
+ * dynamically via `background-color` (`currentColor`, `themeColor()`, or `CanvasText`).
+ */
+function encodeSvgMask(body: string): string {
+	const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>${body}</svg>`;
+	const encoded = svg
+		.replaceAll('%', '%25')
+		.replaceAll('#', '%23')
+		.replaceAll('<', '%3C')
+		.replaceAll('>', '%3E')
+		.replaceAll('"', '%27')
+		.replaceAll(/\s+/g, '%20');
+
+	return `url("data:image/svg+xml,${encoded}")`;
+}
 
 /**
- * 12 scalable native CSS background gradient patterns for high-contrast / accessible region distinction.
- * Built using native CSS gradients (repeating-linear-gradient, linear-gradient, and radial-gradient)
- * with robust stroke widths (2px–2.5px), 25%–35% duty cycle, and high-contrast light-dark() overlay opacity
- * (28%–32% in light mode, 25%–30% in dark mode) so every pattern renders crisply and continuously
- * across all cells regardless of contents or empty states.
+ * 12 bold, airy, seamless 24x24 repeating SVG alpha-mask tiles
+ * for WCAG 2.2 SC 1.4.1 (Use of Color) and Forced Colors Mode differentiation.
+ * Designed with generous negative space and thick strokes so patterns remain calm
+ * and instantly recognizable on both compact grid cells and liquid segments.
  */
-export const patternGradients: Record<PatternKey, string> = {
-	// 1. Diagonal lines (45deg forward): 2.5px stroke, 8px pitch (~31% duty cycle)
-	'diagonal-forward': `repeating-linear-gradient(45deg, ${STROKE_COLOR} 0, ${STROKE_COLOR} 2.5px, transparent 2.5px, transparent 8px)`,
+export const patternMasks: Record<PatternKey, string> = {
+	// 0: 45deg forward diagonal stripes (/), seamless 24px tile (1 bold stripe per period)
+	'diagonal-forward': encodeSvgMask(
+		"<path d='M-3 3 L3 -3 M-3 27 L27 -3 M21 27 L27 21' stroke='black' stroke-width='3.2' fill='none'/>",
+	),
 
-	// 2. Diagonal lines (135deg / -45deg reverse): 2.5px stroke, 8px pitch (~31% duty cycle)
-	'diagonal-reverse': `repeating-linear-gradient(-45deg, ${STROKE_COLOR} 0, ${STROKE_COLOR} 2.5px, transparent 2.5px, transparent 8px)`,
+	// 1: -45deg reverse diagonal stripes (\), seamless 24px tile (1 bold stripe per period)
+	'diagonal-reverse': encodeSvgMask(
+		"<path d='M-3 21 L3 27 M-3 -3 L27 27 M21 -3 L27 3' stroke='black' stroke-width='3.2' fill='none'/>",
+	),
 
-	// 3. Horizontal striping: 2px stroke, 7px pitch (~29% duty cycle)
-	'horizontal-stripes': `repeating-linear-gradient(0deg, ${STROKE_COLOR} 0, ${STROKE_COLOR} 2px, transparent 2px, transparent 7px)`,
+	// 2: Horizontal parallel stripes (=), open 12px pitch
+	'horizontal-stripes': encodeSvgMask("<path d='M0 6 H24 M0 18 H24' stroke='black' stroke-width='3' fill='none'/>"),
 
-	// 4. Vertical striping: 2px stroke, 7px pitch (~29% duty cycle)
-	'vertical-stripes': `repeating-linear-gradient(90deg, ${STROKE_COLOR} 0, ${STROKE_COLOR} 2px, transparent 2px, transparent 7px)`,
+	// 3: Vertical parallel stripes (||), open 12px pitch
+	'vertical-stripes': encodeSvgMask("<path d='M6 0 V24 M18 0 V24' stroke='black' stroke-width='3' fill='none'/>"),
 
-	// 5. Cross-hatch / small grid: overlapping 2px horizontal and vertical lines, 8px pitch
-	'cross-hatch': `repeating-linear-gradient(0deg, ${LIGHT_STROKE_COLOR} 0, ${LIGHT_STROKE_COLOR} 2px, transparent 2px, transparent 8px), repeating-linear-gradient(90deg, ${LIGHT_STROKE_COLOR} 0, ${LIGHT_STROKE_COLOR} 2px, transparent 2px, transparent 8px)`,
+	// 4: Open orthogonal grid cross-hatch (#), clean 24px weave
+	'cross-hatch': encodeSvgMask("<path d='M0 12 H24 M12 0 V24' stroke='black' stroke-width='2.6' fill='none'/>"),
 
-	// 6. Fine polka dots (regular): explicit circle with 2px radius and 8px 8px background size
-	'fine-dots': `radial-gradient(circle, ${DOTS_COLOR} 2px, transparent 2px) 0 0 / 8px 8px`,
+	// 5: Staggered bold circular polka dots
+	dots: encodeSvgMask("<circle cx='6' cy='6' r='3.3' fill='black'/><circle cx='18' cy='18' r='3.3' fill='black'/>"),
 
-	// 7. Staggered dots / checker dots: dual offset radial gradients with clear 2px radii and 8px 8px background size
-	'checker-dots': `radial-gradient(circle at 2px 2px, ${DOTS_COLOR} 2px, transparent 2px) 0 0 / 8px 8px, radial-gradient(circle at 6px 6px, ${DOTS_COLOR} 2px, transparent 2px) 0 0 / 8px 8px`,
+	// 6: Bold centered hollow circular rings
+	rings: encodeSvgMask("<circle cx='12' cy='12' r='6.5' stroke='black' stroke-width='2.8' fill='none'/>"),
 
-	// 8. Diagonal hatch / cross-diagonal: overlapping 45deg and -45deg lines, 2px stroke, 9px pitch
-	'cross-diagonal': `repeating-linear-gradient(45deg, ${LIGHT_STROKE_COLOR} 0, ${LIGHT_STROKE_COLOR} 2px, transparent 2px, transparent 9px), repeating-linear-gradient(-45deg, ${LIGHT_STROKE_COLOR} 0, ${LIGHT_STROKE_COLOR} 2px, transparent 2px, transparent 9px)`,
+	// 7: Seamless 45deg / -45deg open diamond lattice (X)
+	'cross-diagonal': encodeSvgMask(
+		"<path d='M-3 -3 L27 27 M21 -3 L27 3 M-3 21 L3 27 M-3 27 L27 -3 M-3 3 L3 -3 M21 27 L27 21' stroke='black' stroke-width='2.4' fill='none'/>",
+	),
 
-	// 9. Small chevron / zig-zag: distinct overlapping angled bands forming crisp zig-zag peaks
-	chevron: `linear-gradient(135deg, transparent 35%, ${STROKE_COLOR} 35% 65%, transparent 65%) 0 0 / 10px 10px, linear-gradient(225deg, transparent 35%, ${STROKE_COLOR} 35% 65%, transparent 65%) 0 0 / 10px 10px`,
+	// 8: Bold continuous horizontal sinusoidal wave (~)
+	waves: encodeSvgMask(
+		"<path d='M-12 12 Q -6 20 0 12 T 12 12 T 24 12 T 36 12' stroke='black' stroke-width='3' fill='none'/>",
+	),
 
-	// 10. Concentric / diamond mesh: crossing 45deg and -45deg diagonal grid with 2px stroke, 10px pitch
-	'diamond-mesh': `repeating-linear-gradient(45deg, ${LIGHT_STROKE_COLOR} 0, ${LIGHT_STROKE_COLOR} 2px, transparent 2px, transparent 10px), repeating-linear-gradient(-45deg, ${LIGHT_STROKE_COLOR} 0, ${LIGHT_STROKE_COLOR} 2px, transparent 2px, transparent 10px)`,
+	// 9: Single-row bold 90deg zig-zag chevron (^)
+	chevron: encodeSvgMask(
+		"<path d='M-12 16 L0 7 L12 16 L24 7 L36 16' stroke='black' stroke-width='3' stroke-linejoin='miter' fill='none'/>",
+	),
 
-	// 11. Brick / dashed line pattern: crisp horizontal beds with alternating vertical seams
-	brick: `linear-gradient(0deg, ${BRICK_COLOR} 2px, transparent 2px) 0 0 / 16px 8px, linear-gradient(90deg, ${BRICK_COLOR} 2px, transparent 2px) 0 0 / 16px 8px, linear-gradient(90deg, ${BRICK_COLOR} 2px, transparent 2px) 8px 4px / 16px 8px`,
+	// 10: Bold upright geometric triangles (▲)
+	triangles: encodeSvgMask("<polygon points='12,4 20.5,19 3.5,19' fill='black'/>"),
 
-	// 12. Clean solid / non-patterned base
-	solid: 'none',
+	// 11: Bold centered plus crosses (+)
+	plus: encodeSvgMask("<path d='M12 5 V19 M5 12 H19' stroke='black' stroke-width='3.4' fill='none'/>"),
 };
 
 /**
- * Backward compatibility alias for pattern gradient definitions.
+ * Human-readable geometry descriptions for documentation and accessibility references.
  */
-export const patternSvgDataUris = patternGradients;
+export const PATTERN_DESCRIPTIONS: Record<PatternKey, string> = {
+	'diagonal-forward': '45° bold forward diagonal stripes (/) on a seamless 24×24 tile',
+	'diagonal-reverse': '-45° bold reverse diagonal stripes (\\) on a seamless 24×24 tile',
+	'horizontal-stripes': 'Open horizontal parallel stripes (=) at 12px pitch',
+	'vertical-stripes': 'Open vertical parallel stripes (||) at 12px pitch',
+	'cross-hatch': 'Open orthogonal woven grid (#) on a 24×24 lattice',
+	dots: 'Staggered bold circular polka dots',
+	rings: 'Centered hollow circular rings with clear interior space',
+	'cross-diagonal': 'Open 45°/-45° diamond lattice weave (╳)',
+	waves: 'Smooth bold horizontal sinusoidal wave (~)',
+	chevron: 'Single-row bold zig-zag chevron (∧)',
+	triangles: 'Bold upright solid triangles (▲)',
+	plus: 'Bold centered plus crosses (+) with open perimeter spacing',
+};
 
 /**
- * CSS custom property tokens map for pattern background images.
+ * CSS custom property tokens map for pattern alpha masks.
  * E.g., `var(--pattern-diagonal-forward)`
  */
 export const patternVars = Object.fromEntries(PATTERN_KEYS.map((key) => [key, `var(--pattern-${key})`])) as Record<
@@ -87,8 +124,18 @@ export function pattern(key: PatternKey): string {
 }
 
 /**
- * Generates the raw CSS variable definitions for injection into :root.
+ * Safely normalizes any numeric index (including negative, overflowing, fractional, or non-finite)
+ * modulo `PATTERN_COUNT` and returns its `var(--pattern-<key>)` CSS token reference.
  */
-export const patternCssTokens = Object.entries(patternGradients)
-	.map(([key, val]) => `--pattern-${key}: ${val};`)
-	.join('\n\t\t');
+export function patternByIndex(index: number): string {
+	const safeIndex = Number.isFinite(index) ? Math.trunc(index) : 0;
+	const normalized = ((safeIndex % PATTERN_COUNT) + PATTERN_COUNT) % PATTERN_COUNT;
+	const key = PATTERN_KEYS[normalized] ?? PATTERN_KEYS[0];
+	return patternVars[key];
+}
+
+/**
+ * Generates raw CSS custom property declarations (`--pattern-<key>: url("data:image/svg+xml,...");`)
+ * for injection into `:root` in `global.css.ts`.
+ */
+export const patternCssTokens = PATTERN_KEYS.map((key) => `--pattern-${key}: ${patternMasks[key]};`).join('\n\t\t');

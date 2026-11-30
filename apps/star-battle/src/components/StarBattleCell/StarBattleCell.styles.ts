@@ -1,46 +1,6 @@
+import { createPatternOverlay } from '@arcade/lib-ui/styles/patterns/patterns.css';
 import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
 import { styled } from '@linaria/react';
-
-export const PatternLayer = styled.span`
-	position: absolute;
-	inset: 0;
-	display: block;
-	pointer-events: none;
-	color: ${themeColor('text-1')};
-	z-index: 0;
-
-	&[data-visible='false'] {
-		display: none;
-	}
-
-	/* Dim optional region pattern under X marks and hide it behind Stars so placed tokens stay crisp */
-	[data-state='mark'] > & {
-		opacity: 0.5;
-	}
-
-	[data-state='token'] > & {
-		opacity: 0;
-	}
-
-	/* Forced Colors Mode: force geometric region patterns visible even when user toggle is off */
-	@media (forced-colors: active) {
-		display: block;
-		color: CanvasText;
-		opacity: 1;
-
-		&[data-visible='false'] {
-			display: block;
-		}
-
-		[data-state='mark'] > & {
-			opacity: 0.35;
-		}
-
-		[data-state='token'] > & {
-			opacity: 0;
-		}
-	}
-`;
 
 export const CellButton = styled.button`
 	position: relative;
@@ -115,6 +75,9 @@ export const CellButton = styled.button`
 	&[data-region='10'] { --region-color: ${themeColor('rainbow-11')}; }
 	&[data-region='11'] { --region-color: ${themeColor('rainbow-12')}; }
 
+	--pattern-ink: ${themeColor('text-1')};
+	${createPatternOverlay({ pseudo: 'before', attr: 'data-region', variant: 'region', tileSize: '1.5rem' })}
+
 	/* Base icon scaling and placement (direct child Star / XMark SVGs only) */
 	& > svg {
 		display: block;
@@ -122,6 +85,7 @@ export const CellButton = styled.button`
 		flex-shrink: 0;
 		pointer-events: none;
 		position: relative;
+		z-index: 2;
 		animation: iconPop 130ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
 	}
 
@@ -159,6 +123,15 @@ export const CellButton = styled.button`
 		}
 	}
 
+	/* Dim optional region pattern under X marks and hide it behind Stars so placed tokens stay crisp */
+	&[data-region][data-state='mark']::before {
+		opacity: 0.14;
+	}
+
+	&[data-region][data-state='token']::before {
+		opacity: 0;
+	}
+
 	&[data-state='token'] {
 		color: ${themeColor('medal-gold')};
 		z-index: 2;
@@ -181,7 +154,7 @@ export const CellButton = styled.button`
 		& > svg {
 			width: clamp(1.125rem, 62%, 2.75rem);
 			height: clamp(1.125rem, 62%, 2.75rem);
-			z-index: 1;
+			z-index: 2;
 			filter: drop-shadow(0 0 1.5px oklch(from ${themeColor('text-1')} 0.12 0.01 h / 0.95))
 				drop-shadow(0 1px 2px oklch(from ${themeColor('text-1')} 0.12 0.01 h / 0.7));
 		}
@@ -238,6 +211,14 @@ export const CellButton = styled.button`
 				opacity: 1;
 				filter: none;
 			}
+		}
+
+		&[data-region][data-state='mark']::before {
+			opacity: 0.35;
+		}
+
+		&[data-region][data-state='token']::before {
+			opacity: 0;
 		}
 
 		&[data-state='token'] {

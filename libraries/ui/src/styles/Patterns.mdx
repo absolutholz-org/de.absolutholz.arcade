@@ -5,89 +5,126 @@ import { PatternShowcase } from './patterns/docs/PatternShowcase';
 
 # Accessibility & High-Contrast Patterns
 
-This document outlines the design system's reusable background texture patterns. These patterns provide an accessible, non-color visual distinction layer compliant with **WCAG 2.2 Success Criterion 1.4.1 (Use of Color)** across 2D grids, boards, charts, and spatial data visualizations.
+This document defines the design system's repeating SVG alpha-mask pattern foundation. These 12 patterns provide an accessible, non-color visual distinction layer compliant with **WCAG 2.2 Success Criterion 1.4.1 (Use of Color)**, **BITV 2.0 / BFSG**, and **Windows Forced Colors Mode** across game tiles, liquid layers, board regions, and spatial data visualizations.
 
 ---
 
 ## Architectural Strategy
 
-When distinguishing regions or states (such as contiguous territories in the Star Battle game board or distinct series in data visualizations), relying solely on color hue leaves users with color vision deficiencies at a severe disadvantage.
+Relying solely on color hue to distinguish game pieces or board territories excludes players with color vision deficiencies and breaks completely when operating systems strip background colors in Forced Colors Mode.
 
-Our pattern token suite implements **12 scalable, lightweight native CSS background gradients**:
-- **Zero External Assets**: Built with native CSS gradients (`repeating-linear-gradient`, `linear-gradient`, and `radial-gradient`) without network requests, base64 overhead, or SVG parsing costs.
-- **Adaptive High-Contrast Overlays**: Uses native `light-dark()` overlays (28%–32% in light mode, 25%–30% in dark mode) so patterns remain crisp, legible, and distinct across both light and dark jewel-tone backgrounds.
-- **Background Layer Separation**: Patterns sit directly in the `background-image` layer behind cell content, guaranteeing that interactive tokens (e.g. Star Battle stars) and marks remain crisp, legible, and uncompromised.
+Patterns live under `Foundations/Patterns` as **CSS `mask-image` repeating SVG data-URI tiles** rather than inline React SVG components:
+
+- **Zero Extra DOM Nodes**: Applied via a single CSS pseudo-element (`::before` or `::after`) through `createPatternOverlay()` or `patternOverlay`—no per-cell `<svg>` elements cluttering 10×10 or 12×12 game grids.
+- **Seamless Repeating Tiling Across Any Aspect Ratio**: Every pattern is authored on a bold, airy 24×24 SVG grid (`mask-repeat: repeat; mask-position: center; mask-size: 1.5rem 1.5rem`), so compact cells, tall liquid segments, and wide cards tile cleanly without vibrating or clipping motifs at cell edges.
+- **Dynamic OKLCH & `currentColor` Theming**: Because each token is an alpha mask, tinting is controlled purely by `background-color: var(--pattern-ink, currentColor)`. Patterns inherit `themeColor()` tokens and relative OKLCH contrasting ink automatically across all themesets and light/dark schemes.
+- **Automatic Contrast & Forced Colors Reinforcement**: `createPatternOverlay()` boosts opacity under `@media (prefers-contrast: more)` and forces unmistakable visibility in `@media (forced-colors: active)` (`forced-color-adjust: none; background-color: CanvasText; opacity: 0.85;`), even when optional colorblind patterns are toggled off by the user.
 
 ---
 
 ## Pattern Gallery
 
-Below is the complete interactive gallery of all 12 patterns rendered over representative board region colors across both light and dark color schemes:
+All 12 patterns rendered over the design system's `rainbow-1` through `rainbow-12` tokens in Light Mode, Dark Mode, and a Simulated Forced Colors monochrome audit:
 
 <PatternShowcase />
 
 ---
 
-## Token Reference & CSS Usage
+## Token Reference
 
-### Available Pattern Keys
-
-| Key | CSS Token Variable | Pattern Style |
-| :--- | :--- | :--- |
-| `diagonal-forward` | `var(--pattern-diagonal-forward)` | 45° forward diagonal lines (2.5px stroke, 8px pitch, ~31% duty cycle) |
-| `diagonal-reverse` | `var(--pattern-diagonal-reverse)` | -45° reverse diagonal lines (2.5px stroke, 8px pitch, ~31% duty cycle) |
-| `horizontal-stripes` | `var(--pattern-horizontal-stripes)` | 0° horizontal stripes (2px stroke, 7px pitch, ~29% duty cycle) |
-| `vertical-stripes` | `var(--pattern-vertical-stripes)` | 90° vertical stripes (2px stroke, 7px pitch, ~29% duty cycle) |
-| `cross-hatch` | `var(--pattern-cross-hatch)` | Overlapping 0° and 90° grid hatch (2px stroke, 8px pitch) |
-| `fine-dots` | `var(--pattern-fine-dots)` | Regular circular polka dots (2px radius, 8px pitch) |
-| `checker-dots` | `var(--pattern-checker-dots)` | Staggered dual-offset dots (2px radius, 8px pitch) |
-| `cross-diagonal` | `var(--pattern-cross-diagonal)` | Overlapping 45° and -45° diagonal hatch (2px stroke, 9px pitch) |
-| `chevron` | `var(--pattern-chevron)` | Diagonal zig-zag chevron lines (10px pitch, 30% duty band) |
-| `diamond-mesh` | `var(--pattern-diamond-mesh)` | Concentric diamond mesh (2px stroke, 10px pitch) |
-| `brick` | `var(--pattern-brick)` | Crisp horizontal beds with alternating vertical seams (16px × 8px tile) |
-| `solid` | `var(--pattern-solid)` | Clean solid base (`none`) |
+| Index | Key | CSS Token Variable | Pattern Geometry |
+| :--- | :--- | :--- | :--- |
+| `0` | `diagonal-forward` | `var(--pattern-diagonal-forward)` | 45° bold forward diagonal stripes (`/`) on a seamless 24×24 tile |
+| `1` | `diagonal-reverse` | `var(--pattern-diagonal-reverse)` | -45° bold reverse diagonal stripes (`\`) on a seamless 24×24 tile |
+| `2` | `horizontal-stripes` | `var(--pattern-horizontal-stripes)` | Open horizontal parallel stripes (`=`) at 12px pitch |
+| `3` | `vertical-stripes` | `var(--pattern-vertical-stripes)` | Open vertical parallel stripes (`\|\|`) at 12px pitch |
+| `4` | `cross-hatch` | `var(--pattern-cross-hatch)` | Open orthogonal woven grid (`#`) on a 24×24 lattice |
+| `5` | `dots` | `var(--pattern-dots)` | Staggered bold circular polka dots |
+| `6` | `rings` | `var(--pattern-rings)` | Centered hollow circular rings with clear interior space |
+| `7` | `cross-diagonal` | `var(--pattern-cross-diagonal)` | Open 45°/-45° diamond lattice weave (`╳`) |
+| `8` | `waves` | `var(--pattern-waves)` | Smooth bold horizontal sinusoidal wave (`~`) |
+| `9` | `chevron` | `var(--pattern-chevron)` | Single-row bold zig-zag chevron (`∧`) |
+| `10` | `triangles` | `var(--pattern-triangles)` | Bold upright solid triangles (`▲`) |
+| `11` | `plus` | `var(--pattern-plus)` | Bold centered plus crosses (`+`) with open perimeter spacing |
 
 ---
 
-## Usage in Components & Linaria Styles
+## Usage in Linaria Styles
 
-### In Linaria Static CSS Selectors
+### 1. Recommended: `createPatternOverlay()` / `patternOverlay` Mixin
 
-Patterns can be referenced using the `var(--pattern-<key>)` custom properties directly inside static CSS selectors:
+Use `createPatternOverlay()` (evaluated at build time by Linaria) to attach all 12 static `data-*` pattern mappings, visibility toggling, `prefers-contrast: more` boosting, and Forced Colors Mode support to any positioned element (`position: relative`):
 
-```tsx
+```ts
+import { createPatternOverlay } from '@arcade/lib-ui/styles/patterns/patterns.css';
+import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
 import { styled } from '@linaria/react';
 
-export const GridCell = styled.button`
+export const RegionCell = styled.button`
 	position: relative;
-	width: 100%;
-	height: 100%;
+	overflow: hidden;
 
-	/* Base region background color + pattern overlay */
 	&[data-region='0'] {
-		background-color: light-dark(oklch(0.93 0.05 25), oklch(0.24 0.05 25));
-		background-image: var(--pattern-diagonal-forward);
+		background-color: ${themeColor('rainbow-1')};
+		color: oklch(from ${themeColor('rainbow-1')} clamp(0.12, (0.62 - l) * 100, 0.98) 0.02 h);
 	}
 
 	&[data-region='1'] {
-		background-color: light-dark(oklch(0.93 0.05 65), oklch(0.24 0.05 65));
-		background-image: var(--pattern-diagonal-reverse);
+		background-color: ${themeColor('rainbow-2')};
+		color: oklch(from ${themeColor('rainbow-2')} clamp(0.12, (0.62 - l) * 100, 0.98) 0.02 h);
 	}
 
-	&[data-region='2'] {
-		background-color: light-dark(oklch(0.94 0.05 100), oklch(0.25 0.05 100));
-		background-image: var(--pattern-horizontal-stripes);
-	}
+	${createPatternOverlay({
+		attr: 'data-region',
+		visibilityAttr: 'data-pattern-visible',
+		variant: 'region',
+		tileSize: '1.5rem',
+	})}
 `;
 ```
 
-### With the Type-Safe Helper
+Available options for `createPatternOverlay(options)`:
 
-For dynamic lookups or utilities, use the `pattern()` helper from `@arcade/lib-ui/styles/patterns`:
+| Option | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `pseudo` | `'before' \| 'after'` | `'before'` | Pseudo-element used for the mask layer |
+| `attr` | `string` | `'data-pattern'` | Data attribute mapped for indices `'0'`..`'11'` (e.g. `'data-color'`, `'data-region'`) |
+| `visibilityAttr` | `string` | `'data-pattern-visible'` | Attribute set to `'false'` to hide patterns outside Forced Colors Mode |
+| `variant` | `'tile' \| 'region'` | `'tile'` | Default opacity preset (`0.45` / `0.68` high-contrast for `'tile'`, `0.28` / `0.48` for `'region'`) |
+| `tileSize` | `string` | `'1.5rem'` | Default square tile size passed to `mask-size` |
 
-```tsx
-import { pattern, type PatternKey } from '@arcade/lib-ui/styles/patterns';
+Fine-tune individual instances with CSS custom properties:
 
-// Returns 'var(--pattern-chevron)'
-const patternVar = pattern('chevron');
+- `--pattern-ink`: Overrides the mask tint color (defaults to `currentColor`).
+- `--pattern-opacity`: Overrides the overlay opacity.
+- `--pattern-size`: Overrides the tile repeat dimensions (defaults to `tileSize`).
+
+### 2. Direct `mask-image` Token Consumption
+
+For custom compositions, consume `var(--pattern-<key>)` directly or use the type-safe `pattern()` and `patternByIndex()` helpers:
+
+```ts
+import { pattern, patternByIndex } from '@arcade/lib-ui/styles/patterns/patterns.constants';
+import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
+import { css } from '@linaria/core';
+
+export const customPatternBadge = css`
+	position: relative;
+	background-color: ${themeColor('container-1')};
+
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background-color: ${themeColor('accent')};
+		opacity: 0.35;
+		mask-image: ${pattern('waves')};
+		mask-repeat: repeat;
+		mask-size: 1rem 1rem;
+	}
+`;
+
+// Safely normalizes any integer (negative, overflowing, fractional, or NaN) modulo 12:
+const fifthPatternVar = patternByIndex(16); // 'var(--pattern-cross-hatch)'
 ```

@@ -30,7 +30,7 @@ export const globalStyles = css`
 			/* Border radius tokens */
 			${radiusCssTokens}
 
-			/* Accessible high-contrast pattern tokens */
+			/* Accessible high-contrast 24x24 SVG alpha-mask pattern tokens */
 			${patternCssTokens}
 
 			/* Default generic functional variables mapped to primary theme */
