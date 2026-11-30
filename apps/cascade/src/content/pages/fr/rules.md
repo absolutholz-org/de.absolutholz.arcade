@@ -5,7 +5,7 @@ description: Règles, calcul des points, gravité et astuces pour Cascade.
 
 ## Objectif
 
-Éliminez des groupes connectés de tuiles de même couleur sur le plateau **15×10** pour obtenir le meilleur score possible. Videz entièrement le plateau pour décrocher le bonus **+1 000 Plateau parfait** !
+Éliminez des groupes connectés de tuiles de même couleur sur le plateau pour obtenir le meilleur score possible. Videz entièrement le plateau pour décrocher le bonus **+1 000 Plateau parfait** !
 
 ## Règles et commandes
 
@@ -25,11 +25,13 @@ description: Règles, calcul des points, gravité et astuces pour Cascade.
 
 ## Niveaux de difficulté
 
-- **Débutant :** Grille 5×5, 3 couleurs (échauffement rapide)
-- **Facile :** Grille 10×5, 3 couleurs (chaînes détendues)
-- **Normal :** Grille 15×10, 3 couleurs (classique à 3 couleurs)
-- **Difficile :** Grille 15×10, 4 couleurs (équilibre stratégique)
-- **Expert :** Grille 20×15, 4 couleurs (grand plateau marathon)
+- **Débutant :** 25 tuiles, 3 couleurs (échauffement rapide)
+- **Facile :** 50 tuiles, 3 couleurs (chaînes détendues)
+- **Normal :** 150 tuiles, 3 couleurs (classique à 3 couleurs)
+- **Difficile :** 150 tuiles, 4 couleurs (équilibre stratégique)
+- **Expert :** 300 tuiles, 4 couleurs (grand plateau marathon)
+- **Maître :** 150 tuiles, 5 couleurs (plateau tactique à 5 couleurs)
+- **Chaos :** 300 tuiles, 5 couleurs (marathon ultime à 5 couleurs)
 
 ## Raccourcis clavier
 

@@ -1,7 +1,9 @@
 import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
+import { css } from '@linaria/core';
 import { styled } from '@linaria/react';
 
 export const PlayArea = styled.div`
+	container-type: inline-size;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -26,7 +28,8 @@ export const StagedTray = styled.fieldset`
 	background-color: ${themeColor('container-1')};
 
 	& button {
-		min-width: 3rem;
+		width: 3rem;
+		padding-inline: 0;
 		font-size: 1.25rem;
 		font-weight: 700;
 	}
@@ -46,21 +49,34 @@ export const FeedbackBanner = styled.output`
 	}
 `;
 
-export const RackRow = styled.fieldset`
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: center;
-	gap: 0.5rem;
-	width: 100%;
-	min-height: 3.25rem;
-	margin: 0;
-	padding: 0;
-	border: 0;
+export const rackToolbar = css`
+	&& {
+		--cols: var(--tile-count, 7);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		width: min(100%, calc(var(--cols) * 3.75rem));
+		min-height: 3.25rem;
+		margin: 0 auto;
+		padding: 0;
+		border: 0;
 
-	& button {
-		min-width: 3.25rem;
-		font-size: 1.375rem;
-		font-weight: 700;
+		@container (max-width: 32rem) {
+			--cols: var(--half-cols, 4);
+		}
+
+		& > button {
+			flex: 0 0 calc((100% - (var(--cols) - 1) * 0.5rem) / var(--cols));
+			min-width: 0;
+			padding-inline: 0.25rem;
+			font-size: 1.375rem;
+			font-weight: 700;
+		}
+
+		@media (forced-colors: active) {
+			border-color: transparent;
+		}
 	}
 `;

@@ -1,13 +1,11 @@
 import type { GameSettingsConfig } from '@arcade/lib-ui/components/GameSettingsPanel';
 
 export interface NetSettings extends Record<string, unknown> {
-	casualMode: boolean;
 	highlightPowered: boolean;
 	wrapGrid: boolean;
 }
 
 export const DEFAULT_NET_SETTINGS: NetSettings = {
-	casualMode: false,
 	highlightPowered: true,
 	wrapGrid: false,
 };
@@ -17,16 +15,6 @@ export const NET_SETTINGS_CONFIG: GameSettingsConfig<NetSettings> = {
 	defaults: DEFAULT_NET_SETTINGS,
 	wakeLock: { supported: true, defaultEnabled: false },
 	fields: [
-		{
-			key: 'casualMode',
-			control: 'boolean',
-			defaultValue: false,
-			availableInGame: true,
-			i18n: {
-				labelKey: 'net.settings.casualMode.label',
-				descriptionKey: 'net.settings.casualMode.description',
-			},
-		},
 		{
 			key: 'highlightPowered',
 			control: 'boolean',
@@ -41,7 +29,7 @@ export const NET_SETTINGS_CONFIG: GameSettingsConfig<NetSettings> = {
 			key: 'wrapGrid',
 			control: 'boolean',
 			defaultValue: false,
-			availableInGame: false,
+			availableInGame: true,
 			i18n: {
 				labelKey: 'net.settings.wrapGrid.label',
 				descriptionKey: 'net.settings.wrapGrid.description',

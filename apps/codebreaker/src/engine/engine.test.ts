@@ -9,9 +9,17 @@ import {
 	redoDraftState,
 	undoDraftState,
 } from './history.ts';
-import { isConsistentWithHistory, scoreGuess } from './scorer.ts';
+import { isConsistentWithHistory, scoreGuess, scoreGuessPositions } from './scorer.ts';
 import { computeHint, findConsistentCandidate } from './solver.ts';
-import { DEFAULT_CODEBREAKER_SETTINGS, DIFFICULTY_CONFIGS, type GuessRow, type PegColorId } from './types.ts';
+import {
+	DEFAULT_CODEBREAKER_SETTINGS,
+	DIFFICULTY_CONFIGS,
+	DIFFICULTY_ORDER,
+	type GuessRow,
+	isDifficulty,
+	type PegColorId,
+	resolveAllowDuplicates,
+} from './types.ts';
 
 function makeSeededRng(seed: number): () => number {
 	let s = seed >>> 0;
@@ -53,6 +61,23 @@ describe('Codebreaker two-pass scoring (scoreGuess)', () => {
 		assert.deepEqual(scoreGuess([0, 0, 1, 1], [0, 1, 0, 2]), { exact: 1, partial: 2 });
 		assert.deepEqual(scoreGuess([2, 2, 2, 0], [2, 0, 2, 2]), { exact: 2, partial: 2 });
 		assert.deepEqual(scoreGuess([0, 1, 0, 1, 2], [1, 0, 0, 2, 1]), { exact: 1, partial: 4 });
+	});
+
+	it('scores per-slot positional feedback accurately without double-counting duplicates', () => {
+		// Secret [0, 1, 2, 3, 4, 5], guess [6, 6, 3, 6, 4, 6]:
+		// slot 2 (color 3) is partial, slot 4 (color 4) is exact, rest empty
+		assert.deepEqual(scoreGuessPositions([0, 1, 2, 3, 4, 5], [6, 6, 3, 6, 4, 6]), [
+			'empty',
+			'empty',
+			'partial',
+			'empty',
+			'exact',
+			'empty',
+		]);
+		// Duplicate color in guess when secret has only one at slot 0 -> slot 0 exact, slot 1 empty
+		assert.deepEqual(scoreGuessPositions([0, 1, 2, 3], [0, 0, 4, 5]), ['exact', 'empty', 'empty', 'empty']);
+		// Exact match takes priority over earlier misplaced duplicate
+		assert.deepEqual(scoreGuessPositions([1, 2, 3, 4], [2, 2, 5, 6]), ['empty', 'exact', 'empty', 'empty']);
 	});
 
 	it('throws when secret and guess lengths differ', () => {
@@ -175,6 +200,110 @@ describe('Codebreaker logical consistency hint (computeHint)', () => {
 		if (hint.kind === 'suggestion') {
 			assert.equal(hint.slotIndex, 1);
 		}
+	});
+
+	it('solves 5-peg Expert difficulty (duplicates forced ON) hints accurately', () => {
+		const expertCfg = DIFFICULTY_CONFIGS.expert;
+		const ruleConfig = {
+			codeLength: expertCfg.codeLength,
+			colorCount: expertCfg.colorCount,
+			allowDuplicates: resolveAllowDuplicates('expert', false),
+		};
+		assert.equal(ruleConfig.allowDuplicates, true);
+		const secret: PegColorId[] = [4, 4, 1, 7, 1];
+		const history: GuessRow[] = [
+			{ guess: [0, 1, 2, 3, 4], feedback: scoreGuess(secret, [0, 1, 2, 3, 4]) },
+			{ guess: [4, 5, 6, 7, 7], feedback: scoreGuess(secret, [4, 5, 6, 7, 7]) },
+			{ guess: [4, 4, 1, 0, 5], feedback: scoreGuess(secret, [4, 4, 1, 0, 5]) },
+		];
+		const draft = [4 as PegColorId, 4 as PegColorId, null, null, null];
+		const hint = computeHint(history, draft, ruleConfig);
+		assert.equal(hint.kind, 'suggestion');
+		if (hint.kind === 'suggestion') {
+			assert.equal(hint.slotIndex, 2);
+			const nextDraft = [...draft];
+			nextDraft[hint.slotIndex] = hint.colorId;
+			const candidate = findConsistentCandidate(history, nextDraft, ruleConfig);
+			assert.ok(candidate !== null);
+			assert.equal(isConsistentWithHistory(candidate, history), true);
+		}
+	});
+
+	it('solves 6-peg Master difficulty (8^6 space with duplicates) quickly via incremental pruning', () => {
+		const masterCfg = DIFFICULTY_CONFIGS.master;
+		const ruleConfig = {
+			codeLength: masterCfg.codeLength,
+			colorCount: masterCfg.colorCount,
+			allowDuplicates: resolveAllowDuplicates('master', false),
+		};
+		assert.equal(ruleConfig.codeLength, 6);
+		assert.equal(ruleConfig.colorCount, 8);
+		assert.equal(ruleConfig.allowDuplicates, true);
+
+		const secret: PegColorId[] = [7, 5, 7, 2, 6, 5];
+		const history: GuessRow[] = [
+			{ guess: [0, 1, 2, 3, 4, 5], feedback: scoreGuess(secret, [0, 1, 2, 3, 4, 5]) },
+			{ guess: [5, 6, 7, 0, 1, 2], feedback: scoreGuess(secret, [5, 6, 7, 0, 1, 2]) },
+			{ guess: [7, 7, 3, 4, 5, 6], feedback: scoreGuess(secret, [7, 7, 3, 4, 5, 6]) },
+			{ guess: [2, 5, 6, 7, 7, 0], feedback: scoreGuess(secret, [2, 5, 6, 7, 7, 0]) },
+		];
+
+		const start = performance.now();
+		const candidate = findConsistentCandidate(history, [null, null, null, null, null, null], ruleConfig);
+		const hint = computeHint(history, [7, null, null, null, null, null], ruleConfig);
+		const contradiction = computeHint(history, [0, 0, 0, 0, null, null], ruleConfig);
+		const elapsedMs = performance.now() - start;
+
+		assert.ok(candidate !== null);
+		assert.equal(isConsistentWithHistory(candidate, history), true);
+		assert.equal(hint.kind, 'suggestion');
+		if (hint.kind === 'suggestion') {
+			assert.equal(hint.slotIndex, 1);
+		}
+		assert.equal(contradiction.kind, 'contradiction');
+		assert.ok(elapsedMs < 100, `Expected 6-peg pruned solver to run fast, took ${elapsedMs.toFixed(2)}ms`);
+	});
+});
+
+describe('Codebreaker difficulty tiers & duplicate enforcement', () => {
+	it('defines all five tiers in ascending order with expected configs', () => {
+		assert.deepEqual(DIFFICULTY_ORDER, ['easy', 'medium', 'hard', 'expert', 'master']);
+		for (const tier of DIFFICULTY_ORDER) {
+			assert.equal(isDifficulty(tier), true);
+		}
+		assert.equal(isDifficulty('legendary'), false);
+
+		assert.deepEqual(DIFFICULTY_CONFIGS.expert, {
+			difficulty: 'expert',
+			codeLength: 5,
+			colorCount: 8,
+			maxAttempts: 12,
+			forceDuplicates: true,
+		});
+		assert.deepEqual(DIFFICULTY_CONFIGS.master, {
+			difficulty: 'master',
+			codeLength: 6,
+			colorCount: 8,
+			maxAttempts: 14,
+			forceDuplicates: true,
+		});
+	});
+
+	it('forces allowDuplicates ON for expert and master while honoring user setting for easy/medium/hard', () => {
+		assert.equal(resolveAllowDuplicates('easy', false), false);
+		assert.equal(resolveAllowDuplicates('easy', true), true);
+		assert.equal(resolveAllowDuplicates('medium', false), false);
+		assert.equal(resolveAllowDuplicates('hard', false), false);
+		assert.equal(resolveAllowDuplicates('expert', false), true);
+		assert.equal(resolveAllowDuplicates('expert', true), true);
+		assert.equal(resolveAllowDuplicates('master', false), true);
+		assert.equal(resolveAllowDuplicates('master', true), true);
+	});
+
+	it('scores 6-peg duplicate-heavy guesses accurately', () => {
+		assert.deepEqual(scoreGuess([7, 5, 7, 2, 6, 5], [7, 5, 7, 2, 6, 5]), { exact: 6, partial: 0 });
+		assert.deepEqual(scoreGuess([7, 5, 7, 2, 6, 5], [5, 7, 5, 7, 2, 6]), { exact: 0, partial: 6 });
+		assert.deepEqual(scoreGuess([7, 5, 7, 2, 6, 5], [7, 7, 7, 7, 7, 7]), { exact: 2, partial: 0 });
 	});
 });
 

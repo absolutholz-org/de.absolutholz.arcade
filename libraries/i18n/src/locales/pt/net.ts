@@ -14,6 +14,8 @@ export const ptNet: NetTranslationContract = {
 		hardDesc: 'Grade ampla 9×9 com ramificações complexas',
 		expert: 'Especialista (11×11)',
 		expertDesc: 'Enorme rede backbone 11×11',
+		master: 'Mestre (165 peças)',
+		masterDesc: 'Rede central adaptativa colossal de 165 peças para verdadeiros arquitetos',
 	},
 	lobby: {
 		title: 'Net',
@@ -27,6 +29,8 @@ export const ptNet: NetTranslationContract = {
 		hardDesc: 'Grade ampla 9×9 com ramificações complexas',
 		expert: 'Especialista (11×11)',
 		expertDesc: 'Enorme rede backbone 11×11',
+		master: 'Mestre (165 peças)',
+		masterDesc: 'Rede central adaptativa colossal de 165 peças para verdadeiros arquitetos',
 		completed: 'Concluído',
 		play: 'Jogar',
 		quickPlay: 'Jogo Rápido',
@@ -53,10 +57,6 @@ export const ptNet: NetTranslationContract = {
 		title: 'Configurações de Net',
 		gameplayTab: 'Jogabilidade',
 		siteTab: 'Site',
-		casualMode: {
-			label: 'Modo Casual',
-			description: 'Jogue sem limite de tempo ou de movimentos.',
-		},
 		highlightPowered: {
 			label: 'Destacar Cabos Energizados',
 			description: 'Ilumina fios e terminais conectados ativamente ao servidor.',
@@ -75,15 +75,17 @@ export const ptNet: NetTranslationContract = {
 		time: 'Tempo',
 		moves: 'Giros: {{moves}}',
 		powered: 'Conectados: {{count}} / {{total}}',
+		poweredLabel: 'Conectados',
+		rotationsLabel: 'Giros',
 		unconnected: 'Desconectados: {{count}}',
 		solved: 'Rede Totalmente Operacional!',
-		casualMode: 'Modo Casual Ativo',
 		bestTime: 'Melhor Tempo: {{time}}',
 		bestMoves: 'Menos Giros: {{moves}}',
 		newBestTime: 'Novo Recorde de Tempo!',
 		newBestMoves: 'Novo Recorde de Giros!',
 		locked: 'Travado',
 		unlocked: 'Destravado',
+		wrapActive: 'Modo Toroidal',
 	},
 	victory: {
 		title: 'Rede Conectada!',
@@ -93,6 +95,7 @@ export const ptNet: NetTranslationContract = {
 	},
 	aria: {
 		board: 'Grade de Rede',
+		boardWrap: 'Grade de Rede Toroidal (as bordas se conectam)',
 		instructions:
 			'Use as setas para navegar. Pressione Espaço ou Enter para girar no sentido horário, Shift+Espaço no anti-horário, e L para travar.',
 		cellLabel: 'Linha {{row}}, Coluna {{col}}, {{type}}, {{powered}}, {{locked}}',

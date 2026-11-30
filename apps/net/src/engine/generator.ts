@@ -9,7 +9,6 @@ import {
 	type Direction,
 	type GameSnapshot,
 	OPPOSITE_DIRECTIONS,
-	type PortMask,
 } from './types.ts';
 import { updateBoardPoweredState } from './validator.ts';
 
@@ -26,9 +25,16 @@ interface EdgeCandidate {
  * Procedurally generates a solvable Net puzzle spanning tree via randomized Prim's algorithm.
  * Guarantees 100% reachability from the root node with zero initial cycles.
  */
-export function generateNetPuzzle(difficulty: Difficulty, randomFn: () => number = Math.random): Board {
+export function generateNetPuzzle(
+	difficulty: Difficulty,
+	randomFn: () => number = Math.random,
+	wrapGrid = false,
+	orientation: 'landscape' | 'portrait' = 'landscape',
+): Board {
 	const config = DIFFICULTY_CONFIGS[difficulty];
-	const { rows, cols } = config;
+	const shouldSwap = orientation === 'portrait' && config.cols > config.rows;
+	const rows = shouldSwap ? config.cols : config.rows;
+	const cols = shouldSwap ? config.rows : config.cols;
 	const totalCells = rows * cols;
 
 	const rootRow = Math.floor(rows / 2);
@@ -46,20 +52,24 @@ export function generateNetPuzzle(difficulty: Difficulty, randomFn: () => number
 	function addCandidateEdgesFor(r: number, c: number) {
 		for (const dir of ALL_DIRECTIONS) {
 			const { dr, dc } = DIRECTION_DELTAS[dir];
-			const nr = r + dr;
-			const nc = c + dc;
-			if (nr >= 0 && nr < rows && nc >= 0 && nc < cols) {
-				const nIdx = nr * cols + nc;
-				if (!inTree[nIdx]) {
-					candidateEdges.push({
-						fromR: r,
-						fromC: c,
-						toR: nr,
-						toC: nc,
-						dirFrom: dir,
-						dirTo: OPPOSITE_DIRECTIONS[dir],
-					});
-				}
+			let nr = r + dr;
+			let nc = c + dc;
+			if (wrapGrid) {
+				nr = (nr + rows) % rows;
+				nc = (nc + cols) % cols;
+			} else if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) {
+				continue;
+			}
+			const nIdx = nr * cols + nc;
+			if (!inTree[nIdx]) {
+				candidateEdges.push({
+					fromR: r,
+					fromC: c,
+					toR: nr,
+					toC: nc,
+					dirFrom: dir,
+					dirTo: OPPOSITE_DIRECTIONS[dir],
+				});
 			}
 		}
 	}
@@ -139,6 +149,7 @@ export function generateNetPuzzle(difficulty: Difficulty, randomFn: () => number
 		cols,
 		rootRow,
 		rootCol,
+		wrapGrid,
 		grid: cells,
 	};
 
@@ -178,6 +189,7 @@ export function createBoardFromSnapshot(snapshot: GameSnapshot): Board {
 		cols,
 		rootRow,
 		rootCol,
+		wrapGrid: Boolean(snapshot.wrapGrid),
 		grid,
 	};
 

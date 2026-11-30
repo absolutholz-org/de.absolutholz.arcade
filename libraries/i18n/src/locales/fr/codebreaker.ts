@@ -11,6 +11,10 @@ export const frCodebreaker: CodebreakerTranslationContract = {
 		mediumDesc: '4 pions · 8 couleurs · 10 essais',
 		hard: 'Difficile',
 		hardDesc: '5 pions · 8 couleurs · 12 essais',
+		expert: 'Expert',
+		expertDesc: '5 pions · 8 couleurs · 12 essais · doublons',
+		master: 'Maître',
+		masterDesc: '6 pions · 8 couleurs · 14 essais · doublons',
 	},
 	colors: {
 		red: 'Rouge',
@@ -63,6 +67,11 @@ export const frCodebreaker: CodebreakerTranslationContract = {
 			label: 'Autoriser les doublons',
 			description:
 				'Permet à une même couleur d’apparaître plusieurs fois dans le code secret (nouvelles parties).',
+		},
+		positionalFeedback: {
+			label: 'Indices par position',
+			description:
+				'Affiche chaque indicateur à la position exacte du pion correspondant plutôt qu’en totaux groupés.',
 		},
 	},
 	status: {

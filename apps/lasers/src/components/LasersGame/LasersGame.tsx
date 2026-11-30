@@ -4,7 +4,6 @@ import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
 import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
 import { isSupportedLanguage } from '@arcade/lib-i18n/utils/detection';
 import { Badge, GameControls, VictoryDialog } from '@arcade/lib-ui';
-import { Button } from '@arcade/lib-ui/components/Button';
 import { Confetti } from '@arcade/lib-ui/components/Confetti';
 import { GameHeader } from '@arcade/lib-ui/components/GameHeader';
 import { GameRulesDialog } from '@arcade/lib-ui/components/GameRulesDialog';
@@ -62,24 +61,6 @@ function LasersGameInner({
 		);
 	};
 
-	const handleHintWithAnnouncement = () => {
-		const outcome = game.handleHint();
-		if (!outcome.applied) {
-			game.setLiveAnnouncement(t('status.noHintNeeded'));
-			return;
-		}
-		if (outcome.isSolved) {
-			game.setLiveAnnouncement(t('status.solved', { total: outcome.totalTargets }));
-			return;
-		}
-		game.setLiveAnnouncement(
-			t('status.hintApplied', {
-				row: outcome.row + 1,
-				col: outcome.col + 1,
-			}),
-		);
-	};
-
 	const handleUndoWithAnnouncement = () => {
 		game.handleUndo();
 		game.setLiveAnnouncement(t('status.undone'));
@@ -123,28 +104,25 @@ function LasersGameInner({
 					elapsedSeconds={game.elapsedSeconds}
 					isPaused={game.isPaused}
 					onTogglePause={game.handleTogglePause}
+					metrics={[
+						{
+							id: 'targets',
+							label: t('hud.targets'),
+							value: `${game.trace.litTargetCount}/${game.trace.totalTargetCount}`,
+							highlight: game.isSolved,
+						},
+						{
+							id: 'moves',
+							label: t('hud.moves'),
+							value: game.movesCount,
+						},
+					]}
 				>
-					<S.HudMetrics>
-						<S.MetricItem>
-							<span>{t('hud.targets')}:</span>
-							<S.MetricValue data-highlight={game.isSolved}>
-								{game.trace.litTargetCount}/{game.trace.totalTargetCount}
-							</S.MetricValue>
-						</S.MetricItem>
-						<S.MetricItem>
-							<span>{t('hud.moves')}:</span>
-							<S.MetricValue>{game.movesCount}</S.MetricValue>
-						</S.MetricItem>
-						{game.settings.showParCounter && (
-							<Badge
-								tone={game.movesCount <= game.puzzle.parMoves ? 'accent' : 'neutral'}
-								size="sm"
-								tabular
-							>
-								{t('hud.par')} {game.puzzle.parMoves}
-							</Badge>
-						)}
-					</S.HudMetrics>
+					{game.settings.showParCounter && (
+						<Badge tone={game.movesCount <= game.puzzle.parMoves ? 'accent' : 'neutral'} size="sm" tabular>
+							{t('hud.par')} {game.puzzle.parMoves}
+						</Badge>
+					)}
 				</GameStatusStrip>
 			}
 			toolbar={
@@ -161,17 +139,7 @@ function LasersGameInner({
 					canNewGame={!game.isPaused}
 					hasActiveProgress={game.movesCount > 0}
 					isComplete={game.isSolved}
-				>
-					<Button
-						type="button"
-						variant="secondary"
-						size="sm"
-						disabled={game.isPaused || game.isSolved}
-						onClick={handleHintWithAnnouncement}
-					>
-						{t('controls.hint')}
-					</Button>
-				</GameControls>
+				/>
 			}
 		>
 			<S.PlayfieldStack>
@@ -187,7 +155,6 @@ function LasersGameInner({
 					onRotateCell={handleRotateWithAnnouncement}
 					onUndo={handleUndoWithAnnouncement}
 					onRedo={handleRedoWithAnnouncement}
-					onHint={handleHintWithAnnouncement}
 					onTogglePause={game.handleTogglePause}
 				/>
 			</S.PlayfieldStack>

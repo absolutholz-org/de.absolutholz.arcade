@@ -60,17 +60,19 @@ describe('generateRound', () => {
 			for (const level of levels) {
 				const round = generateRound(level, language);
 				assert.ok(round.words.length > 0, `${language}:${level}`);
-				if (language === 'de' || language === 'pt' || language === 'fr') {
-					assert.equal(
-						round.rack.length,
-						DIFFICULTY_CONFIGS[level].rackSize,
-						`Expected ${DIFFICULTY_CONFIGS[level].rackSize} tiles for ${language}:${level}`,
-					);
-					assert.ok(
-						round.words.length >= 6,
-						`Expected >= 6 sub-words for ${language}:${level}, got ${round.words.length}`,
-					);
-				}
+				assert.equal(
+					round.rack.length,
+					DIFFICULTY_CONFIGS[level].rackSize,
+					`Expected ${DIFFICULTY_CONFIGS[level].rackSize} tiles for ${language}:${level}`,
+				);
+				assert.ok(
+					round.words.length >= 6,
+					`Expected >= 6 sub-words for ${language}:${level}, got ${round.words.length}`,
+				);
+				assert.ok(
+					round.fullLengthWords.length >= 1,
+					`Expected at least 1 full-length word for ${language}:${level}`,
+				);
 				assert.ok(
 					round.words.every((word) => canFormWord(word, round.rack)),
 					`${language}:${level}`,
@@ -79,6 +81,44 @@ describe('generateRound', () => {
 					round.words.every((word) => Array.from(word).length >= DIFFICULTY_CONFIGS[level].minWordLength),
 					`${language}:${level}`,
 				);
+			}
+		}
+	});
+
+	it('generates genuine 8-letter racks for English expert (no 7-letter fallback)', () => {
+		for (let i = 0; i < 10; i++) {
+			let seed = (i + 1) * 97;
+			const random = () => {
+				seed = (seed * 16807) % 2147483647;
+				return seed / 2147483647;
+			};
+			const round = generateRound('expert', 'en', random);
+			assert.equal(round.rack.length, 8, 'English expert rack must have exactly 8 letters');
+			assert.ok(
+				round.fullLengthWords.some((word) => Array.from(word).length === 8),
+				'English expert round must include at least one 8-letter root word',
+			);
+			assert.ok(round.words.every((word) => Array.from(word).length >= 4));
+		}
+	});
+
+	it('generates genuine 9-letter racks for master across all 4 languages', () => {
+		for (const language of ['en', 'de', 'fr', 'pt'] as const) {
+			for (let i = 0; i < 5; i++) {
+				let seed = (i + 1) * 131;
+				const random = () => {
+					seed = (seed * 16807) % 2147483647;
+					return seed / 2147483647;
+				};
+				const round = generateRound('master', language, random);
+				assert.equal(round.rack.length, 9, `${language} master rack must have exactly 9 letters`);
+				assert.ok(
+					round.fullLengthWords.some((word) => Array.from(word).length === 9),
+					`${language} master round must include at least one 9-letter root word`,
+				);
+				assert.ok(round.words.length >= 6, `${language} master must have >= 6 solvable words`);
+				assert.ok(round.words.every((word) => Array.from(word).length >= 4));
+				assert.ok(round.words.every((word) => canFormWord(word, round.rack)));
 			}
 		}
 	});
@@ -107,7 +147,7 @@ describe('generateRound', () => {
 		};
 
 		for (const language of ['en', 'de', 'pt', 'fr'] as const) {
-			for (const level of ['easy', 'medium', 'hard', 'expert'] as const) {
+			for (const level of ['easy', 'medium', 'hard', 'expert', 'master'] as const) {
 				const rootSignatures = new Set<string>();
 				for (let i = 1; i <= 10; i++) {
 					const round = generateRound(level, language, makeRandom(i * 100 + 7));

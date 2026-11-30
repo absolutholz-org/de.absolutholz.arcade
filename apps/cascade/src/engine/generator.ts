@@ -1,6 +1,14 @@
 import { hasValidMoves } from './board.ts';
 import { createPrng } from './prng.ts';
-import { type Board, DIFFICULTY_CONFIGS, type Difficulty, type Tile, type TileColor } from './types.ts';
+import {
+	type Board,
+	type BoardOrientation,
+	DIFFICULTY_CONFIGS,
+	type Difficulty,
+	resolveBoardDimensions,
+	type Tile,
+	type TileColor,
+} from './types.ts';
 
 export interface GeneratedBoard {
 	readonly board: Board;
@@ -9,11 +17,16 @@ export interface GeneratedBoard {
 }
 
 /**
- * Generates a deterministic Cascade board for the given difficulty and seed.
+ * Generates a deterministic Cascade board for the given difficulty, seed, and orientation.
  * Guarantees at least one valid move (adjacent matching pair) exists on the initial board.
  */
-export function generateBoard(difficulty: Difficulty, seed?: number): GeneratedBoard {
+export function generateBoard(
+	difficulty: Difficulty,
+	seed?: number,
+	orientation: BoardOrientation = 'landscape',
+): GeneratedBoard {
 	const config = DIFFICULTY_CONFIGS[difficulty];
+	const { cols, rows } = resolveBoardDimensions(difficulty, orientation);
 	const baseSeed = seed ?? Math.floor(Math.random() * 0x7fffffff) + 1;
 
 	for (let attempt = 0; attempt < 20; attempt += 1) {
@@ -21,8 +34,8 @@ export function generateBoard(difficulty: Difficulty, seed?: number): GeneratedB
 		const rng = createPrng(activeSeed);
 		let nextId = 1;
 
-		const board: Board = Array.from({ length: config.rows }, () =>
-			Array.from({ length: config.cols }, () => {
+		const board: Board = Array.from({ length: rows }, () =>
+			Array.from({ length: cols }, () => {
 				const color = rng.nextInt(0, config.colorCount - 1) as TileColor;
 				const tile: Tile = { id: nextId, color };
 				nextId += 1;
@@ -38,8 +51,8 @@ export function generateBoard(difficulty: Difficulty, seed?: number): GeneratedB
 	// Fallback: force top-left pair to match if all random attempts somehow produced a checkerboard
 	const rng = createPrng(baseSeed);
 	let nextId = 1;
-	const board: Board = Array.from({ length: config.rows }, () =>
-		Array.from({ length: config.cols }, () => {
+	const board: Board = Array.from({ length: rows }, () =>
+		Array.from({ length: cols }, () => {
 			const color = rng.nextInt(0, config.colorCount - 1) as TileColor;
 			const tile: Tile = { id: nextId, color };
 			nextId += 1;

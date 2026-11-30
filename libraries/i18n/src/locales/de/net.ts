@@ -14,6 +14,8 @@ export const deNet: NetTranslationContract = {
 		hardDesc: 'Großes 9×9 Gitter mit verzweigten Leitungen',
 		expert: 'Experte (11×11)',
 		expertDesc: 'Riesiges 11×11 Backbone-Netzwerk-Puzzle',
+		master: 'Meister (165 Kacheln)',
+		masterDesc: 'Kolossales adaptives 165-Kachel-Kernnetzwerk für echte Architekten',
 	},
 	lobby: {
 		title: 'Net',
@@ -27,6 +29,8 @@ export const deNet: NetTranslationContract = {
 		hardDesc: 'Großes 9×9 Gitter mit verzweigten Leitungen',
 		expert: 'Experte (11×11)',
 		expertDesc: 'Riesiges 11×11 Backbone-Netzwerk-Puzzle',
+		master: 'Meister (165 Kacheln)',
+		masterDesc: 'Kolossales adaptives 165-Kachel-Kernnetzwerk für echte Architekten',
 		completed: 'Gelöst',
 		play: 'Spielen',
 		quickPlay: 'Schnellspiel',
@@ -53,10 +57,6 @@ export const deNet: NetTranslationContract = {
 		title: 'Net-Einstellungen',
 		gameplayTab: 'Gameplay',
 		siteTab: 'Website',
-		casualMode: {
-			label: 'Entspannter Modus',
-			description: 'Ohne Zeitdruck oder Züge-Limits spielen.',
-		},
 		highlightPowered: {
 			label: 'Aktive Kabel hervorheben',
 			description: 'Verbunde Kabel und Computer mit Leuchteffekt anzeigen.',
@@ -75,15 +75,17 @@ export const deNet: NetTranslationContract = {
 		time: 'Zeit',
 		moves: 'Drehungen: {{moves}}',
 		powered: 'Verbunden: {{count}} / {{total}}',
+		poweredLabel: 'Verbunden',
+		rotationsLabel: 'Drehungen',
 		unconnected: 'Unverbunden: {{count}}',
 		solved: 'Netzwerk vollständig online!',
-		casualMode: 'Entspannter Modus aktiv',
 		bestTime: 'Bestzeit: {{time}}',
 		bestMoves: 'Wenigste Drehungen: {{moves}}',
 		newBestTime: 'Neue Bestzeit!',
 		newBestMoves: 'Neuer Drehungsrekord!',
 		locked: 'Gesperrt',
 		unlocked: 'Entsperrt',
+		wrapActive: 'Torus-Modus',
 	},
 	victory: {
 		title: 'Netzwerk online!',
@@ -93,6 +95,7 @@ export const deNet: NetTranslationContract = {
 	},
 	aria: {
 		board: 'Netzwerkgitter',
+		boardWrap: 'Toroidales Netzwerkgitter (Ränder verbinden sich gegenüberliegend)',
 		instructions:
 			'Pfeiltasten zum Bewegen. Leertaste/Enter dreht im Uhrzeigersinn, Umschalt+Leertaste gegen den Uhrzeigersinn, L sperrt/entsperrt.',
 		cellLabel: 'Zeile {{row}}, Spalte {{col}}, {{type}}, {{powered}}, {{locked}}',

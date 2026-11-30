@@ -13,6 +13,8 @@ export const deLasers = {
 		hardDesc: '8×8-Gitter · 2 Emitter, additive Farbmischung & Strahlteiler',
 		expert: 'Experte',
 		expertDesc: '9×9-Gitter · Farbmischung, Strahlteiler, Ablenkspiegel & Par-Ziel',
+		master: 'Meister',
+		masterDesc: '10×10-Gitter · 3 RGB-Emitter, Weißlicht-Mischung & feste Strahlteiler',
 	},
 	colors: {
 		red: 'Rot',

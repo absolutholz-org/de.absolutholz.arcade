@@ -12,7 +12,6 @@ export function VictoryDialog({
 	onNextPuzzle,
 	onPlayAgain,
 	onClose,
-	gameMode = 'standard',
 	difficulty,
 }: VictoryDialogProps): JSX.Element {
 	const { t, language } = useI18n('net');
@@ -25,11 +24,11 @@ export function VictoryDialog({
 			onClose={onClose}
 			title={t('victory.title')}
 			message={t('victory.congratulations')}
-			elapsedSeconds={gameMode === 'standard' ? elapsedSeconds : undefined}
+			elapsedSeconds={elapsedSeconds}
 			timeLabel={t('status.time')}
 			movesCount={movesCount}
 			movesLabel={t('status.moves')}
-			isNewBestTime={Boolean(isNewBestTime && gameMode === 'standard')}
+			isNewBestTime={Boolean(isNewBestTime)}
 			bestTimeText={t('status.newBestTime')}
 			hasNextPuzzle={hasNextPuzzle}
 			onNextPuzzle={onNextPuzzle}

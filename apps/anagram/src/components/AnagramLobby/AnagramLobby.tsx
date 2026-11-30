@@ -17,7 +17,7 @@ import {
 import * as S from './AnagramLobby.styles.js';
 import type { AnagramLobbyProps } from './AnagramLobby.types.js';
 
-const DIFFICULTY_LEVELS: readonly DifficultyLevel[] = ['easy', 'medium', 'hard', 'expert'];
+const DIFFICULTY_LEVELS: readonly DifficultyLevel[] = ['easy', 'medium', 'hard', 'expert', 'master'];
 const GAME_MODES: readonly GameMode[] = ['zen', 'timed'];
 
 function parseUrlParams(routeLanguage: string): { mode: GameMode; vocab: LanguageCode } {

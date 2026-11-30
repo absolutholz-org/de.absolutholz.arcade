@@ -16,9 +16,9 @@ export type CellKind =
 	| 'wall'
 	| 'target';
 
-export type Difficulty = 'easy' | 'medium' | 'hard' | 'expert';
+export type Difficulty = 'easy' | 'medium' | 'hard' | 'expert' | 'master';
 
-export const DIFFICULTIES: readonly Difficulty[] = ['easy', 'medium', 'hard', 'expert'] as const;
+export const DIFFICULTIES: readonly Difficulty[] = ['easy', 'medium', 'hard', 'expert', 'master'] as const;
 
 export interface DifficultyConfig {
 	readonly id: Difficulty;
@@ -27,6 +27,7 @@ export interface DifficultyConfig {
 	readonly emitters: number;
 	readonly targets: number;
 	readonly splitters: number;
+	readonly fixedSplitters: number;
 	readonly fixedMirrors: number;
 	readonly minRotatableMirrors: number;
 	readonly maxRotatableMirrors: number;
@@ -43,6 +44,7 @@ export const DIFFICULTY_CONFIGS: Readonly<Record<Difficulty, DifficultyConfig>> 
 		emitters: 1,
 		targets: 1,
 		splitters: 0,
+		fixedSplitters: 0,
 		fixedMirrors: 0,
 		minRotatableMirrors: 3,
 		maxRotatableMirrors: 4,
@@ -57,6 +59,7 @@ export const DIFFICULTY_CONFIGS: Readonly<Record<Difficulty, DifficultyConfig>> 
 		emitters: 1,
 		targets: 2,
 		splitters: 1,
+		fixedSplitters: 0,
 		fixedMirrors: 2,
 		minRotatableMirrors: 5,
 		maxRotatableMirrors: 7,
@@ -71,6 +74,7 @@ export const DIFFICULTY_CONFIGS: Readonly<Record<Difficulty, DifficultyConfig>> 
 		emitters: 2,
 		targets: 3,
 		splitters: 1,
+		fixedSplitters: 0,
 		fixedMirrors: 2,
 		minRotatableMirrors: 5,
 		maxRotatableMirrors: 8,
@@ -85,10 +89,26 @@ export const DIFFICULTY_CONFIGS: Readonly<Record<Difficulty, DifficultyConfig>> 
 		emitters: 2,
 		targets: 4,
 		splitters: 2,
+		fixedSplitters: 0,
 		fixedMirrors: 2,
 		minRotatableMirrors: 6,
 		maxRotatableMirrors: 9,
 		walls: 5,
+		decoys: 3,
+		colorMixing: true,
+	},
+	master: {
+		id: 'master',
+		rows: 10,
+		cols: 10,
+		emitters: 3,
+		targets: 4,
+		splitters: 2,
+		fixedSplitters: 1,
+		fixedMirrors: 2,
+		minRotatableMirrors: 7,
+		maxRotatableMirrors: 11,
+		walls: 6,
 		decoys: 3,
 		colorMixing: true,
 	},

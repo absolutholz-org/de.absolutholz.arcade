@@ -48,6 +48,7 @@ const currentCommon = resources[currentLanguage]?.common ?? resources.en.common;
 			medium: currentAnagram.difficulty.medium,
 			hard: currentAnagram.difficulty.hard,
 			expert: currentAnagram.difficulty.expert,
+			master: currentAnagram.difficulty.master,
 			'easy:zen': `${currentAnagram.difficulty.easy} (${currentAnagram.mode.zen})`,
 			'easy:timed': `${currentAnagram.difficulty.easy} (${currentAnagram.mode.timed})`,
 			'medium:zen': `${currentAnagram.difficulty.medium} (${currentAnagram.mode.zen})`,
@@ -56,6 +57,8 @@ const currentCommon = resources[currentLanguage]?.common ?? resources.en.common;
 			'hard:timed': `${currentAnagram.difficulty.hard} (${currentAnagram.mode.timed})`,
 			'expert:zen': `${currentAnagram.difficulty.expert} (${currentAnagram.mode.zen})`,
 			'expert:timed': `${currentAnagram.difficulty.expert} (${currentAnagram.mode.timed})`,
+			'master:zen': `${currentAnagram.difficulty.master} (${currentAnagram.mode.zen})`,
+			'master:timed': `${currentAnagram.difficulty.master} (${currentAnagram.mode.timed})`,
 		}}
 		playHref={`/anagram/${currentLanguage}/game`}
 	/>

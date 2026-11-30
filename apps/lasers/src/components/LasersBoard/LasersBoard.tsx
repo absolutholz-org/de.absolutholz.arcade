@@ -25,7 +25,7 @@ export interface LasersBoardProps {
 	readonly onRotateCell: (coord: CellCoord) => void;
 	readonly onUndo: () => void;
 	readonly onRedo: () => void;
-	readonly onHint: () => void;
+	readonly onHint?: () => void;
 	readonly onTogglePause: () => void;
 }
 
@@ -197,6 +197,20 @@ function renderCellGraphic(
 		return (
 			<S.CellGraphic viewBox="0 0 100 100" aria-hidden="true">
 				<title>{isFixed ? 'Fixed beam splitter' : 'Beam splitter'}</title>
+				{isFixed && (
+					<rect
+						x="8"
+						y="8"
+						width="84"
+						height="84"
+						rx="12"
+						fill="none"
+						stroke="currentColor"
+						strokeOpacity="0.38"
+						strokeWidth="3"
+						strokeDasharray="6 5"
+					/>
+				)}
 				<polygon
 					points="50,12 88,50 50,88 12,50"
 					fill="currentColor"
@@ -216,6 +230,12 @@ function renderCellGraphic(
 					strokeDasharray="12 8"
 				/>
 				<circle cx="50" cy="50" r="7" fill="none" stroke="currentColor" strokeWidth="3.5" />
+				{isFixed && (
+					<>
+						<circle cx="18" cy="18" r="4" fill="currentColor" fillOpacity="0.6" />
+						<circle cx="82" cy="82" r="4" fill="currentColor" fillOpacity="0.6" />
+					</>
+				)}
 			</S.CellGraphic>
 		);
 	}
@@ -350,7 +370,7 @@ export function LasersBoard({
 
 		if (event.key === 'h' || event.key === 'H') {
 			event.preventDefault();
-			onHint();
+			onHint?.();
 			return;
 		}
 

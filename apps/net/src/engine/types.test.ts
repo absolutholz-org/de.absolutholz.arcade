@@ -15,11 +15,12 @@ describe('Net Engine: Types & Difficulty Resolution', () => {
 	});
 
 	it('defines correct grid dimensions for all difficulties', () => {
-		assert.deepEqual(DIFFICULTIES, ['easy', 'medium', 'hard', 'expert']);
+		assert.deepEqual(DIFFICULTIES, ['easy', 'medium', 'hard', 'expert', 'master']);
 		assert.deepEqual(DIFFICULTY_CONFIGS.easy, { rows: 5, cols: 5 });
 		assert.deepEqual(DIFFICULTY_CONFIGS.medium, { rows: 7, cols: 7 });
 		assert.deepEqual(DIFFICULTY_CONFIGS.hard, { rows: 9, cols: 9 });
 		assert.deepEqual(DIFFICULTY_CONFIGS.expert, { rows: 11, cols: 11 });
+		assert.deepEqual(DIFFICULTY_CONFIGS.master, { rows: 11, cols: 15 });
 	});
 
 	it('validates difficulty keys via isDifficulty', () => {
@@ -27,6 +28,7 @@ describe('Net Engine: Types & Difficulty Resolution', () => {
 		assert.equal(isDifficulty('medium'), true);
 		assert.equal(isDifficulty('hard'), true);
 		assert.equal(isDifficulty('expert'), true);
+		assert.equal(isDifficulty('master'), true);
 		assert.equal(isDifficulty('unknown'), false);
 		assert.equal(isDifficulty(null), false);
 		assert.equal(isDifficulty(undefined), false);
@@ -40,6 +42,7 @@ describe('Net Engine: Types & Difficulty Resolution', () => {
 		assert.equal(resolveInitialDifficulty('medium'), 'medium');
 		assert.equal(resolveInitialDifficulty('hard'), 'hard');
 		assert.equal(resolveInitialDifficulty('expert'), 'expert');
+		assert.equal(resolveInitialDifficulty('master'), 'master');
 	});
 
 	it('extracts difficulty from URL search parameters on client side', () => {

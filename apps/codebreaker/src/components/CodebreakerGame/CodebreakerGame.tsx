@@ -282,6 +282,7 @@ function CodebreakerGameInner({
 					isPaused={game.isPaused}
 					showColorShapes={game.settings.showColorShapes}
 					showColorNumbers={game.settings.showColorNumbers}
+					positionalFeedback={game.settings.positionalFeedback}
 					conflictingRowIndex={game.conflictingRowIndex}
 					hintedSlotIndex={game.hintedSlotIndex}
 					onSelectSlot={game.handleSelectSlot}

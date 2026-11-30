@@ -11,6 +11,10 @@ export const enCodebreaker: CodebreakerTranslationContract = {
 		mediumDesc: '4 pegs · 8 colors · 10 guesses',
 		hard: 'Hard',
 		hardDesc: '5 pegs · 8 colors · 12 guesses',
+		expert: 'Expert',
+		expertDesc: '5 pegs · 8 colors · 12 guesses · duplicates',
+		master: 'Master',
+		masterDesc: '6 pegs · 8 colors · 14 guesses · duplicates',
 	},
 	colors: {
 		red: 'Red',
@@ -62,6 +66,11 @@ export const enCodebreaker: CodebreakerTranslationContract = {
 		allowDuplicates: {
 			label: 'Allow Duplicate Colors',
 			description: 'Allow the same color to appear multiple times in the secret code (applies to new games).',
+		},
+		positionalFeedback: {
+			label: 'Positional Feedback',
+			description:
+				'Show each feedback dot in the exact slot position of the matching peg instead of grouping counts.',
 		},
 	},
 	status: {

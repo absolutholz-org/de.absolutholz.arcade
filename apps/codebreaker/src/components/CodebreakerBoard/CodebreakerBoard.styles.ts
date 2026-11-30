@@ -2,16 +2,21 @@ import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
 import { styled } from '@linaria/react';
 
 export const BoardFrame = styled.section`
+	container-type: inline-size;
 	display: flex;
 	flex-direction: column;
-	gap: 0.5rem;
+	gap: clamp(0.25rem, 1cqi, 0.5rem);
 	width: 100%;
 	max-width: 28rem;
 	margin: 0 auto;
-	padding: 0.75rem;
+	padding: clamp(0.375rem, 1.5cqi, 0.625rem);
 	border-radius: 1rem;
 	background-color: ${themeColor('container-1')};
 	border: 0.0625rem solid color-mix(in oklch, ${themeColor('text-1')} 14%, transparent);
+
+	&[data-length='6'] {
+		max-width: 31rem;
+	}
 
 	&[data-paused='true'] {
 		opacity: 0.25;
@@ -29,11 +34,16 @@ export const SecretBanner = styled.div`
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 0.75rem;
-	padding: 0.5rem 0.75rem;
+	gap: 0.5rem;
+	padding: 0.375rem 0.5rem;
 	border-radius: 0.75rem;
 	background-color: ${themeColor('container-2')};
 	border: 0.0625rem solid color-mix(in oklch, ${themeColor('text-1')} 14%, transparent);
+
+	@container (max-width: 22rem) {
+		flex-wrap: wrap;
+		justify-content: center;
+	}
 
 	@media (forced-colors: active) {
 		border: 0.125rem solid buttonborder;
@@ -52,6 +62,10 @@ export const SecretSlots = styled.div`
 	display: flex;
 	align-items: center;
 	gap: 0.375rem;
+
+	&[data-length='6'] {
+		gap: 0.25rem;
+	}
 `;
 
 export const HiddenPeg = styled.span`
@@ -66,6 +80,11 @@ export const HiddenPeg = styled.span`
 	color: ${themeColor('text-2')};
 	font-size: 0.875rem;
 	font-weight: 800;
+
+	&[data-compact='true'] {
+		width: clamp(1.5rem, 7.5vw, 1.875rem);
+		height: clamp(1.5rem, 7.5vw, 1.875rem);
+	}
 
 	@media (forced-colors: active) {
 		border: 0.125rem dashed buttonborder;
@@ -84,13 +103,28 @@ export const RowsContainer = styled.div`
 
 export const GuessRowEl = styled.div`
 	display: grid;
-	grid-template-columns: 1.625rem 1fr auto;
+	grid-template-columns: 1.5rem 1fr auto;
 	align-items: center;
-	gap: 0.5rem;
-	padding: 0.375rem 0.5rem;
+	gap: 0.375rem;
+	padding: 0.3125rem 0.375rem;
 	border-radius: 0.75rem;
 	background-color: ${themeColor('surface')};
 	border: 0.0625rem solid transparent;
+
+	&[data-length='6'] {
+		grid-template-columns: 1.375rem 1fr auto;
+		gap: 0.3125rem;
+		padding: 0.25rem 0.375rem;
+	}
+
+	@container (max-width: 24rem) {
+		grid-template-columns: 1.375rem 1fr;
+		row-gap: 0.3125rem;
+
+		&[data-length='6'] {
+			grid-template-columns: 1.25rem 1fr;
+		}
+	}
 
 	&[data-state='active'] {
 		border-color: ${themeColor('accent')};
@@ -135,6 +169,10 @@ export const PegsTrack = styled.div`
 	align-items: center;
 	justify-content: center;
 	gap: 0.375rem;
+
+	&[data-length='6'] {
+		gap: 0.25rem;
+	}
 `;
 
 export const SlotButton = styled.button`
@@ -149,6 +187,11 @@ export const SlotButton = styled.button`
 	background-color: ${themeColor('container-1')};
 	cursor: pointer;
 	transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+
+	&[data-compact='true'] {
+		width: clamp(2rem, 9.5vw, 2.5rem);
+		height: clamp(2rem, 9.5vw, 2.5rem);
+	}
 
 	&[data-selected='true'] {
 		border-color: ${themeColor('accent')};
@@ -189,6 +232,11 @@ export const StaticSlot = styled.div`
 	border-radius: 999rem;
 	border: 0.0625rem solid color-mix(in oklch, ${themeColor('text-1')} 14%, transparent);
 	background-color: ${themeColor('container-1')};
+
+	&[data-compact='true'] {
+		width: clamp(1.75rem, 8.5vw, 2.25rem);
+		height: clamp(1.75rem, 8.5vw, 2.25rem);
+	}
 `;
 
 export const EmptySocket = styled.span`
@@ -216,6 +264,22 @@ export const FeedbackCluster = styled.div`
 
 	&[data-cols='3'] {
 		grid-template-columns: repeat(3, 0.875rem);
+	}
+
+	&[data-positional='true'] {
+		display: flex;
+		flex-wrap: nowrap;
+		gap: 0.25rem;
+	}
+
+	@container (max-width: 24rem) {
+		grid-column: 1 / -1;
+		justify-self: center;
+		margin-inline: auto;
+		display: flex;
+		flex-wrap: nowrap;
+		gap: 0.3125rem;
+		padding: 0.1875rem 0.375rem;
 	}
 
 	@media (forced-colors: active) {

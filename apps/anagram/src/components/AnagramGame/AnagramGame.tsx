@@ -8,8 +8,8 @@ import { GameHeader } from '@arcade/lib-ui/components/GameHeader';
 import { GameRulesDialog } from '@arcade/lib-ui/components/GameRulesDialog';
 import { GameSettingsDialog } from '@arcade/lib-ui/components/GameSettingsDialog';
 import { GameSettingsPanel } from '@arcade/lib-ui/components/GameSettingsPanel';
+import { GameStatusStrip } from '@arcade/lib-ui/components/GameStatusStrip';
 import { PauseDialog } from '@arcade/lib-ui/components/PauseDialog';
-import { Timer } from '@arcade/lib-ui/components/Timer';
 import { useGameWakeLock } from '@arcade/lib-ui/hooks/useGameWakeLock';
 import { GameLayout } from '@arcade/lib-ui/layouts/GameLayout';
 import { type JSX, useCallback, useMemo, useState } from 'react';
@@ -157,28 +157,19 @@ export function AnagramGame({
 					/>
 				}
 				status={
-					<div className={S.statusBar}>
-						<span className={S.statusMetric}>
-							<span>
-								{t('hud.wordsFound', {
-									found: String(game.foundWords.length),
-									total: String(game.round.words.length),
-								})}
-							</span>
-						</span>
-						<Timer
-							variant="inline"
-							seconds={displaySeconds}
-							isPaused={game.isPaused}
-							onTogglePause={game.togglePause}
-							size="sm"
-							showIcon={true}
-							aria-label={t('hud.timeLeft', { time: formatClock(displaySeconds) })}
-						/>
-						<span className={S.statusMetric}>
-							<span>{t('hud.score', { score: String(game.score) })}</span>
-						</span>
-					</div>
+					<GameStatusStrip
+						statusText={t('hud.wordsFound', {
+							found: String(game.foundWords.length),
+							total: String(game.round.words.length),
+						})}
+						statusState={game.isEnded ? 'solved' : 'default'}
+						elapsedSeconds={displaySeconds}
+						isPaused={game.isPaused}
+						onTogglePause={game.togglePause}
+						timerAriaLabel={t('hud.timeLeft', { time: formatClock(displaySeconds) })}
+					>
+						<span className="game-status-metric">{t('hud.score', { score: String(game.score) })}</span>
+					</GameStatusStrip>
 				}
 				toolbar={
 					<GameControls

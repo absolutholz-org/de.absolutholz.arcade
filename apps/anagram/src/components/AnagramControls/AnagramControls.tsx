@@ -1,5 +1,6 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { Icon } from '@arcade/lib-ui/components/Icon';
+import { Toolbar } from '@arcade/lib-ui/components/Toolbar';
 import type { JSX } from 'react';
 import * as S from './AnagramControls.styles.js';
 import type { AnagramControlsProps } from './AnagramControls.types.js';
@@ -19,7 +20,13 @@ export function AnagramControls({
 
 	return (
 		<S.ControlsContainer>
-			<S.ActionsRow>
+			<Toolbar
+				variant="ghost"
+				align="center"
+				fullWidth
+				className={S.actionsToolbar}
+				aria-label={t('aria.actionsToolbar')}
+			>
 				<S.ActionButton
 					type="button"
 					data-variant="primary"
@@ -66,7 +73,7 @@ export function AnagramControls({
 						<span>{t('controls.reveal')}</span>
 					</S.ActionButton>
 				)}
-			</S.ActionsRow>
+			</Toolbar>
 		</S.ControlsContainer>
 	);
 }

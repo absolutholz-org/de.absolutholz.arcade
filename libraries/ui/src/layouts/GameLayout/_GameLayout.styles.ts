@@ -7,7 +7,7 @@ export const Shell = styled.div`
 `;
 
 export const StatusZone = styled(PageContainer)`
-	margin-bottom: ${space('xs')};
+	margin-block: ${space('xs')};
 `;
 
 export const BoardZone = styled.div`

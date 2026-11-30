@@ -25,6 +25,8 @@ export function NetCanvas({
 	onToggleLock,
 }: NetCanvasProps): JSX.Element {
 	const { rows, cols, grid } = board;
+	const wrapGrid = Boolean(board.wrapGrid);
+	const isDense = rows >= 11 || cols >= 11;
 	const [focusedRow, setFocusedRow] = useState(board.rootRow);
 	const [focusedCol, setFocusedCol] = useState(board.rootCol);
 	const gridRef = useRef<HTMLDivElement>(null);
@@ -45,19 +47,19 @@ export function NetCanvas({
 
 			switch (e.key) {
 				case 'ArrowUp':
-					nextR = Math.max(0, r - 1);
+					nextR = wrapGrid ? (r - 1 + rows) % rows : Math.max(0, r - 1);
 					handled = true;
 					break;
 				case 'ArrowDown':
-					nextR = Math.min(rows - 1, r + 1);
+					nextR = wrapGrid ? (r + 1) % rows : Math.min(rows - 1, r + 1);
 					handled = true;
 					break;
 				case 'ArrowLeft':
-					nextC = Math.max(0, c - 1);
+					nextC = wrapGrid ? (c - 1 + cols) % cols : Math.max(0, c - 1);
 					handled = true;
 					break;
 				case 'ArrowRight':
-					nextC = Math.min(cols - 1, c + 1);
+					nextC = wrapGrid ? (c + 1) % cols : Math.min(cols - 1, c + 1);
 					handled = true;
 					break;
 				case 'Enter':
@@ -91,7 +93,7 @@ export function NetCanvas({
 				button?.focus();
 			}
 		},
-		[cols, disabled, grid, onRotateCCW, onRotateCW, onToggleLock, rows],
+		[cols, disabled, grid, onRotateCCW, onRotateCW, onToggleLock, rows, wrapGrid],
 	);
 
 	const renderTileGraphic = (cell: Cell) => {
@@ -241,6 +243,64 @@ export function NetCanvas({
 		);
 	};
 
+	const renderWrapIndicators = (cell: Cell) => {
+		if (!wrapGrid) return null;
+
+		const { row: r, col: c, currentMask, isPowered } = cell;
+		const wrapNorth = r === 0 && hasDirection(currentMask, DIR_NORTH);
+		const wrapEast = c === cols - 1 && hasDirection(currentMask, DIR_EAST);
+		const wrapSouth = r === rows - 1 && hasDirection(currentMask, DIR_SOUTH);
+		const wrapWest = c === 0 && hasDirection(currentMask, DIR_WEST);
+
+		if (!wrapNorth && !wrapEast && !wrapSouth && !wrapWest) {
+			return null;
+		}
+
+		const isEnergized = highlightPowered && isPowered;
+		const energizedAttr = isEnergized ? 'true' : 'false';
+		const northConnected = wrapNorth && hasDirection(grid[rows - 1][c].currentMask, DIR_SOUTH);
+		const eastConnected = wrapEast && hasDirection(grid[r][0].currentMask, DIR_WEST);
+		const southConnected = wrapSouth && hasDirection(grid[0][c].currentMask, DIR_NORTH);
+		const westConnected = wrapWest && hasDirection(grid[r][cols - 1].currentMask, DIR_EAST);
+
+		return (
+			<svg viewBox="0 0 100 100" className={S.wrapOverlay} aria-hidden="true">
+				{wrapNorth && (
+					<polygon
+						points="50,2 60,14 40,14"
+						className={S.wrapChevron}
+						data-connected={northConnected ? 'true' : 'false'}
+						data-energized={energizedAttr}
+					/>
+				)}
+				{wrapEast && (
+					<polygon
+						points="98,50 86,40 86,60"
+						className={S.wrapChevron}
+						data-connected={eastConnected ? 'true' : 'false'}
+						data-energized={energizedAttr}
+					/>
+				)}
+				{wrapSouth && (
+					<polygon
+						points="50,98 60,86 40,86"
+						className={S.wrapChevron}
+						data-connected={southConnected ? 'true' : 'false'}
+						data-energized={energizedAttr}
+					/>
+				)}
+				{wrapWest && (
+					<polygon
+						points="2,50 14,40 14,60"
+						className={S.wrapChevron}
+						data-connected={westConnected ? 'true' : 'false'}
+						data-energized={energizedAttr}
+					/>
+				)}
+			</svg>
+		);
+	};
+
 	return (
 		/* biome-ignore lint/a11y/useSemanticElements: Net is an interactive 2D grid widget adhering to WAI-ARIA Grid pattern */
 		<div
@@ -249,6 +309,8 @@ export function NetCanvas({
 			aria-label={ariaLabel}
 			aria-rowcount={rows}
 			aria-colcount={cols}
+			data-wrap={wrapGrid ? 'true' : 'false'}
+			data-dense={isDense ? 'true' : 'false'}
 			className={S.grid}
 			style={{ '--grid-cols': cols, '--grid-rows': rows } as Record<string, number>}
 		>
@@ -291,6 +353,7 @@ export function NetCanvas({
 								onKeyDown={(e) => handleKeyDown(e, r, c)}
 							>
 								{renderTileGraphic(cell)}
+								{renderWrapIndicators(cell)}
 
 								{cell.isLocked && (
 									<span className={S.lockBadge} aria-hidden="true">

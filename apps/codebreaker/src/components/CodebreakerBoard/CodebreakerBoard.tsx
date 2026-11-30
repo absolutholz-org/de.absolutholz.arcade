@@ -1,8 +1,10 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { VisuallyHidden } from '@arcade/lib-ui/components/VisuallyHidden';
 import { type JSX, type KeyboardEvent, useEffect, useRef } from 'react';
+import { scoreGuessPositions } from '../../engine/scorer';
 import {
 	type DraftRow,
+	type FeedbackPegKind,
 	type FeedbackResult,
 	type GameStatus,
 	type GuessRow,
@@ -24,6 +26,7 @@ export interface CodebreakerBoardProps {
 	readonly isPaused: boolean;
 	readonly showColorShapes: boolean;
 	readonly showColorNumbers: boolean;
+	readonly positionalFeedback?: boolean;
 	readonly conflictingRowIndex: number | null;
 	readonly hintedSlotIndex: number | null;
 	readonly onSelectSlot: (slotIndex: number) => void;
@@ -35,8 +38,6 @@ export interface CodebreakerBoardProps {
 	readonly onRedo: () => void;
 	readonly onTogglePause: () => void;
 }
-
-type FeedbackPegKind = 'exact' | 'partial' | 'empty';
 
 function buildGroupedFeedback(feedback: FeedbackResult | null, codeLength: number): FeedbackPegKind[] {
 	if (!feedback) {
@@ -67,6 +68,7 @@ export function CodebreakerBoard({
 	isPaused,
 	showColorShapes,
 	showColorNumbers,
+	positionalFeedback = false,
 	conflictingRowIndex,
 	hintedSlotIndex,
 	onSelectSlot,
@@ -159,14 +161,16 @@ export function CodebreakerBoard({
 	const rows = Array.from({ length: maxAttempts }, (_, index) => index);
 	const slots = Array.from({ length: codeLength }, (_, index) => index);
 	const feedbackCols = codeLength > 4 ? '3' : '2';
+	const isCompactLayout = codeLength >= 6;
+	const lengthAttr = String(codeLength);
 
 	return (
-		<S.BoardFrame data-paused={isPaused ? 'true' : 'false'}>
+		<S.BoardFrame data-paused={isPaused ? 'true' : 'false'} data-length={lengthAttr}>
 			<S.SecretBanner aria-label={isRevealVisible ? t('aria.secretCodeReveal') : t('feedback.hiddenCodeLabel')}>
 				<S.SecretLabel>
 					{isRevealVisible ? t('feedback.secretCodeLabel') : t('feedback.hiddenCodeLabel')}
 				</S.SecretLabel>
-				<S.SecretSlots>
+				<S.SecretSlots data-length={lengthAttr}>
 					{slots.map((slotPos) => {
 						const peg = secret[slotPos];
 						return isRevealVisible && peg !== undefined ? (
@@ -180,7 +184,11 @@ export function CodebreakerBoard({
 								/>
 							</span>
 						) : (
-							<S.HiddenPeg key={`secret-hidden-pos-${slotPos}`} aria-hidden="true">
+							<S.HiddenPeg
+								key={`secret-hidden-pos-${slotPos}`}
+								data-compact={isCompactLayout ? 'true' : 'false'}
+								aria-hidden="true"
+							>
 								?
 							</S.HiddenPeg>
 						);
@@ -200,7 +208,10 @@ export function CodebreakerBoard({
 					const isActive = status === 'playing' && rowIdx === activeRowIndex;
 					const rowState = submitted ? 'submitted' : isActive ? 'active' : 'future';
 					const isConflicting = conflictingRowIndex === rowIdx;
-					const feedbackPegs = buildGroupedFeedback(submitted ? submitted.feedback : null, codeLength);
+					const feedbackPegs =
+						positionalFeedback && submitted
+							? scoreGuessPositions(secret, submitted.guess)
+							: buildGroupedFeedback(submitted ? submitted.feedback : null, codeLength);
 
 					return (
 						<S.GuessRowEl
@@ -216,10 +227,11 @@ export function CodebreakerBoard({
 							}
 							data-state={rowState}
 							data-conflict={isConflicting ? 'true' : 'false'}
+							data-length={lengthAttr}
 						>
 							<S.RowIndex aria-hidden="true">{rowIdx + 1}</S.RowIndex>
 
-							<S.PegsTrack>
+							<S.PegsTrack data-length={lengthAttr}>
 								{slots.map((slotIdx) => {
 									if (isActive) {
 										const peg = draft[slotIdx] ?? null;
@@ -241,6 +253,7 @@ export function CodebreakerBoard({
 												disabled={isPaused}
 												data-selected={isSelected ? 'true' : 'false'}
 												data-hinted={isHinted ? 'true' : 'false'}
+												data-compact={isCompactLayout ? 'true' : 'false'}
 												aria-label={getSlotAriaLabel(slotIdx, peg)}
 												onClick={() => onSelectSlot(slotIdx)}
 												onKeyDown={(e) => handleSlotKeyDown(e, slotIdx)}
@@ -248,7 +261,7 @@ export function CodebreakerBoard({
 												{peg !== null ? (
 													<PegBadge
 														colorId={peg}
-														size="md"
+														size={isCompactLayout ? 'sm' : 'md'}
 														showShape={showColorShapes}
 														showNumber={showColorNumbers}
 													/>
@@ -266,6 +279,7 @@ export function CodebreakerBoard({
 											// biome-ignore lint/a11y/useSemanticElements: Gridcell role required for WAI-ARIA grid pattern
 											role="gridcell"
 											aria-colindex={slotIdx + 1}
+											data-compact={isCompactLayout ? 'true' : 'false'}
 											aria-label={getSlotAriaLabel(slotIdx, peg)}
 										>
 											{peg !== null ? (
@@ -285,6 +299,7 @@ export function CodebreakerBoard({
 
 							<S.FeedbackCluster
 								data-cols={feedbackCols}
+								data-positional={positionalFeedback ? 'true' : 'false'}
 								aria-label={
 									submitted
 										? t('aria.feedbackSummary', {

@@ -34,6 +34,7 @@ import {
 } from '../../engine/storage';
 import {
 	type Board,
+	type BoardOrientation,
 	type CascadeSettings,
 	type CellCoord,
 	DEFAULT_CASCADE_SETTINGS,
@@ -43,6 +44,13 @@ import {
 	MEGA_CLUSTER_THRESHOLD,
 } from '../../engine/types';
 import type { ParticleBurstEvent } from '../CascadeBoard/CascadeBoard';
+
+function detectViewportOrientation(): BoardOrientation {
+	if (typeof window === 'undefined') {
+		return 'landscape';
+	}
+	return window.innerHeight > window.innerWidth ? 'portrait' : 'landscape';
+}
 
 function parseDifficultyFromUrl(fallback: Difficulty): {
 	difficulty: Difficulty;
@@ -63,7 +71,10 @@ function parseDifficultyFromUrl(fallback: Difficulty): {
 }
 
 export function useCascadeGame(initialDifficulty: Difficulty = 'easy') {
-	const initialGenerated = useMemo(() => generateBoard(initialDifficulty), [initialDifficulty]);
+	const initialGenerated = useMemo(
+		() => generateBoard(initialDifficulty, undefined, detectViewportOrientation()),
+		[initialDifficulty],
+	);
 
 	const [difficulty, setDifficulty] = useState<Difficulty>(initialGenerated.difficulty);
 	const [seed, setSeed] = useState<number>(initialGenerated.seed);
@@ -153,7 +164,7 @@ export function useCascadeGame(initialDifficulty: Difficulty = 'easy') {
 				await clearActiveGame();
 			}
 
-			const fresh = generateBoard(targetDifficulty);
+			const fresh = generateBoard(targetDifficulty, undefined, detectViewportOrientation());
 			const cfg = DIFFICULTY_CONFIGS[targetDifficulty];
 			setDifficulty(targetDifficulty);
 			setSeed(fresh.seed);
@@ -231,7 +242,7 @@ export function useCascadeGame(initialDifficulty: Difficulty = 'easy') {
 
 	const handleStartNewGame = useCallback(async (nextDifficulty: Difficulty, customSeed?: number) => {
 		await clearActiveGame();
-		const fresh = generateBoard(nextDifficulty, customSeed);
+		const fresh = generateBoard(nextDifficulty, customSeed, detectViewportOrientation());
 		const cfg = DIFFICULTY_CONFIGS[nextDifficulty];
 		setDifficulty(nextDifficulty);
 		setSeed(fresh.seed);

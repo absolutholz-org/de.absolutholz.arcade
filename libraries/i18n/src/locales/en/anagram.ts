@@ -18,6 +18,9 @@ export const enAnagram = {
 		expert: 'Expert',
 		expertDimensions: '8 Letters (Min 4)',
 		expertDesc: 'No 3-letter fillers; focus on complex stems.',
+		master: 'Master',
+		masterDimensions: '9 Letters (Min 4)',
+		masterDesc: 'Maximum 9-letter racks for deep vocabulary mastery (~20–40 words).',
 	},
 	mode: {
 		label: 'Mode',
@@ -67,6 +70,7 @@ export const enAnagram = {
 		stagedTile: 'Staged letter {{letter}}. Press to return it to the rack.',
 		slotHidden: 'Hidden word with {{length}} letters',
 		slotRevealed: 'Found word: {{word}}',
+		actionsToolbar: 'Word actions',
 	},
 	pause: {
 		title: 'Game Paused',

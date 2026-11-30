@@ -7,8 +7,8 @@ export const grid = css`
 	grid-template-columns: repeat(var(--grid-cols, 5), minmax(0, 1fr));
 	grid-template-rows: repeat(var(--grid-rows, 5), minmax(0, 1fr));
 	gap: 0.25rem;
-	width: min(100%, 70dvh, 35rem);
-	aspect-ratio: 1 / 1;
+	width: min(100%, calc(70dvh * var(--grid-cols, 5) / var(--grid-rows, 5)), 35rem);
+	aspect-ratio: var(--grid-cols, 5) / var(--grid-rows, 5);
 	margin-inline: auto;
 	background: ${themeColor('surface')};
 	padding: 0.25rem;
@@ -18,10 +18,24 @@ export const grid = css`
 	user-select: none;
 	touch-action: manipulation;
 
+	&[data-dense='true'] {
+		gap: 0.125rem;
+	}
+
+	&[data-wrap='true'] {
+		/* Non-color toroidal border cue: dashed outer boundary */
+		border: 2px dashed ${themeColor('accent')};
+		box-shadow: inset 0 0 0.5rem oklch(from ${themeColor('accent')} l c h / 0.2);
+	}
+
 	@media (forced-colors: active) {
 		background: Canvas;
 		border: 2px solid ButtonBorder;
 		box-shadow: none;
+
+		&[data-wrap='true'] {
+			border: 2px dashed Highlight;
+		}
 	}
 `;
 
@@ -290,5 +304,49 @@ export const lockBadge = css`
 	@media (forced-colors: active) {
 		color: CanvasText;
 		opacity: 1;
+	}
+`;
+
+export const wrapOverlay = css`
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: 1;
+`;
+
+export const wrapChevron = css`
+	/* Non-color wrap port cue: hollow chevron when open/unmatched vs. filled chevron when wrapped across edge */
+	fill: ${themeColor('surface')};
+	stroke: ${themeColor('text-2')};
+	stroke-width: 3;
+	stroke-linejoin: round;
+
+	&[data-connected='true'] {
+		fill: ${themeColor('text-2')};
+		stroke: ${themeColor('surface')};
+		stroke-width: 2;
+	}
+
+	&[data-connected='true'][data-energized='true'] {
+		fill: ${themeColor('accent')};
+		stroke: ${themeColor('surface')};
+		stroke-width: 2;
+	}
+
+	@media (forced-colors: active) {
+		fill: Canvas;
+		stroke: CanvasText;
+
+		&[data-connected='true'] {
+			fill: CanvasText;
+			stroke: Canvas;
+		}
+
+		&[data-connected='true'][data-energized='true'] {
+			fill: Highlight;
+			stroke: Canvas;
+		}
 	}
 `;

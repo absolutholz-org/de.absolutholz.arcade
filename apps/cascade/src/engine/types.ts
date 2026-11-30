@@ -3,9 +3,19 @@ export const MEGA_CLUSTER_THRESHOLD = 10;
 
 export type TileColor = 0 | 1 | 2 | 3 | 4;
 
-export type Difficulty = 'beginner' | 'easy' | 'normal' | 'hard' | 'expert';
+export type Difficulty = 'beginner' | 'easy' | 'normal' | 'hard' | 'expert' | 'master' | 'chaos';
 
-export const DIFFICULTIES: readonly Difficulty[] = ['beginner', 'easy', 'normal', 'hard', 'expert'] as const;
+export const DIFFICULTIES: readonly Difficulty[] = [
+	'beginner',
+	'easy',
+	'normal',
+	'hard',
+	'expert',
+	'master',
+	'chaos',
+] as const;
+
+export type BoardOrientation = 'landscape' | 'portrait';
 
 export interface DifficultyConfig {
 	readonly id: Difficulty;
@@ -20,7 +30,25 @@ export const DIFFICULTY_CONFIGS: Readonly<Record<Difficulty, DifficultyConfig>> 
 	normal: { id: 'normal', colorCount: 3, cols: 15, rows: 10 },
 	hard: { id: 'hard', colorCount: 4, cols: 15, rows: 10 },
 	expert: { id: 'expert', colorCount: 4, cols: 20, rows: 15 },
+	master: { id: 'master', colorCount: 5, cols: 15, rows: 10 },
+	chaos: { id: 'chaos', colorCount: 5, cols: 20, rows: 15 },
 };
+
+/**
+ * Resolves board dimensions for a given difficulty and viewport orientation.
+ * In portrait mode, rectangular boards swap columns and rows so tiles stay
+ * as large as possible while preserving exact total tile count.
+ */
+export function resolveBoardDimensions(
+	difficulty: Difficulty,
+	orientation: BoardOrientation = 'landscape',
+): { readonly cols: number; readonly rows: number } {
+	const { cols, rows } = DIFFICULTY_CONFIGS[difficulty];
+	if (orientation === 'portrait' && cols > rows) {
+		return { cols: rows, rows: cols };
+	}
+	return { cols, rows };
+}
 
 export interface Tile {
 	readonly id: number;

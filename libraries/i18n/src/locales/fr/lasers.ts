@@ -13,6 +13,8 @@ export const frLasers = {
 		hardDesc: 'Grille 8×8 · 2 émetteurs, mélange additif des couleurs et séparateurs',
 		expert: 'Expert',
 		expertDesc: 'Grille 9×9 · Mélange de couleurs, séparateurs, leurres et objectif Par',
+		master: 'Maître',
+		masterDesc: 'Grille 10×10 · 3 émetteurs RVB, lumière blanche et séparateurs fixes',
 	},
 	colors: {
 		red: 'Rouge',

@@ -47,6 +47,8 @@ const PRIMARY_PAIRS: readonly (readonly [PrimaryColor, PrimaryColor])[] = [
 	['blue', 'green'],
 ];
 
+const ALL_PRIMARY_COLORS: readonly PrimaryColor[] = ['red', 'green', 'blue'];
+
 function createEmptyGrid(rows: number, cols: number): MutableCell[][] {
 	const grid: MutableCell[][] = [];
 	for (let r = 0; r < rows; r += 1) {
@@ -451,6 +453,37 @@ function placeWallsAndDecoys(
 	}
 }
 
+function countRotatableCells(grid: MutableCell[][]): number {
+	let count = 0;
+	for (const row of grid) {
+		for (const cell of row) {
+			if (isRotatableCell(cell) && !cell.isDecoy) {
+				count += 1;
+			}
+		}
+	}
+	return count;
+}
+
+function freezeFixedSplitters(grid: MutableCell[][], fixedCount: number, prng: Prng): void {
+	if (fixedCount <= 0) return;
+	const rotatableSplitters: MutableCell[] = [];
+	for (const row of grid) {
+		for (const cell of row) {
+			if (cell.kind === 'splitter' && !cell.isDecoy) {
+				rotatableSplitters.push(cell);
+			}
+		}
+	}
+	const totalRotatable = countRotatableCells(grid);
+	const maxToFreeze = Math.max(0, Math.min(fixedCount, rotatableSplitters.length, totalRotatable - 3));
+	const picked = prng.shuffle(rotatableSplitters).slice(0, maxToFreeze);
+	for (const cell of picked) {
+		cell.kind = 'fixed-splitter';
+		cell.solutionOrientation = undefined;
+	}
+}
+
 function freezeFixedMirrors(grid: MutableCell[][], fixedCount: number, prng: Prng): void {
 	if (fixedCount <= 0) return;
 	const rotatableMirrors: MutableCell[] = [];
@@ -461,13 +494,39 @@ function freezeFixedMirrors(grid: MutableCell[][], fixedCount: number, prng: Prn
 			}
 		}
 	}
-	// Keep at least 3 rotatable mirrors
-	const maxToFreeze = Math.max(0, Math.min(fixedCount, rotatableMirrors.length - 3));
+	// Keep at least 3 rotatable cells
+	const totalRotatable = countRotatableCells(grid);
+	const maxToFreeze = Math.max(0, Math.min(fixedCount, rotatableMirrors.length, totalRotatable - 3));
 	const picked = prng.shuffle(rotatableMirrors).slice(0, maxToFreeze);
 	for (const cell of picked) {
 		cell.kind = 'fixed-mirror';
 		cell.solutionOrientation = undefined;
 	}
+}
+
+function tracePathIncomingDirs(
+	grid: MutableCell[][],
+	emitter: { readonly row: number; readonly col: number; readonly dir: Direction },
+): Map<string, Direction> {
+	const rows = grid.length;
+	const cols = grid[0].length;
+	const segs: { row: number; col: number; dir: Direction }[] = [];
+	let r = emitter.row;
+	let c = emitter.col;
+	let d = emitter.dir;
+	for (let step = 0; step < rows * cols; step += 1) {
+		const delta = DIRECTION_DELTAS[d];
+		r += delta.dr;
+		c += delta.dc;
+		if (!inBounds(rows, cols, r, c)) break;
+		segs.push({ row: r, col: c, dir: d });
+		const cell = grid[r][c];
+		if (cell.kind === 'target') break;
+		if ((cell.kind === 'mirror' || cell.kind === 'fixed-mirror') && cell.orientation) {
+			d = reflectDirection(d, cell.orientation);
+		}
+	}
+	return buildIncomingDirMap(segs);
 }
 
 function scrambleGrid(solvedGrid: MutableCell[][], prng: Prng): { grid: LaserGrid; parMoves: number } | null {
@@ -565,6 +624,95 @@ function attemptGenerate(difficulty: Difficulty, prng: Prng): { solvedGrid: Muta
 		return { solvedGrid: grid };
 	}
 
+	// 3-emitter RGB white-light tier (master)
+	if (config.emitters >= 3) {
+		const [colorA, colorB, colorC] = prng.shuffle(ALL_PRIMARY_COLORS);
+
+		grid[start.row][start.col] = {
+			row: start.row,
+			col: start.col,
+			kind: 'emitter',
+			direction: start.dir,
+			color: colorA,
+		};
+		beamCells.add(keyOf(start.row, start.col));
+
+		const pathA = carveForwardPath(
+			grid,
+			beamCells,
+			start.row,
+			start.col,
+			start.dir,
+			prng.nextRange(2, 4),
+			'white',
+			prng,
+		);
+		if (!pathA) return null;
+
+		const inDirsA = buildIncomingDirMap(pathA.pathSegments);
+		const splitterA = addSplitterBranch(
+			grid,
+			beamCells,
+			pathA.mirrors,
+			inDirsA,
+			prng.nextRange(1, 2),
+			colorA,
+			prng,
+		);
+		if (!splitterA) return null;
+
+		const pathB = carveBackwardPathToTarget(
+			grid,
+			beamCells,
+			pathA.target.row,
+			pathA.target.col,
+			prng.nextRange(2, 3),
+			colorB,
+			prng,
+		);
+		if (!pathB) return null;
+
+		const pathC = carveBackwardPathToTarget(
+			grid,
+			beamCells,
+			pathA.target.row,
+			pathA.target.col,
+			prng.nextRange(2, 3),
+			colorC,
+			prng,
+		);
+		if (!pathC) return null;
+
+		const inDirsB = tracePathIncomingDirs(grid, pathB.emitter);
+		const splitterB = addSplitterBranch(
+			grid,
+			beamCells,
+			pathB.mirrors,
+			inDirsB,
+			prng.nextRange(1, 2),
+			colorB,
+			prng,
+		);
+
+		const inDirsC = tracePathIncomingDirs(grid, pathC.emitter);
+		const splitterC = addSplitterBranch(
+			grid,
+			beamCells,
+			pathC.mirrors,
+			inDirsC,
+			prng.nextRange(1, 2),
+			colorC,
+			prng,
+		);
+
+		if (!splitterB && !splitterC) return null;
+
+		freezeFixedSplitters(grid, config.fixedSplitters, prng);
+		freezeFixedMirrors(grid, config.fixedMirrors, prng);
+		placeWallsAndDecoys(grid, beamCells, config.walls, config.decoys, prng);
+		return { solvedGrid: grid };
+	}
+
 	// Color-mixing tiers (hard & expert)
 	const [colorA, colorB] = prng.pick(PRIMARY_PAIRS);
 	const mixedColor = mixBeamColors(colorA, colorB);
@@ -594,24 +742,7 @@ function attemptGenerate(difficulty: Difficulty, prng: Prng): { solvedGrid: Muta
 
 	// For expert (and optionally hard), add a second splitter or branch for a pure colorB target
 	if (difficulty === 'expert') {
-		// Trace pathB forward from emitterB to know incoming directions into pathB's mirrors
-		const segsB: { row: number; col: number; dir: Direction }[] = [];
-		let r = pathB.emitter.row;
-		let c = pathB.emitter.col;
-		let d = pathB.emitter.dir;
-		for (let step = 0; step < config.rows * config.cols; step += 1) {
-			const delta = DIRECTION_DELTAS[d];
-			r += delta.dr;
-			c += delta.dc;
-			if (!inBounds(config.rows, config.cols, r, c)) break;
-			segsB.push({ row: r, col: c, dir: d });
-			const cell = grid[r][c];
-			if (cell.kind === 'target') break;
-			if (cell.kind === 'mirror' && cell.orientation) {
-				d = reflectDirection(d, cell.orientation);
-			}
-		}
-		const inDirsB = buildIncomingDirMap(segsB);
+		const inDirsB = tracePathIncomingDirs(grid, pathB.emitter);
 		const splitterB = addSplitterBranch(
 			grid,
 			beamCells,
@@ -624,6 +755,7 @@ function attemptGenerate(difficulty: Difficulty, prng: Prng): { solvedGrid: Muta
 		if (!splitterB) return null;
 	}
 
+	freezeFixedSplitters(grid, config.fixedSplitters, prng);
 	freezeFixedMirrors(grid, config.fixedMirrors, prng);
 	placeWallsAndDecoys(grid, beamCells, config.walls, config.decoys, prng);
 	return { solvedGrid: grid };
@@ -652,6 +784,33 @@ function createFallbackPuzzle(difficulty: Difficulty, seed: number): LaserPuzzle
 			initialGrid: grid,
 			parMoves: 3,
 			targetCount: 1,
+		};
+	}
+
+	if (config.emitters >= 3) {
+		// 3-emitter RGB fallback: Red + Green + Blue -> White at (4, 5), plus fixed-splitter branch -> Red at (4, 2)
+		grid[0][0] = { row: 0, col: 0, kind: 'emitter', direction: 'E', color: 'red' };
+		grid[0][5] = { row: 0, col: 5, kind: 'mirror', orientation: '/', solutionOrientation: '\\' };
+		grid[2][5] = { row: 2, col: 5, kind: 'fixed-splitter', orientation: '/' };
+		grid[2][2] = { row: 2, col: 2, kind: 'mirror', orientation: '\\', solutionOrientation: '/' };
+		grid[4][2] = { row: 4, col: 2, kind: 'target', color: 'red' };
+		grid[4][5] = { row: 4, col: 5, kind: 'target', color: 'white' };
+		grid[9][0] = { row: 9, col: 0, kind: 'emitter', direction: 'E', color: 'green' };
+		grid[9][5] = { row: 9, col: 5, kind: 'mirror', orientation: '\\', solutionOrientation: '/' };
+		grid[0][9] = { row: 0, col: 9, kind: 'emitter', direction: 'S', color: 'blue' };
+		grid[4][9] = { row: 4, col: 9, kind: 'mirror', orientation: '\\', solutionOrientation: '/' };
+		grid[1][1] = { row: 1, col: 1, kind: 'wall' };
+		grid[7][7] = { row: 7, col: 7, kind: 'wall' };
+		grid[6][2] = { row: 6, col: 2, kind: 'wall' };
+
+		return {
+			seed,
+			difficulty,
+			rows: config.rows,
+			cols: config.cols,
+			initialGrid: grid,
+			parMoves: 4,
+			targetCount: 2,
 		};
 	}
 

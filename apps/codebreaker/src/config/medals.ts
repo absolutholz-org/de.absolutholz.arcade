@@ -132,7 +132,8 @@ export const CODEBREAKER_MEDAL_DEFINITIONS: readonly AchievementDefinition<'code
 		evaluate: ({ result, updatedCustomStats }) => {
 			const diff = (result.roundContext?.difficulty as string | undefined) ?? result.levelKey;
 			const hintsUsed = Number(result.roundContext?.hintsUsed ?? 0);
-			const thisRound = result.won && diff === 'hard' && hintsUsed === 0;
+			const isHardOrHigher = diff === 'hard' || diff === 'expert' || diff === 'master';
+			const thisRound = result.won && isHardOrHigher && hintsUsed === 0;
 			return {
 				unlocked: Boolean(thisRound || (updatedCustomStats.hardHintFreeWins ?? 0) >= 1),
 			};

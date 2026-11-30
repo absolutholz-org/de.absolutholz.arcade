@@ -13,6 +13,8 @@ export const enLasers = {
 		hardDesc: '8×8 grid · 2 emitters, additive color mixing & splitters',
 		expert: 'Expert',
 		expertDesc: '9×9 grid · Multi-color mixing, splitters, decoys & par challenge',
+		master: 'Master',
+		masterDesc: '10×10 grid · 3 RGB emitters, white light mixing & locked splitters',
 	},
 	colors: {
 		red: 'Red',

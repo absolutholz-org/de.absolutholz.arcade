@@ -46,5 +46,15 @@ export const CODEBREAKER_SETTINGS_CONFIG: GameSettingsConfig<CodebreakerSettings
 				descriptionKey: 'codebreaker.settings.allowDuplicates.description',
 			},
 		},
+		{
+			key: 'positionalFeedback',
+			control: 'boolean',
+			defaultValue: false,
+			availableInGame: true,
+			i18n: {
+				labelKey: 'codebreaker.settings.positionalFeedback.label',
+				descriptionKey: 'codebreaker.settings.positionalFeedback.description',
+			},
+		},
 	],
 };

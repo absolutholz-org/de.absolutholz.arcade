@@ -11,6 +11,10 @@ export const codebreakerSchema = {
 		mediumDesc: 'difficulty.mediumDesc',
 		hard: 'difficulty.hard',
 		hardDesc: 'difficulty.hardDesc',
+		expert: 'difficulty.expert',
+		expertDesc: 'difficulty.expertDesc',
+		master: 'difficulty.master',
+		masterDesc: 'difficulty.masterDesc',
 	},
 	colors: {
 		red: 'colors.red',
@@ -62,6 +66,10 @@ export const codebreakerSchema = {
 		allowDuplicates: {
 			label: 'settings.allowDuplicates.label',
 			description: 'settings.allowDuplicates.description',
+		},
+		positionalFeedback: {
+			label: 'settings.positionalFeedback.label',
+			description: 'settings.positionalFeedback.description',
 		},
 	},
 	status: {

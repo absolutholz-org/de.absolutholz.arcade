@@ -80,7 +80,7 @@ export function getAnagramData(
 	const sortedRack = [...rack].sort();
 	const index = getSignatureIndex(language);
 
-	// Enumerate every sub-multiset of the rack (<= 2^8 subsets) and look up its signature.
+	// Enumerate every sub-multiset of the rack (<= 2^9 subsets) and look up its signature.
 	const signatures = new Set<string>();
 	for (let mask = 1; mask < 1 << sortedRack.length; mask++) {
 		const subset = sortedRack.filter((_, position) => mask & (1 << position));

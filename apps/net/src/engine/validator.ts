@@ -16,6 +16,7 @@ export interface ValidationResult {
  */
 export function validateBoard(board: Board): ValidationResult {
 	const { rows, cols, rootRow, rootCol, grid } = board;
+	const wrapGrid = Boolean(board.wrapGrid);
 	const totalCells = rows * cols;
 
 	const poweredMatrix: boolean[][] = Array.from({ length: rows }, () => Array.from({ length: cols }, () => false));
@@ -39,10 +40,15 @@ export function validateBoard(board: Board): ValidationResult {
 		for (const dir of ALL_DIRECTIONS) {
 			if (hasDirection(cell.currentMask, dir)) {
 				const { dr, dc } = DIRECTION_DELTAS[dir];
-				const nr = curr.r + dr;
-				const nc = curr.c + dc;
+				let nr = curr.r + dr;
+				let nc = curr.c + dc;
 
-				// In-bounds check
+				if (wrapGrid) {
+					nr = (nr + rows) % rows;
+					nc = (nc + cols) % cols;
+				}
+
+				// In-bounds check (always true when wrapGrid is active)
 				if (nr >= 0 && nr < rows && nc >= 0 && nc < cols) {
 					const neighbor = grid[nr][nc];
 					const oppDir = OPPOSITE_DIRECTIONS[dir];
@@ -69,8 +75,13 @@ export function validateBoard(board: Board): ValidationResult {
 			for (const dir of ALL_DIRECTIONS) {
 				if (hasDirection(cell.currentMask, dir)) {
 					const { dr, dc } = DIRECTION_DELTAS[dir];
-					const nr = r + dr;
-					const nc = c + dc;
+					let nr = r + dr;
+					let nc = c + dc;
+
+					if (wrapGrid) {
+						nr = (nr + rows) % rows;
+						nc = (nc + cols) % cols;
+					}
 
 					if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) {
 						leakingPortsCount++;

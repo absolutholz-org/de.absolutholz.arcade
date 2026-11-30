@@ -33,6 +33,7 @@ import {
 	type HintResult,
 	isDifficulty,
 	type PegColorId,
+	resolveAllowDuplicates,
 } from '../../engine/types';
 
 function parseDifficultyParam(raw: string | null, fallback: Difficulty): Difficulty {
@@ -41,13 +42,17 @@ function parseDifficultyParam(raw: string | null, fallback: Difficulty): Difficu
 
 export function useCodebreakerGame(initialDifficulty: Difficulty = 'easy') {
 	const initialConfig = DIFFICULTY_CONFIGS[initialDifficulty];
+	const initialAllowDuplicates = resolveAllowDuplicates(
+		initialDifficulty,
+		DEFAULT_CODEBREAKER_SETTINGS.allowDuplicates,
+	);
 	const [difficulty, setDifficulty] = useState<Difficulty>(initialDifficulty);
-	const [allowDuplicates, setAllowDuplicates] = useState<boolean>(DEFAULT_CODEBREAKER_SETTINGS.allowDuplicates);
+	const [allowDuplicates, setAllowDuplicates] = useState<boolean>(initialAllowDuplicates);
 	const [secret, setSecret] = useState<readonly PegColorId[]>(() =>
 		generateSecretCode({
 			codeLength: initialConfig.codeLength,
 			colorCount: initialConfig.colorCount,
-			allowDuplicates: DEFAULT_CODEBREAKER_SETTINGS.allowDuplicates,
+			allowDuplicates: initialAllowDuplicates,
 		}),
 	);
 	const [history, setHistory] = useState<readonly GuessRow[]>([]);
@@ -111,7 +116,7 @@ export function useCodebreakerGame(initialDifficulty: Difficulty = 'easy') {
 			) {
 				const snapConfig = DIFFICULTY_CONFIGS[savedSnapshot.difficulty];
 				setDifficulty(savedSnapshot.difficulty);
-				setAllowDuplicates(savedSnapshot.allowDuplicates);
+				setAllowDuplicates(resolveAllowDuplicates(savedSnapshot.difficulty, savedSnapshot.allowDuplicates));
 				setSecret(savedSnapshot.secret);
 				setHistory(savedSnapshot.history);
 				setDraftHistory(
@@ -123,13 +128,14 @@ export function useCodebreakerGame(initialDifficulty: Difficulty = 'easy') {
 				setIsPaused(true);
 			} else {
 				const freshConfig = DIFFICULTY_CONFIGS[requestedDifficulty];
+				const freshAllowDuplicates = resolveAllowDuplicates(requestedDifficulty, savedSettings.allowDuplicates);
 				const freshSecret = generateSecretCode({
 					codeLength: freshConfig.codeLength,
 					colorCount: freshConfig.colorCount,
-					allowDuplicates: savedSettings.allowDuplicates,
+					allowDuplicates: freshAllowDuplicates,
 				});
 				setDifficulty(requestedDifficulty);
-				setAllowDuplicates(savedSettings.allowDuplicates);
+				setAllowDuplicates(freshAllowDuplicates);
 				setSecret(freshSecret);
 				setHistory([]);
 				setDraftHistory(createDraftHistory(freshConfig.codeLength));
@@ -427,7 +433,7 @@ export function useCodebreakerGame(initialDifficulty: Difficulty = 'easy') {
 	const handleStartNewGame = useCallback(
 		(nextDifficulty: Difficulty = difficulty) => {
 			const nextConfig = DIFFICULTY_CONFIGS[nextDifficulty];
-			const nextAllowDuplicates = settingsRef.current.allowDuplicates;
+			const nextAllowDuplicates = resolveAllowDuplicates(nextDifficulty, settingsRef.current.allowDuplicates);
 			const nextSecret = generateSecretCode({
 				codeLength: nextConfig.codeLength,
 				colorCount: nextConfig.colorCount,

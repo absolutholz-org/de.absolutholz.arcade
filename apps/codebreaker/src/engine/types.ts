@@ -1,4 +1,4 @@
-export type Difficulty = 'easy' | 'medium' | 'hard';
+export type Difficulty = 'easy' | 'medium' | 'hard' | 'expert' | 'master';
 
 export type PegColorId = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
@@ -29,6 +29,7 @@ export interface DifficultyConfig {
 	readonly codeLength: number;
 	readonly colorCount: number;
 	readonly maxAttempts: number;
+	readonly forceDuplicates: boolean;
 }
 
 export const DIFFICULTY_CONFIGS: Readonly<Record<Difficulty, DifficultyConfig>> = {
@@ -37,25 +38,46 @@ export const DIFFICULTY_CONFIGS: Readonly<Record<Difficulty, DifficultyConfig>> 
 		codeLength: 4,
 		colorCount: 6,
 		maxAttempts: 10,
+		forceDuplicates: false,
 	},
 	medium: {
 		difficulty: 'medium',
 		codeLength: 4,
 		colorCount: 8,
 		maxAttempts: 10,
+		forceDuplicates: false,
 	},
 	hard: {
 		difficulty: 'hard',
 		codeLength: 5,
 		colorCount: 8,
 		maxAttempts: 12,
+		forceDuplicates: false,
+	},
+	expert: {
+		difficulty: 'expert',
+		codeLength: 5,
+		colorCount: 8,
+		maxAttempts: 12,
+		forceDuplicates: true,
+	},
+	master: {
+		difficulty: 'master',
+		codeLength: 6,
+		colorCount: 8,
+		maxAttempts: 14,
+		forceDuplicates: true,
 	},
 } as const;
 
-export const DIFFICULTY_ORDER: readonly Difficulty[] = ['easy', 'medium', 'hard'] as const;
+export const DIFFICULTY_ORDER: readonly Difficulty[] = ['easy', 'medium', 'hard', 'expert', 'master'] as const;
 
 export function isDifficulty(value: unknown): value is Difficulty {
-	return value === 'easy' || value === 'medium' || value === 'hard';
+	return value === 'easy' || value === 'medium' || value === 'hard' || value === 'expert' || value === 'master';
+}
+
+export function resolveAllowDuplicates(difficulty: Difficulty, userAllowDuplicates: boolean): boolean {
+	return DIFFICULTY_CONFIGS[difficulty].forceDuplicates || userAllowDuplicates;
 }
 
 export interface CodeRuleConfig {
@@ -63,6 +85,8 @@ export interface CodeRuleConfig {
 	readonly colorCount: number;
 	readonly allowDuplicates: boolean;
 }
+
+export type FeedbackPegKind = 'exact' | 'partial' | 'empty';
 
 export interface FeedbackResult {
 	readonly exact: number;
@@ -89,6 +113,7 @@ export interface CodebreakerSettings {
 	showColorNumbers: boolean;
 	autoAdvanceSlot: boolean;
 	allowDuplicates: boolean;
+	positionalFeedback: boolean;
 	[key: string]: unknown;
 }
 
@@ -97,6 +122,7 @@ export const DEFAULT_CODEBREAKER_SETTINGS: CodebreakerSettings = {
 	showColorNumbers: false,
 	autoAdvanceSlot: true,
 	allowDuplicates: false,
+	positionalFeedback: false,
 };
 
 export interface GameSnapshot {

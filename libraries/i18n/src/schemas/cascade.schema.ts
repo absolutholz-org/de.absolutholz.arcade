@@ -15,6 +15,10 @@ export const cascadeSchema = {
 		hardDesc: 'difficulty.hardDesc',
 		expert: 'difficulty.expert',
 		expertDesc: 'difficulty.expertDesc',
+		master: 'difficulty.master',
+		masterDesc: 'difficulty.masterDesc',
+		chaos: 'difficulty.chaos',
+		chaosDesc: 'difficulty.chaosDesc',
 	},
 	colors: {
 		c0: 'colors.c0',

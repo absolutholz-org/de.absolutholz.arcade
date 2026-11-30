@@ -1,5 +1,6 @@
 import { focusVisibleRing } from '@arcade/lib-ui/styles/focus.css';
 import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
+import { css } from '@linaria/core';
 import { styled } from '@linaria/react';
 
 export const ControlsContainer = styled.div`
@@ -13,27 +14,28 @@ export const ControlsContainer = styled.div`
 	gap: 0.5rem;
 `;
 
-export const ActionsRow = styled.div`
-	display: flex;
-	align-items: center;
-	justify-content: center;
+export const actionsToolbar = css`
 	flex-wrap: wrap;
 	width: 100%;
 	max-width: 36rem;
 	gap: 0.5rem;
+
+	@media (forced-colors: active) {
+		border-color: transparent;
+	}
 `;
 
 export const ActionButton = styled.button`
-	flex: 1 1 4.25rem;
+	flex: 0 1 5.5rem;
+	min-width: 5rem;
 	min-height: 3.25rem;
 	height: auto;
-	min-width: 0;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
 	gap: 0.25rem;
-	padding: 0.375rem 0.25rem;
+	padding: 0.375rem 0.5rem;
 	border: 1px solid ${themeColor('container-2')};
 	border-radius: var(--radius-sm);
 	background-color: ${themeColor('container-1')};
@@ -43,6 +45,12 @@ export const ActionButton = styled.button`
 		background-color 150ms ease,
 		color 150ms ease,
 		opacity 150ms ease;
+
+	&[data-variant='primary'] {
+		flex: 1 1 7rem;
+		min-width: 6.5rem;
+		max-width: 11rem;
+	}
 
 	> span {
 		font-size: 0.6875rem;

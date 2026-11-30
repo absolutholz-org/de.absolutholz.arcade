@@ -11,6 +11,10 @@ export const deCodebreaker: CodebreakerTranslationContract = {
 		mediumDesc: '4 Stifte · 8 Farben · 10 Versuche',
 		hard: 'Schwer',
 		hardDesc: '5 Stifte · 8 Farben · 12 Versuche',
+		expert: 'Experte',
+		expertDesc: '5 Stifte · 8 Farben · 12 Versuche · Doppelte',
+		master: 'Meister',
+		masterDesc: '6 Stifte · 8 Farben · 14 Versuche · Doppelte',
 	},
 	colors: {
 		red: 'Rot',
@@ -62,6 +66,11 @@ export const deCodebreaker: CodebreakerTranslationContract = {
 		allowDuplicates: {
 			label: 'Doppelte Farben erlauben',
 			description: 'Erlaubt, dass dieselbe Farbe mehrfach im Geheimcode vorkommt (gilt für neue Spiele).',
+		},
+		positionalFeedback: {
+			label: 'Positionsgenaues Feedback',
+			description:
+				'Zeigt jeden Feedback-Punkt direkt an der Position des zugehörigen Stifts statt als gruppierte Anzahl.',
 		},
 	},
 	status: {

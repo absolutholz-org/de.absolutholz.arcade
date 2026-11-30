@@ -3,11 +3,28 @@ import type { GAME_STATUS_STATES } from './_GameStatusStrip.constants';
 
 export type GameStatusState = (typeof GAME_STATUS_STATES)[number];
 
+export interface GameStatusMetricItem {
+	/** Optional stable key for the metric item. */
+	id?: string;
+	/** Short human-readable label (e.g. "Moves", "Targets", "Score"). */
+	label: ReactNode;
+	/** Formatted metric value (e.g. "4/4", "120"). */
+	value: ReactNode;
+	/** Emphasizes the value using the theme accent token. */
+	highlight?: boolean;
+	/** Optional semantic state override for this metric value. */
+	state?: GameStatusState;
+}
+
 export interface GameStatusStripProps {
 	/**
 	 * Primary status text or metric summary displayed above the gameboard.
 	 */
 	statusText?: ReactNode;
+	/**
+	 * Structured list of non-wrapping label/value metrics displayed inside the strip.
+	 */
+	metrics?: readonly GameStatusMetricItem[];
 	/**
 	 * Visual semantic state applied to the status metric text.
 	 */

@@ -3,13 +3,14 @@ import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
 import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
 import { isSupportedLanguage } from '@arcade/lib-i18n/utils/detection';
+import { Badge } from '@arcade/lib-ui/components/Badge';
 import { GameControlStrip } from '@arcade/lib-ui/components/GameControlStrip';
 import { GameHeader } from '@arcade/lib-ui/components/GameHeader';
 import { GameRulesDialog } from '@arcade/lib-ui/components/GameRulesDialog';
 import { GameSettingsDialog } from '@arcade/lib-ui/components/GameSettingsDialog';
 import { GameSettingsPanel } from '@arcade/lib-ui/components/GameSettingsPanel';
+import { GameStatusStrip } from '@arcade/lib-ui/components/GameStatusStrip';
 import { PauseDialog } from '@arcade/lib-ui/components/PauseDialog';
-import { Timer } from '@arcade/lib-ui/components/Timer';
 import { VisuallyHidden } from '@arcade/lib-ui/components/VisuallyHidden';
 import { useGameWakeLock } from '@arcade/lib-ui/hooks/useGameWakeLock';
 import { GameLayout } from '@arcade/lib-ui/layouts/GameLayout';
@@ -71,9 +72,6 @@ function NetGameInner({
 	const difficultyLabel = t(`difficulty.${game.difficulty}` as 'difficulty.easy');
 	const totalCells = game.board.rows * game.board.cols;
 	const poweredCount = game.validation.poweredCount;
-	const statusText = game.isComplete
-		? t('status.solved')
-		: `${t('status.powered', { count: poweredCount, total: totalCells })} • ${t('status.moves', { moves: game.movesCount })}`;
 
 	return (
 		<GameLayout
@@ -89,23 +87,32 @@ function NetGameInner({
 				/>
 			}
 			status={
-				<div className={S.statusBar}>
-					<span className={S.statusMetric} data-solved={game.isComplete ? 'true' : 'false'}>
-						<span>{statusText}</span>
-					</span>
-
-					{!game.settings.casualMode && (
-						<Timer
-							variant="inline"
-							seconds={game.elapsedSeconds}
-							isPaused={game.isPaused}
-							onTogglePause={game.handleTogglePause}
-							size="sm"
-							showIcon={true}
-							aria-label={t('status.timer')}
-						/>
+				<GameStatusStrip
+					metrics={[
+						{
+							id: 'powered',
+							label: t('status.poweredLabel'),
+							value: `${poweredCount}/${totalCells}`,
+							highlight: game.isComplete,
+						},
+						{
+							id: 'rotations',
+							label: t('status.rotationsLabel'),
+							value: game.movesCount,
+						},
+					]}
+					statusState={game.isComplete ? 'solved' : 'default'}
+					elapsedSeconds={game.elapsedSeconds}
+					isPaused={game.isPaused}
+					onTogglePause={game.handleTogglePause}
+					timerAriaLabel={t('status.timer')}
+				>
+					{game.board.wrapGrid && (
+						<Badge tone="accent" variant="dashed" size="sm">
+							∞ {t('status.wrapActive')}
+						</Badge>
 					)}
-				</div>
+				</GameStatusStrip>
 			}
 			toolbar={
 				<GameControlStrip
@@ -130,7 +137,7 @@ function NetGameInner({
 				board={game.board}
 				disabled={game.isPaused || game.isComplete}
 				highlightPowered={game.settings.highlightPowered}
-				ariaLabel={t('aria.board')}
+				ariaLabel={game.board.wrapGrid ? t('aria.boardWrap') : t('aria.board')}
 				getCellAriaLabel={getCellAriaLabel}
 				onRotateCW={game.handleRotateCW}
 				onRotateCCW={game.handleRotateCCW}
@@ -170,7 +177,6 @@ function NetGameInner({
 				onNextPuzzle={() => game.handleNewPuzzle()}
 				onPlayAgain={game.handleReset}
 				onClose={game.closeVictory}
-				gameMode={game.settings.casualMode ? 'casual' : 'standard'}
 				difficulty={game.difficulty}
 			/>
 		</GameLayout>

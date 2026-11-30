@@ -13,6 +13,8 @@ export const lasersSchema = {
 		hardDesc: 'difficulty.hardDesc',
 		expert: 'difficulty.expert',
 		expertDesc: 'difficulty.expertDesc',
+		master: 'difficulty.master',
+		masterDesc: 'difficulty.masterDesc',
 	},
 	colors: {
 		red: 'colors.red',

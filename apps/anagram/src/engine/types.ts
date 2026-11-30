@@ -1,4 +1,4 @@
-export type DifficultyLevel = 'easy' | 'medium' | 'hard' | 'expert';
+export type DifficultyLevel = 'easy' | 'medium' | 'hard' | 'expert' | 'master';
 export type GameMode = 'zen' | 'timed';
 export type LanguageCode = 'en' | 'de' | 'fr' | 'pt';
 
@@ -15,6 +15,7 @@ export const DIFFICULTY_CONFIGS: Record<DifficultyLevel, DifficultyConfig> = {
 	medium: { rackSize: 6, minWordLength: 3, targetWordCount: { min: 15, max: 25 } },
 	hard: { rackSize: 7, minWordLength: 3, targetWordCount: { min: 30, max: 50 } },
 	expert: { rackSize: 8, minWordLength: 4, targetWordCount: { min: 15, max: 25 } },
+	master: { rackSize: 9, minWordLength: 4, targetWordCount: { min: 20, max: 40 } },
 };
 
 export const TIMED_MODE_INITIAL_SECONDS = 150;

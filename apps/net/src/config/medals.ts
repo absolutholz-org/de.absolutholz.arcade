@@ -115,7 +115,7 @@ export const NET_MEDAL_DEFINITIONS: readonly AchievementDefinition<'net'>[] = [
 		icon: 'trophy-gold',
 		evaluate: ({ result }) => {
 			const diff = result.levelKey ?? (result.roundContext?.difficulty as string | undefined);
-			const isEligible = diff === 'hard' || diff === 'expert';
+			const isEligible = diff === 'hard' || diff === 'expert' || diff === 'master';
 			return {
 				unlocked: Boolean(
 					result.won && isEligible && result.playTimeSeconds > 0 && result.playTimeSeconds <= 180,
@@ -132,7 +132,7 @@ export const NET_MEDAL_DEFINITIONS: readonly AchievementDefinition<'net'>[] = [
 		icon: 'trophy-silver',
 		evaluate: ({ result }) => {
 			const diff = result.levelKey ?? (result.roundContext?.difficulty as string | undefined);
-			const isEligible = diff === 'medium' || diff === 'hard' || diff === 'expert';
+			const isEligible = diff === 'medium' || diff === 'hard' || diff === 'expert' || diff === 'master';
 			const undoUsed = Boolean(result.roundContext?.undoUsed);
 			return {
 				unlocked: Boolean(result.won && isEligible && !undoUsed),

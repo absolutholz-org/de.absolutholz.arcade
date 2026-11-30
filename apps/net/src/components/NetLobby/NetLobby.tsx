@@ -22,11 +22,12 @@ function LobbyContent(): JSX.Element {
 		medium: 0,
 		hard: 0,
 		expert: 0,
+		master: 0,
 	});
 
 	useEffect(() => {
 		async function init() {
-			const [savedGame, savedProgress, lastConfig] = await Promise.all([
+			const [savedGame, savedProgress, _lastConfig] = await Promise.all([
 				loadActiveGame(),
 				loadProgress(),
 				loadLastConfig(),
@@ -42,13 +43,14 @@ function LobbyContent(): JSX.Element {
 					medium: savedProgress.medium?.completedCount ?? 0,
 					hard: savedProgress.hard?.completedCount ?? 0,
 					expert: savedProgress.expert?.completedCount ?? 0,
+					master: savedProgress.master?.completedCount ?? 0,
 				});
 			}
 		}
 		void init();
 	}, []);
 
-	const getDifficultyDescription = (diff: Difficulty): string => {
+	const _getDifficultyDescription = (diff: Difficulty): string => {
 		switch (diff) {
 			case 'easy':
 				return t('difficulty.easyDesc');
@@ -58,6 +60,8 @@ function LobbyContent(): JSX.Element {
 				return t('difficulty.hardDesc');
 			case 'expert':
 				return t('difficulty.expertDesc');
+			case 'master':
+				return t('difficulty.masterDesc');
 		}
 	};
 

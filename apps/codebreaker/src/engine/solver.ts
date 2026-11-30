@@ -1,4 +1,4 @@
-import { isConsistentWithHistory, isConsistentWithRow } from './scorer.ts';
+import { isConsistentWithRow } from './scorer.ts';
 import type { CodeRuleConfig, DraftRow, GuessRow, HintResult, PegColorId } from './types.ts';
 
 function hasDuplicateColors(draft: DraftRow): boolean {
@@ -19,6 +19,10 @@ function hasDuplicateColors(draft: DraftRow): boolean {
  * 1. Matches all non-null slots in `draft`
  * 2. Respects `config.allowDuplicates`
  * 3. Satisfies every row in `rows`
+ *
+ * Uses incremental partial-prefix pruning on both exact matches and total
+ * color matches (`exact + partial = sum_c min(candCount[c], guessCount[c])`)
+ * so 6-peg codes (8^6 = 262,144) resolve in a few milliseconds.
  */
 export function findConsistentCandidate(
 	rows: readonly GuessRow[],
@@ -27,45 +31,121 @@ export function findConsistentCandidate(
 ): PegColorId[] | null {
 	const { codeLength, colorCount, allowDuplicates } = config;
 	const candidate: PegColorId[] = new Array(codeLength).fill(0) as PegColorId[];
-	const used = [false, false, false, false, false, false, false, false];
+	const candColorCount = new Uint8Array(8);
+	const emptySlots: number[] = [];
 
-	// Pre-validate fixed slots from draft
+	const numRows = rows.length;
+	const rowGuesses: (readonly PegColorId[])[] = new Array(numRows);
+	const guessColorCounts = new Uint8Array(numRows * 8);
+	const targetExact = new Uint8Array(numRows);
+	const targetTotal = new Uint8Array(numRows);
+	const exactSoFar = new Uint8Array(numRows);
+	const totalSoFar = new Uint8Array(numRows);
+
+	for (let r = 0; r < numRows; r += 1) {
+		const row = rows[r];
+		rowGuesses[r] = row.guess;
+		targetExact[r] = row.feedback.exact;
+		targetTotal[r] = row.feedback.exact + row.feedback.partial;
+		const base = r * 8;
+		for (let i = 0; i < codeLength; i += 1) {
+			guessColorCounts[base + row.guess[i]] += 1;
+		}
+	}
+
+	// Pre-validate and apply all fixed slots from draft
 	for (let i = 0; i < codeLength; i += 1) {
 		const fixed = draft[i] ?? null;
 		if (fixed !== null) {
 			if (fixed < 0 || fixed >= colorCount) {
 				return null;
 			}
-			if (!allowDuplicates && used[fixed]) {
+			const prevCount = candColorCount[fixed];
+			if (!allowDuplicates && prevCount > 0) {
 				return null;
 			}
 			candidate[i] = fixed;
-			used[fixed] = true;
+			candColorCount[fixed] = prevCount + 1;
+
+			for (let r = 0; r < numRows; r += 1) {
+				if (rowGuesses[r][i] === fixed) {
+					exactSoFar[r] += 1;
+				}
+				if (prevCount < guessColorCounts[r * 8 + fixed]) {
+					totalSoFar[r] += 1;
+				}
+			}
+		} else {
+			emptySlots.push(i);
 		}
 	}
 
-	function backtrack(slot: number): boolean {
-		if (slot === codeLength) {
-			return isConsistentWithHistory(candidate, rows);
+	// Immediately prune if fixed slots alone violate any row's upper or lower bounds
+	const totalEmpty = emptySlots.length;
+	for (let r = 0; r < numRows; r += 1) {
+		if (
+			exactSoFar[r] > targetExact[r] ||
+			exactSoFar[r] + totalEmpty < targetExact[r] ||
+			totalSoFar[r] > targetTotal[r] ||
+			totalSoFar[r] + totalEmpty < targetTotal[r]
+		) {
+			return null;
+		}
+	}
+
+	if (totalEmpty === 0) {
+		return [...candidate];
+	}
+
+	function backtrack(emptyIdx: number): boolean {
+		if (emptyIdx === totalEmpty) {
+			return true;
 		}
 
-		if ((draft[slot] ?? null) !== null) {
-			return backtrack(slot + 1);
-		}
+		const slot = emptySlots[emptyIdx];
+		const remaining = totalEmpty - 1 - emptyIdx;
 
 		for (let c = 0; c < colorCount; c += 1) {
-			if (!allowDuplicates && used[c]) {
+			const prevCount = candColorCount[c];
+			if (!allowDuplicates && prevCount > 0) {
 				continue;
 			}
-			candidate[slot] = c as PegColorId;
-			if (!allowDuplicates) {
-				used[c] = true;
+
+			let feasible = true;
+			let applied = 0;
+			for (; applied < numRows; applied += 1) {
+				const nextExact = exactSoFar[applied] + (rowGuesses[applied][slot] === c ? 1 : 0);
+				const nextTotal = totalSoFar[applied] + (prevCount < guessColorCounts[applied * 8 + c] ? 1 : 0);
+				if (
+					nextExact > targetExact[applied] ||
+					nextExact + remaining < targetExact[applied] ||
+					nextTotal > targetTotal[applied] ||
+					nextTotal + remaining < targetTotal[applied]
+				) {
+					feasible = false;
+					break;
+				}
+				exactSoFar[applied] = nextExact;
+				totalSoFar[applied] = nextTotal;
 			}
-			if (backtrack(slot + 1)) {
-				return true;
+
+			if (feasible) {
+				candidate[slot] = c as PegColorId;
+				candColorCount[c] = prevCount + 1;
+				if (backtrack(emptyIdx + 1)) {
+					return true;
+				}
+				candColorCount[c] = prevCount;
 			}
-			if (!allowDuplicates) {
-				used[c] = false;
+
+			// Roll back the row counters that were incremented for this color
+			for (let r = 0; r < applied; r += 1) {
+				if (rowGuesses[r][slot] === c) {
+					exactSoFar[r] -= 1;
+				}
+				if (prevCount < guessColorCounts[r * 8 + c]) {
+					totalSoFar[r] -= 1;
+				}
 			}
 		}
 
@@ -92,7 +172,7 @@ export function computeHint(history: readonly GuessRow[], draft: DraftRow, confi
 	const candidate = findConsistentCandidate(history, draft, config);
 
 	if (candidate !== null) {
-		const firstEmptySlot = draft.findIndex((peg) => peg === null);
+		const firstEmptySlot = draft.indexOf(null);
 		if (firstEmptySlot === -1) {
 			return { kind: 'consistent-complete' };
 		}

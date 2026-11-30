@@ -6,19 +6,19 @@ export const SlotsCard = styled.section`
 	width: 100%;
 	max-width: 38rem;
 	margin: 0 auto;
-	padding: 0.75rem 1rem;
+	padding: 0.5rem 0.625rem;
 	border-radius: var(--radius-md);
 	background-color: ${themeColor('surface')};
 	border: 1px solid ${themeColor('container-2')};
 	display: flex;
 	flex-direction: column;
-	gap: 0.75rem;
+	gap: 0.5rem;
 `;
 
 export const LengthGroup = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 0.5rem;
+	gap: 0.375rem;
 
 	> h3 {
 		margin: 0;
@@ -32,7 +32,7 @@ export const LengthGroup = styled.div`
 	> ul {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.5rem;
+		gap: 0.375rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;

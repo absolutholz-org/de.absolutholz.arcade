@@ -1,4 +1,4 @@
-import type { FeedbackResult, GuessRow, PegColorId } from './types.ts';
+import type { FeedbackPegKind, FeedbackResult, GuessRow, PegColorId } from './types.ts';
 
 /**
  * Two-pass feedback scoring algorithm.
@@ -31,10 +31,42 @@ export function scoreGuess(secret: readonly PegColorId[], guess: readonly PegCol
 	for (let c = 0; c < 8; c += 1) {
 		const sCount = secretCounts[c];
 		const gCount = guessCounts[c];
-		partial += sCount < gCount ? sCount : gCount;
+		partial += Math.min(sCount, gCount);
 	}
 
 	return { exact, partial };
+}
+
+/**
+ * Computes per-slot positional feedback ('exact' | 'partial' | 'empty') using two-pass scoring
+ * so each guess position directly reflects whether that slot is exact, misplaced, or absent.
+ */
+export function scoreGuessPositions(secret: readonly PegColorId[], guess: readonly PegColorId[]): FeedbackPegKind[] {
+	if (secret.length !== guess.length) {
+		throw new RangeError(`Secret length (${secret.length}) does not match guess length (${guess.length}).`);
+	}
+
+	const result: FeedbackPegKind[] = new Array(guess.length).fill('empty');
+	const remainingSecretCounts = [0, 0, 0, 0, 0, 0, 0, 0];
+
+	for (let i = 0; i < secret.length; i += 1) {
+		if (secret[i] === guess[i]) {
+			result[i] = 'exact';
+		} else {
+			remainingSecretCounts[secret[i]] += 1;
+		}
+	}
+
+	for (let i = 0; i < guess.length; i += 1) {
+		if (result[i] === 'exact') continue;
+		const g = guess[i];
+		if (remainingSecretCounts[g] > 0) {
+			result[i] = 'partial';
+			remainingSecretCounts[g] -= 1;
+		}
+	}
+
+	return result;
 }
 
 /**

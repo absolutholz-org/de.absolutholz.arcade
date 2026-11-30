@@ -13,6 +13,8 @@ export const ptLasers = {
 		hardDesc: 'Grade 8×8 · 2 emissores, mistura aditiva de cores e divisores',
 		expert: 'Especialista',
 		expertDesc: 'Grade 9×9 · Mistura de cores, divisores, espelhos falsos e meta Par',
+		master: 'Mestre',
+		masterDesc: 'Grade 10×10 · 3 emissores RGB, luz branca e divisores fixos',
 	},
 	colors: {
 		red: 'Vermelho',

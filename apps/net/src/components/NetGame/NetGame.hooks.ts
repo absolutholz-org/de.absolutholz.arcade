@@ -33,13 +33,19 @@ export interface UseNetGameOptions {
 	formatSolvedAnnouncement?: () => string;
 }
 
+function getViewportOrientation(): 'landscape' | 'portrait' {
+	return typeof window !== 'undefined' && window.innerHeight > window.innerWidth ? 'portrait' : 'landscape';
+}
+
 export function useNetGame({
 	initialDifficulty = 'easy',
 	formatLiveStatus,
 	formatSolvedAnnouncement,
 }: UseNetGameOptions = {}) {
 	const [difficulty, setDifficulty] = useState<Difficulty>(() => resolveInitialDifficulty(initialDifficulty));
-	const [board, setBoard] = useState<Board>(() => generateNetPuzzle(resolveInitialDifficulty(initialDifficulty)));
+	const [board, setBoard] = useState<Board>(() =>
+		generateNetPuzzle(resolveInitialDifficulty(initialDifficulty), Math.random, false, getViewportOrientation()),
+	);
 	const [history, setHistory] = useState<HistoryState>(createHistory());
 	const [movesCount, setMovesCount] = useState(0);
 	const [elapsedSeconds, setElapsedSeconds] = useState(0);
@@ -57,6 +63,7 @@ export function useNetGame({
 
 	const undoUsedRef = useRef(false);
 	const hasRecordedWinRef = useRef(false);
+	const wrapOverrideRef = useRef<boolean | null>(null);
 	const boardRef = useRef(board);
 	boardRef.current = board;
 
@@ -81,6 +88,10 @@ export function useNetGame({
 			const isExplicitNew = searchParams?.get('new') === 'true';
 			const queryDiff = searchParams?.get('difficulty');
 			const targetDiff = isDifficulty(queryDiff) ? queryDiff : (initialDifficulty ?? 'easy');
+			const wrapParam = searchParams?.get('wrap');
+			const urlWrap = wrapParam === 'true' ? true : wrapParam === 'false' ? false : null;
+			wrapOverrideRef.current = urlWrap;
+			const effectiveWrap = urlWrap ?? savedSettings.wrapGrid;
 
 			if (shouldResume && !isExplicitNew) {
 				const activeSnapshot = await loadActiveGame();
@@ -100,9 +111,24 @@ export function useNetGame({
 			}
 
 			if (isMounted) {
-				if (boardRef.current.rows !== DIFFICULTY_CONFIGS[targetDiff].rows) {
+				const orientation = getViewportOrientation();
+				const targetConfig = DIFFICULTY_CONFIGS[targetDiff];
+				const expectedRows =
+					orientation === 'portrait' && targetConfig.cols > targetConfig.rows
+						? targetConfig.cols
+						: targetConfig.rows;
+				const expectedCols =
+					orientation === 'portrait' && targetConfig.cols > targetConfig.rows
+						? targetConfig.rows
+						: targetConfig.cols;
+
+				if (
+					boardRef.current.rows !== expectedRows ||
+					boardRef.current.cols !== expectedCols ||
+					Boolean(boardRef.current.wrapGrid) !== effectiveWrap
+				) {
 					setDifficulty(targetDiff);
-					const newPuzzle = generateNetPuzzle(targetDiff);
+					const newPuzzle = generateNetPuzzle(targetDiff, Math.random, effectiveWrap, orientation);
 					setBoard(newPuzzle);
 					currentPoweredCountRef.current = validateBoard(newPuzzle).poweredCount;
 				}
@@ -122,12 +148,12 @@ export function useNetGame({
 
 	// Timer ticker
 	useEffect(() => {
-		if (!isLoaded || isPaused || isComplete || settings.casualMode) return;
+		if (!isLoaded || isPaused || isComplete) return;
 		const timer = window.setInterval(() => {
 			setElapsedSeconds((prev) => prev + 1);
 		}, 1000);
 		return () => window.clearInterval(timer);
-	}, [isLoaded, isPaused, isComplete, settings.casualMode]);
+	}, [isLoaded, isPaused, isComplete]);
 
 	// Auto-save active game snapshot
 	useEffect(() => {
@@ -139,6 +165,7 @@ export function useNetGame({
 			cols: board.cols,
 			rootRow: board.rootRow,
 			rootCol: board.rootCol,
+			wrapGrid: Boolean(board.wrapGrid),
 			cells: board.grid.flatMap((row) =>
 				row.map((cell) => ({
 					row: cell.row,
@@ -409,8 +436,7 @@ export function useNetGame({
 		currentPoweredCountRef.current = validation.poweredCount;
 	}, [board, history, isComplete, isPaused]);
 
-	const handleReset = useCallback(() => {
-		const newPuzzle = generateNetPuzzle(difficulty);
+	const resetPuzzleState = useCallback((newPuzzle: Board) => {
 		setBoard(newPuzzle);
 		setHistory(createHistory());
 		setMovesCount(0);
@@ -426,7 +452,13 @@ export function useNetGame({
 		spinningWheelsTriggeredRef.current = false;
 		totalBlackoutAchievedRef.current = false;
 		currentPoweredCountRef.current = validateBoard(newPuzzle).poweredCount;
-	}, [difficulty]);
+	}, []);
+
+	const handleReset = useCallback(() => {
+		const wrap = Boolean(boardRef.current.wrapGrid);
+		const newPuzzle = generateNetPuzzle(difficulty, Math.random, wrap, getViewportOrientation());
+		resetPuzzleState(newPuzzle);
+	}, [difficulty, resetPuzzleState]);
 
 	const handleNewPuzzle = useCallback(
 		(nextDiff?: Difficulty) => {
@@ -434,34 +466,36 @@ export function useNetGame({
 			if (nextDiff) {
 				setDifficulty(nextDiff);
 			}
-			const newPuzzle = generateNetPuzzle(targetDiff);
-			setBoard(newPuzzle);
-			setHistory(createHistory());
-			setMovesCount(0);
-			setElapsedSeconds(0);
-			setIsComplete(false);
-			setIsVictoryOpen(false);
-			hasRecordedWinRef.current = false;
-			undoUsedRef.current = false;
-			tileRotationsRef.current.clear();
-			noExcessiveRotationsRef.current = true;
-			consecutiveTileRef.current = null;
-			consecutiveCountRef.current = 0;
-			spinningWheelsTriggeredRef.current = false;
-			totalBlackoutAchievedRef.current = false;
-			currentPoweredCountRef.current = validateBoard(newPuzzle).poweredCount;
+			const wrap = wrapOverrideRef.current ?? settings.wrapGrid;
+			const newPuzzle = generateNetPuzzle(targetDiff, Math.random, wrap, getViewportOrientation());
+			resetPuzzleState(newPuzzle);
 		},
-		[difficulty],
+		[difficulty, resetPuzzleState, settings.wrapGrid],
 	);
 
 	const handleTogglePause = useCallback(() => {
 		setIsPaused((prev) => !prev);
 	}, []);
 
-	const handleUpdateSettings = useCallback((newSettings: NetSettings) => {
-		setSettings(newSettings);
-		void saveSettings(newSettings);
-	}, []);
+	const handleUpdateSettings = useCallback(
+		(newSettings: NetSettings) => {
+			const wrapChanged = newSettings.wrapGrid !== settings.wrapGrid;
+			setSettings(newSettings);
+			void saveSettings(newSettings);
+
+			if (wrapChanged) {
+				wrapOverrideRef.current = null;
+				const newPuzzle = generateNetPuzzle(
+					difficulty,
+					Math.random,
+					newSettings.wrapGrid,
+					getViewportOrientation(),
+				);
+				resetPuzzleState(newPuzzle);
+			}
+		},
+		[difficulty, resetPuzzleState, settings.wrapGrid],
+	);
 
 	return {
 		board,

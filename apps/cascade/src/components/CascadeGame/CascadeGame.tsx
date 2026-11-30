@@ -111,21 +111,14 @@ function CascadeGameInner({
 			status={
 				<GameStatusStrip
 					statusState={statusState}
+					metrics={[
+						{ id: 'score', label: t('hud.score'), value: game.score.toLocaleString() },
+						{ id: 'tiles', label: t('hud.tilesLeft'), value: game.remainingTiles },
+					]}
 					elapsedSeconds={game.elapsedSeconds}
 					isPaused={game.isPaused}
 					onTogglePause={game.handleTogglePause}
-				>
-					<S.HudMetrics>
-						<S.MetricItem>
-							<span>{t('hud.score')}:</span>
-							<S.MetricValue>{game.score.toLocaleString()}</S.MetricValue>
-						</S.MetricItem>
-						<S.MetricItem>
-							<span>{t('hud.tilesLeft')}:</span>
-							<S.MetricValue>{game.remainingTiles}</S.MetricValue>
-						</S.MetricItem>
-					</S.HudMetrics>
-				</GameStatusStrip>
+				/>
 			}
 			toolbar={
 				<GameControls

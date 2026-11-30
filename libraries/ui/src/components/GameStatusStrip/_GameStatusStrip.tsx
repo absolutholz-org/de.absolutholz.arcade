@@ -9,6 +9,7 @@ import type { GameStatusStripProps } from './_GameStatusStrip.types';
  */
 export function GameStatusStrip({
 	statusText,
+	metrics,
 	statusState = 'default',
 	statusAriaLabel,
 	elapsedSeconds,
@@ -36,6 +37,21 @@ export function GameStatusStrip({
 					)}
 				</span>
 			)}
+
+			{metrics &&
+				metrics.length > 0 &&
+				metrics.map((metric, idx) => (
+					<span
+						key={metric.id ?? `metric-${idx}`}
+						className="game-status-item"
+						data-state={metric.state ?? statusState}
+					>
+						<span className="game-status-label">{metric.label}:</span>
+						<strong className="game-status-value" data-highlight={metric.highlight ? 'true' : undefined}>
+							{metric.value}
+						</strong>
+					</span>
+				))}
 
 			{children}
 

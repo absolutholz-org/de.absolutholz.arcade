@@ -25,9 +25,9 @@ export const DIRECTION_DELTAS: Record<Direction, { readonly dr: number; readonly
 
 export type TileShape = 'endpoint' | 'straight' | 'corner' | 'tee' | 'cross' | 'empty';
 
-export type Difficulty = 'easy' | 'medium' | 'hard' | 'expert';
+export type Difficulty = 'easy' | 'medium' | 'hard' | 'expert' | 'master';
 
-export const DIFFICULTIES: readonly Difficulty[] = ['easy', 'medium', 'hard', 'expert'];
+export const DIFFICULTIES: readonly Difficulty[] = ['easy', 'medium', 'hard', 'expert', 'master'];
 
 export function isDifficulty(value: unknown): value is Difficulty {
 	return typeof value === 'string' && (DIFFICULTIES as readonly string[]).includes(value);
@@ -54,6 +54,7 @@ export const DIFFICULTY_CONFIGS: Record<Difficulty, DifficultyConfig> = {
 	medium: { rows: 7, cols: 7 },
 	hard: { rows: 9, cols: 9 },
 	expert: { rows: 11, cols: 11 },
+	master: { rows: 11, cols: 15 },
 };
 
 export interface Cell {
@@ -73,6 +74,7 @@ export interface Board {
 	readonly cols: number;
 	readonly rootRow: number;
 	readonly rootCol: number;
+	readonly wrapGrid?: boolean;
 	readonly grid: readonly (readonly Cell[])[];
 }
 
@@ -91,6 +93,7 @@ export interface GameSnapshot {
 	readonly cols: number;
 	readonly rootRow: number;
 	readonly rootCol: number;
+	readonly wrapGrid?: boolean;
 	readonly cells: readonly {
 		readonly row: number;
 		readonly col: number;

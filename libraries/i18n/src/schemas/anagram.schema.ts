@@ -18,6 +18,9 @@ export const anagramSchema = {
 		expert: 'difficulty.expert',
 		expertDimensions: 'difficulty.expertDimensions',
 		expertDesc: 'difficulty.expertDesc',
+		master: 'difficulty.master',
+		masterDimensions: 'difficulty.masterDimensions',
+		masterDesc: 'difficulty.masterDesc',
 	},
 	mode: {
 		label: 'mode.label',
@@ -67,6 +70,7 @@ export const anagramSchema = {
 		stagedTile: 'aria.stagedTile',
 		slotHidden: 'aria.slotHidden',
 		slotRevealed: 'aria.slotRevealed',
+		actionsToolbar: 'aria.actionsToolbar',
 	},
 	pause: {
 		title: 'pause.title',

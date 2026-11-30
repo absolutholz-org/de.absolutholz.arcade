@@ -5,7 +5,7 @@ description: Regeln, Punkteformel, Schwerkraft und Tipps für Kaskade.
 
 ## Spielziel
 
-Entferne zusammenhängende Farbgruppen vom **15×10**-Spielfeld, um möglichst viele Punkte zu sammeln. Räume alle Steine ab, um den **+1.000-Punkte-Bonus** zu erhalten!
+Entferne zusammenhängende Farbgruppen vom Spielfeld, um möglichst viele Punkte zu sammeln. Räume alle Steine ab, um den **+1.000-Punkte-Bonus** zu erhalten!
 
 ## Regeln & Steuerung
 
@@ -28,15 +28,17 @@ Große Gruppen bringen überproportional viele Punkte:
 
 ## Schwierigkeitsstufen
 
-- **Anfänger:** 5×5 Feld, 3 Farben (schneller Einstieg)
-- **Leicht:** 10×5 Feld, 3 Farben (entspannte Ketten)
-- **Normal:** 15×10 Feld, 3 Farben (klassisches 3-Farben-Feld)
-- **Schwer:** 15×10 Feld, 4 Farben (klassische Balance)
-- **Experte:** 20×15 Feld, 4 Farben (großes Marathon-Feld)
+- **Anfänger:** 25 Steine, 3 Farben (schneller Einstieg)
+- **Leicht:** 50 Steine, 3 Farben (entspannte Ketten)
+- **Normal:** 150 Steine, 3 Farben (klassisches 3-Farben-Feld)
+- **Schwer:** 150 Steine, 4 Farben (klassische Balance)
+- **Experte:** 300 Steine, 4 Farben (großes Marathon-Feld)
+- **Meister:** 150 Steine, 5 Farben (taktisches 5-Farben-Feld)
+- **Chaos:** 300 Steine, 5 Farben (ultimatives 5-Farben-Marathon-Feld)
 
 ## Tastaturkürzel
 
-- **Pfeiltasten:** Fokus im 15×10-Feld bewegen
+- **Pfeiltasten:** Fokus im Spielfeld bewegen
 - **Enter / Leertaste:** Gruppe wählen und beim zweiten Druck entfernen
 - **Escape:** Auswahl aufheben
 - **Strg/Cmd + Z:** Zug rückgängig machen

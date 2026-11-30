@@ -14,6 +14,8 @@ export const enNet: NetTranslationContract = {
 		hardDesc: 'Expansive 9×9 grid with dense branch routing',
 		expert: 'Expert (11×11)',
 		expertDesc: 'Massive 11×11 telecom backbone puzzle',
+		master: 'Master (165 tiles)',
+		masterDesc: 'Colossal 165-tile adaptive core network for true architects',
 	},
 	lobby: {
 		title: 'Net',
@@ -27,6 +29,8 @@ export const enNet: NetTranslationContract = {
 		hardDesc: 'Expansive 9×9 grid with dense branch routing',
 		expert: 'Expert (11×11)',
 		expertDesc: 'Massive 11×11 telecom backbone puzzle',
+		master: 'Master (165 tiles)',
+		masterDesc: 'Colossal 165-tile adaptive core network for true architects',
 		completed: 'Completed',
 		play: 'Play',
 		quickPlay: 'Quick Play',
@@ -53,10 +57,6 @@ export const enNet: NetTranslationContract = {
 		title: 'Net Settings',
 		gameplayTab: 'Gameplay',
 		siteTab: 'Site',
-		casualMode: {
-			label: 'Casual Mode',
-			description: 'Play without timer pressure or move limits.',
-		},
 		highlightPowered: {
 			label: 'Highlight Energized Cables',
 			description: 'Glow wires and terminals actively connected to the server.',
@@ -75,15 +75,17 @@ export const enNet: NetTranslationContract = {
 		time: 'Time',
 		moves: 'Rotations: {{moves}}',
 		powered: 'Powered: {{count}} / {{total}}',
+		poweredLabel: 'Powered',
+		rotationsLabel: 'Rotations',
 		unconnected: 'Unconnected: {{count}}',
 		solved: 'Network Fully Online!',
-		casualMode: 'Casual Mode Active',
 		bestTime: 'Best Time: {{time}}',
 		bestMoves: 'Fewest Rotations: {{moves}}',
 		newBestTime: 'New Best Time!',
 		newBestMoves: 'New Rotation Record!',
 		locked: 'Locked',
 		unlocked: 'Unlocked',
+		wrapActive: 'Torus Wrap',
 	},
 	victory: {
 		title: 'Network Online!',
@@ -93,6 +95,7 @@ export const enNet: NetTranslationContract = {
 	},
 	aria: {
 		board: 'Network Grid',
+		boardWrap: 'Toroidal Network Grid (edges wrap around)',
 		instructions:
 			'Use arrow keys to navigate the grid. Press Space or Enter to rotate clockwise, Shift+Space to rotate counter-clockwise, and L to lock.',
 		cellLabel: 'Row {{row}}, Column {{col}}, {{type}}, {{powered}}, {{locked}}',

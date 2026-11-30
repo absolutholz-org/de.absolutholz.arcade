@@ -62,4 +62,33 @@ describe('Laser & Mirrors Procedural Generator', () => {
 			assert.equal(foundMixedTarget, true, `Expected mixed-color target in ${difficulty} puzzles`);
 		}
 	});
+
+	it('generates master (10×10) puzzles with 3 RGB emitters, a white target, and a fixed-splitter', () => {
+		for (let seed = 201; seed <= 215; seed += 1) {
+			const puzzle = generatePuzzle('master', seed);
+			assert.equal(puzzle.rows, 10);
+			assert.equal(puzzle.cols, 10);
+
+			const cells = puzzle.initialGrid.flat();
+			const emitterColors = new Set(cells.filter((c) => c.kind === 'emitter').map((c) => c.color));
+			assert.equal(emitterColors.has('red'), true, `Master seed ${seed} missing red emitter`);
+			assert.equal(emitterColors.has('green'), true, `Master seed ${seed} missing green emitter`);
+			assert.equal(emitterColors.has('blue'), true, `Master seed ${seed} missing blue emitter`);
+
+			const hasWhiteTarget = cells.some((c) => c.kind === 'target' && c.color === 'white');
+			assert.equal(hasWhiteTarget, true, `Master seed ${seed} missing white target`);
+
+			const hasFixedSplitter = cells.some((c) => c.kind === 'fixed-splitter');
+			assert.equal(hasFixedSplitter, true, `Master seed ${seed} missing fixed-splitter`);
+
+			// Must start unsolved
+			const initialTrace = traceBeams(puzzle.initialGrid);
+			assert.equal(initialTrace.isSolved, false, `Master seed ${seed} must start unsolved`);
+
+			// Must be 100% solved when rotatable cells are snapped to solutionOrientation
+			const solvedTrace = traceBeams(getSolvedGrid(puzzle.initialGrid));
+			assert.equal(solvedTrace.isSolved, true, `Master seed ${seed} must solve 100%`);
+			assert.equal(solvedTrace.litTargetCount, solvedTrace.totalTargetCount);
+		}
+	});
 });

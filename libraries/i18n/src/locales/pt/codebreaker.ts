@@ -11,6 +11,10 @@ export const ptCodebreaker: CodebreakerTranslationContract = {
 		mediumDesc: '4 pinos · 8 cores · 10 tentativas',
 		hard: 'Difícil',
 		hardDesc: '5 pinos · 8 cores · 12 tentativas',
+		expert: 'Especialista',
+		expertDesc: '5 pinos · 8 cores · 12 tentativas · duplicatas',
+		master: 'Mestre',
+		masterDesc: '6 pinos · 8 cores · 14 tentativas · duplicatas',
 	},
 	colors: {
 		red: 'Vermelho',
@@ -62,6 +66,11 @@ export const ptCodebreaker: CodebreakerTranslationContract = {
 		allowDuplicates: {
 			label: 'Permitir cores repetidas',
 			description: 'Permite que a mesma cor apareça várias vezes no código secreto (aplica-se a novos jogos).',
+		},
+		positionalFeedback: {
+			label: 'Feedback por posição',
+			description:
+				'Mostra cada marcador de feedback na posição exata do pino correspondente em vez de totais agrupados.',
 		},
 	},
 	status: {

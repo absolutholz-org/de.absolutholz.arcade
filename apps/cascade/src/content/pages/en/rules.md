@@ -5,7 +5,7 @@ description: Rules, scoring formula, gravity physics, and strategy tips for Casc
 
 ## Objective
 
-Clear connected groups of matching tiles from the **15×10** board to score as many points as possible. Try to clear every single tile for a **+1,000 Perfect Clear** bonus!
+Clear connected groups of matching tiles from the board to score as many points as possible. Try to clear every single tile for a **+1,000 Perfect Clear** bonus!
 
 ## Rules & Controls
 
@@ -28,15 +28,17 @@ Larger groups award dramatically more points:
 
 ## Difficulty Tiers
 
-- **Beginner:** 5×5 grid, 3 colors (quick warm-up)
-- **Easy:** 10×5 grid, 3 colors (relaxed chains)
-- **Normal:** 15×10 grid, 3 colors (classic 3-color board)
-- **Hard:** 15×10 grid, 4 colors (classic strategic balance)
-- **Expert:** 20×15 grid, 4 colors (marathon board)
+- **Beginner:** 25 tiles, 3 colors (quick warm-up)
+- **Easy:** 50 tiles, 3 colors (relaxed chains)
+- **Normal:** 150 tiles, 3 colors (classic 3-color board)
+- **Hard:** 150 tiles, 4 colors (classic strategic balance)
+- **Expert:** 300 tiles, 4 colors (marathon board)
+- **Master:** 150 tiles, 5 colors (tactical 5-color board)
+- **Chaos:** 300 tiles, 5 colors (ultimate 5-color marathon)
 
 ## Keyboard Shortcuts
 
-- **Arrow Keys:** Move focus across the 15×10 grid
+- **Arrow Keys:** Move focus across the grid
 - **Enter / Space:** Select a cluster, then press again to clear it
 - **Escape:** Deselect the current cluster
 - **Ctrl/Cmd + Z:** Undo move

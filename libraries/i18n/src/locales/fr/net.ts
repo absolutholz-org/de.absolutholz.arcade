@@ -14,6 +14,8 @@ export const frNet: NetTranslationContract = {
 		hardDesc: 'Grille étendue 9×9 avec de nombreux embranchements',
 		expert: 'Expert (11×11)',
 		expertDesc: 'Puzzle géant 11×11 pour les experts en réseau',
+		master: 'Maître (165 tuiles)',
+		masterDesc: 'Réseau central adaptatif colossal de 165 tuiles pour vrais architectes',
 	},
 	lobby: {
 		title: 'Net',
@@ -27,6 +29,8 @@ export const frNet: NetTranslationContract = {
 		hardDesc: 'Grille étendue 9×9 avec de nombreux embranchements',
 		expert: 'Expert (11×11)',
 		expertDesc: 'Puzzle géant 11×11 pour les experts en réseau',
+		master: 'Maître (165 tuiles)',
+		masterDesc: 'Réseau central adaptatif colossal de 165 tuiles pour vrais architectes',
 		completed: 'Terminé',
 		play: 'Jouer',
 		quickPlay: 'Partie rapide',
@@ -53,10 +57,6 @@ export const frNet: NetTranslationContract = {
 		title: 'Paramètres de Net',
 		gameplayTab: 'Jeu',
 		siteTab: 'Site',
-		casualMode: {
-			label: 'Mode Détente',
-			description: 'Jouez sans contrainte de temps ni de coups.',
-		},
 		highlightPowered: {
 			label: 'Mettre en valeur les câbles alimentés',
 			description: 'Illumine les câbles et terminaux connectés au serveur.',
@@ -75,15 +75,17 @@ export const frNet: NetTranslationContract = {
 		time: 'Temps',
 		moves: 'Rotations : {{moves}}',
 		powered: 'Alimenté : {{count}} / {{total}}',
+		poweredLabel: 'Alimenté',
+		rotationsLabel: 'Rotations',
 		unconnected: 'Non relié : {{count}}',
 		solved: 'Réseau opérationnel !',
-		casualMode: 'Mode détente actif',
 		bestTime: 'Meilleur temps : {{time}}',
 		bestMoves: 'Moins de rotations : {{moves}}',
 		newBestTime: 'Nouveau record de temps !',
 		newBestMoves: 'Nouveau record de rotations !',
 		locked: 'Verrouillé',
 		unlocked: 'Déverrouillé',
+		wrapActive: 'Mode toroïdal',
 	},
 	victory: {
 		title: 'Réseau connecté !',
@@ -93,6 +95,7 @@ export const frNet: NetTranslationContract = {
 	},
 	aria: {
 		board: 'Grille de réseau',
+		boardWrap: 'Grille de réseau toroïdale (les bords se rejoignent)',
 		instructions:
 			'Utilisez les touches fléchées pour naviguer. Espace ou Entrée pour pivoter dans le sens horaire, Maj+Espace dans le sens anti-horaire, L pour verrouiller.',
 		cellLabel: 'Ligne {{row}}, Colonne {{col}}, {{type}}, {{powered}}, {{locked}}',

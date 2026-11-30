@@ -5,7 +5,7 @@ description: Regras, fórmula de pontuação, gravidade e dicas para Cascata.
 
 ## Objetivo
 
-Elimine grupos conectados de peças iguais no tabuleiro **15×10** para alcançar a maior pontuação possível. Limpe todas as peças para ganhar o bônus de **+1.000 pontos (Limpeza Perfeita)**!
+Elimine grupos conectados de peças iguais no tabuleiro para alcançar a maior pontuação possível. Limpe todas as peças para ganhar o bônus de **+1.000 pontos (Limpeza Perfeita)**!
 
 ## Regras e Controles
 
@@ -25,15 +25,17 @@ Elimine grupos conectados de peças iguais no tabuleiro **15×10** para alcança
 
 ## Níveis de Dificuldade
 
-- **Iniciante:** Grade 5×5, 3 cores (aquecimento rápido)
-- **Fácil:** Grade 10×5, 3 cores (cadeias relaxantes)
-- **Normal:** Grade 15×10, 3 cores (clássico de 3 cores)
-- **Difícil:** Grade 15×10, 4 cores (equilíbrio estratégico)
-- **Especialista:** Grade 20×15, 4 cores (tabuleiro maratona)
+- **Iniciante:** 25 peças, 3 cores (aquecimento rápido)
+- **Fácil:** 50 peças, 3 cores (cadeias relaxantes)
+- **Normal:** 150 peças, 3 cores (clássico de 3 cores)
+- **Difícil:** 150 peças, 4 cores (equilíbrio estratégico)
+- **Especialista:** 300 peças, 4 cores (tabuleiro maratona)
+- **Mestre:** 150 peças, 5 cores (tabuleiro tático de 5 cores)
+- **Caos:** 300 peças, 5 cores (maratona definitiva de 5 cores)
 
 ## Atalhos de Teclado
 
-- **Setas:** Navegar pela grade 15×10
+- **Setas:** Navegar pela grade
 - **Enter / Espaço:** Selecionar e, ao pressionar novamente, remover o grupo
 - **Esc:** Limpar seleção
 - **Ctrl/Cmd + Z:** Desfazer jogada
