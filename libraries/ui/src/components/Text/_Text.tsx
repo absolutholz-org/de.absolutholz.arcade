@@ -15,13 +15,19 @@ const VARIANT_COMPONENTS: Record<SemanticVariant, typeof S.Text> = {
  * Text component that enforces locked typography scale keys (size and line-height pairings)
  * and weight keys to protect consumer layouts.
  */
-export function Text<C extends ElementType = 'div'>({ variant = 'base', wrap = 'pretty', as, children }: TextProps<C>) {
+export function Text<C extends ElementType = 'div'>({
+	variant = 'base',
+	wrap = 'pretty',
+	as,
+	children,
+	...rest
+}: TextProps<C>) {
 	const Component = as || 'div';
 	const StyledComponent = VARIANT_COMPONENTS[variant] || S.Text;
 	const wrapAttr = wrap !== 'pretty' ? wrap : undefined;
 
 	return (
-		<StyledComponent as={Component} data-wrap={wrapAttr}>
+		<StyledComponent as={Component} data-wrap={wrapAttr} {...rest}>
 			{children}
 		</StyledComponent>
 	);

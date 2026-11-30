@@ -1,6 +1,7 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { Button } from '../Button';
 import { Icon } from '../Icon';
+import { Toolbar } from '../Toolbar';
 import {
 	DEFAULT_BACK_ARIA_LABEL,
 	DEFAULT_HEADER_ARIA_LABEL,
@@ -61,10 +62,14 @@ export function GameHeader({
 						/>
 					) : null}
 
-					{title && <S.Title title={typeof title === 'string' ? title : undefined}>{title}</S.Title>}
+					{title && (
+						<S.Title as="span" variant="small" title={typeof title === 'string' ? title : undefined}>
+							{title}
+						</S.Title>
+					)}
 				</S.LeftTrack>
 
-				<S.RightTrack variant="ghost" size="sm" aria-label={resolvedToolbarLabel}>
+				<Toolbar variant="ghost" size="sm" aria-label={resolvedToolbarLabel}>
 					{actions}
 					{onOpenRules ? (
 						<Button
@@ -90,7 +95,7 @@ export function GameHeader({
 							leadingIcon={<Icon name="settings" size="sm" />}
 						/>
 					) : null}
-				</S.RightTrack>
+				</Toolbar>
 			</S.Grid>
 		</S.Header>
 	);
