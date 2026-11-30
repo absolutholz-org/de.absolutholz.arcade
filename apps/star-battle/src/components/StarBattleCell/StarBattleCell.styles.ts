@@ -1,6 +1,47 @@
 import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
 import { styled } from '@linaria/react';
 
+export const PatternLayer = styled.span`
+	position: absolute;
+	inset: 0;
+	display: block;
+	pointer-events: none;
+	color: ${themeColor('text-1')};
+	z-index: 0;
+
+	&[data-visible='false'] {
+		display: none;
+	}
+
+	/* Dim optional region pattern under X marks and hide it behind Stars so placed tokens stay crisp */
+	[data-state='mark'] > & {
+		opacity: 0.5;
+	}
+
+	[data-state='token'] > & {
+		opacity: 0;
+	}
+
+	/* Forced Colors Mode: force geometric region patterns visible even when user toggle is off */
+	@media (forced-colors: active) {
+		display: block;
+		color: CanvasText;
+		opacity: 1;
+
+		&[data-visible='false'] {
+			display: block;
+		}
+
+		[data-state='mark'] > & {
+			opacity: 0.35;
+		}
+
+		[data-state='token'] > & {
+			opacity: 0;
+		}
+	}
+`;
+
 export const CellButton = styled.button`
 	position: relative;
 	width: 100%;
@@ -74,28 +115,8 @@ export const CellButton = styled.button`
 	&[data-region='10'] { --region-color: ${themeColor('rainbow-11')}; }
 	&[data-region='11'] { --region-color: ${themeColor('rainbow-12')}; }
 
-	& svg[data-pattern='true'] {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		color: ${themeColor('text-1')};
-		opacity: 0.24;
-		pointer-events: none;
-		z-index: 0;
-	}
-
-	/* Dim optional region pattern under X marks and hide it behind Stars so placed tokens stay crisp */
-	&[data-state='mark'] svg[data-pattern='true'] {
-		opacity: 0.12;
-	}
-
-	&[data-state='token'] svg[data-pattern='true'] {
-		opacity: 0;
-	}
-
-	/* Base icon scaling and placement */
-	& svg:not([data-pattern='true']) {
+	/* Base icon scaling and placement (direct child Star / XMark SVGs only) */
+	& > svg {
 		display: block;
 		aspect-ratio: 1 / 1;
 		flex-shrink: 0;
@@ -116,7 +137,7 @@ export const CellButton = styled.button`
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		& svg:not([data-pattern='true']) {
+		& > svg {
 			animation: none;
 		}
 	}
@@ -130,7 +151,7 @@ export const CellButton = styled.button`
 		color: ${themeColor('text-1')};
 		z-index: 1;
 
-		& svg:not([data-pattern='true']) {
+		& > svg {
 			width: clamp(1.125rem, 58%, 2.5rem);
 			height: clamp(1.125rem, 58%, 2.5rem);
 			opacity: 0.92;
@@ -139,7 +160,7 @@ export const CellButton = styled.button`
 	}
 
 	&[data-state='token'] {
-		color: light-dark(oklch(0.68 0.2 76), oklch(0.86 0.18 82));
+		color: ${themeColor('medal-gold')};
 		z-index: 2;
 
 		&::after {
@@ -157,24 +178,24 @@ export const CellButton = styled.button`
 			z-index: 0;
 		}
 
-		& svg:not([data-pattern='true']) {
+		& > svg {
 			width: clamp(1.125rem, 62%, 2.75rem);
 			height: clamp(1.125rem, 62%, 2.75rem);
 			z-index: 1;
-			filter: drop-shadow(0 0 1.5px oklch(0.12 0.01 250 / 0.95))
-				drop-shadow(0 1px 2px oklch(0.12 0.01 250 / 0.7));
+			filter: drop-shadow(0 0 1.5px oklch(from ${themeColor('text-1')} 0.12 0.01 h / 0.95))
+				drop-shadow(0 1px 2px oklch(from ${themeColor('text-1')} 0.12 0.01 h / 0.7));
 		}
 	}
 
-	/* Soft error conflict state */
+	/* Soft error conflict state derived from semantic status-danger token */
 	&[data-conflict='true'] {
-		background-color: light-dark(oklch(0.88 0.12 25), oklch(0.35 0.12 25)) !important;
-		color: light-dark(oklch(0.42 0.22 25), oklch(0.95 0.18 25)) !important;
-		box-shadow: inset 0 0 0 2px light-dark(oklch(0.5 0.22 25), oklch(0.75 0.2 25));
+		background-color: color-mix(in oklch, ${themeColor('status-danger')} 22%, ${themeColor('surface')}) !important;
+		color: ${themeColor('status-danger')} !important;
+		box-shadow: inset 0 0 0 2px ${themeColor('status-danger')};
 		animation: conflictShake 240ms ease-in-out;
 
-		& svg {
-			filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+		& > svg {
+			filter: drop-shadow(0 1px 2px oklch(from ${themeColor('text-1')} l c h / 0.45));
 		}
 	}
 
@@ -182,5 +203,74 @@ export const CellButton = styled.button`
 		0%, 100% { transform: translateX(0); }
 		25% { transform: translateX(-2px); }
 		75% { transform: translateX(2px); }
+	}
+
+	@media (forced-colors: active) {
+		background-color: Canvas;
+		color: CanvasText;
+		border-color: ButtonBorder;
+		box-shadow: none;
+
+		&[data-region] {
+			background-color: Canvas;
+		}
+
+		&[data-border-top='thick'] {
+			border-top-color: CanvasText;
+		}
+
+		&[data-border-bottom='thick'] {
+			border-bottom-color: CanvasText;
+		}
+
+		&[data-border-left='thick'] {
+			border-left-color: CanvasText;
+		}
+
+		&[data-border-right='thick'] {
+			border-right-color: CanvasText;
+		}
+
+		&[data-state='mark'] {
+			color: CanvasText;
+
+			& > svg {
+				opacity: 1;
+				filter: none;
+			}
+		}
+
+		&[data-state='token'] {
+			color: Highlight;
+
+			&::after {
+				display: none;
+			}
+
+			& > svg {
+				filter: none;
+			}
+		}
+
+		&[data-conflict='true'] {
+			background-color: Canvas !important;
+			color: Mark !important;
+			box-shadow: none;
+			outline: 2px dashed Mark;
+			outline-offset: -3px;
+			z-index: 5;
+
+			& > svg {
+				filter: none;
+			}
+		}
+
+		&:focus-visible,
+		&[data-focused='true']:focus {
+			outline: 2px solid Highlight;
+			outline-offset: -3px;
+			box-shadow: none;
+			z-index: 10;
+		}
 	}
 `;

@@ -1,6 +1,7 @@
 import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
 import { styled } from '@linaria/react';
-import type { JSX } from 'react';
+import type { CSSProperties, JSX } from 'react';
+import { SHAPE_GLYPHS } from '../../config/shapes.ts';
 import type { ColorIndex, Grid } from '../../engine/types.ts';
 
 interface GridBoardProps {
@@ -22,11 +23,19 @@ const BoardFrame = styled.section`
 	background: ${themeColor('container-1')};
 	border: 2px solid ${themeColor('container-2')};
 	border-radius: 0.75rem;
-	box-shadow: light-dark(0 0.25rem 0.75rem rgba(0, 0, 0, 0.08), 0 0.25rem 1rem rgba(0, 0, 0, 0.3));
+	box-shadow: 0 0.25rem 0.75rem oklch(from ${themeColor('text-1')} l c h / 0.12);
+
+	@media (forced-colors: active) {
+		background: Canvas;
+		border: 2px solid ButtonBorder;
+		box-shadow: none;
+	}
 `;
 
 const BoardGrid = styled.div`
 	display: grid;
+	grid-template-columns: repeat(var(--grid-size, 14), minmax(0, 1fr));
+	grid-template-rows: repeat(var(--grid-size, 14), minmax(0, 1fr));
 	width: 100%;
 	height: 100%;
 	gap: 1px;
@@ -34,30 +43,16 @@ const BoardGrid = styled.div`
 	border-radius: 0.375rem;
 	overflow: hidden;
 
-	&[data-size='8'] {
-		grid-template-columns: repeat(8, 1fr);
-		grid-template-rows: repeat(8, 1fr);
-	}
-
-	&[data-size='10'] {
-		grid-template-columns: repeat(10, 1fr);
-		grid-template-rows: repeat(10, 1fr);
-	}
-
-	&[data-size='14'] {
-		grid-template-columns: repeat(14, 1fr);
-		grid-template-rows: repeat(14, 1fr);
-	}
-
-	&[data-size='18'] {
-		grid-template-columns: repeat(18, 1fr);
-		grid-template-rows: repeat(18, 1fr);
+	@media (forced-colors: active) {
+		background: ButtonBorder;
 	}
 `;
 
 const CellDiv = styled.div`
 	display: grid;
 	place-items: center;
+	min-width: 0;
+	min-height: 0;
 	user-select: none;
 	transition: background-color 0.15s ease-out;
 
@@ -74,26 +69,41 @@ const CellDiv = styled.div`
 	}
 
 	&[data-flooded='true'] {
-		box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+		box-shadow: inset 0 0 0 1px oklch(from ${themeColor('surface')} l c h / 0.3);
+	}
+
+	@media (forced-colors: active) {
+		background-color: Canvas;
+		color: CanvasText;
+		border: 1px solid ButtonBorder;
+
+		&[data-flooded='true'] {
+			box-shadow: none;
+			border: 2px solid Highlight;
+			outline: 1px solid Highlight;
+			outline-offset: -2px;
+		}
 	}
 `;
 
 const ShapeSymbolSpan = styled.span`
-	font-size: 0.75rem;
+	font-size: clamp(0.45rem, calc(12rem / var(--grid-size, 14)), 0.875rem);
 	line-height: 1;
 	font-weight: 900;
 	opacity: 0.85;
 	pointer-events: none;
-`;
 
-const SHAPE_GLYPHS: Record<ColorIndex, string> = {
-	0: '●',
-	1: '▲',
-	2: '■',
-	3: '◆',
-	4: '★',
-	5: '✚',
-};
+	&[data-visible='false'] {
+		display: none;
+		opacity: 0;
+	}
+
+	@media (forced-colors: active) {
+		display: inline;
+		opacity: 1;
+		color: CanvasText;
+	}
+`;
 
 export function GridBoard({
 	grid,
@@ -104,7 +114,7 @@ export function GridBoard({
 }: GridBoardProps): JSX.Element {
 	return (
 		<BoardFrame id={id} aria-label="Color Flood game board">
-			<BoardGrid data-size={String(size)}>
+			<BoardGrid data-size={String(size)} style={{ '--grid-size': size } as CSSProperties}>
 				{grid.map((row, r) => {
 					const rowKey = row.join('-');
 					return (
@@ -119,9 +129,12 @@ export function GridBoard({
 										data-flooded={isFlooded ? 'true' : 'false'}
 										aria-label={`Row ${r + 1}, Column ${c + 1}: Color ${color + 1}${isFlooded ? ' (controlled)' : ''}`}
 									>
-										{showColorblindShapes && (
-											<ShapeSymbolSpan aria-hidden="true">{SHAPE_GLYPHS[color]}</ShapeSymbolSpan>
-										)}
+										<ShapeSymbolSpan
+											data-visible={showColorblindShapes ? 'true' : 'false'}
+											aria-hidden="true"
+										>
+											{SHAPE_GLYPHS[color]}
+										</ShapeSymbolSpan>
 									</CellDiv>
 								);
 							})}

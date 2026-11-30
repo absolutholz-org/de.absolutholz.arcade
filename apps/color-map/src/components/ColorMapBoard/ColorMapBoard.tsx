@@ -374,14 +374,12 @@ export function ColorMapBoard({
 							patternUnits="userSpaceOnUse"
 							patternTransform="rotate(45)"
 						>
-							<line
+							<S.ConflictHatchLine
 								x1="0"
 								y1="0"
 								x2="0"
 								y2={Math.max(0.45, gridSize * 0.03)}
-								stroke="var(--color-status-danger)"
 								strokeWidth={Math.max(0.1, gridSize * 0.008)}
-								strokeOpacity="0.65"
 							/>
 						</pattern>
 					</defs>
@@ -465,30 +463,31 @@ export function ColorMapBoard({
 											data-color={String(color)}
 										/>
 									)}
-									{settings.showColorblindShapes && (
-										<S.ShapeSymbol data-color={String(color)}>
-											{color === 0 && <circle cx={cx} cy={cy} r={r} />}
-											{color === 1 && (
-												<polygon
-													points={`${cx},${cy - r * 1.05} ${cx + r * 1.05},${cy + r * 0.85} ${cx - r * 1.05},${cy + r * 0.85}`}
-												/>
-											)}
-											{color === 2 && (
-												<rect
-													x={cx - r * 0.88}
-													y={cy - r * 0.88}
-													width={r * 1.76}
-													height={r * 1.76}
-													rx={r * 0.14}
-												/>
-											)}
-											{color === 3 && (
-												<polygon
-													points={`${cx},${cy - r * 1.12} ${cx + r * 1.12},${cy} ${cx},${cy + r * 1.12} ${cx - r * 1.12},${cy}`}
-												/>
-											)}
-										</S.ShapeSymbol>
-									)}
+									<S.ShapeSymbol
+										data-color={String(color)}
+										data-visible={settings.showColorblindShapes ? 'true' : 'false'}
+									>
+										{color === 0 && <circle cx={cx} cy={cy} r={r} />}
+										{color === 1 && (
+											<polygon
+												points={`${cx},${cy - r * 1.05} ${cx + r * 1.05},${cy + r * 0.85} ${cx - r * 1.05},${cy + r * 0.85}`}
+											/>
+										)}
+										{color === 2 && (
+											<rect
+												x={cx - r * 0.88}
+												y={cy - r * 0.88}
+												width={r * 1.76}
+												height={r * 1.76}
+												rx={r * 0.14}
+											/>
+										)}
+										{color === 3 && (
+											<polygon
+												points={`${cx},${cy - r * 1.12} ${cx + r * 1.12},${cy} ${cx},${cy + r * 1.12} ${cx - r * 1.12},${cy}`}
+											/>
+										)}
+									</S.ShapeSymbol>
 								</g>
 							);
 						}

@@ -6,7 +6,7 @@ export const BoardFrame = styled.div`
 	position: relative;
 	width: 100%;
 	max-width: min(36rem, calc(100dvh - var(--game-header-height, 3.5rem) - 13.5rem));
-	aspect-ratio: 1 / 1;
+	aspect-ratio: var(--grid-cols, 1) / var(--grid-rows, 1);
 	margin-inline: auto;
 	min-height: 0;
 	flex-shrink: 1;
@@ -57,43 +57,13 @@ export const GridContainer = styled.div`
 	display: grid;
 	width: 100%;
 	height: 100%;
-
-	&[data-rows='5'] {
-		grid-template-rows: repeat(5, minmax(0, 1fr));
-	}
-
-	&[data-rows='7'] {
-		grid-template-rows: repeat(7, minmax(0, 1fr));
-	}
-
-	&[data-rows='8'] {
-		grid-template-rows: repeat(8, minmax(0, 1fr));
-	}
-
-	&[data-rows='9'] {
-		grid-template-rows: repeat(9, minmax(0, 1fr));
-	}
+	grid-template-rows: repeat(var(--grid-rows, 5), minmax(0, 1fr));
 `;
 
 export const GridRow = styled.div`
 	display: grid;
 	min-height: 0;
-
-	&[data-cols='5'] {
-		grid-template-columns: repeat(5, minmax(0, 1fr));
-	}
-
-	&[data-cols='7'] {
-		grid-template-columns: repeat(7, minmax(0, 1fr));
-	}
-
-	&[data-cols='8'] {
-		grid-template-columns: repeat(8, minmax(0, 1fr));
-	}
-
-	&[data-cols='9'] {
-		grid-template-columns: repeat(9, minmax(0, 1fr));
-	}
+	grid-template-columns: repeat(var(--grid-cols, 5), minmax(0, 1fr));
 `;
 
 export const CellButton = styled.button`
@@ -148,9 +118,16 @@ export const CellButton = styled.button`
 		border: 1px solid ButtonBorder;
 		box-shadow: none;
 
+		&[data-hinted='true'] {
+			border: 3px dashed Highlight;
+			outline: 2px solid Highlight;
+			outline-offset: -4px;
+		}
+
 		&:focus-visible {
-			outline: 3px solid transparent;
-			box-shadow: inset 0 0 0 3px Highlight;
+			outline: 3px solid Highlight;
+			outline-offset: -3px;
+			box-shadow: none;
 		}
 
 		&[data-kind='wall'] {
@@ -205,30 +182,34 @@ export const BeamCoreLine = styled.line`
 	stroke-width: 5.5;
 	stroke-linecap: round;
 
+	/* Distinct stroke-dasharray per optical channel so all 7 colors remain separable without color */
 	&[data-color='red'] {
 		stroke: var(--laser-red);
+		stroke-dasharray: none;
 	}
 	&[data-color='green'] {
 		stroke: var(--laser-green);
-		stroke-dasharray: 18 5;
+		stroke-dasharray: 18 8;
 	}
 	&[data-color='blue'] {
 		stroke: var(--laser-blue);
-		stroke-dasharray: 10 5;
+		stroke-dasharray: 10 8;
 	}
 	&[data-color='yellow'] {
 		stroke: var(--laser-yellow);
-		stroke-dasharray: 14 4 4 4;
+		stroke-dasharray: 14 7 4 7;
 	}
 	&[data-color='magenta'] {
 		stroke: var(--laser-magenta);
-		stroke-dasharray: 20 4 6 4;
+		stroke-dasharray: 20 7 6 7;
 	}
 	&[data-color='cyan'] {
 		stroke: var(--laser-cyan);
+		stroke-dasharray: 16 6 4 6 4 6;
 	}
 	&[data-color='white'] {
 		stroke: var(--laser-white);
+		stroke-dasharray: 2 9;
 	}
 
 	@media (forced-colors: active) {

@@ -1,5 +1,5 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
-import { type JSX, type KeyboardEvent, useEffect, useRef } from 'react';
+import { type CSSProperties, type JSX, type KeyboardEvent, useEffect, useRef } from 'react';
 import {
 	type BeamColor,
 	type CellCoord,
@@ -385,8 +385,13 @@ export function LasersBoard({
 		onFocusCoord({ row: nextRow, col: nextCol });
 	};
 
+	const boardStyle = {
+		'--grid-rows': rows,
+		'--grid-cols': cols,
+	} as CSSProperties;
+
 	return (
-		<S.BoardFrame>
+		<S.BoardFrame style={boardStyle}>
 			<S.BoardViewport data-paused={isPaused}>
 				{/* Crisp SVG Laser Beam Overlay */}
 				<S.BeamOverlay

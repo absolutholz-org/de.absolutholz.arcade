@@ -8,8 +8,8 @@ export const tubeContainer = css`
 	align-items: center;
 	justify-content: flex-end;
 	width: clamp(2.2rem, 7.5vw, 4.25rem);
-	height: clamp(8.8rem, 30vw, 17rem);
-	aspect-ratio: 1 / 4;
+	height: calc(clamp(2.2rem, 7.5vw, 4.25rem) * var(--tube-capacity, 4));
+	aspect-ratio: 1 / var(--tube-capacity, 4);
 	padding: 0;
 	margin: 0;
 	background: transparent;
@@ -26,33 +26,51 @@ export const tubeContainer = css`
 		border-radius: 0.5rem;
 	}
 
-	&[data-selected="true"] {
+	&[data-selected='true'] {
 		transform: translateY(-1.25rem);
-
-		.lip {
-			border-color: ${themeColor('accent')};
-			box-shadow: 0 0 0.75rem oklch(from ${themeColor('accent')} l c h / 0.45);
-		}
-
-		.tubeBody {
-			border-color: ${themeColor('accent')};
-			box-shadow: 0 0 1rem oklch(from ${themeColor('accent')} l c h / 0.45),
-				inset 0 0.125rem 0.25rem oklch(1 0 0 / 0.2);
-		}
 	}
 
-	&:hover:not([disabled]) {
-		.lip,
-		.tubeBody {
-			border-color: ${themeColor('accent')};
-		}
+	/* Non-color completion badge so completed tubes are distinguishable without color */
+	&[data-complete='true']::after {
+		content: '✓';
+		position: absolute;
+		top: -0.625rem;
+		right: -0.375rem;
+		width: 1.125rem;
+		height: 1.125rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 9999px;
+		background-color: ${themeColor('status-success')};
+		color: oklch(from ${themeColor('status-success')} clamp(0.12, (0.62 - l) * 100, 0.98) 0.02 h);
+		font-size: 0.75rem;
+		font-weight: 700;
+		line-height: 1;
+		pointer-events: none;
+		z-index: 4;
 	}
 
-	&[data-complete="true"] {
-		.lip,
-		.tubeBody {
-			border-color: ${themeColor('status-success')};
-			box-shadow: 0 0 0.75rem oklch(from ${themeColor('status-success')} l c h / 0.3);
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+
+	@media (forced-colors: active) {
+		&:focus-visible {
+			outline: 2px solid Highlight;
+			outline-offset: 0.25rem;
+		}
+
+		&[data-selected='true'] {
+			outline: 2px solid Highlight;
+			outline-offset: 0.1875rem;
+			border-radius: 0.5rem;
+		}
+
+		&[data-complete='true']::after {
+			background-color: Highlight;
+			color: HighlightText;
+			border: 1px solid ButtonBorder;
 		}
 	}
 `;
@@ -63,12 +81,39 @@ export const lip = css`
 	left: -0.25rem;
 	right: -0.25rem;
 	height: 0.375rem;
-	border: 0.1875rem solid ${themeColor('text-2')};
+	border: 3px solid ${themeColor('text-2')};
 	border-radius: 0.25rem;
 	background: ${themeColor('surface')};
 	z-index: 3;
-	box-shadow: 0 1px 2px oklch(0 0 0 / 0.1);
+	box-shadow: 0 1px 2px oklch(from ${themeColor('text-1')} l c h / 0.1);
 	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+	button:hover:not([disabled]) > & {
+		border-color: ${themeColor('accent')};
+	}
+
+	[data-selected='true'] > & {
+		border-color: ${themeColor('accent')};
+		box-shadow: 0 0 0.75rem oklch(from ${themeColor('accent')} l c h / 0.45);
+	}
+
+	[data-complete='true'] > & {
+		border-color: ${themeColor('status-success')};
+		box-shadow: 0 0 0.75rem oklch(from ${themeColor('status-success')} l c h / 0.3);
+	}
+
+	@media (forced-colors: active) {
+		border: 2px solid ButtonBorder;
+		background: Canvas;
+		box-shadow: none;
+
+		button:hover:not([disabled]) > &,
+		[data-selected='true'] > &,
+		[data-complete='true'] > & {
+			border-color: Highlight;
+			box-shadow: none;
+		}
+	}
 `;
 
 export const tubeBody = css`
@@ -81,12 +126,30 @@ export const tubeBody = css`
 	align-items: stretch;
 	justify-content: flex-start;
 	background: oklch(from ${themeColor('container-1')} l c h / 0.8);
-	border: 0.1875rem solid ${themeColor('text-2')};
+	border: 3px solid ${themeColor('text-2')};
 	border-top: none;
 	border-radius: 0 0 9999px 9999px;
 	overflow: hidden;
-	box-shadow: inset 0 0.125rem 0.25rem rgba(255, 255, 255, 0.15), 0 0.25rem 0.5rem rgba(0, 0, 0, 0.08);
+	box-shadow:
+		inset 0 0.125rem 0.25rem oklch(from ${themeColor('surface')} l c h / 0.2),
+		0 0.25rem 0.5rem oklch(from ${themeColor('text-1')} l c h / 0.08);
 	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+	button:hover:not([disabled]) > & {
+		border-color: ${themeColor('accent')};
+	}
+
+	[data-selected='true'] > & {
+		border-color: ${themeColor('accent')};
+		box-shadow:
+			0 0 1rem oklch(from ${themeColor('accent')} l c h / 0.45),
+			inset 0 0.125rem 0.25rem oklch(from ${themeColor('surface')} l c h / 0.25);
+	}
+
+	[data-complete='true'] > & {
+		border-color: ${themeColor('status-success')};
+		box-shadow: 0 0 0.75rem oklch(from ${themeColor('status-success')} l c h / 0.3);
+	}
 
 	&::after {
 		content: '';
@@ -95,17 +158,46 @@ export const tubeBody = css`
 		left: 0.25rem;
 		bottom: 1.5rem;
 		width: 0.25rem;
-		background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.05));
+		background: linear-gradient(
+			to bottom,
+			oklch(from ${themeColor('surface')} l c h / 0.4),
+			oklch(from ${themeColor('surface')} l c h / 0.05)
+		);
 		border-radius: 9999px;
 		pointer-events: none;
 		z-index: 2;
+	}
+
+	@media (forced-colors: active) {
+		border: 2px solid ButtonBorder;
+		border-top: none;
+		background: Canvas;
+		box-shadow: none;
+
+		&::after {
+			display: none;
+		}
+
+		button:hover:not([disabled]) > &,
+		[data-selected='true'] > & {
+			border-color: Highlight;
+			box-shadow: none;
+		}
+
+		[data-complete='true'] > & {
+			border-color: Highlight;
+			border-style: double;
+			border-width: 3px;
+			border-top: none;
+			box-shadow: none;
+		}
 	}
 `;
 
 export const segment = css`
 	position: relative;
 	width: 100%;
-	height: 25%;
+	height: calc(100% / var(--tube-capacity, 4));
 	flex-shrink: 0;
 	margin: 0;
 	padding: 0;
@@ -116,7 +208,9 @@ export const segment = css`
 	justify-content: center;
 	background-color: ${themeColor('text-3')};
 	color: oklch(from ${themeColor('text-3')} clamp(0.12, (0.62 - l) * 100, 0.98) 0.02 h);
-	box-shadow: inset 0 2px 4px oklch(1 0 0 / 0.35), inset 0 -2px 4px oklch(0 0 0 / 0.2);
+	box-shadow:
+		inset 0 2px 4px oklch(from ${themeColor('surface')} l c h / 0.3),
+		inset 0 -2px 4px oklch(from ${themeColor('text-1')} l c h / 0.2);
 
 	&[data-color='0'] { --seg-color: ${themeColor('rainbow-1')}; }
 	&[data-color='1'] { --seg-color: ${themeColor('rainbow-2')}; }
@@ -128,13 +222,15 @@ export const segment = css`
 	&[data-color='7'] { --seg-color: ${themeColor('rainbow-8')}; }
 	&[data-color='8'] { --seg-color: ${themeColor('rainbow-9')}; }
 	&[data-color='9'] { --seg-color: ${themeColor('rainbow-10')}; }
+	&[data-color='10'] { --seg-color: ${themeColor('rainbow-11')}; }
+	&[data-color='11'] { --seg-color: ${themeColor('rainbow-12')}; }
 
 	&[data-color] {
 		background-color: var(--seg-color, ${themeColor('text-3')});
 		color: oklch(from var(--seg-color, ${themeColor('text-3')}) clamp(0.12, (0.62 - l) * 100, 0.98) 0.02 h);
 	}
 
-	&[data-fluid="true"] {
+	&[data-fluid='true'] {
 		transition: height 0.25s ease-out;
 	}
 
@@ -145,19 +241,49 @@ export const segment = css`
 		left: 0;
 		right: 0;
 		height: 1px;
-		background: rgba(255, 255, 255, 0.25);
+		background: oklch(from ${themeColor('surface')} l c h / 0.25);
 		pointer-events: none;
 		z-index: 1;
 	}
 
-	svg {
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		opacity: 0.6;
-		pointer-events: none;
-		z-index: 1;
+	@media (forced-colors: active) {
+		background: Canvas;
+		color: CanvasText;
+		border-top: 1px solid ButtonBorder;
+		box-shadow: none;
+
+		&[data-color] {
+			background-color: Canvas;
+			color: CanvasText;
+		}
+
+		&::before {
+			display: none;
+		}
+	}
+`;
+
+export const patternLayer = css`
+	position: absolute;
+	inset: 0;
+	display: block;
+	pointer-events: none;
+	color: inherit;
+	z-index: 1;
+
+	&[data-visible='false'] {
+		display: none;
+	}
+
+	/* Forced Colors Mode: keep geometric segment patterns visible even when toggle is off */
+	@media (forced-colors: active) {
+		display: block;
+		opacity: 0.9;
+		color: CanvasText;
+
+		&[data-visible='false'] {
+			display: block;
+			opacity: 0.9;
+		}
 	}
 `;

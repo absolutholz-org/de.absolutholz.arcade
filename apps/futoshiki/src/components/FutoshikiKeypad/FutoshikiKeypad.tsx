@@ -1,7 +1,7 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { Icon } from '@arcade/lib-ui/components/Icon';
 import { Toolbar } from '@arcade/lib-ui/components/Toolbar';
-import type { JSX } from 'react';
+import type { CSSProperties, JSX } from 'react';
 import * as S from './FutoshikiKeypad.styles';
 
 export interface FutoshikiKeypadProps {
@@ -27,11 +27,12 @@ export function FutoshikiKeypad({
 }: FutoshikiKeypadProps): JSX.Element {
 	const { t } = useI18n('futoshiki');
 	const digits = Array.from({ length: size }, (_, i) => i + 1);
+	const digitsRowStyle = { '--grid-size': size } as CSSProperties;
 
 	return (
 		<S.KeypadContainer>
 			<Toolbar fullWidth variant="ghost" size="sm" align="center" aria-label={t('aria.digitsToolbar')}>
-				<S.DigitsRow data-size={String(size)}>
+				<S.DigitsRow data-size={String(size)} style={digitsRowStyle}>
 					{digits.map((digit) => {
 						const remaining = Math.max(0, size - (digitCounts[digit] ?? 0));
 						const isComplete = !isNotesMode && remaining === 0;

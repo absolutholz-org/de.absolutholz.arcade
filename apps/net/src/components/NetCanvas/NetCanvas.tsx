@@ -1,4 +1,3 @@
-import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
 import { type JSX, type KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { countPorts, getTileShape, hasDirection } from '../../engine/rotator.ts';
 import { type Board, type Cell, DIR_EAST, DIR_NORTH, DIR_SOUTH, DIR_WEST } from '../../engine/types.ts';
@@ -98,14 +97,9 @@ export function NetCanvas({
 	const renderTileGraphic = (cell: Cell) => {
 		const { solutionMask, isPowered, isRoot } = cell;
 		const isEnergized = highlightPowered && isPowered;
+		const energizedAttr = isEnergized ? 'true' : 'false';
 		const _shape = getTileShape(solutionMask);
 		const ports = countPorts(solutionMask);
-
-		const cableCoreColor = isEnergized ? themeColor('accent') : themeColor('text-3');
-		const cableBgColor = isEnergized
-			? `color-mix(in oklch, ${themeColor('accent')} 30%, ${themeColor('surface')})`
-			: themeColor('container-2');
-		const centerAccentColor = isEnergized ? themeColor('accent') : themeColor('text-3');
 
 		return (
 			<svg
@@ -117,78 +111,30 @@ export function NetCanvas({
 				<title>Net Tile</title>
 				{/* Background Cable Tracks */}
 				{hasDirection(solutionMask, DIR_NORTH) && (
-					<line x1="50" y1="50" x2="50" y2="0" stroke={cableBgColor} strokeWidth="18" strokeLinecap="round" />
+					<line x1="50" y1="50" x2="50" y2="0" className={S.cableTrack} data-energized={energizedAttr} />
 				)}
 				{hasDirection(solutionMask, DIR_EAST) && (
-					<line
-						x1="50"
-						y1="50"
-						x2="100"
-						y2="50"
-						stroke={cableBgColor}
-						strokeWidth="18"
-						strokeLinecap="round"
-					/>
+					<line x1="50" y1="50" x2="100" y2="50" className={S.cableTrack} data-energized={energizedAttr} />
 				)}
 				{hasDirection(solutionMask, DIR_SOUTH) && (
-					<line
-						x1="50"
-						y1="50"
-						x2="50"
-						y2="100"
-						stroke={cableBgColor}
-						strokeWidth="18"
-						strokeLinecap="round"
-					/>
+					<line x1="50" y1="50" x2="50" y2="100" className={S.cableTrack} data-energized={energizedAttr} />
 				)}
 				{hasDirection(solutionMask, DIR_WEST) && (
-					<line x1="50" y1="50" x2="0" y2="50" stroke={cableBgColor} strokeWidth="18" strokeLinecap="round" />
+					<line x1="50" y1="50" x2="0" y2="50" className={S.cableTrack} data-energized={energizedAttr} />
 				)}
 
 				{/* Foreground Energized Cable Cores */}
 				{hasDirection(solutionMask, DIR_NORTH) && (
-					<line
-						x1="50"
-						y1="50"
-						x2="50"
-						y2="0"
-						stroke={cableCoreColor}
-						strokeWidth="10"
-						strokeLinecap="round"
-					/>
+					<line x1="50" y1="50" x2="50" y2="0" className={S.cableCore} data-energized={energizedAttr} />
 				)}
 				{hasDirection(solutionMask, DIR_EAST) && (
-					<line
-						x1="50"
-						y1="50"
-						x2="100"
-						y2="50"
-						stroke={cableCoreColor}
-						strokeWidth="10"
-						strokeLinecap="round"
-					/>
+					<line x1="50" y1="50" x2="100" y2="50" className={S.cableCore} data-energized={energizedAttr} />
 				)}
 				{hasDirection(solutionMask, DIR_SOUTH) && (
-					<line
-						x1="50"
-						y1="50"
-						x2="50"
-						y2="100"
-						stroke={cableCoreColor}
-						strokeWidth="10"
-						strokeLinecap="round"
-					/>
+					<line x1="50" y1="50" x2="50" y2="100" className={S.cableCore} data-energized={energizedAttr} />
 				)}
 				{hasDirection(solutionMask, DIR_WEST) && (
-					<line
-						x1="50"
-						y1="50"
-						x2="0"
-						y2="50"
-						stroke={cableCoreColor}
-						strokeWidth="10"
-						strokeLinecap="round"
-					/>
+					<line x1="50" y1="50" x2="0" y2="50" className={S.cableCore} data-energized={energizedAttr} />
 				)}
 
 				{/* Center Icons & Terminals */}
@@ -201,9 +147,9 @@ export function NetCanvas({
 							width="44"
 							height="44"
 							rx="8"
-							fill={themeColor('surface')}
-							stroke={isEnergized ? themeColor('accent') : themeColor('container-2')}
 							strokeWidth="4"
+							className={S.nodeBody}
+							data-energized={energizedAttr}
 						/>
 						{/* Server Drive Bays / LEDs */}
 						<line
@@ -211,36 +157,40 @@ export function NetCanvas({
 							y1="38"
 							x2="64"
 							y2="38"
-							stroke={centerAccentColor}
-							strokeWidth="3"
-							strokeLinecap="round"
+							className={S.serverBayLine}
+							data-energized={energizedAttr}
 						/>
 						<line
 							x1="36"
 							y1="46"
 							x2="64"
 							y2="46"
-							stroke={centerAccentColor}
-							strokeWidth="3"
-							strokeLinecap="round"
+							className={S.serverBayLine}
+							data-energized={energizedAttr}
 						/>
 						<circle
 							cx="37"
 							cy="56"
 							r="3"
-							fill={isEnergized ? themeColor('status-success') : themeColor('text-3')}
+							className={S.serverLed}
+							data-led="success"
+							data-energized={energizedAttr}
 						/>
 						<circle
 							cx="47"
 							cy="56"
 							r="3"
-							fill={isEnergized ? themeColor('accent') : themeColor('text-3')}
+							className={S.serverLed}
+							data-led="accent"
+							data-energized={energizedAttr}
 						/>
 						<circle
 							cx="57"
 							cy="56"
 							r="3"
-							fill={isEnergized ? themeColor('status-warning') : themeColor('text-3')}
+							className={S.serverLed}
+							data-led="warning"
+							data-energized={energizedAttr}
 						/>
 					</g>
 				) : ports === 1 ? (
@@ -252,9 +202,9 @@ export function NetCanvas({
 							width="34"
 							height="26"
 							rx="4"
-							fill={themeColor('surface')}
-							stroke={isEnergized ? themeColor('accent') : themeColor('container-2')}
 							strokeWidth="3"
+							className={S.nodeBody}
+							data-energized={energizedAttr}
 						/>
 						<rect
 							x="38"
@@ -262,26 +212,30 @@ export function NetCanvas({
 							width="24"
 							height="16"
 							rx="2"
-							fill={
-								isEnergized
-									? `oklch(from ${themeColor('accent')} l c h / 0.25)`
-									: `oklch(from ${themeColor('container-2')} l c h / 0.4)`
-							}
+							className={S.terminalScreen}
+							data-energized={energizedAttr}
 						/>
-						<line x1="50" y1="56" x2="50" y2="65" stroke={cableCoreColor} strokeWidth="4" />
+						<line
+							x1="50"
+							y1="56"
+							x2="50"
+							y2="65"
+							className={S.terminalStand}
+							data-energized={energizedAttr}
+						/>
 						<line
 							x1="40"
 							y1="65"
 							x2="60"
 							y2="65"
-							stroke={cableCoreColor}
-							strokeWidth="4"
 							strokeLinecap="round"
+							className={S.terminalStand}
+							data-energized={energizedAttr}
 						/>
 					</g>
 				) : (
 					// Junction node
-					<circle cx="50" cy="50" r="8" fill={cableCoreColor} stroke={cableBgColor} strokeWidth="3" />
+					<circle cx="50" cy="50" r="8" className={S.junctionNode} data-energized={energizedAttr} />
 				)}
 			</svg>
 		);

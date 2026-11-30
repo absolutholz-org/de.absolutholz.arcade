@@ -13,6 +13,11 @@ export const CanvasContainer = styled.div`
 	overflow: hidden;
 	touch-action: none;
 	user-select: none;
+
+	@media (forced-colors: active) {
+		background: Canvas;
+		border: 2px solid ButtonBorder;
+	}
 `;
 
 export const BoardSvg = styled.svg`
@@ -49,6 +54,28 @@ export const EdgeLine = styled.line`
 		stroke-width: 5.5;
 		stroke-dasharray: 10 6;
 		opacity: 1;
+	}
+
+	@media (forced-colors: active) {
+		stroke: CanvasText;
+		opacity: 1;
+
+		&[data-connected='true'] {
+			stroke: Highlight;
+			stroke-width: 5;
+		}
+
+		&[data-intersecting='true'] {
+			stroke: Mark;
+			stroke-width: 4.5;
+			stroke-dasharray: 10 6;
+		}
+
+		&[data-intersecting='true'][data-connected='true'] {
+			stroke: Mark;
+			stroke-width: 5.5;
+			stroke-dasharray: 10 6;
+		}
 	}
 `;
 
@@ -87,28 +114,61 @@ export const FocusRing = styled.circle`
 	&[data-visible='true'] {
 		opacity: 1;
 	}
+
+	@media (forced-colors: active) {
+		stroke: Highlight;
+		stroke-width: 5;
+	}
 `;
 
 export const VertexCircle = styled.circle`
 	fill: oklch(from ${themeColor('status-success')} calc(l - 0.15) c h);
-	stroke: light-dark(${themeColor('surface')}, ${themeColor('status-success')});
+	stroke: ${themeColor('status-success')};
 	stroke-width: 4;
+	stroke-dasharray: none;
 	transition: fill 120ms ease, stroke 120ms ease, transform 120ms ease;
 
+	/* Non-color crossing cue: thicker dashed ring around vertices with intersecting edges */
 	&[data-has-crossings='true'] {
 		fill: oklch(from ${themeColor('status-danger')} calc(l - 0.15) c h);
-		stroke: light-dark(${themeColor('surface')}, ${themeColor('status-danger')});
+		stroke: ${themeColor('text-1')};
+		stroke-width: 5.5;
+		stroke-dasharray: 6 4;
 	}
 
 	&[data-selected='true'],
 	&[data-dragging='true'] {
 		fill: ${themeColor('accent')};
 		stroke: ${themeColor('accent-contrast')};
+		stroke-width: 5;
+		stroke-dasharray: none;
+	}
+
+	@media (forced-colors: active) {
+		fill: Canvas;
+		stroke: CanvasText;
+		stroke-width: 4;
+		stroke-dasharray: none;
+
+		&[data-has-crossings='true'] {
+			fill: Canvas;
+			stroke: Mark;
+			stroke-width: 5.5;
+			stroke-dasharray: 6 4;
+		}
+
+		&[data-selected='true'],
+		&[data-dragging='true'] {
+			fill: Canvas;
+			stroke: Highlight;
+			stroke-width: 6;
+			stroke-dasharray: none;
+		}
 	}
 `;
 
 export const VertexLabel = styled.text`
-	fill: oklch(0.99 0 0);
+	fill: oklch(from ${themeColor('status-success')} 0.99 0 h);
 	font-size: 1.625rem;
 	font-weight: 800;
 	font-variant-numeric: tabular-nums;
@@ -119,5 +179,13 @@ export const VertexLabel = styled.text`
 
 	&[data-active='true'] {
 		fill: ${themeColor('accent-contrast')};
+	}
+
+	@media (forced-colors: active) {
+		fill: CanvasText;
+
+		&[data-active='true'] {
+			fill: CanvasText;
+		}
 	}
 `;

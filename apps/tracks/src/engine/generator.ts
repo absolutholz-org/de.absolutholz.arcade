@@ -58,13 +58,18 @@ function generateSelfAvoidingWalk(
 	const path: Array<{ row: number; col: number }> = [startCell];
 	visited[startCell.row * size + startCell.col] = 1;
 
-	let stepsBudget = 2500;
+	let stepsBudget = Math.max(2500, size * size * 40);
 
 	function walk(r: number, c: number): boolean {
 		if (stepsBudget-- <= 0) return false;
 
+		const distToBorder = Math.min(r, size - 1 - r, c, size - 1 - c);
+		if (path.length + distToBorder > maxLen) {
+			return false;
+		}
+
 		if (path.length >= targetLen) {
-			const isBorder = r === 0 || r === size - 1 || c === 0 || c === size - 1;
+			const isBorder = distToBorder === 0;
 			const dist = Math.abs(r - startCell.row) + Math.abs(c - startCell.col);
 			if (isBorder && dist >= Math.floor(size / 2) + 1) {
 				return true;

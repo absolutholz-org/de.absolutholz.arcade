@@ -1,7 +1,8 @@
 import { VisuallyHidden } from '@arcade/lib-ui/components/VisuallyHidden';
 import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
 import { styled } from '@linaria/react';
-import { type JSX, useEffect, useRef } from 'react';
+import { type CSSProperties, type JSX, useEffect, useRef } from 'react';
+import { SHAPE_GLYPHS } from '../../config/shapes.ts';
 import { ALL_COLORS, type ColorIndex } from '../../engine/types.ts';
 
 interface ColorDockProps {
@@ -22,20 +23,11 @@ const DockContainer = styled.section`
 
 const DockList = styled.ul`
 	display: grid;
+	grid-template-columns: repeat(var(--dock-count, 6), 1fr);
 	gap: 0.5rem;
 	padding: 0;
 	margin: 0;
 	list-style: none;
-
-	&[data-count='4'] {
-		grid-template-columns: repeat(4, 1fr);
-	}
-	&[data-count='5'] {
-		grid-template-columns: repeat(5, 1fr);
-	}
-	&[data-count='6'] {
-		grid-template-columns: repeat(6, 1fr);
-	}
 `;
 
 const ColorButton = styled.button`
@@ -89,6 +81,35 @@ const ColorButton = styled.button`
 		cursor: not-allowed;
 		transform: none;
 	}
+
+	@media (forced-colors: active) {
+		background-color: ButtonFace;
+		color: ButtonText;
+		border: 2px solid ButtonBorder;
+		box-shadow: none;
+
+		&:hover:not(:disabled) {
+			border-color: Highlight;
+			box-shadow: none;
+		}
+
+		&:focus-visible {
+			outline: 3px solid Highlight;
+			outline-offset: 2px;
+		}
+
+		&:disabled {
+			opacity: 1;
+			border-color: GrayText;
+			color: GrayText;
+		}
+
+		&[data-current='true'] {
+			opacity: 1;
+			border: 3px dashed ButtonBorder;
+			color: GrayText;
+		}
+	}
 `;
 
 const BadgeSpan = styled.span`
@@ -99,16 +120,26 @@ const BadgeSpan = styled.span`
 	line-height: 1;
 	opacity: 0.75;
 	font-weight: 800;
+
+	@media (forced-colors: active) {
+		opacity: 1;
+	}
 `;
 
-const SHAPE_GLYPHS: Record<ColorIndex, string> = {
-	0: '●',
-	1: '▲',
-	2: '■',
-	3: '◆',
-	4: '★',
-	5: '✚',
-};
+const ShapeSymbolSpan = styled.span`
+	line-height: 1;
+	pointer-events: none;
+
+	&[data-visible='false'] {
+		display: none;
+		opacity: 0;
+	}
+
+	@media (forced-colors: active) {
+		display: inline;
+		opacity: 1;
+	}
+`;
 
 const COLOR_NAMES: Record<ColorIndex, string> = {
 	0: 'Coral',
@@ -154,7 +185,7 @@ export function ColorDock({
 
 	return (
 		<DockContainer aria-label="Color selector control dock">
-			<DockList data-count={String(colors.length)}>
+			<DockList data-count={String(colors.length)} style={{ '--dock-count': colors.length } as CSSProperties}>
 				{colors.map((color, index) => {
 					const isCurrent = color === currentColor;
 					const isDisabled = disabled || isCurrent;
@@ -176,11 +207,13 @@ export function ColorDock({
 								onClick={() => onSelectColor(color)}
 							>
 								<BadgeSpan aria-hidden="true">{keyNumber}</BadgeSpan>
-								{showColorblindShapes ? (
-									<span aria-hidden="true">{SHAPE_GLYPHS[color]}</span>
-								) : (
-									<VisuallyHidden>{COLOR_NAMES[color]}</VisuallyHidden>
-								)}
+								<ShapeSymbolSpan
+									data-visible={showColorblindShapes ? 'true' : 'false'}
+									aria-hidden="true"
+								>
+									{SHAPE_GLYPHS[color]}
+								</ShapeSymbolSpan>
+								{!showColorblindShapes && <VisuallyHidden>{COLOR_NAMES[color]}</VisuallyHidden>}
 							</ColorButton>
 						</li>
 					);

@@ -1,314 +1,728 @@
 import type { CellCoord, PuzzleDefinition } from './types.ts';
-import { areOrthogonallyAdjacent, checkBipartiteMatching, coordKey } from './validator.ts';
 
 export interface SolverResult {
 	solutions: CellCoord[][];
 	isUnique: boolean;
 }
 
-/**
- * Finds all combinations of choosing `count` numbers from `candidates`
- * such that no two chosen numbers have distance <= 1 (|a - b| > 1).
- */
-function getNonTouchingRowCombinations(candidates: number[], count: number): number[][] {
-	if (count === 0) return [[]];
-	if (candidates.length < count) return [];
-
-	const results: number[][] = [];
-	const current: number[] = [];
-
-	function backtrack(startIdx: number, needed: number) {
-		if (needed === 0) {
-			results.push([...current]);
-			return;
-		}
-
-		for (let i = startIdx; i < candidates.length; i++) {
-			const candidate = candidates[i];
-			if (current.length === 0 || candidate - current[current.length - 1] > 1) {
-				current.push(candidate);
-				backtrack(i + 1, needed - 1);
-				current.pop();
-			}
-		}
-	}
-
-	backtrack(0, count);
-	return results;
-}
+const UNKNOWN = 0;
+const GRASS = 1;
+const TENT = 2;
 
 /**
- * Solves a Tents puzzle using constraint propagation and backtracking search.
+ * Solves a Tents puzzle using iterative fixed-point constraint propagation,
+ * 1D non-touching run packing bounds, bipartite matching feasibility pruning,
+ * and MRV backtracking search.
+ *
  * Returns up to `maxSolutions` (default 2) and whether the solution is unique.
+ * When `maxNodes` is reached, search aborts conservatively with `isUnique: false`.
  */
-export function solveTents(puzzle: PuzzleDefinition, maxSolutions = 2): SolverResult {
-	const N = puzzle.size;
-	const K = puzzle.trees.length;
-
-	// Initial feasibility checks
-	const rowSum = puzzle.rowClues.reduce((a, b) => a + b, 0);
-	const colSum = puzzle.colClues.reduce((a, b) => a + b, 0);
-
-	if (rowSum !== K || colSum !== K) {
+export function solveTents(puzzle: PuzzleDefinition, maxSolutions = 2, maxNodes?: number): SolverResult {
+	if (maxSolutions <= 0) {
 		return { solutions: [], isUnique: false };
 	}
 
-	for (let r = 0; r < N; r++) {
-		if (puzzle.rowClues[r] < 0 || puzzle.rowClues[r] > Math.ceil(N / 2)) {
-			return { solutions: [], isUnique: false };
-		}
+	const N = puzzle.size;
+	const K = puzzle.trees.length;
+
+	if (N < 0 || puzzle.rowClues.length !== N || puzzle.colClues.length !== N) {
+		return { solutions: [], isUnique: false };
 	}
-	for (let c = 0; c < N; c++) {
-		if (puzzle.colClues[c] < 0 || puzzle.colClues[c] > Math.ceil(N / 2)) {
+
+	const maxPerLine = (N + 1) >> 1;
+	let rowSum = 0;
+	let colSum = 0;
+
+	for (let i = 0; i < N; i++) {
+		const rc = puzzle.rowClues[i];
+		const cc = puzzle.colClues[i];
+		if (rc < 0 || rc > maxPerLine || cc < 0 || cc > maxPerLine) {
 			return { solutions: [], isUnique: false };
 		}
+		rowSum += rc;
+		colSum += cc;
+	}
+
+	if (rowSum !== K || colSum !== K) {
+		return { solutions: [], isUnique: false };
 	}
 
 	if (K === 0) {
 		return { solutions: [[]], isUnique: true };
 	}
 
-	// Grid of tree positions
-	const isTree: boolean[][] = Array.from({ length: N }, () => Array(N).fill(false));
-	for (const t of puzzle.trees) {
-		if (t.row >= 0 && t.row < N && t.col >= 0 && t.col < N) {
-			isTree[t.row][t.col] = true;
+	const totalCells = N * N;
+	const treeAtCell = new Int32Array(totalCells).fill(-1);
+	const treeRow = new Int32Array(K);
+	const treeCol = new Int32Array(K);
+
+	for (let t = 0; t < K; t++) {
+		const { row, col } = puzzle.trees[t];
+		if (row < 0 || row >= N || col < 0 || col >= N) {
+			return { solutions: [], isUnique: false };
 		}
+		const idx = row * N + col;
+		if (treeAtCell[idx] !== -1) {
+			return { solutions: [], isUnique: false };
+		}
+		treeAtCell[idx] = t;
+		treeRow[t] = row;
+		treeCol[t] = col;
 	}
 
-	// Identify candidate tent cells: empty cells with at least one orthogonally adjacent tree
-	// and positive row and column clues.
-	const isCandidate: boolean[][] = Array.from({ length: N }, () => Array(N).fill(false));
+	// Precompute static orthogonal tree<->cell adjacency and 8-neighbor tables
+	const treeAdjCells = new Int32Array(K * 4);
+	const treeAdjCount = new Uint8Array(K);
+	const cellAdjTrees = new Int32Array(totalCells * 4);
+	const cellAdjTreeCount = new Uint8Array(totalCells);
+	const cellNeighbors8 = new Int32Array(totalCells * 8);
+	const cellNeighbor8Count = new Uint8Array(totalCells);
+
 	for (let r = 0; r < N; r++) {
-		if (puzzle.rowClues[r] === 0) continue;
 		for (let c = 0; c < N; c++) {
-			if (puzzle.colClues[c] === 0 || isTree[r][c]) continue;
+			const idx = r * N + c;
 
-			// Check orthogonal adjacency to at least one tree
-			const hasAdjacentTree =
-				(r > 0 && isTree[r - 1][c]) ||
-				(r < N - 1 && isTree[r + 1][c]) ||
-				(c > 0 && isTree[r][c - 1]) ||
-				(c < N - 1 && isTree[r][c + 1]);
+			// 8 Chebyshev neighbors
+			let n8Count = 0;
+			const n8Base = idx * 8;
+			for (let dr = -1; dr <= 1; dr++) {
+				const nr = r + dr;
+				if (nr < 0 || nr >= N) continue;
+				for (let dc = -1; dc <= 1; dc++) {
+					if (dr === 0 && dc === 0) continue;
+					const nc = c + dc;
+					if (nc < 0 || nc >= N) continue;
+					cellNeighbors8[n8Base + n8Count++] = nr * N + nc;
+				}
+			}
+			cellNeighbor8Count[idx] = n8Count;
 
-			if (hasAdjacentTree) {
-				isCandidate[r][c] = true;
+			// Orthogonal adjacent trees for non-tree cells
+			if (treeAtCell[idx] === -1) {
+				let tCount = 0;
+				const tBase = idx * 4;
+				if (r > 0 && treeAtCell[idx - N] !== -1) cellAdjTrees[tBase + tCount++] = treeAtCell[idx - N];
+				if (r < N - 1 && treeAtCell[idx + N] !== -1) cellAdjTrees[tBase + tCount++] = treeAtCell[idx + N];
+				if (c > 0 && treeAtCell[idx - 1] !== -1) cellAdjTrees[tBase + tCount++] = treeAtCell[idx - 1];
+				if (c < N - 1 && treeAtCell[idx + 1] !== -1) cellAdjTrees[tBase + tCount++] = treeAtCell[idx + 1];
+				cellAdjTreeCount[idx] = tCount;
 			}
 		}
 	}
 
-	// Verify each tree has at least one candidate cell around it
-	for (const t of puzzle.trees) {
-		let adjacentCandidates = 0;
-		if (t.row > 0 && isCandidate[t.row - 1][t.col]) adjacentCandidates++;
-		if (t.row < N - 1 && isCandidate[t.row + 1][t.col]) adjacentCandidates++;
-		if (t.col > 0 && isCandidate[t.row][t.col - 1]) adjacentCandidates++;
-		if (t.col < N - 1 && isCandidate[t.row][t.col + 1]) adjacentCandidates++;
-
-		if (adjacentCandidates === 0) {
+	for (let t = 0; t < K; t++) {
+		const r = treeRow[t];
+		const c = treeCol[t];
+		const idx = r * N + c;
+		let cCount = 0;
+		const cBase = t * 4;
+		if (r > 0 && treeAtCell[idx - N] === -1) treeAdjCells[cBase + cCount++] = idx - N;
+		if (r < N - 1 && treeAtCell[idx + N] === -1) treeAdjCells[cBase + cCount++] = idx + N;
+		if (c > 0 && treeAtCell[idx - 1] === -1) treeAdjCells[cBase + cCount++] = idx - 1;
+		if (c < N - 1 && treeAtCell[idx + 1] === -1) treeAdjCells[cBase + cCount++] = idx + 1;
+		treeAdjCount[t] = cCount;
+		if (cCount === 0) {
 			return { solutions: [], isUnique: false };
 		}
 	}
 
-	// Verify each row and column has enough candidates
+	// Initial grid pruning
+	const initialGrid = new Int8Array(totalCells);
+	for (let idx = 0; idx < totalCells; idx++) {
+		if (treeAtCell[idx] !== -1 || cellAdjTreeCount[idx] === 0) {
+			initialGrid[idx] = GRASS;
+		}
+	}
 	for (let r = 0; r < N; r++) {
-		let count = 0;
-		for (let c = 0; c < N; c++) {
-			if (isCandidate[r][c]) count++;
-		}
-		if (count < puzzle.rowClues[r]) {
-			return { solutions: [], isUnique: false };
+		if (puzzle.rowClues[r] === 0) {
+			const base = r * N;
+			for (let c = 0; c < N; c++) {
+				initialGrid[base + c] = GRASS;
+			}
 		}
 	}
-
 	for (let c = 0; c < N; c++) {
-		let count = 0;
-		for (let r = 0; r < N; r++) {
-			if (isCandidate[r][c]) count++;
-		}
-		if (count < puzzle.colClues[c]) {
-			return { solutions: [], isUnique: false };
+		if (puzzle.colClues[c] === 0) {
+			for (let r = 0; r < N; r++) {
+				initialGrid[r * N + c] = GRASS;
+			}
 		}
 	}
 
-	const colRemaining = [...puzzle.colClues];
-	const tentsByRow: number[][] = Array.from({ length: N }, () => []);
-	const solutions: CellCoord[][] = [];
+	const rowClues = puzzle.rowClues;
+	const colClues = puzzle.colClues;
 
-	function search(r: number): void {
-		if (solutions.length >= maxSolutions) return;
+	// Reusable scratch buffers for propagation, matching, and MRV selection
+	const treeMatched = new Uint8Array(K);
+	const tentMatched = new Uint8Array(totalCells);
+	const runStarts = new Int32Array(N);
+	const runLens = new Int32Array(N);
 
-		if (r === N) {
-			// All rows placed. Verify column clues are exactly satisfied.
-			for (let c = 0; c < N; c++) {
-				if (colRemaining[c] !== 0) return;
+	const placedTentCells = new Int32Array(K);
+	const matchTreeToTentIdx = new Int32Array(K);
+	const visitedTree = new Int32Array(K);
+	let treeStamp = 0;
+
+	const matchCellToTree = new Int32Array(totalCells);
+	const visitedCell = new Int32Array(totalCells);
+	let cellStamp = 0;
+
+	const rowRem = new Int32Array(N);
+	const rowUnk = new Int32Array(N);
+	const colRem = new Int32Array(N);
+	const colUnk = new Int32Array(N);
+
+	function placeTent(grid: Int8Array, idx: number): boolean {
+		const cur = grid[idx];
+		if (cur === GRASS) return false;
+		if (cur === TENT) return true;
+		grid[idx] = TENT;
+		const base = idx * 8;
+		const cnt = cellNeighbor8Count[idx];
+		for (let k = 0; k < cnt; k++) {
+			const nIdx = cellNeighbors8[base + k];
+			const nState = grid[nIdx];
+			if (nState === TENT) return false;
+			if (nState === UNKNOWN) {
+				grid[nIdx] = GRASS;
 			}
+		}
+		return true;
+	}
 
-			// Gather all placed tents
-			const allTents: CellCoord[] = [];
-			for (let rowIdx = 0; rowIdx < N; rowIdx++) {
-				for (const colIdx of tentsByRow[rowIdx]) {
-					allTents.push({ row: rowIdx, col: colIdx });
+	/**
+	 * Applies line count and 1D non-touching run packing bounds on a single row or column.
+	 * Returns -1 on contradiction, 1 if grid changed, 0 if unchanged.
+	 */
+	function propagateLine(grid: Int8Array, lineIdx: number, isRow: boolean, clue: number): number {
+		const start = isRow ? lineIdx * N : lineIdx;
+		const stride = isRow ? 1 : N;
+
+		let placed = 0;
+		let unknown = 0;
+		let runCount = 0;
+		let curRunStart = -1;
+		let curRunLen = 0;
+
+		for (let i = 0; i < N; i++) {
+			const state = grid[start + i * stride];
+			if (state === TENT) {
+				placed++;
+				if (curRunLen > 0) {
+					runStarts[runCount] = curRunStart;
+					runLens[runCount] = curRunLen;
+					runCount++;
+					curRunLen = 0;
+				}
+			} else if (state === UNKNOWN) {
+				unknown++;
+				if (curRunLen === 0) {
+					curRunStart = i;
+				}
+				curRunLen++;
+			} else if (curRunLen > 0) {
+				runStarts[runCount] = curRunStart;
+				runLens[runCount] = curRunLen;
+				runCount++;
+				curRunLen = 0;
+			}
+		}
+		if (curRunLen > 0) {
+			runStarts[runCount] = curRunStart;
+			runLens[runCount] = curRunLen;
+			runCount++;
+		}
+
+		if (placed > clue) return -1;
+
+		if (placed === clue) {
+			if (unknown === 0) return 0;
+			for (let rIdx = 0; rIdx < runCount; rIdx++) {
+				const rs = runStarts[rIdx];
+				const rl = runLens[rIdx];
+				for (let off = 0; off < rl; off++) {
+					grid[start + (rs + off) * stride] = GRASS;
 				}
 			}
-
-			if (allTents.length !== K) return;
-
-			// Verify bipartite matching between trees and tents
-			const matching = checkBipartiteMatching(puzzle.trees, allTents);
-			if (matching.isPerfect) {
-				solutions.push(allTents.sort((a, b) => (a.row !== b.row ? a.row - b.row : a.col - b.col)));
-			}
-			return;
+			return 1;
 		}
 
-		const targetInRow = puzzle.rowClues[r];
-		const prevRowTents = r > 0 ? tentsByRow[r - 1] : [];
+		if (placed + unknown < clue) return -1;
 
-		// Filter available candidate columns in row r
-		const availableCols: number[] = [];
-		for (let c = 0; c < N; c++) {
-			if (!isCandidate[r][c] || colRemaining[c] <= 0) continue;
-
-			// Must not touch any tent in row r - 1
-			let touchesPrev = false;
-			for (const prevCol of prevRowTents) {
-				if (Math.abs(c - prevCol) <= 1) {
-					touchesPrev = true;
-					break;
+		if (placed + unknown === clue) {
+			for (let rIdx = 0; rIdx < runCount; rIdx++) {
+				const rs = runStarts[rIdx];
+				const rl = runLens[rIdx];
+				for (let off = 0; off < rl; off++) {
+					if (!placeTent(grid, start + (rs + off) * stride)) {
+						return -1;
+					}
 				}
 			}
-
-			if (!touchesPrev) {
-				availableCols.push(c);
-			}
+			return 1;
 		}
 
-		if (availableCols.length < targetInRow) {
-			return;
+		// 1D non-touching run packing bound
+		let maxPack = 0;
+		for (let rIdx = 0; rIdx < runCount; rIdx++) {
+			maxPack += (runLens[rIdx] + 1) >> 1;
 		}
 
-		const combinations = getNonTouchingRowCombinations(availableCols, targetInRow);
+		if (placed + maxPack < clue) return -1;
 
-		for (const combo of combinations) {
-			// Apply tentative placement for row r
-			tentsByRow[r] = combo;
-			for (const c of combo) {
-				colRemaining[c]--;
-			}
-
-			// Pruning checks for future rows (r + 1 .. N - 1)
-			let canProceed = true;
-
-			// 1. Column remaining check:
-			// For each column, count how many valid candidates remain in future rows
-			for (let c = 0; c < N; c++) {
-				if (colRemaining[c] === 0) continue;
-
-				let futureCandidateCount = 0;
-				for (let nextR = r + 1; nextR < N; nextR++) {
-					if (!isCandidate[nextR][c]) continue;
-
-					// If nextR === r + 1, check conflict with current combo
-					if (nextR === r + 1) {
-						let touchesCombo = false;
-						for (const placedCol of combo) {
-							if (Math.abs(c - placedCol) <= 1) {
-								touchesCombo = true;
-								break;
+		if (placed + maxPack === clue) {
+			let changed = 0;
+			for (let rIdx = 0; rIdx < runCount; rIdx++) {
+				const rs = runStarts[rIdx];
+				const rl = runLens[rIdx];
+				if ((rl & 1) === 1) {
+					for (let off = 0; off < rl; off += 2) {
+						const cellIdx = start + (rs + off) * stride;
+						if (grid[cellIdx] !== TENT) {
+							if (!placeTent(grid, cellIdx)) return -1;
+							changed = 1;
+						}
+					}
+				} else if (rl === 2) {
+					// A saturated 2-cell run must hold 1 tent, so adjacent cells touching both cannot hold a tent.
+					const c0 = rs;
+					const c1 = rs + 1;
+					if (isRow) {
+						if (lineIdx > 0) {
+							const up0 = (lineIdx - 1) * N + c0;
+							const up1 = up0 + 1;
+							if (grid[up0] === TENT || grid[up1] === TENT) return -1;
+							if (grid[up0] === UNKNOWN) {
+								grid[up0] = GRASS;
+								changed = 1;
+							}
+							if (grid[up1] === UNKNOWN) {
+								grid[up1] = GRASS;
+								changed = 1;
 							}
 						}
-						if (touchesCombo) continue;
+						if (lineIdx < N - 1) {
+							const dn0 = (lineIdx + 1) * N + c0;
+							const dn1 = dn0 + 1;
+							if (grid[dn0] === TENT || grid[dn1] === TENT) return -1;
+							if (grid[dn0] === UNKNOWN) {
+								grid[dn0] = GRASS;
+								changed = 1;
+							}
+							if (grid[dn1] === UNKNOWN) {
+								grid[dn1] = GRASS;
+								changed = 1;
+							}
+						}
+					} else {
+						if (lineIdx > 0) {
+							const lt0 = c0 * N + (lineIdx - 1);
+							const lt1 = c1 * N + (lineIdx - 1);
+							if (grid[lt0] === TENT || grid[lt1] === TENT) return -1;
+							if (grid[lt0] === UNKNOWN) {
+								grid[lt0] = GRASS;
+								changed = 1;
+							}
+							if (grid[lt1] === UNKNOWN) {
+								grid[lt1] = GRASS;
+								changed = 1;
+							}
+						}
+						if (lineIdx < N - 1) {
+							const rt0 = c0 * N + (lineIdx + 1);
+							const rt1 = c1 * N + (lineIdx + 1);
+							if (grid[rt0] === TENT || grid[rt1] === TENT) return -1;
+							if (grid[rt0] === UNKNOWN) {
+								grid[rt0] = GRASS;
+								changed = 1;
+							}
+							if (grid[rt1] === UNKNOWN) {
+								grid[rt1] = GRASS;
+								changed = 1;
+							}
+						}
 					}
+				}
+			}
+			return changed;
+		}
 
-					futureCandidateCount++;
+		return 0;
+	}
+
+	function augmentPlacedTent(tentIdx: number): boolean {
+		const cellIdx = placedTentCells[tentIdx];
+		const base = cellIdx * 4;
+		const cnt = cellAdjTreeCount[cellIdx];
+		for (let k = 0; k < cnt; k++) {
+			const t = cellAdjTrees[base + k];
+			if (visitedTree[t] === treeStamp) continue;
+			visitedTree[t] = treeStamp;
+			const owner = matchTreeToTentIdx[t];
+			if (owner === -1 || augmentPlacedTent(owner)) {
+				matchTreeToTentIdx[t] = tentIdx;
+				return true;
+			}
+		}
+		return false;
+	}
+
+	function checkPlacedTentsMatchable(placedCount: number): boolean {
+		if (placedCount === 0) return true;
+		matchTreeToTentIdx.fill(-1);
+		for (let i = 0; i < placedCount; i++) {
+			treeStamp++;
+			if (!augmentPlacedTent(i)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	function augmentTreeToAvailable(treeIdx: number, grid: Int8Array): boolean {
+		const base = treeIdx * 4;
+		const cnt = treeAdjCount[treeIdx];
+		for (let k = 0; k < cnt; k++) {
+			const cellIdx = treeAdjCells[base + k];
+			if (grid[cellIdx] === GRASS || visitedCell[cellIdx] === cellStamp) continue;
+			visitedCell[cellIdx] = cellStamp;
+			const owner = matchCellToTree[cellIdx];
+			if (owner === -1 || augmentTreeToAvailable(owner, grid)) {
+				matchCellToTree[cellIdx] = treeIdx;
+				return true;
+			}
+		}
+		return false;
+	}
+
+	function checkAllTreesMatchable(grid: Int8Array): boolean {
+		matchCellToTree.fill(-1);
+		for (let t = 0; t < K; t++) {
+			cellStamp++;
+			if (!augmentTreeToAvailable(t, grid)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Iterative fixed-point constraint propagator.
+	 * Returns -1 on contradiction, 1 on complete solved board, 0 on undecided.
+	 */
+	function propagate(grid: Int8Array): number {
+		treeMatched.fill(0);
+		tentMatched.fill(0);
+
+		let changed = true;
+		while (changed) {
+			changed = false;
+
+			// 1 & 2. Row and column count + 1D run packing bounds
+			for (let r = 0; r < N; r++) {
+				const res = propagateLine(grid, r, true, rowClues[r]);
+				if (res < 0) return -1;
+				if (res > 0) changed = true;
+			}
+			for (let c = 0; c < N; c++) {
+				const res = propagateLine(grid, c, false, colClues[c]);
+				if (res < 0) return -1;
+				if (res > 0) changed = true;
+			}
+
+			// 3. Tree adjacency forcing + forced bipartite unit propagation
+			for (let t = 0; t < K; t++) {
+				if (treeMatched[t] === 1) continue;
+				const base = t * 4;
+				const cnt = treeAdjCount[t];
+				let adjTents = 0;
+				let adjUnknown = 0;
+				let lastTentIdx = -1;
+				let u0 = -1;
+				let u1 = -1;
+
+				for (let k = 0; k < cnt; k++) {
+					const cIdx = treeAdjCells[base + k];
+					const state = grid[cIdx];
+					if (state === TENT) {
+						if (tentMatched[cIdx] === 0) {
+							adjTents++;
+							lastTentIdx = cIdx;
+						}
+					} else if (state === UNKNOWN) {
+						if (adjUnknown === 0) u0 = cIdx;
+						else if (adjUnknown === 1) u1 = cIdx;
+						adjUnknown++;
+					}
 				}
 
-				if (futureCandidateCount < colRemaining[c]) {
-					canProceed = false;
-					break;
+				const avail = adjTents + adjUnknown;
+				if (avail === 0) return -1;
+
+				if (avail === 1) {
+					if (adjTents === 1) {
+						treeMatched[t] = 1;
+						tentMatched[lastTentIdx] = 1;
+						changed = true;
+					} else {
+						if (!placeTent(grid, u0)) return -1;
+						treeMatched[t] = 1;
+						tentMatched[u0] = 1;
+						changed = true;
+					}
+				} else if (adjTents === 0 && adjUnknown === 2) {
+					// L-shaped pair around tree t forces shared diagonal corner to be GRASS
+					const r1 = (u0 / N) | 0;
+					const c1 = u0 % N;
+					const r2 = (u1 / N) | 0;
+					const c2 = u1 % N;
+					if (r1 !== r2 && c1 !== c2) {
+						const cornerIdx = (r1 + r2 - treeRow[t]) * N + (c1 + c2 - treeCol[t]);
+						if (grid[cornerIdx] === TENT) return -1;
+						if (grid[cornerIdx] === UNKNOWN) {
+							grid[cornerIdx] = GRASS;
+							changed = true;
+						}
+					}
 				}
 			}
 
-			// 2. Tree feasibility check:
-			// Each tree must either have an adjacent tent already placed, or at least one
-			// reachable candidate cell in the future rows.
-			if (canProceed) {
-				for (const t of puzzle.trees) {
-					// Check if tree has a tent already placed (in rows <= r)
-					let hasPlacedTent = false;
-					for (let checkR = 0; checkR <= r; checkR++) {
-						for (const placedCol of tentsByRow[checkR]) {
-							if (areOrthogonallyAdjacent(t, { row: checkR, col: placedCol })) {
-								hasPlacedTent = true;
-								break;
+			// Dual forced matching for placed tents + dead unknown pruning + total tent count
+			let totalPlaced = 0;
+			let totalUnknown = 0;
+			for (let idx = 0; idx < totalCells; idx++) {
+				const state = grid[idx];
+				if (state === TENT) {
+					totalPlaced++;
+					if (tentMatched[idx] === 0) {
+						const base = idx * 4;
+						const cnt = cellAdjTreeCount[idx];
+						let openTrees = 0;
+						let lastTree = -1;
+						for (let k = 0; k < cnt; k++) {
+							const t = cellAdjTrees[base + k];
+							if (treeMatched[t] === 0) {
+								openTrees++;
+								lastTree = t;
 							}
 						}
-						if (hasPlacedTent) break;
+						if (openTrees === 0) return -1;
+						if (openTrees === 1) {
+							treeMatched[lastTree] = 1;
+							tentMatched[idx] = 1;
+							changed = true;
+						}
 					}
-
-					if (hasPlacedTent) continue;
-
-					// Tree has no placed tent yet. Does it have any valid candidate in rows > r?
-					let hasFutureNeighbor = false;
-					const potentialNeighbors = [
-						{ row: t.row - 1, col: t.col },
-						{ row: t.row + 1, col: t.col },
-						{ row: t.row, col: t.col - 1 },
-						{ row: t.row, col: t.col + 1 },
-					];
-
-					for (const neighbor of potentialNeighbors) {
-						if (
-							neighbor.row > r &&
-							neighbor.row < N &&
-							neighbor.col >= 0 &&
-							neighbor.col < N &&
-							isCandidate[neighbor.row][neighbor.col] &&
-							colRemaining[neighbor.col] > 0
-						) {
-							// Check if neighbor in row r + 1 touches combo
-							if (neighbor.row === r + 1) {
-								let touchesCombo = false;
-								for (const placedCol of combo) {
-									if (Math.abs(neighbor.col - placedCol) <= 1) {
-										touchesCombo = true;
-										break;
-									}
-								}
-								if (touchesCombo) continue;
-							}
-
-							hasFutureNeighbor = true;
+				} else if (state === UNKNOWN) {
+					const base = idx * 4;
+					const cnt = cellAdjTreeCount[idx];
+					let hasOpenTree = false;
+					for (let k = 0; k < cnt; k++) {
+						if (treeMatched[cellAdjTrees[base + k]] === 0) {
+							hasOpenTree = true;
 							break;
 						}
 					}
-
-					if (!hasFutureNeighbor) {
-						canProceed = false;
-						break;
+					if (!hasOpenTree) {
+						grid[idx] = GRASS;
+						changed = true;
+					} else {
+						totalUnknown++;
 					}
 				}
 			}
 
-			if (canProceed) {
-				search(r + 1);
+			// 4. Total tent count check
+			if (totalPlaced > K || totalPlaced + totalUnknown < K) return -1;
+			if (totalPlaced === K && totalUnknown > 0) {
+				for (let idx = 0; idx < totalCells; idx++) {
+					if (grid[idx] === UNKNOWN) {
+						grid[idx] = GRASS;
+					}
+				}
+				changed = true;
 			}
-
-			// Undo tentative placement
-			for (const c of combo) {
-				colRemaining[c]++;
-			}
-			tentsByRow[r] = [];
-
-			if (solutions.length >= maxSolutions) return;
 		}
+
+		// Collect placed tents and remaining unknowns
+		let placedCount = 0;
+		let unknownCount = 0;
+		for (let idx = 0; idx < totalCells; idx++) {
+			const state = grid[idx];
+			if (state === TENT) {
+				if (placedCount >= K) return -1;
+				placedTentCells[placedCount++] = idx;
+			} else if (state === UNKNOWN) {
+				unknownCount++;
+			}
+		}
+
+		if (placedCount + unknownCount < K) return -1;
+
+		// 5. Bipartite matching feasibility checks
+		if (!checkPlacedTentsMatchable(placedCount)) return -1;
+		if (!checkAllTreesMatchable(grid)) return -1;
+
+		if (unknownCount === 0) {
+			return placedCount === K ? 1 : -1;
+		}
+
+		return 0;
 	}
 
-	search(0);
+	function selectBranchCell(grid: Int8Array): number {
+		// Compute per-line remaining tent counts and unknown counts
+		for (let i = 0; i < N; i++) {
+			rowRem[i] = rowClues[i];
+			rowUnk[i] = 0;
+			colRem[i] = colClues[i];
+			colUnk[i] = 0;
+		}
+
+		for (let r = 0; r < N; r++) {
+			const base = r * N;
+			for (let c = 0; c < N; c++) {
+				const state = grid[base + c];
+				if (state === TENT) {
+					rowRem[r]--;
+					colRem[c]--;
+				} else if (state === UNKNOWN) {
+					rowUnk[r]++;
+					colUnk[c]++;
+				}
+			}
+		}
+
+		const cellScore = (idx: number): number => {
+			const r = (idx / N) | 0;
+			const c = idx % N;
+			const rs = rowRem[r] > 0 ? rowUnk[r] - rowRem[r] : N + 1;
+			const cs = colRem[c] > 0 ? colUnk[c] - colRem[c] : N + 1;
+			const slack = Math.min(rs, cs);
+
+			let unkNeighbors = 0;
+			const base = idx * 8;
+			const cnt = cellNeighbor8Count[idx];
+			for (let k = 0; k < cnt; k++) {
+				if (grid[cellNeighbors8[base + k]] === UNKNOWN) unkNeighbors++;
+			}
+			// Smaller slack first; tie-break by more unknown 8-neighbors (stronger pruning on TENT)
+			return slack * 16 - unkNeighbors;
+		};
+
+		// Priority 1: unpaired tree with fewest UNKNOWN orthogonal neighbors (min >= 2)
+		let bestTreeUnknowns = 5;
+		let bestTreeCell = -1;
+		let bestTreeCellScore = 1_000_000;
+
+		for (let t = 0; t < K; t++) {
+			if (treeMatched[t] === 1) continue;
+			const base = t * 4;
+			const cnt = treeAdjCount[t];
+			let adjUnmatchedTents = 0;
+			let adjUnknown = 0;
+			for (let k = 0; k < cnt; k++) {
+				const cIdx = treeAdjCells[base + k];
+				const state = grid[cIdx];
+				if (state === TENT && tentMatched[cIdx] === 0) {
+					adjUnmatchedTents++;
+					break;
+				}
+				if (state === UNKNOWN) {
+					adjUnknown++;
+				}
+			}
+
+			if (adjUnmatchedTents === 0 && adjUnknown >= 2 && adjUnknown <= bestTreeUnknowns) {
+				for (let k = 0; k < cnt; k++) {
+					const cIdx = treeAdjCells[base + k];
+					if (grid[cIdx] !== UNKNOWN) continue;
+					const sc = cellScore(cIdx);
+					if (adjUnknown < bestTreeUnknowns || sc < bestTreeCellScore) {
+						bestTreeUnknowns = adjUnknown;
+						bestTreeCell = cIdx;
+						bestTreeCellScore = sc;
+					}
+				}
+			}
+		}
+
+		// Priority 2: UNKNOWN cell in the tightest row/column
+		let bestGlobalCell = -1;
+		let bestGlobalSlack = N + 2;
+		let bestGlobalScore = 1_000_000;
+
+		for (let idx = 0; idx < totalCells; idx++) {
+			if (grid[idx] !== UNKNOWN) continue;
+			const r = (idx / N) | 0;
+			const c = idx % N;
+			const rs = rowRem[r] > 0 ? rowUnk[r] - rowRem[r] : N + 1;
+			const cs = colRem[c] > 0 ? colUnk[c] - colRem[c] : N + 1;
+			const slack = Math.min(rs, cs);
+			const sc = cellScore(idx);
+			if (sc < bestGlobalScore) {
+				bestGlobalScore = sc;
+				bestGlobalSlack = slack;
+				bestGlobalCell = idx;
+			}
+		}
+
+		if (bestTreeUnknowns === 2 && bestTreeCell !== -1) {
+			return bestTreeCell;
+		}
+		if (bestGlobalSlack <= 1 && bestGlobalCell !== -1) {
+			return bestGlobalCell;
+		}
+		return bestTreeCell !== -1 ? bestTreeCell : bestGlobalCell;
+	}
+
+	const solutions: CellCoord[][] = [];
+	let nodes = 0;
+	let aborted = false;
+
+	function search(grid: Int8Array): void {
+		if (solutions.length >= maxSolutions || aborted) return;
+		if (maxNodes !== undefined) {
+			if (nodes >= maxNodes) {
+				aborted = true;
+				return;
+			}
+			nodes++;
+		}
+
+		const status = propagate(grid);
+		if (status < 0) return;
+
+		if (status > 0) {
+			const sol: CellCoord[] = [];
+			for (let idx = 0; idx < totalCells; idx++) {
+				if (grid[idx] === TENT) {
+					sol.push({ row: (idx / N) | 0, col: idx % N });
+				}
+			}
+			solutions.push(sol);
+			return;
+		}
+
+		const branchIdx = selectBranchCell(grid);
+		if (branchIdx === -1) return;
+
+		// Branch 1: TENT
+		const tentBranch = grid.slice();
+		if (placeTent(tentBranch, branchIdx)) {
+			search(tentBranch);
+		}
+		if (solutions.length >= maxSolutions || aborted) return;
+
+		// Branch 2: GRASS (reuse current grid buffer safely)
+		grid[branchIdx] = GRASS;
+		search(grid);
+	}
+
+	search(initialGrid);
 
 	return {
 		solutions,
-		isUnique: solutions.length === 1,
+		isUnique: !aborted && solutions.length === 1,
 	};
 }

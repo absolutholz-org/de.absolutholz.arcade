@@ -14,9 +14,15 @@ export const grid = css`
 	padding: 0.25rem;
 	border-radius: var(--radius-lg);
 	border: 1px solid ${themeColor('container-2')};
-	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
+	box-shadow: inset 0 0.125rem 0.375rem oklch(from ${themeColor('text-1')} l c h / 0.2);
 	user-select: none;
 	touch-action: manipulation;
+
+	@media (forced-colors: active) {
+		background: Canvas;
+		border: 2px solid ButtonBorder;
+		box-shadow: none;
+	}
 `;
 
 export const row = css`
@@ -55,12 +61,44 @@ export const tileButton = css`
 	}
 
 	&[data-root='true'] {
-		box-shadow: 0 0 8px oklch(from ${themeColor('accent')} l c h / 0.4);
+		box-shadow: 0 0 0.5rem oklch(from ${themeColor('accent')} l c h / 0.4);
 	}
 
 	&:disabled {
 		cursor: not-allowed;
 		opacity: 0.85;
+	}
+
+	@media (forced-colors: active) {
+		background: Canvas;
+		color: CanvasText;
+		border: 1px solid ButtonBorder;
+
+		&:hover:not(:disabled) {
+			background: Canvas;
+			border-color: Highlight;
+		}
+
+		&:focus-visible {
+			outline: 3px solid Highlight;
+			outline-offset: -2px;
+		}
+
+		&[data-locked='true'] {
+			background: Canvas;
+			border: 2px dashed ButtonBorder;
+		}
+
+		&[data-root='true'] {
+			border: 2px solid Highlight;
+			box-shadow: none;
+		}
+
+		&:disabled {
+			opacity: 1;
+			color: GrayText;
+			border-color: GrayText;
+		}
 	}
 `;
 
@@ -79,14 +117,178 @@ export const counterRotate = css`
 	transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 `;
 
+export const cableTrack = css`
+	stroke: ${themeColor('container-2')};
+	stroke-width: 18;
+	stroke-linecap: round;
+
+	&[data-energized='true'] {
+		stroke: color-mix(in oklch, ${themeColor('accent')} 30%, ${themeColor('surface')});
+	}
+
+	@media (forced-colors: active) {
+		stroke: Canvas;
+
+		&[data-energized='true'] {
+			stroke: Canvas;
+		}
+	}
+`;
+
+export const cableCore = css`
+	/* Non-color energized cue: thinner dashed track when unpowered vs. solid thick core when energized */
+	stroke: ${themeColor('text-3')};
+	stroke-width: 6;
+	stroke-linecap: butt;
+	stroke-dasharray: 8 6;
+
+	&[data-energized='true'] {
+		stroke: ${themeColor('accent')};
+		stroke-width: 10;
+		stroke-linecap: round;
+		stroke-dasharray: none;
+	}
+
+	@media (forced-colors: active) {
+		stroke: GrayText;
+
+		&[data-energized='true'] {
+			stroke: Highlight;
+		}
+	}
+`;
+
+export const nodeBody = css`
+	fill: ${themeColor('surface')};
+	stroke: ${themeColor('container-2')};
+
+	&[data-energized='true'] {
+		stroke: ${themeColor('accent')};
+	}
+
+	@media (forced-colors: active) {
+		fill: Canvas;
+		stroke: CanvasText;
+
+		&[data-energized='true'] {
+			stroke: Highlight;
+		}
+	}
+`;
+
+export const serverBayLine = css`
+	stroke: ${themeColor('text-3')};
+	stroke-width: 3;
+	stroke-linecap: round;
+
+	&[data-energized='true'] {
+		stroke: ${themeColor('accent')};
+	}
+
+	@media (forced-colors: active) {
+		stroke: CanvasText;
+
+		&[data-energized='true'] {
+			stroke: Highlight;
+		}
+	}
+`;
+
+export const serverLed = css`
+	fill: ${themeColor('text-3')};
+
+	&[data-energized='true'][data-led='success'] {
+		fill: ${themeColor('status-success')};
+	}
+
+	&[data-energized='true'][data-led='accent'] {
+		fill: ${themeColor('accent')};
+	}
+
+	&[data-energized='true'][data-led='warning'] {
+		fill: ${themeColor('status-warning')};
+	}
+
+	@media (forced-colors: active) {
+		fill: GrayText;
+
+		&[data-energized='true'] {
+			fill: Highlight;
+		}
+	}
+`;
+
+export const terminalScreen = css`
+	fill: oklch(from ${themeColor('container-2')} l c h / 0.4);
+
+	&[data-energized='true'] {
+		fill: oklch(from ${themeColor('accent')} l c h / 0.25);
+	}
+
+	@media (forced-colors: active) {
+		fill: Canvas;
+		stroke: CanvasText;
+		stroke-width: 1.5;
+
+		&[data-energized='true'] {
+			fill: Highlight;
+			stroke: Highlight;
+		}
+	}
+`;
+
+export const terminalStand = css`
+	stroke: ${themeColor('text-3')};
+	stroke-width: 4;
+
+	&[data-energized='true'] {
+		stroke: ${themeColor('accent')};
+	}
+
+	@media (forced-colors: active) {
+		stroke: CanvasText;
+
+		&[data-energized='true'] {
+			stroke: Highlight;
+		}
+	}
+`;
+
+export const junctionNode = css`
+	/* Hollow ring when unpowered vs. solid filled hub when energized */
+	fill: ${themeColor('surface')};
+	stroke: ${themeColor('text-3')};
+	stroke-width: 3;
+
+	&[data-energized='true'] {
+		fill: ${themeColor('accent')};
+		stroke: color-mix(in oklch, ${themeColor('accent')} 30%, ${themeColor('surface')});
+	}
+
+	@media (forced-colors: active) {
+		fill: Canvas;
+		stroke: GrayText;
+
+		&[data-energized='true'] {
+			fill: Highlight;
+			stroke: Highlight;
+		}
+	}
+`;
+
 export const lockBadge = css`
 	position: absolute;
-	top: 2px;
-	right: 2px;
-	width: 14px;
-	height: 14px;
+	top: 0.125rem;
+	right: 0.125rem;
+	width: 0.875rem;
+	height: 0.875rem;
 	color: ${themeColor('text-3')};
 	pointer-events: none;
 	opacity: 0.8;
 	z-index: 1;
+
+	@media (forced-colors: active) {
+		color: CanvasText;
+		opacity: 1;
+	}
 `;

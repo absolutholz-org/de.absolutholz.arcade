@@ -17,13 +17,13 @@ export const BoardMatrix = styled.div`
 	width: 100%;
 	height: 100%;
 	display: grid;
-	grid-template-columns: 3rem 1fr;
-	grid-template-rows: 3rem 1fr;
+	grid-template-columns: 3rem minmax(0, 1fr);
+	grid-template-rows: 3rem minmax(0, 1fr);
 	gap: 0.375rem;
 
 	@media (max-width: 480px) {
-		grid-template-columns: 2.25rem 1fr;
-		grid-template-rows: 2.25rem 1fr;
+		grid-template-columns: 2.25rem minmax(0, 1fr);
+		grid-template-rows: 2.25rem minmax(0, 1fr);
 		gap: 0.25rem;
 	}
 `;
@@ -43,48 +43,20 @@ export const CornerCell = styled.div`
 
 export const ColCluesRow = styled.div`
 	display: grid;
+	grid-template-columns: repeat(var(--grid-size, 8), minmax(0, 1fr));
 	width: 100%;
 	height: 100%;
+	min-width: 0;
 	gap: 0.125rem;
-
-	&[data-size='6'] {
-		grid-template-columns: repeat(6, 1fr);
-	}
-
-	&[data-size='8'] {
-		grid-template-columns: repeat(8, 1fr);
-	}
-
-	&[data-size='10'] {
-		grid-template-columns: repeat(10, 1fr);
-	}
-
-	&[data-size='12'] {
-		grid-template-columns: repeat(12, 1fr);
-	}
 `;
 
 export const RowCluesCol = styled.div`
 	display: grid;
+	grid-template-rows: repeat(var(--grid-size, 8), minmax(0, 1fr));
 	width: 100%;
 	height: 100%;
+	min-height: 0;
 	gap: 0.125rem;
-
-	&[data-size='6'] {
-		grid-template-rows: repeat(6, 1fr);
-	}
-
-	&[data-size='8'] {
-		grid-template-rows: repeat(8, 1fr);
-	}
-
-	&[data-size='10'] {
-		grid-template-rows: repeat(10, 1fr);
-	}
-
-	&[data-size='12'] {
-		grid-template-rows: repeat(12, 1fr);
-	}
 `;
 
 export const ClueButton = styled.button`
@@ -94,6 +66,9 @@ export const ClueButton = styled.button`
 	justify-content: center;
 	width: 100%;
 	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
 	padding: 0.125rem;
 	border: 1px solid ${themeColor('container-2')};
 	border-radius: var(--radius-sm);
@@ -152,36 +127,16 @@ export const ClueButton = styled.button`
 export const GridContainer = styled.div`
 	width: 100%;
 	height: 100%;
+	min-width: 0;
+	min-height: 0;
 	display: grid;
+	grid-template-columns: repeat(var(--grid-size, 8), minmax(0, 1fr));
+	grid-template-rows: repeat(var(--grid-size, 8), minmax(0, 1fr));
 	border: 2px solid ${themeColor('text-1')};
 	border-radius: var(--radius-sm);
 	overflow: hidden;
 	background-color: ${themeColor('surface')};
 	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
-
-	&[data-size='6'] {
-		--grid-size: 6;
-		grid-template-columns: repeat(6, 1fr);
-		grid-template-rows: repeat(6, 1fr);
-	}
-
-	&[data-size='8'] {
-		--grid-size: 8;
-		grid-template-columns: repeat(8, 1fr);
-		grid-template-rows: repeat(8, 1fr);
-	}
-
-	&[data-size='10'] {
-		--grid-size: 10;
-		grid-template-columns: repeat(10, 1fr);
-		grid-template-rows: repeat(10, 1fr);
-	}
-
-	&[data-size='12'] {
-		--grid-size: 12;
-		grid-template-columns: repeat(12, 1fr);
-		grid-template-rows: repeat(12, 1fr);
-	}
 `;
 
 export const GridRow = styled.div`
@@ -192,8 +147,9 @@ export const CellButton = styled.button`
 	position: relative;
 	width: 100%;
 	height: 100%;
-	min-width: 24px;
-	min-height: 24px;
+	/* Preserve 24px WCAG target when tracks allow while avoiding clipping on large grids */
+	min-width: min(24px, 100%);
+	min-height: min(24px, 100%);
 	padding: 0;
 	margin: 0;
 	border: 1px solid ${themeColor('container-2')};

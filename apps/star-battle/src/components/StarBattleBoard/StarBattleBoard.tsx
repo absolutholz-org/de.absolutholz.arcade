@@ -1,5 +1,5 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
-import { type JSX, useEffect, useRef } from 'react';
+import { type CSSProperties, type JSX, useEffect, useRef } from 'react';
 import { StarBattleCell } from '../StarBattleCell';
 import * as S from './StarBattleBoard.styles';
 import type { StarBattleBoardProps } from './StarBattleBoard.types';
@@ -56,6 +56,7 @@ export function StarBattleBoard({
 				aria-rowcount={size}
 				aria-colcount={size}
 				data-size={String(size)}
+				style={{ '--grid-size': size } as CSSProperties}
 				onKeyDown={onKeyDown}
 			>
 				{Array.from({ length: size }).map((_, r) => (

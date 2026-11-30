@@ -1,5 +1,5 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
-import { type JSX, type KeyboardEvent, type MouseEvent, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, type JSX, type KeyboardEvent, type MouseEvent, useMemo, useRef, useState } from 'react';
 import {
 	type Direction,
 	type EdgeSide,
@@ -291,6 +291,7 @@ export function UndeadBoard({
 	};
 
 	const size = board.size;
+	const outerGridStyle = { '--grid-size': size } as CSSProperties;
 
 	return (
 		<>
@@ -308,7 +309,7 @@ export function UndeadBoard({
 			)}
 
 			<S.BoardFrame>
-				<S.OuterGrid data-size={size} data-paused={isPaused}>
+				<S.OuterGrid data-size={size} data-paused={isPaused} style={outerGridStyle}>
 					{/* Top edge clues */}
 					{board.clues.top.map((_, idx) => renderClueButton('top', idx, 1, idx + 2))}
 

@@ -1,6 +1,6 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { useThemeset } from '@arcade/lib-ui/hooks/useThemeset';
-import { type JSX, type RefObject, useEffect, useRef } from 'react';
+import { type CSSProperties, type JSX, type RefObject, useEffect, useRef } from 'react';
 import { coordKey } from '../../engine/validator.ts';
 import * as S from './TentsBoard.styles.js';
 import type { TentsBoardProps } from './TentsBoard.types.js';
@@ -19,7 +19,7 @@ function useToolbarRovingTabindex(ref: RefObject<HTMLDivElement | null>): void {
 		if (initialItems.length === 0) return;
 
 		const activeIndex = initialItems.findIndex((b) => b.tabIndex === 0);
-		const initialIndex = activeIndex >= 0 ? activeIndex : 0;
+		const initialIndex = Math.max(activeIndex, 0);
 		initialItems.forEach((b, i) => {
 			b.tabIndex = i === initialIndex ? 0 : -1;
 		});
@@ -120,7 +120,7 @@ export function TentsBoard({
 		<S.BoardWrapper>
 			<S.SrOnly id="tents-keyboard-instructions">{t('aria.instructions')}</S.SrOnly>
 
-			<S.BoardMatrix>
+			<S.BoardMatrix style={{ '--grid-size': size } as CSSProperties}>
 				<S.CornerCell aria-hidden="true">⛺</S.CornerCell>
 
 				{/* Top Column Clues */}

@@ -1,5 +1,5 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
-import { Fragment, type JSX, type KeyboardEvent, useRef } from 'react';
+import { type CSSProperties, Fragment, type JSX, type KeyboardEvent, useRef } from 'react';
 import type {
 	ConflictResult,
 	FutoshikiBoard as FutoshikiBoardModel,
@@ -188,6 +188,14 @@ export function FutoshikiBoard({
 	};
 
 	const digits = Array.from({ length: board.size }, (_, idx) => idx + 1);
+	const notesCols = board.size >= 9 ? Math.ceil(Math.sqrt(board.size)) : Math.ceil(board.size / 2);
+	const notesRows = Math.ceil(board.size / notesCols);
+	const gridStyle = {
+		'--grid-size': board.size,
+		'--grid-gaps': Math.max(0, board.size - 1),
+		'--notes-cols': notesCols,
+		'--notes-rows': notesRows,
+	} as CSSProperties;
 
 	return (
 		<S.BoardFrame>
@@ -199,6 +207,7 @@ export function FutoshikiBoard({
 				aria-colcount={board.size}
 				data-size={String(board.size)}
 				data-paused={isPaused ? 'true' : 'false'}
+				style={gridStyle}
 			>
 				{board.cells.map((rowCells) => {
 					const r = rowCells[0]?.row ?? 0;

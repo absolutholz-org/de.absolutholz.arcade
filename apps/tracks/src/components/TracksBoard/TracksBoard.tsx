@@ -1,5 +1,5 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
-import { type JSX, type PointerEvent, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, type JSX, type PointerEvent, useEffect, useRef, useState } from 'react';
 import type { TrackType } from '../../engine/types.js';
 import { getFixedCell, inferCellTrackType, isTrackType } from '../../engine/validator.js';
 import {
@@ -110,7 +110,7 @@ export function TracksBoard({
 		// Use document.elementFromPoint to resolve the cell under the pointer touch coordinate.
 		const el = document.elementFromPoint(e.clientX, e.clientY);
 		const cellBtn = el?.closest<HTMLButtonElement>('button[data-row][data-col]');
-		if (!cellBtn || !cellBtn.dataset.row || !cellBtn.dataset.col) return;
+		if (!cellBtn?.dataset.row || !cellBtn.dataset.col) return;
 		const r = Number(cellBtn.dataset.row);
 		const c = Number(cellBtn.dataset.col);
 		onDragEnter(r, c, e as unknown as PointerEvent<HTMLButtonElement>);
@@ -133,7 +133,7 @@ export function TracksBoard({
 		<S.BoardWrapper onPointerUp={handlePointerUp} onPointerCancel={handlePointerUp}>
 			<S.SrOnly id="tracks-keyboard-instructions">{t('aria.instructions')}</S.SrOnly>
 
-			<S.BoardMatrix data-size={String(size)}>
+			<S.BoardMatrix data-size={String(size)} style={{ '--grid-size': size } as CSSProperties}>
 				<S.CornerCell aria-hidden="true" />
 
 				<S.ColCluesRow data-size={String(size)}>

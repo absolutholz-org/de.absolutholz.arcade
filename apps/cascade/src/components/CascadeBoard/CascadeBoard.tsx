@@ -1,5 +1,5 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
-import { type JSX, type KeyboardEvent, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { type CSSProperties, type JSX, type KeyboardEvent, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import {
 	type Board,
 	type CellCoord,
@@ -73,9 +73,9 @@ function renderTileGeometry(color: TileColor): JSX.Element {
 	}
 }
 
-function renderTileSymbol(color: TileColor, shapeName: string): JSX.Element {
+function renderTileSymbol(color: TileColor, shapeName: string, visible: boolean): JSX.Element {
 	return (
-		<S.TileSymbol viewBox="0 0 24 24" aria-hidden="true">
+		<S.TileSymbol viewBox="0 0 24 24" data-visible={visible ? 'true' : 'false'} aria-hidden="true">
 			<title>{shapeName}</title>
 			{color === 0 && <circle cx="12" cy="12" r="6.5" />}
 			{color === 1 && (
@@ -363,7 +363,16 @@ export function CascadeBoard({
 	};
 
 	return (
-		<S.BoardFrame data-grid={gridKey} data-mega-pulse={lastBurst?.isMega ? 'true' : 'false'}>
+		<S.BoardFrame
+			data-grid={gridKey}
+			data-mega-pulse={lastBurst?.isMega ? 'true' : 'false'}
+			style={
+				{
+					'--grid-cols': cols || 15,
+					'--grid-rows': rows || 10,
+				} as CSSProperties
+			}
+		>
 			<S.BoardViewport data-paused={isPaused ? 'true' : 'false'} onMouseLeave={() => onHoverCell(null)}>
 				<S.GridContainer
 					ref={gridRef}
@@ -448,7 +457,7 @@ export function CascadeBoard({
 										onKeyDown={(e) => handleKeyDown(e, r, c)}
 									>
 										{tile && showTileShapes && renderTileShapeSilhouette(tile.color, shapeName)}
-										{tile && showTileSymbols && renderTileSymbol(tile.color, shapeName)}
+										{tile && renderTileSymbol(tile.color, shapeName, showTileSymbols)}
 									</S.CellButton>
 								);
 							})}

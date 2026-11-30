@@ -14,6 +14,11 @@ export type {
 } from './components/Badge/_Badge.types';
 export { Collapsible } from './components/Collapsible';
 export type { CollapsibleProps, CollapsibleVariant } from './components/Collapsible/_Collapsible.types';
+export { ColorblindPattern } from './components/ColorblindPattern';
+export type {
+	ColorblindPatternProps,
+	ColorblindPatternVariant,
+} from './components/ColorblindPattern/_ColorblindPattern.types';
 export type { ConfettiProps } from './components/Confetti';
 export { Confetti } from './components/Confetti';
 export { EmojiAvatar } from './components/EmojiAvatar';

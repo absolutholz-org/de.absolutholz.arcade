@@ -1,6 +1,6 @@
 import { getStaticPuzzle } from './puzzles.ts';
-import { type BoardState, type Bridge, DIFFICULTY_GRID_SIZES, type DifficultyLevel, type Island } from './types.ts';
-import { bridgesIntersect, canConnect, checkVictory } from './validator.ts';
+import { hasUniqueSolution } from './solver.ts';
+import { type BoardState, DIFFICULTY_GRID_SIZES, type DifficultyLevel, type Island } from './types.ts';
 
 const TARGET_ISLAND_RANGES: Record<DifficultyLevel, { min: number; max: number }> = {
 	beginner: { min: 4, max: 6 },
@@ -9,6 +9,25 @@ const TARGET_ISLAND_RANGES: Record<DifficultyLevel, { min: number; max: number }
 	hard: { min: 16, max: 24 },
 	expert: { min: 24, max: 36 },
 };
+
+const SOLVER_NODE_BUDGET: Record<DifficultyLevel, number> = {
+	beginner: 5_000,
+	easy: 10_000,
+	medium: 15_000,
+	hard: 25_000,
+	expert: 40_000,
+};
+
+const DIRECTIONS = [
+	{ dx: 1, dy: 0, bit: 1, oppBit: 2 },
+	{ dx: -1, dy: 0, bit: 2, oppBit: 1 },
+	{ dx: 0, dy: 1, bit: 4, oppBit: 8 },
+	{ dx: 0, dy: -1, bit: 8, oppBit: 4 },
+] as const;
+
+const CELL_EMPTY = 0;
+const CELL_ISLAND = 1;
+const CELL_BRIDGE = 2;
 
 /**
  * 32-bit deterministic Mulberry32 PRNG.
@@ -24,81 +43,54 @@ function createMulberry32(seed: number): () => number {
 }
 
 /**
- * Checks whether coordinate (x, y) falls strictly in the interior of any bridge.
- */
-function isInsideBridgeInterior(x: number, y: number, bridges: Bridge[], islandMap: Map<string, Island>): boolean {
-	for (const b of bridges) {
-		const from = islandMap.get(b.fromId);
-		const to = islandMap.get(b.toId);
-		if (!from || !to) continue;
-
-		if (b.orientation === 'horizontal') {
-			if (y === from.y && x > Math.min(from.x, to.x) && x < Math.max(from.x, to.x)) {
-				return true;
-			}
-		} else {
-			if (x === from.x && y > Math.min(from.y, to.y) && y < Math.max(from.y, to.y)) {
-				return true;
-			}
-		}
-	}
-	return false;
-}
-
-/**
- * Single attempt at generating a valid Hashiwokakero puzzle.
+ * Single attempt at generating a valid Hashiwokakero puzzle candidate
+ * using flat typed-array occupancy grids (zero Map cloning).
  */
 function tryGenerateSingle(difficulty: DifficultyLevel, rng: () => number): BoardState | null {
 	const { width, height } = DIFFICULTY_GRID_SIZES[difficulty];
-	const range = TARGET_ISLANDRANGES(difficulty);
+	const range = TARGET_ISLAND_RANGES[difficulty] ?? TARGET_ISLAND_RANGES.beginner;
 	const targetCount = Math.floor(rng() * (range.max - range.min + 1)) + range.min;
 
 	const islands: Island[] = [];
-	const solutionBridges: Bridge[] = [];
-	const grid: (Island | null)[][] = Array.from({ length: height }, () => Array(width).fill(null));
+	const cellState = new Uint8Array(width * height);
+	const islandAt = new Int16Array(width * height);
+	islandAt.fill(-1);
+	const usedDirs = new Uint8Array(targetCount);
+	const targets = new Uint8Array(targetCount);
 
 	// 1. Initial root island
 	const startX = Math.floor(rng() * (width - 2)) + 1;
 	const startY = Math.floor(rng() * (height - 2)) + 1;
 	const root: Island = { id: 'isl-1', x: startX, y: startY, target: 0 };
 	islands.push(root);
-	grid[startY][startX] = root;
+	cellState[startY * width + startX] = CELL_ISLAND;
+	islandAt[startY * width + startX] = 0;
 
-	const directions = [
-		{ dx: 1, dy: 0, orientation: 'horizontal' as const },
-		{ dx: -1, dy: 0, orientation: 'horizontal' as const },
-		{ dx: 0, dy: 1, orientation: 'vertical' as const },
-		{ dx: 0, dy: -1, orientation: 'vertical' as const },
-	];
+	const dirOrder = [0, 1, 2, 3];
+	const validDistances: number[] = [];
 
 	// 2. Grow spanning tree
 	let attempts = 0;
 	while (islands.length < targetCount && attempts < 400) {
 		attempts++;
-		const islandMap = new Map(islands.map((i) => [i.id, i]));
-		const source = islands[Math.floor(rng() * islands.length)];
+		const srcIdx = Math.floor(rng() * islands.length);
+		const srcMask = usedDirs[srcIdx];
+		if (srcMask === 15) continue;
 
-		// Find unused directions from this source island
-		const usedDirs = new Set<string>();
-		for (const b of solutionBridges) {
-			if (b.fromId === source.id || b.toId === source.id) {
-				const peerId = b.fromId === source.id ? b.toId : b.fromId;
-				const peer = islandMap.get(peerId);
-				if (peer) {
-					if (peer.y === source.y) {
-						usedDirs.add(peer.x > source.x ? '1,0' : '-1,0');
-					} else {
-						usedDirs.add(peer.y > source.y ? '0,1' : '0,-1');
-					}
-				}
-			}
+		const source = islands[srcIdx];
+
+		// Fisher-Yates shuffle direction order
+		for (let i = 3; i > 0; i--) {
+			const j = Math.floor(rng() * (i + 1));
+			const tmp = dirOrder[i];
+			dirOrder[i] = dirOrder[j];
+			dirOrder[j] = tmp;
 		}
 
-		const availableDirs = directions.filter((d) => !usedDirs.has(`${d.dx},${d.dy}`));
-		if (availableDirs.length === 0) continue;
-		availableDirs.sort(() => rng() - 0.5);
+		for (let di = 0; di < 4; di++) {
+			const dir = DIRECTIONS[dirOrder[di]];
+			if ((srcMask & dir.bit) !== 0) continue;
 
-		for (const dir of availableDirs) {
 			const maxDist =
 				dir.dx !== 0
 					? dir.dx > 0
@@ -109,54 +101,27 @@ function tryGenerateSingle(difficulty: DifficultyLevel, rng: () => number): Boar
 						: source.y;
 			if (maxDist < 2) continue;
 
-			const validDistances: number[] = [];
-			for (let d = 2; d <= Math.min(maxDist, 6); d++) {
+			// Distance 1 must be empty so the bridge does not immediately cross or hit an island
+			const firstX = source.x + dir.dx;
+			const firstY = source.y + dir.dy;
+			if (cellState[firstY * width + firstX] !== CELL_EMPTY) continue;
+
+			validDistances.length = 0;
+			const limit = Math.min(maxDist, 6);
+			for (let d = 2; d <= limit; d++) {
 				const nx = source.x + dir.dx * d;
 				const ny = source.y + dir.dy * d;
 
-				// Cell must be unoccupied
-				if (grid[ny][nx] !== null) break;
-				if (isInsideBridgeInterior(nx, ny, solutionBridges, islandMap)) break;
+				// Stop ray if cell is occupied by an island or bridge interior
+				if (cellState[ny * width + nx] !== CELL_EMPTY) break;
 
 				// Maintain minimum 1 empty cell orthogonally (no adjacent islands at distance 1)
-				const adjOffsets = [
-					{ dx: 1, dy: 0 },
-					{ dx: -1, dy: 0 },
-					{ dx: 0, dy: 1 },
-					{ dx: 0, dy: -1 },
-				];
-				let hasAdjacentIsland = false;
-				for (const off of adjOffsets) {
-					const ax = nx + off.dx;
-					const ay = ny + off.dy;
-					if (ax >= 0 && ax < width && ay >= 0 && ay < height && grid[ay][ax] !== null) {
-						hasAdjacentIsland = true;
-						break;
-					}
-				}
+				const hasAdjacentIsland =
+					(nx + 1 < width && cellState[ny * width + (nx + 1)] === CELL_ISLAND) ||
+					(nx - 1 >= 0 && cellState[ny * width + (nx - 1)] === CELL_ISLAND) ||
+					(ny + 1 < height && cellState[(ny + 1) * width + nx] === CELL_ISLAND) ||
+					(ny - 1 >= 0 && cellState[(ny - 1) * width + nx] === CELL_ISLAND);
 				if (hasAdjacentIsland) continue;
-
-				// Bridge must not cross any existing perpendicular bridge
-				const tempIsland: Island = { id: 'temp', x: nx, y: ny, target: 0 };
-				const tempIslandMap = new Map(islandMap);
-				tempIslandMap.set('temp', tempIsland);
-
-				const candBridge: Bridge = {
-					id: 'cand',
-					fromId: source.id,
-					toId: 'temp',
-					count: 1,
-					orientation: dir.orientation,
-				};
-
-				let crosses = false;
-				for (const eb of solutionBridges) {
-					if (bridgesIntersect(candBridge, eb, tempIslandMap)) {
-						crosses = true;
-						break;
-					}
-				}
-				if (crosses) break;
 
 				validDistances.push(d);
 			}
@@ -165,19 +130,25 @@ function tryGenerateSingle(difficulty: DifficultyLevel, rng: () => number): Boar
 				const chosenDist = validDistances[Math.floor(rng() * validDistances.length)];
 				const nx = source.x + dir.dx * chosenDist;
 				const ny = source.y + dir.dy * chosenDist;
-				const newId = `isl-${islands.length + 1}`;
-				const newIsland: Island = { id: newId, x: nx, y: ny, target: 0 };
+				const newIdx = islands.length;
+				const newIsland: Island = { id: `isl-${newIdx + 1}`, x: nx, y: ny, target: 0 };
 				islands.push(newIsland);
-				grid[ny][nx] = newIsland;
 
-				const count = (rng() < 0.5 ? 1 : 2) as 1 | 2;
-				solutionBridges.push({
-					id: `b-${source.id}-${newId}`,
-					fromId: source.id,
-					toId: newId,
-					count,
-					orientation: dir.orientation,
-				});
+				cellState[ny * width + nx] = CELL_ISLAND;
+				islandAt[ny * width + nx] = newIdx;
+
+				for (let step = 1; step < chosenDist; step++) {
+					const bx = source.x + dir.dx * step;
+					const by = source.y + dir.dy * step;
+					cellState[by * width + bx] = CELL_BRIDGE;
+				}
+
+				usedDirs[srcIdx] |= dir.bit;
+				usedDirs[newIdx] |= dir.oppBit;
+
+				const count = rng() < 0.5 ? 1 : 2;
+				targets[srcIdx] += count;
+				targets[newIdx] += count;
 				break;
 			}
 		}
@@ -187,59 +158,60 @@ function tryGenerateSingle(difficulty: DifficultyLevel, rng: () => number): Boar
 		return null;
 	}
 
-	// 3. Add optional cross bridges between existing islands to form cycles
-	const existingPairSet = new Set<string>();
-	for (const b of solutionBridges) {
-		const pair = [b.fromId, b.toId].sort().join('-');
-		existingPairSet.add(pair);
-	}
+	// 3. Add optional cross bridges between existing visible islands to form cycles
+	for (let u = 0; u < islands.length; u++) {
+		const isl = islands[u];
 
-	for (let i = 0; i < islands.length; i++) {
-		for (let j = i + 1; j < islands.length; j++) {
-			const a = islands[i];
-			const b = islands[j];
-			const pair = [a.id, b.id].sort().join('-');
-			if (existingPairSet.has(pair)) continue;
+		// Scan East
+		if ((usedDirs[u] & 1) === 0) {
+			for (let x = isl.x + 1; x < width; x++) {
+				const st = cellState[isl.y * width + x];
+				if (st === CELL_BRIDGE) break;
+				if (st === CELL_ISLAND) {
+					const v = islandAt[isl.y * width + x];
+					if (v >= 0 && (usedDirs[v] & 2) === 0 && rng() < 0.25) {
+						const count = rng() < 0.5 ? 1 : 2;
+						for (let bx = isl.x + 1; bx < x; bx++) {
+							cellState[isl.y * width + bx] = CELL_BRIDGE;
+						}
+						usedDirs[u] |= 1;
+						usedDirs[v] |= 2;
+						targets[u] += count;
+						targets[v] += count;
+					}
+					break;
+				}
+			}
+		}
 
-			if (canConnect(a.id, b.id, { islands, bridges: solutionBridges, difficulty, width, height })) {
-				if (rng() < 0.25) {
-					const orientation = a.y === b.y ? 'horizontal' : 'vertical';
-					const count = (rng() < 0.5 ? 1 : 2) as 1 | 2;
-					solutionBridges.push({
-						id: `b-${a.id}-${b.id}`,
-						fromId: a.id,
-						toId: b.id,
-						count,
-						orientation,
-					});
-					existingPairSet.add(pair);
+		// Scan South
+		if ((usedDirs[u] & 4) === 0) {
+			for (let y = isl.y + 1; y < height; y++) {
+				const st = cellState[y * width + isl.x];
+				if (st === CELL_BRIDGE) break;
+				if (st === CELL_ISLAND) {
+					const v = islandAt[y * width + isl.x];
+					if (v >= 0 && (usedDirs[v] & 8) === 0 && rng() < 0.25) {
+						const count = rng() < 0.5 ? 1 : 2;
+						for (let by = isl.y + 1; by < y; by++) {
+							cellState[by * width + isl.x] = CELL_BRIDGE;
+						}
+						usedDirs[u] |= 4;
+						usedDirs[v] |= 8;
+						targets[u] += count;
+						targets[v] += count;
+					}
+					break;
 				}
 			}
 		}
 	}
 
-	// 4. Calculate island target numbers from solution bridges
-	for (const isl of islands) {
-		let total = 0;
-		for (const b of solutionBridges) {
-			if (b.fromId === isl.id || b.toId === isl.id) {
-				total += b.count;
-			}
-		}
-		isl.target = total;
-	}
-
-	// 5. Verify that the generated puzzle satisfies all victory rules
-	const solutionState: BoardState = {
-		islands,
-		bridges: solutionBridges,
-		difficulty,
-		width,
-		height,
-	};
-
-	if (!checkVictory(solutionState)) {
-		return null;
+	// 4. Assign target counts (guaranteed 1..8 and single connected planar graph)
+	for (let i = 0; i < islands.length; i++) {
+		const t = targets[i];
+		if (t < 1 || t > 8) return null;
+		islands[i].target = t;
 	}
 
 	return {
@@ -251,12 +223,8 @@ function tryGenerateSingle(difficulty: DifficultyLevel, rng: () => number): Boar
 	};
 }
 
-function TARGET_ISLANDRANGES(difficulty: DifficultyLevel): { min: number; max: number } {
-	return TARGET_ISLAND_RANGES[difficulty] ?? TARGET_ISLAND_RANGES.beginner;
-}
-
 /**
- * Procedurally generates a solvable Hashiwokakero puzzle board.
+ * Procedurally generates a uniquely solvable Hashiwokakero puzzle board.
  * Uses a deterministic PRNG when seed is specified.
  * Falls back to getStaticPuzzle if procedural generation fails after retries.
  */
@@ -266,10 +234,12 @@ export function generatePuzzle(difficulty: DifficultyLevel, seed?: number): Boar
 			? createMulberry32(seed)
 			: createMulberry32((Date.now() ^ (Math.random() * 0x100000000)) >>> 0);
 
-	const MAX_RETRIES = 20;
+	const nodeBudget = SOLVER_NODE_BUDGET[difficulty] ?? 20_000;
+	const MAX_RETRIES = 80;
+
 	for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
 		const board = tryGenerateSingle(difficulty, rng);
-		if (board) {
+		if (board && hasUniqueSolution(board, nodeBudget)) {
 			return board;
 		}
 	}

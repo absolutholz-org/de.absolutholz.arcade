@@ -37,26 +37,8 @@ export const GridRoot = styled.div`
 	display: grid;
 	width: 100%;
 	height: 100%;
-
-	&[data-size='4'] {
-		grid-template-columns: repeat(3, minmax(0, 1fr) minmax(0.875rem, 0.34fr)) minmax(0, 1fr);
-		grid-template-rows: repeat(3, minmax(0, 1fr) minmax(0.875rem, 0.34fr)) minmax(0, 1fr);
-	}
-
-	&[data-size='5'] {
-		grid-template-columns: repeat(4, minmax(0, 1fr) minmax(0.875rem, 0.34fr)) minmax(0, 1fr);
-		grid-template-rows: repeat(4, minmax(0, 1fr) minmax(0.875rem, 0.34fr)) minmax(0, 1fr);
-	}
-
-	&[data-size='6'] {
-		grid-template-columns: repeat(5, minmax(0, 1fr) minmax(0.75rem, 0.34fr)) minmax(0, 1fr);
-		grid-template-rows: repeat(5, minmax(0, 1fr) minmax(0.75rem, 0.34fr)) minmax(0, 1fr);
-	}
-
-	&[data-size='7'] {
-		grid-template-columns: repeat(6, minmax(0, 1fr) minmax(0.6875rem, 0.34fr)) minmax(0, 1fr);
-		grid-template-rows: repeat(6, minmax(0, 1fr) minmax(0.6875rem, 0.34fr)) minmax(0, 1fr);
-	}
+	grid-template-columns: repeat(var(--grid-gaps, 3), minmax(0, 1fr) minmax(0.75rem, 0.34fr)) minmax(0, 1fr);
+	grid-template-rows: repeat(var(--grid-gaps, 3), minmax(0, 1fr) minmax(0.75rem, 0.34fr)) minmax(0, 1fr);
 
 	&[data-paused='true'] {
 		visibility: hidden;
@@ -165,15 +147,7 @@ export const CellButton = styled.button`
 export const CellDigit = styled.span`
 	font-weight: 700;
 	line-height: 1;
-	font-size: clamp(1rem, 6cqi, 2rem);
-
-	[data-size='6'] & {
-		font-size: clamp(0.95rem, 5.2cqi, 1.75rem);
-	}
-
-	[data-size='7'] & {
-		font-size: clamp(0.875rem, 4.4cqi, 1.5rem);
-	}
+	font-size: clamp(0.75rem, calc(31cqi / var(--grid-size, 5)), 2rem);
 
 	[data-given='true'] & {
 		font-weight: 800;
@@ -204,22 +178,8 @@ export const NotesGrid = styled.span`
 	align-items: center;
 	justify-items: center;
 	pointer-events: none;
-
-	&[data-size='4'] {
-		grid-template-columns: repeat(2, 1fr);
-		grid-template-rows: repeat(2, 1fr);
-	}
-
-	&[data-size='5'],
-	&[data-size='6'] {
-		grid-template-columns: repeat(3, 1fr);
-		grid-template-rows: repeat(2, 1fr);
-	}
-
-	&[data-size='7'] {
-		grid-template-columns: repeat(4, 1fr);
-		grid-template-rows: repeat(2, 1fr);
-	}
+	grid-template-columns: repeat(var(--notes-cols, 3), 1fr);
+	grid-template-rows: repeat(var(--notes-rows, 2), 1fr);
 `;
 
 export const NoteDigit = styled.span`

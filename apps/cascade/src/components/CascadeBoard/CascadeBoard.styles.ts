@@ -5,9 +5,13 @@ import { styled } from '@linaria/react';
 export const BoardFrame = styled.div`
 	position: relative;
 	width: 100%;
-	/* Fit grid aspect cleanly inside standard game container on both desktop and mobile */
-	max-width: min(46rem, calc((100dvh - var(--game-header-height, 3.5rem) - 14rem) * 1.5));
-	aspect-ratio: 15 / 10;
+	/* Scale smoothly from compact 5x5 (~26rem) up to 50rem while fitting within 100dvh */
+	max-width: min(
+		50rem,
+		calc(16rem + var(--grid-cols, 15) * 2rem),
+		calc((100dvh - var(--game-header-height, 3.5rem) - 14rem) * var(--grid-cols, 15) / var(--grid-rows, 10))
+	);
+	aspect-ratio: var(--grid-cols, 15) / var(--grid-rows, 10);
 	margin-inline: auto;
 	min-height: 0;
 	flex-shrink: 1;
@@ -18,26 +22,6 @@ export const BoardFrame = styled.div`
 	box-shadow: 0 4px 20px oklch(0% 0 0 / 0.08);
 	user-select: none;
 	touch-action: manipulation;
-
-	&[data-grid='5x5'] {
-		aspect-ratio: 1 / 1;
-		max-width: min(26rem, calc(100dvh - var(--game-header-height, 3.5rem) - 13rem));
-	}
-
-	&[data-grid='10x5'] {
-		aspect-ratio: 2 / 1;
-		max-width: min(40rem, calc((100dvh - var(--game-header-height, 3.5rem) - 13rem) * 2));
-	}
-
-	&[data-grid='15x10'] {
-		aspect-ratio: 15 / 10;
-		max-width: min(46rem, calc((100dvh - var(--game-header-height, 3.5rem) - 14rem) * 1.5));
-	}
-
-	&[data-grid='20x15'] {
-		aspect-ratio: 20 / 15;
-		max-width: min(50rem, calc((100dvh - var(--game-header-height, 3.5rem) - 14rem) * 1.3333));
-	}
 
 	/* Colorblind-safe vibrant OKLCH palette with light-dark() adaptation */
 	--cascade-tile-0: ${themeColor('rainbow-1')};
@@ -102,23 +86,11 @@ export const BoardViewport = styled.div`
 
 export const GridContainer = styled.div`
 	display: grid;
-	grid-template-rows: repeat(10, minmax(0, 1fr));
+	grid-template-rows: repeat(var(--grid-rows, 10), minmax(0, 1fr));
 	width: 100%;
 	height: 100%;
 	gap: 0.0625rem;
 	padding: 0.125rem;
-
-	&[data-rows='5'] {
-		grid-template-rows: repeat(5, minmax(0, 1fr));
-	}
-
-	&[data-rows='10'] {
-		grid-template-rows: repeat(10, minmax(0, 1fr));
-	}
-
-	&[data-rows='15'] {
-		grid-template-rows: repeat(15, minmax(0, 1fr));
-	}
 
 	@media (min-width: 640px) {
 		gap: 0.1875rem;
@@ -128,25 +100,9 @@ export const GridContainer = styled.div`
 
 export const GridRow = styled.div`
 	display: grid;
-	grid-template-columns: repeat(15, minmax(0, 1fr));
+	grid-template-columns: repeat(var(--grid-cols, 15), minmax(0, 1fr));
 	gap: 0.0625rem;
 	min-height: 0;
-
-	&[data-cols='5'] {
-		grid-template-columns: repeat(5, minmax(0, 1fr));
-	}
-
-	&[data-cols='10'] {
-		grid-template-columns: repeat(10, minmax(0, 1fr));
-	}
-
-	&[data-cols='15'] {
-		grid-template-columns: repeat(15, minmax(0, 1fr));
-	}
-
-	&[data-cols='20'] {
-		grid-template-columns: repeat(20, minmax(0, 1fr));
-	}
 
 	@media (min-width: 640px) {
 		gap: 0.1875rem;
@@ -341,14 +297,23 @@ export const TileSymbol = styled.svg`
 	stroke: oklch(0% 0 0 / 0.24);
 	stroke-width: 1.5;
 
+	&[data-visible='false'] {
+		display: none;
+	}
+
 	[data-tile-style='shapes'] & {
 		width: 44%;
 		height: 44%;
 	}
 
 	@media (forced-colors: active) {
+		display: block;
 		fill: ButtonText;
 		stroke: none;
+
+		[data-tile-style='shapes'] &[data-visible='false'] {
+			display: none;
+		}
 	}
 `;
 
@@ -464,5 +429,12 @@ export const MegaToastBanner = styled.div`
 	@media (prefers-reduced-motion: reduce) {
 		animation: none;
 		opacity: 0.95;
+	}
+
+	@media (forced-colors: active) {
+		background-color: Canvas;
+		color: CanvasText;
+		border: 2px solid Highlight;
+		box-shadow: none;
 	}
 `;

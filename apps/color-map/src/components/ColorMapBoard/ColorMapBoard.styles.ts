@@ -84,6 +84,16 @@ export const RegionPath = styled.path`
 	}
 `;
 
+export const ConflictHatchLine = styled.line`
+	stroke: ${themeColor('status-danger')};
+	stroke-opacity: 0.65;
+
+	@media (forced-colors: active) {
+		stroke: Mark;
+		stroke-opacity: 1;
+	}
+`;
+
 export const ConflictHatchPath = styled.path`
 	fill: url(#cm-conflict-hatch);
 	pointer-events: none;
@@ -125,6 +135,10 @@ export const ConflictBorder = styled.path`
 export const ShapeSymbol = styled.g`
 	pointer-events: none;
 
+	&[data-visible='false'] {
+		display: none;
+	}
+
 	&[data-color='0'] { --sym-color: ${themeColor('rainbow-1')}; }
 	&[data-color='1'] { --sym-color: ${themeColor('rainbow-4')}; }
 	&[data-color='2'] { --sym-color: ${themeColor('rainbow-3')}; }
@@ -135,6 +149,7 @@ export const ShapeSymbol = styled.g`
 	}
 
 	@media (forced-colors: active) {
+		display: inline;
 		fill: CanvasText;
 	}
 `;
@@ -189,21 +204,23 @@ export const DragPreviewBadge = styled.circle`
 	stroke: ${themeColor('surface')};
 	pointer-events: none;
 
-	&[data-tool='0'] {
-		fill: light-dark(oklch(0.66 0.19 28), oklch(0.56 0.19 28));
-	}
-	&[data-tool='1'] {
-		fill: light-dark(oklch(0.84 0.16 88), oklch(0.76 0.16 88));
-	}
-	&[data-tool='2'] {
-		fill: light-dark(oklch(0.70 0.15 162), oklch(0.55 0.15 162));
-	}
-	&[data-tool='3'] {
-		fill: light-dark(oklch(0.55 0.18 255), oklch(0.52 0.18 255));
-	}
+	&[data-tool='0'] { fill: ${themeColor('rainbow-1')}; }
+	&[data-tool='1'] { fill: ${themeColor('rainbow-4')}; }
+	&[data-tool='2'] { fill: ${themeColor('rainbow-3')}; }
+	&[data-tool='3'] { fill: ${themeColor('rainbow-2')}; }
 	&[data-tool='eraser'] {
 		fill: ${themeColor('surface')};
 		stroke: ${themeColor('text-1')};
+	}
+
+	@media (forced-colors: active) {
+		fill: Highlight;
+		stroke: Canvas;
+
+		&[data-tool='eraser'] {
+			fill: Canvas;
+			stroke: CanvasText;
+		}
 	}
 `;
 

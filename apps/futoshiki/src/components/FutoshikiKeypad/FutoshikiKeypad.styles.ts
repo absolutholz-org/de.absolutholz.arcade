@@ -103,22 +103,7 @@ export const DigitsRow = styled.div`
 	display: grid;
 	width: 100%;
 	gap: 0.375rem;
-
-	&[data-size='4'] {
-		grid-template-columns: repeat(4, 1fr);
-	}
-
-	&[data-size='5'] {
-		grid-template-columns: repeat(5, 1fr);
-	}
-
-	&[data-size='6'] {
-		grid-template-columns: repeat(6, 1fr);
-	}
-
-	&[data-size='7'] {
-		grid-template-columns: repeat(7, 1fr);
-	}
+	grid-template-columns: repeat(var(--grid-size, 5), 1fr);
 `;
 
 export const DigitButton = styled.button`

@@ -38,26 +38,8 @@ export const OuterGrid = styled.div`
 	width: 100%;
 	height: 100%;
 	gap: 0.25rem;
-
-	&[data-size='4'] {
-		grid-template-columns: minmax(1.75rem, 0.72fr) repeat(4, minmax(0, 1fr)) minmax(1.75rem, 0.72fr);
-		grid-template-rows: minmax(1.75rem, 0.72fr) repeat(4, minmax(0, 1fr)) minmax(1.75rem, 0.72fr);
-	}
-
-	&[data-size='5'] {
-		grid-template-columns: minmax(1.75rem, 0.72fr) repeat(5, minmax(0, 1fr)) minmax(1.75rem, 0.72fr);
-		grid-template-rows: minmax(1.75rem, 0.72fr) repeat(5, minmax(0, 1fr)) minmax(1.75rem, 0.72fr);
-	}
-
-	&[data-size='6'] {
-		grid-template-columns: minmax(1.625rem, 0.72fr) repeat(6, minmax(0, 1fr)) minmax(1.625rem, 0.72fr);
-		grid-template-rows: minmax(1.625rem, 0.72fr) repeat(6, minmax(0, 1fr)) minmax(1.625rem, 0.72fr);
-	}
-
-	&[data-size='7'] {
-		grid-template-columns: minmax(1.5rem, 0.72fr) repeat(7, minmax(0, 1fr)) minmax(1.5rem, 0.72fr);
-		grid-template-rows: minmax(1.5rem, 0.72fr) repeat(7, minmax(0, 1fr)) minmax(1.5rem, 0.72fr);
-	}
+	grid-template-columns: minmax(1.5rem, 0.72fr) repeat(var(--grid-size, 4), minmax(0, 1fr)) minmax(1.5rem, 0.72fr);
+	grid-template-rows: minmax(1.5rem, 0.72fr) repeat(var(--grid-size, 4), minmax(0, 1fr)) minmax(1.5rem, 0.72fr);
 
 	&[data-paused='true'] {
 		visibility: hidden;
@@ -74,8 +56,8 @@ export const InnerGrid = styled.div`
 	grid-row: 2 / -2;
 	display: grid;
 	/* Explicit fallback before subgrid per modern-web-guidance css-layout */
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	grid-template-rows: repeat(4, minmax(0, 1fr));
+	grid-template-columns: repeat(var(--grid-size, 4), minmax(0, 1fr));
+	grid-template-rows: repeat(var(--grid-size, 4), minmax(0, 1fr));
 	grid-template-columns: subgrid;
 	grid-template-rows: subgrid;
 `;
@@ -83,7 +65,7 @@ export const InnerGrid = styled.div`
 export const SemanticRow = styled.div`
 	grid-column: 1 / -1;
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-columns: repeat(var(--grid-size, 4), minmax(0, 1fr));
 	grid-template-columns: subgrid;
 	align-items: stretch;
 	justify-items: stretch;

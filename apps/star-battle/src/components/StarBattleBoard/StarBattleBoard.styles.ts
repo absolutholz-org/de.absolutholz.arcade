@@ -23,30 +23,18 @@ export const GridContainer = styled.div`
 	width: 100%;
 	height: 100%;
 	display: grid;
+	grid-template-columns: repeat(var(--grid-size, 8), minmax(0, 1fr));
+	grid-template-rows: repeat(var(--grid-size, 8), minmax(0, 1fr));
 	border: 3px solid ${themeColor('text-1')};
 	border-radius: var(--radius-sm);
 	overflow: hidden;
 	background-color: ${themeColor('surface')};
-	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+	box-shadow: 0 0.375rem 1.5rem oklch(from ${themeColor('text-1')} l c h / 0.08);
 
-	&[data-size='6'] {
-		grid-template-columns: repeat(6, 1fr);
-		grid-template-rows: repeat(6, 1fr);
-	}
-
-	&[data-size='8'] {
-		grid-template-columns: repeat(8, 1fr);
-		grid-template-rows: repeat(8, 1fr);
-	}
-
-	&[data-size='10'] {
-		grid-template-columns: repeat(10, 1fr);
-		grid-template-rows: repeat(10, 1fr);
-	}
-
-	&[data-size='12'] {
-		grid-template-columns: repeat(12, 1fr);
-		grid-template-rows: repeat(12, 1fr);
+	@media (forced-colors: active) {
+		border: 3px solid CanvasText;
+		background-color: Canvas;
+		box-shadow: none;
 	}
 `;
 
