@@ -39,8 +39,6 @@ export const deMinesweeper = {
 		chord: 'Aufdecken (Akkord)',
 		modeReveal: 'Modus: Aufdecken',
 		modeFlag: 'Modus: Flagge',
-		fitBoard: 'An Bildschirm anpassen',
-		zoomBoard: 'Vergrößern',
 	},
 	settings: {
 		title: 'Minesweeper Einstellungen',
@@ -53,10 +51,6 @@ export const deMinesweeper = {
 		firstClickSafe: {
 			label: 'Sicherer erster Klick',
 			description: 'Garantiert, dass der allererste Klick niemals eine Mine trifft.',
-		},
-		fitToScreen: {
-			label: 'Spielfeld anpassen',
-			description: 'Skaliert das Spielfeld passend zum Bildschirm ohne Scrollen.',
 		},
 		colorScheme: 'Farbschema',
 		language: 'Sprache',
@@ -106,8 +100,6 @@ export const deMinesweeper = {
 		cellDetonated: 'Zeile {{row}}, Spalte {{col}}, detonierte Mine',
 		cellMine: 'Zeile {{row}}, Spalte {{col}}, Mine',
 		boardGrid: 'Minesweeper Spielfeld, {{cols}} Spalten mal {{rows}} Zeilen',
-		scrollLeft: 'Nach links scrollen',
-		scrollRight: 'Nach rechts scrollen',
 		gameControls: 'Spielsteuerung',
 		navigationControls: 'Navigationssteuerung',
 	},

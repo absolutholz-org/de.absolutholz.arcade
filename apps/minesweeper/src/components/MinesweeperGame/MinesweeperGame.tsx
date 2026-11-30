@@ -4,12 +4,10 @@ import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
 import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
 import { isSupportedLanguage } from '@arcade/lib-i18n/utils/detection';
 import { GameControls } from '@arcade/lib-ui';
-import { Button } from '@arcade/lib-ui/components/Button';
 import { GameHeader } from '@arcade/lib-ui/components/GameHeader';
 import { GameRulesDialog } from '@arcade/lib-ui/components/GameRulesDialog';
 import { GameSettingsDialog } from '@arcade/lib-ui/components/GameSettingsDialog';
 import { GameSettingsPanel } from '@arcade/lib-ui/components/GameSettingsPanel';
-import { Icon } from '@arcade/lib-ui/components/Icon';
 import { PauseDialog } from '@arcade/lib-ui/components/PauseDialog';
 import { SegmentedControl, type SegmentedControlOption } from '@arcade/lib-ui/components/SegmentedControl';
 import { Timer } from '@arcade/lib-ui/components/Timer';
@@ -92,16 +90,6 @@ export function MinesweeperGame({
 						showIcon={true}
 						aria-label={t('status.timer')}
 					/>
-
-					<Button
-						variant="ghost"
-						size="sm"
-						onClick={game.handleToggleFitToScreen}
-						aria-label={game.settings.fitToScreen ? t('controls.zoomBoard') : t('controls.fitBoard')}
-						title={game.settings.fitToScreen ? t('controls.zoomBoard') : t('controls.fitBoard')}
-					>
-						<Icon name={game.settings.fitToScreen ? 'search' : 'expand'} size="sm" />
-					</Button>
 				</div>
 			}
 			controls={
@@ -134,7 +122,6 @@ export function MinesweeperGame({
 					columns={game.columns}
 					rows={game.rows}
 					cells={game.cells}
-					isFitToScreen={game.settings.fitToScreen}
 					focusedCell={game.focusedCell}
 					isGameOver={game.isGameOver}
 					isWon={game.isWon}

@@ -680,16 +680,6 @@ export function useMinesweeperGame(initialSize: BoardSizeId = 'md', initialDiffi
 		setInteractionMode((prev) => (prev === 'reveal' ? 'flag' : 'reveal'));
 	}, []);
 
-	const handleToggleFitToScreen = useCallback(async () => {
-		const nextFit = !settingsRef.current.fitToScreen;
-		const nextSettings: MinesweeperSettings = {
-			...settingsRef.current,
-			fitToScreen: nextFit,
-		};
-		setSettings(nextSettings);
-		await saveSettings(nextSettings);
-	}, []);
-
 	return {
 		size,
 		difficulty,
@@ -724,7 +714,6 @@ export function useMinesweeperGame(initialSize: BoardSizeId = 'md', initialDiffi
 		handleStartNewGame,
 		handleUpdateSettings,
 		handleToggleInteractionMode,
-		handleToggleFitToScreen,
 		openSettings: () => {
 			setStatus((prev) => (prev === 'playing' ? 'paused' : prev));
 			setIsSettingsOpen(true);

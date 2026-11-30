@@ -39,8 +39,6 @@ export const minesweeperSchema = {
 		chord: 'controls.chord',
 		modeReveal: 'controls.modeReveal',
 		modeFlag: 'controls.modeFlag',
-		fitBoard: 'controls.fitBoard',
-		zoomBoard: 'controls.zoomBoard',
 	},
 	settings: {
 		title: 'settings.title',
@@ -53,10 +51,6 @@ export const minesweeperSchema = {
 		firstClickSafe: {
 			label: 'settings.firstClickSafe.label',
 			description: 'settings.firstClickSafe.description',
-		},
-		fitToScreen: {
-			label: 'settings.fitToScreen.label',
-			description: 'settings.fitToScreen.description',
 		},
 		colorScheme: 'settings.colorScheme',
 		language: 'settings.language',
@@ -106,8 +100,6 @@ export const minesweeperSchema = {
 		cellDetonated: 'aria.cellDetonated',
 		cellMine: 'aria.cellMine',
 		boardGrid: 'aria.boardGrid',
-		scrollLeft: 'aria.scrollLeft',
-		scrollRight: 'aria.scrollRight',
 		gameControls: 'aria.gameControls',
 		navigationControls: 'aria.navigationControls',
 	},

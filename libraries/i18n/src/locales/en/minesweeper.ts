@@ -39,8 +39,6 @@ export const enMinesweeper = {
 		chord: 'Chord',
 		modeReveal: 'Mode: Reveal',
 		modeFlag: 'Mode: Flag',
-		fitBoard: 'Fit to Screen',
-		zoomBoard: 'Zoom In',
 	},
 	settings: {
 		title: 'Minesweeper Settings',
@@ -53,10 +51,6 @@ export const enMinesweeper = {
 		firstClickSafe: {
 			label: 'Safe first click',
 			description: 'Guarantees that your very first click is never a mine.',
-		},
-		fitToScreen: {
-			label: 'Fit board to screen',
-			description: 'Automatically scale the game grid to fit within the screen without scrolling.',
 		},
 		colorScheme: 'Color Scheme',
 		language: 'Language',
@@ -106,8 +100,6 @@ export const enMinesweeper = {
 		cellDetonated: 'Row {{row}}, Column {{col}}, detonated mine',
 		cellMine: 'Row {{row}}, Column {{col}}, mine',
 		boardGrid: 'Minesweeper grid, {{cols}} columns by {{rows}} rows',
-		scrollLeft: 'Scroll left',
-		scrollRight: 'Scroll right',
 		gameControls: 'Game controls',
 		navigationControls: 'Navigation controls',
 	},

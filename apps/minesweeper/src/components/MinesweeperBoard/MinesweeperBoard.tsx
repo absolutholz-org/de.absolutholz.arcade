@@ -1,6 +1,6 @@
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import type { CSSProperties, JSX, KeyboardEvent } from 'react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef } from 'react';
 import type { Cell } from '../../engine/types';
 import { MinesweeperCell } from '../MinesweeperCell';
 import * as S from './MinesweeperBoard.styles';
@@ -12,7 +12,6 @@ export interface MinesweeperBoardProps {
 	focusedCell: { col: number; row: number } | null;
 	isGameOver: boolean;
 	isWon: boolean;
-	isFitToScreen?: boolean;
 	onReveal: (col: number, row: number) => void;
 	onFlag: (col: number, row: number) => void;
 	onChord: (col: number, row: number) => void;
@@ -26,39 +25,19 @@ export function MinesweeperBoard({
 	focusedCell,
 	isGameOver,
 	isWon,
-	isFitToScreen = true,
 	onReveal,
 	onFlag,
 	onChord,
 	onSetFocus,
 }: MinesweeperBoardProps): JSX.Element {
 	const { t } = useI18n('minesweeper');
-	const tableRef = useRef<HTMLTableElement>(null);
-	const insetRef = useRef<HTMLDivElement>(null);
-	const [canScrollLeft, setCanScrollLeft] = useState(false);
-	const [canScrollRight, setCanScrollRight] = useState(false);
+	const gridRef = useRef<HTMLDivElement>(null);
 
-	const checkScroll = useCallback(() => {
-		const el = insetRef.current;
-		if (!el) return;
-		const { scrollLeft, scrollWidth, clientWidth } = el;
-		setCanScrollLeft(scrollLeft > 4);
-		setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 4);
-	}, []);
-
-	useEffect(() => {
-		if (columns && rows && isFitToScreen !== undefined) {
-			checkScroll();
-		}
-	}, [checkScroll, columns, rows, isFitToScreen]);
-
-	useEffect(() => {
-		window.addEventListener('resize', checkScroll);
-		return () => window.removeEventListener('resize', checkScroll);
-	}, [checkScroll]);
+	const activeCol = focusedCell?.col ?? 0;
+	const activeRow = focusedCell?.row ?? 0;
 
 	const handleKeyDown = useCallback(
-		(e: KeyboardEvent<HTMLTableElement>) => {
+		(e: KeyboardEvent<HTMLDivElement>) => {
 			const currentCell = focusedCell ?? { col: 0, row: 0 };
 			const { col, row } = currentCell;
 
@@ -104,7 +83,7 @@ export function MinesweeperBoard({
 
 			if (nextCol !== col || nextRow !== row || focusedCell === null) {
 				onSetFocus(nextCol, nextRow);
-				const cellBtn = tableRef.current?.querySelector<HTMLButtonElement>(
+				const cellBtn = gridRef.current?.querySelector<HTMLButtonElement>(
 					`button[data-col="${nextCol}"][data-row="${nextRow}"]`,
 				);
 				cellBtn?.focus();
@@ -122,91 +101,47 @@ export function MinesweeperBoard({
 
 	return (
 		<S.BoardContainer onContextMenu={(e) => e.preventDefault()}>
-			<S.BoardFrame data-zoom={!isFitToScreen} style={gridStyle}>
-				<S.BoardInset
-					ref={insetRef}
-					onScroll={checkScroll}
-					data-zoom={!isFitToScreen}
-					onContextMenu={(e) => e.preventDefault()}
-				>
-					<S.BoardTable
-						ref={tableRef}
+			<S.BoardFrame style={gridStyle}>
+				<S.BoardInset onContextMenu={(e) => e.preventDefault()}>
+					<S.BoardGrid
+						ref={gridRef}
+						role="grid"
 						aria-label={t('aria.boardGrid', { cols: columns, rows })}
-						data-zoom={!isFitToScreen}
+						aria-rowcount={rows}
+						aria-colcount={columns}
 						onKeyDown={handleKeyDown}
 						onContextMenu={(e) => e.preventDefault()}
 					>
-						<S.BoardBody>
-							{Array.from({ length: rows }).map((_, r) => {
-								const rowKey = `grid-row-${r}`;
-								return (
-									<S.BoardRow key={rowKey}>
-										{Array.from({ length: columns }).map((__, c) => {
-											const index = r * columns + c;
-											const cell = cells[index];
-											if (!cell) return null;
+						{Array.from({ length: rows }).map((_, r) => {
+							const rowKey = `minesweeper-row-${r}`;
+							return (
+								<S.BoardRow key={rowKey} role="row" aria-rowindex={r + 1}>
+									{Array.from({ length: columns }).map((__, c) => {
+										const index = r * columns + c;
+										const cell = cells[index];
+										if (!cell) return null;
 
-											const isFocused =
-												focusedCell !== null && focusedCell.col === c && focusedCell.row === r;
+										const isFocused = activeCol === c && activeRow === r;
 
-											return (
-												<S.BoardCellWrapper key={cell.id}>
-													<MinesweeperCell
-														cell={cell}
-														isFocused={isFocused}
-														isGameOver={isGameOver}
-														isWon={isWon}
-														onReveal={onReveal}
-														onFlag={onFlag}
-														onChord={onChord}
-														onFocus={onSetFocus}
-													/>
-												</S.BoardCellWrapper>
-											);
-										})}
-									</S.BoardRow>
-								);
-							})}
-						</S.BoardBody>
-					</S.BoardTable>
+										return (
+											<MinesweeperCell
+												key={cell.id}
+												cell={cell}
+												isFocused={isFocused}
+												isGameOver={isGameOver}
+												isWon={isWon}
+												onReveal={onReveal}
+												onFlag={onFlag}
+												onChord={onChord}
+												onFocus={onSetFocus}
+											/>
+										);
+									})}
+								</S.BoardRow>
+							);
+						})}
+					</S.BoardGrid>
 				</S.BoardInset>
-
-				{!isFitToScreen && (
-					<>
-						<S.ScrollHintLeft data-visible={canScrollLeft} aria-label={t('aria.scrollLeft')}>
-							<svg
-								viewBox="0 0 24 24"
-								width="1em"
-								height="1em"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth={2.5}
-								strokeLinecap="round"
-								strokeLinejoin="round"
-								focusable="false"
-								aria-hidden="true"
-							>
-								<polyline points="15 18 9 12 15 6" />
-							</svg>
-						</S.ScrollHintLeft>
-						<S.ScrollHintRight data-visible={canScrollRight} aria-label={t('aria.scrollRight')}>
-							<svg
-								viewBox="0 0 24 24"
-								width="1em"
-								height="1em"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth={2.5}
-								strokeLinecap="round"
-								strokeLinejoin="round"
-								focusable="false"
-								aria-hidden="true"
-							>
-								<polyline points="9 18 15 12 9 6" />
-							</svg>
-						</S.ScrollHintRight>
-					</>
-				)}
 			</S.BoardFrame>
 		</S.BoardContainer>
 	);

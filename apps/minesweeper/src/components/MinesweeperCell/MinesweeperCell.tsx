@@ -217,7 +217,10 @@ export function MinesweeperCell({
 	return (
 		<S.CellButton
 			type="button"
+			role="gridcell"
 			tabIndex={isFocused ? 0 : -1}
+			aria-rowindex={rowNum}
+			aria-colindex={colNum}
 			aria-label={ariaLabel}
 			aria-selected={isFocused}
 			data-col={cell.col}

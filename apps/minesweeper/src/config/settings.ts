@@ -3,13 +3,11 @@ import type { GameSettingsConfig } from '@arcade/lib-ui/components/GameSettingsP
 export interface MinesweeperSettings extends Record<string, unknown> {
 	questionMarks: boolean;
 	firstClickSafe: boolean;
-	fitToScreen: boolean;
 }
 
 export const DEFAULT_MINESWEEPER_SETTINGS: MinesweeperSettings = {
 	questionMarks: false,
 	firstClickSafe: true,
-	fitToScreen: true,
 };
 
 export const MINESWEEPER_SETTINGS_CONFIG: GameSettingsConfig<MinesweeperSettings> = {
@@ -35,16 +33,6 @@ export const MINESWEEPER_SETTINGS_CONFIG: GameSettingsConfig<MinesweeperSettings
 			i18n: {
 				labelKey: 'minesweeper.settings.questionMarks.label',
 				descriptionKey: 'minesweeper.settings.questionMarks.description',
-			},
-		},
-		{
-			key: 'fitToScreen',
-			control: 'boolean',
-			defaultValue: true,
-			availableInGame: true,
-			i18n: {
-				labelKey: 'minesweeper.settings.fitToScreen.label',
-				descriptionKey: 'minesweeper.settings.fitToScreen.description',
 			},
 		},
 	],

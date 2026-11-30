@@ -65,13 +65,11 @@ export type GameStatus = 'not_started' | 'playing' | 'paused' | 'won' | 'lost';
 export interface MinesweeperSettings {
 	questionMarks: boolean;
 	firstClickSafe: boolean;
-	fitToScreen: boolean;
 }
 
 export const DEFAULT_MINESWEEPER_SETTINGS: MinesweeperSettings = {
 	questionMarks: false,
 	firstClickSafe: true,
-	fitToScreen: true,
 };
 
 export interface HighScoreEntry {

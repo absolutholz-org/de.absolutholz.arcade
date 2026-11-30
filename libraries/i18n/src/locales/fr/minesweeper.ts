@@ -39,8 +39,6 @@ export const frMinesweeper = {
 		chord: 'Révéler voisins',
 		modeReveal: 'Mode : Révéler',
 		modeFlag: 'Mode : Drapeau',
-		fitBoard: 'Ajuster à l’écran',
-		zoomBoard: 'Zoomer',
 	},
 	settings: {
 		title: 'Paramètres du Démineur',
@@ -53,10 +51,6 @@ export const frMinesweeper = {
 		firstClickSafe: {
 			label: 'Premier clic sécurisé',
 			description: 'Garantit que le tout premier clic ne touche jamais une mine.',
-		},
-		fitToScreen: {
-			label: 'Ajuster à l’écran',
-			description: 'Redimensionne la grille pour l’adapter à l’écran sans défilement.',
 		},
 		colorScheme: 'Thème de couleur',
 		language: 'Langue',
@@ -106,8 +100,6 @@ export const frMinesweeper = {
 		cellDetonated: 'Ligne {{row}}, Colonne {{col}}, mine explosée',
 		cellMine: 'Ligne {{row}}, Colonne {{col}}, mine',
 		boardGrid: 'Grille de démineur, {{cols}} colonnes sur {{rows}} lignes',
-		scrollLeft: 'Faire défiler vers la gauche',
-		scrollRight: 'Faire défiler vers la droite',
 		gameControls: 'Commandes du jeu',
 		navigationControls: 'Commandes de navigation',
 	},

@@ -39,8 +39,6 @@ export const ptMinesweeper = {
 		chord: 'Revelar vizinhos',
 		modeReveal: 'Modo: Revelar',
 		modeFlag: 'Modo: Bandeira',
-		fitBoard: 'Ajustar ao ecrã',
-		zoomBoard: 'Ampliar',
 	},
 	settings: {
 		title: 'Configurações do Campo Minado',
@@ -53,10 +51,6 @@ export const ptMinesweeper = {
 		firstClickSafe: {
 			label: 'Primeiro clique seguro',
 			description: 'Garante que o primeiro clique nunca contenha uma mina.',
-		},
-		fitToScreen: {
-			label: 'Ajustar ao ecrã',
-			description: 'Redimensiona a grelha para caber no ecrã sem deslocamento.',
 		},
 		colorScheme: 'Esquema de Cores',
 		language: 'Idioma',
@@ -106,8 +100,6 @@ export const ptMinesweeper = {
 		cellDetonated: 'Linha {{row}}, Coluna {{col}}, mina detonada',
 		cellMine: 'Linha {{row}}, Coluna {{col}}, mina',
 		boardGrid: 'Grade de Campo Minado, {{cols}} colunas por {{rows}} linhas',
-		scrollLeft: 'Deslocar para a esquerda',
-		scrollRight: 'Deslocar para a direita',
 		gameControls: 'Controles do jogo',
 		navigationControls: 'Controles de navegação',
 	},
