@@ -59,14 +59,14 @@ export const DIFFICULTY_CONFIGS: Readonly<Record<Difficulty, DifficultyConfig>> 
 		codeLength: 5,
 		colorCount: 8,
 		maxAttempts: 12,
-		forceDuplicates: true,
+		forceDuplicates: false,
 	},
 	master: {
 		difficulty: 'master',
 		codeLength: 6,
 		colorCount: 8,
 		maxAttempts: 14,
-		forceDuplicates: true,
+		forceDuplicates: false,
 	},
 } as const;
 

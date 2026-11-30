@@ -12,9 +12,9 @@ export const enCodebreaker: CodebreakerTranslationContract = {
 		hard: 'Hard',
 		hardDesc: '5 pegs · 8 colors · 12 guesses',
 		expert: 'Expert',
-		expertDesc: '5 pegs · 8 colors · 12 guesses · duplicates',
+		expertDesc: '5 pegs · 8 colors · 12 guesses',
 		master: 'Master',
-		masterDesc: '6 pegs · 8 colors · 14 guesses · duplicates',
+		masterDesc: '6 pegs · 8 colors · 14 guesses',
 	},
 	colors: {
 		red: 'Red',

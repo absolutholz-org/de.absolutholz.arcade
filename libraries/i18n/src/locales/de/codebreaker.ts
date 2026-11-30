@@ -12,9 +12,9 @@ export const deCodebreaker: CodebreakerTranslationContract = {
 		hard: 'Schwer',
 		hardDesc: '5 Stifte · 8 Farben · 12 Versuche',
 		expert: 'Experte',
-		expertDesc: '5 Stifte · 8 Farben · 12 Versuche · Doppelte',
+		expertDesc: '5 Stifte · 8 Farben · 12 Versuche',
 		master: 'Meister',
-		masterDesc: '6 Stifte · 8 Farben · 14 Versuche · Doppelte',
+		masterDesc: '6 Stifte · 8 Farben · 14 Versuche',
 	},
 	colors: {
 		red: 'Rot',

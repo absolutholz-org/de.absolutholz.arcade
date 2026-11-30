@@ -12,9 +12,9 @@ export const frCodebreaker: CodebreakerTranslationContract = {
 		hard: 'Difficile',
 		hardDesc: '5 pions · 8 couleurs · 12 essais',
 		expert: 'Expert',
-		expertDesc: '5 pions · 8 couleurs · 12 essais · doublons',
+		expertDesc: '5 pions · 8 couleurs · 12 essais',
 		master: 'Maître',
-		masterDesc: '6 pions · 8 couleurs · 14 essais · doublons',
+		masterDesc: '6 pions · 8 couleurs · 14 essais',
 	},
 	colors: {
 		red: 'Rouge',

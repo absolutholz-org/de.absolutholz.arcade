@@ -12,9 +12,9 @@ export const ptCodebreaker: CodebreakerTranslationContract = {
 		hard: 'Difícil',
 		hardDesc: '5 pinos · 8 cores · 12 tentativas',
 		expert: 'Especialista',
-		expertDesc: '5 pinos · 8 cores · 12 tentativas · duplicatas',
+		expertDesc: '5 pinos · 8 cores · 12 tentativas',
 		master: 'Mestre',
-		masterDesc: '6 pinos · 8 cores · 14 tentativas · duplicatas',
+		masterDesc: '6 pinos · 8 cores · 14 tentativas',
 	},
 	colors: {
 		red: 'Vermelho',

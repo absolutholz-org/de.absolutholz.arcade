@@ -202,12 +202,12 @@ describe('Codebreaker logical consistency hint (computeHint)', () => {
 		}
 	});
 
-	it('solves 5-peg Expert difficulty (duplicates forced ON) hints accurately', () => {
+	it('solves 5-peg Expert difficulty hints accurately', () => {
 		const expertCfg = DIFFICULTY_CONFIGS.expert;
 		const ruleConfig = {
 			codeLength: expertCfg.codeLength,
 			colorCount: expertCfg.colorCount,
-			allowDuplicates: resolveAllowDuplicates('expert', false),
+			allowDuplicates: resolveAllowDuplicates('expert', true),
 		};
 		assert.equal(ruleConfig.allowDuplicates, true);
 		const secret: PegColorId[] = [4, 4, 1, 7, 1];
@@ -234,7 +234,7 @@ describe('Codebreaker logical consistency hint (computeHint)', () => {
 		const ruleConfig = {
 			codeLength: masterCfg.codeLength,
 			colorCount: masterCfg.colorCount,
-			allowDuplicates: resolveAllowDuplicates('master', false),
+			allowDuplicates: resolveAllowDuplicates('master', true),
 		};
 		assert.equal(ruleConfig.codeLength, 6);
 		assert.equal(ruleConfig.colorCount, 8);
@@ -278,26 +278,22 @@ describe('Codebreaker difficulty tiers & duplicate enforcement', () => {
 			codeLength: 5,
 			colorCount: 8,
 			maxAttempts: 12,
-			forceDuplicates: true,
+			forceDuplicates: false,
 		});
 		assert.deepEqual(DIFFICULTY_CONFIGS.master, {
 			difficulty: 'master',
 			codeLength: 6,
 			colorCount: 8,
 			maxAttempts: 14,
-			forceDuplicates: true,
+			forceDuplicates: false,
 		});
 	});
 
-	it('forces allowDuplicates ON for expert and master while honoring user setting for easy/medium/hard', () => {
-		assert.equal(resolveAllowDuplicates('easy', false), false);
-		assert.equal(resolveAllowDuplicates('easy', true), true);
-		assert.equal(resolveAllowDuplicates('medium', false), false);
-		assert.equal(resolveAllowDuplicates('hard', false), false);
-		assert.equal(resolveAllowDuplicates('expert', false), true);
-		assert.equal(resolveAllowDuplicates('expert', true), true);
-		assert.equal(resolveAllowDuplicates('master', false), true);
-		assert.equal(resolveAllowDuplicates('master', true), true);
+	it('honors user allowDuplicates setting across all difficulty tiers', () => {
+		for (const tier of DIFFICULTY_ORDER) {
+			assert.equal(resolveAllowDuplicates(tier, false), false);
+			assert.equal(resolveAllowDuplicates(tier, true), true);
+		}
 	});
 
 	it('scores 6-peg duplicate-heavy guesses accurately', () => {
