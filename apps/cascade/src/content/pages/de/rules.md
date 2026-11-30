@@ -35,6 +35,15 @@ Große Gruppen bringen überproportional viele Punkte:
 - **Experte:** 300 Steine, 4 Farben (großes Marathon-Feld)
 - **Meister:** 150 Steine, 5 Farben (taktisches 5-Farben-Feld)
 - **Chaos:** 300 Steine, 5 Farben (ultimatives 5-Farben-Marathon-Feld)
+- **Ultra:** 300 Steine, 6 Farben & 6 Formen (Sechs-Formen-Großmeisterfeld)
+
+## Optionale Modifikatoren
+
+Aktiviere optionale Modifikatoren in den Einstellungen, bevor du ein neues Feld startest:
+
+- **Steinblocker:** Unzerstörbare Felsblöcke, die nicht entfernt werden können, Regale für fallende Steine bilden und Spaltenverschiebungen trennen. Sie verhindern keinen Perfekt-Clear.
+- **Eissteine:** Eingefrorene Farbsteine. Räume eine waagerecht oder senkrecht angrenzende Gruppe ab, um sie aufzutauen.
+- **Prisma-Joker:** Seltene Regenbogensteine, die beliebige angrenzende Farbgruppen überbrücken und riesige `(n - 2)²`-Kettenzüge ermöglichen.
 
 ## Tastaturkürzel
 

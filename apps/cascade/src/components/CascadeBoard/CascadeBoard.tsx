@@ -44,10 +44,14 @@ const PARTICLE_CSS_VARS: Readonly<Record<TileColor, string>> = {
 	2: '--color-rainbow-3',
 	3: '--color-rainbow-4',
 	4: '--color-rainbow-5',
+	5: '--color-rainbow-6',
 };
 
-function resolveParticleColor(color: TileColor): string {
+function resolveParticleColor(color: TileColor, kind?: 'normal' | 'stone' | 'prism'): string {
 	const styles = getComputedStyle(document.documentElement);
+	if (kind === 'prism') {
+		return styles.getPropertyValue('--color-accent').trim() || styles.getPropertyValue('--color-rainbow-1').trim();
+	}
 	return styles.getPropertyValue(PARTICLE_CSS_VARS[color]).trim() || styles.getPropertyValue('--color-accent').trim();
 }
 
@@ -70,6 +74,8 @@ function renderTileGeometry(color: TileColor): JSX.Element {
 					strokeLinejoin="round"
 				/>
 			);
+		case 5:
+			return <polygon points="12,1.8 22.4,20.5 1.6,20.5" strokeLinejoin="round" />;
 	}
 }
 
@@ -86,7 +92,37 @@ function renderTileSymbol(color: TileColor, shapeName: string, visible: boolean)
 			{color === 4 && (
 				<polygon points="12,3.5 14.5,9 20.5,9.5 16,13.5 17.5,19.5 12,16.2 6.5,19.5 8,13.5 3.5,9.5 9.5,9" />
 			)}
+			{color === 5 && <polygon points="12,4.5 19.5,18.5 4.5,18.5" strokeLinejoin="round" />}
 		</S.TileSymbol>
+	);
+}
+
+function renderStoneIcon(label: string): JSX.Element {
+	return (
+		<S.SpecialTileIcon viewBox="0 0 24 24" data-kind="stone" aria-hidden="true">
+			<title>{label}</title>
+			<rect x="3" y="4" width="18" height="16" rx="2" />
+			<path d="M3 10h18M3 15h18M10 4v6M15 10v5M9 15v5" />
+		</S.SpecialTileIcon>
+	);
+}
+
+function renderPrismIcon(label: string): JSX.Element {
+	return (
+		<S.SpecialTileIcon viewBox="0 0 24 24" data-kind="prism" aria-hidden="true">
+			<title>{label}</title>
+			<path d="M12 2.5L14.8 9.2L21.5 12L14.8 14.8L12 21.5L9.2 14.8L2.5 12L9.2 9.2Z" />
+		</S.SpecialTileIcon>
+	);
+}
+
+function renderIceOverlay(label: string): JSX.Element {
+	return (
+		<S.IceOverlaySvg viewBox="0 0 24 24" aria-hidden="true">
+			<title>{label}</title>
+			<path d="M3 7L7 3M17 3L21 7M3 17L7 21M17 21L21 17" />
+			<path d="M2.5 2.5h5v5M21.5 2.5h-5v5M2.5 21.5h5v-5M21.5 21.5h-5v-5" />
+		</S.IceOverlaySvg>
 	);
 }
 
@@ -258,7 +294,7 @@ export function CascadeBoard({
 		for (const tile of lastBurst.tiles) {
 			const cx = (tile.col + 0.5) * cellW;
 			const cy = (tile.row + 0.5) * cellH;
-			const color = resolveParticleColor(tile.color);
+			const color = resolveParticleColor(tile.color, tile.kind);
 
 			for (let i = 0; i < particlesPerTile; i += 1) {
 				const angle = (Math.PI * 2 * i) / particlesPerTile + Math.random() * 0.6;
@@ -395,17 +431,32 @@ export function CascadeBoard({
 								const isOrphan = isGameOver && orphanSet.has(coordKey);
 								const isFocused = focusedCoord.row === r && focusedCoord.col === c;
 
+								const tileKind = tile?.kind ?? 'normal';
+								const isStone = tileKind === 'stone';
+								const isPrism = tileKind === 'prism';
+								const isFrozen = tile?.frozen === true;
 								const colorName = tile ? t(`colors.c${tile.color}` as 'colors.c0') : '';
 								const shapeName = tile ? t(`shapes.s${tile.color}` as 'shapes.s0') : '';
-								let ariaLabel = tile
-									? t('aria.tileLabel', {
-											row: r + 1,
-											col: c + 1,
-											color: colorName,
-											shape: shapeName,
-										})
-									: t('aria.emptyCell', { row: r + 1, col: c + 1 });
 
+								let ariaLabel: string;
+								if (!tile) {
+									ariaLabel = t('aria.emptyCell', { row: r + 1, col: c + 1 });
+								} else if (isStone) {
+									ariaLabel = t('aria.stoneTile', { row: r + 1, col: c + 1 });
+								} else if (isPrism) {
+									ariaLabel = t('aria.prismTile', { row: r + 1, col: c + 1 });
+								} else {
+									ariaLabel = t('aria.tileLabel', {
+										row: r + 1,
+										col: c + 1,
+										color: colorName,
+										shape: shapeName,
+									});
+								}
+
+								if (isFrozen) {
+									ariaLabel = `${ariaLabel}, ${t('aria.frozenState')}`;
+								}
 								if (isSelected) {
 									ariaLabel = `${ariaLabel}, ${t('aria.selectedState', {
 										count: selectedCluster.length,
@@ -431,18 +482,23 @@ export function CascadeBoard({
 										role="gridcell"
 										aria-colindex={c + 1}
 										aria-label={ariaLabel}
-										aria-pressed={tile ? isSelected : undefined}
+										aria-pressed={tile && !isStone && !isFrozen ? isSelected : undefined}
+										aria-disabled={isStone || isFrozen ? 'true' : undefined}
 										tabIndex={isFocused ? 0 : -1}
 										data-empty={tile ? 'false' : 'true'}
-										data-color={tile ? String(tile.color) : undefined}
-										data-tile-style={tile && showTileShapes ? 'shapes' : undefined}
+										data-color={tile && !isStone && !isPrism ? String(tile.color) : undefined}
+										data-kind={tile && tileKind !== 'normal' ? tileKind : undefined}
+										data-frozen={isFrozen ? 'true' : undefined}
+										data-tile-style={
+											tile && showTileShapes && !isStone && !isPrism ? 'shapes' : undefined
+										}
 										data-selected={isSelected ? 'true' : 'false'}
 										data-hovered={isHovered ? 'true' : 'false'}
 										data-orphan={isOrphan ? 'true' : 'false'}
 										disabled={isPaused}
 										onFocus={() => onFocusCoord({ row: r, col: c })}
 										onMouseEnter={() => {
-											if (!isPaused && !isGameOver && tile) {
+											if (!isPaused && !isGameOver && tile && !isStone && !isFrozen) {
 												onHoverCell({ row: r, col: c });
 											} else {
 												onHoverCell(null);
@@ -456,8 +512,18 @@ export function CascadeBoard({
 										}}
 										onKeyDown={(e) => handleKeyDown(e, r, c)}
 									>
-										{tile && showTileShapes && renderTileShapeSilhouette(tile.color, shapeName)}
-										{tile && renderTileSymbol(tile.color, shapeName, showTileSymbols)}
+										{tile && isStone && renderStoneIcon(t('aria.stoneLabel'))}
+										{tile && isPrism && renderPrismIcon(t('aria.prismLabel'))}
+										{tile &&
+											!isStone &&
+											!isPrism &&
+											showTileShapes &&
+											renderTileShapeSilhouette(tile.color, shapeName)}
+										{tile &&
+											!isStone &&
+											!isPrism &&
+											renderTileSymbol(tile.color, shapeName, showTileSymbols)}
+										{tile && isFrozen && renderIceOverlay(t('aria.frozenState'))}
 									</S.CellButton>
 								);
 							})}

@@ -32,6 +32,15 @@ Elimine grupos conectados de peças iguais no tabuleiro para alcançar a maior p
 - **Especialista:** 300 peças, 4 cores (tabuleiro maratona)
 - **Mestre:** 150 peças, 5 cores (tabuleiro tático de 5 cores)
 - **Caos:** 300 peças, 5 cores (maratona definitiva de 5 cores)
+- **Ultra:** 300 peças, 6 cores e 6 formas (desafio grão-mestre)
+
+## Modificadores Opcionais
+
+Ative modificadores opcionais em Configurações antes de iniciar um novo tabuleiro:
+
+- **Blocos de pedra:** Peças indestrutíveis que criam prateleiras de gravidade e dividem o deslocamento horizontal das colunas. Pedras não impedem a Limpeza Perfeita.
+- **Peças congeladas:** Peças coloridas envoltas em gelo. Elimine um grupo ortogonalmente adjacente para descongelá-las.
+- **Curingas prisma:** Peças arco-íris raras que conectam *quaisquer* grupos adjacentes, permitindo cadeias gigantes de `(n - 2)²`.
 
 ## Atalhos de Teclado
 

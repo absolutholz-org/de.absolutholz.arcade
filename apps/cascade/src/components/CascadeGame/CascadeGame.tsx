@@ -51,6 +51,10 @@ function CascadeGameInner({
 			);
 		} else if (outcome.action === 'isolated') {
 			game.setLiveAnnouncement(t('status.isolatedTile'));
+		} else if (outcome.action === 'stone') {
+			game.setLiveAnnouncement(t('status.stoneTile'));
+		} else if (outcome.action === 'frozen') {
+			game.setLiveAnnouncement(t('status.frozenTile'));
 		} else if (outcome.action === 'cleared') {
 			if (outcome.isPerfectClear) {
 				game.setLiveAnnouncement(t('status.perfectClear'));

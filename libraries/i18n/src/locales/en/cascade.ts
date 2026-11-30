@@ -19,6 +19,8 @@ export const enCascade = {
 		masterDesc: '150 tiles • 5 colors • Tactical 5-color board',
 		chaos: 'Chaos',
 		chaosDesc: '300 tiles • 5 colors • Ultimate 5-color marathon',
+		ultra: 'Ultra',
+		ultraDesc: '300 tiles • 6 colors • Six-shape grandmaster challenge',
 	},
 	colors: {
 		c0: 'Coral',
@@ -26,6 +28,7 @@ export const enCascade = {
 		c2: 'Emerald',
 		c3: 'Amber',
 		c4: 'Violet',
+		c5: 'Teal',
 	},
 	shapes: {
 		s0: 'Circle',
@@ -33,6 +36,7 @@ export const enCascade = {
 		s2: 'Square',
 		s3: 'Diamond',
 		s4: 'Star',
+		s5: 'Triangle',
 	},
 	hud: {
 		score: 'Score',
@@ -59,11 +63,23 @@ export const enCascade = {
 		},
 		showTileShapes: {
 			label: 'Unique Tile Shapes',
-			description: 'Give each color its own outer shape (Circle, Hexagon, Square, Diamond, Star).',
+			description: 'Give each color its own outer shape (Circle, Hexagon, Square, Diamond, Star, Triangle).',
 		},
 		showHoverPreview: {
 			label: 'Hover Cluster Preview',
 			description: 'Highlight matching tile groups and preview points when hovering with a pointer.',
+		},
+		enableStoneTiles: {
+			label: 'Stone Blockers',
+			description: 'Add indestructible bedrock tiles that form shelves and split column collapses.',
+		},
+		enableIceTiles: {
+			label: 'Frozen Ice Tiles',
+			description: 'Encase some tiles in ice; clear an adjacent cluster to thaw them.',
+		},
+		enablePrismTiles: {
+			label: 'Prism Wildcards',
+			description: 'Place rare rainbow tiles that bridge any adjacent color clusters into huge chains.',
 		},
 	},
 	status: {
@@ -74,6 +90,8 @@ export const enCascade = {
 		clusterCleared: 'Cleared {{count}} tiles for +{{points}} points. {{remaining}} tiles left.',
 		megaClusterCleared: 'Mega clear! Removed {{count}} tiles for +{{points}} points!',
 		isolatedTile: 'Single tile cannot be cleared.',
+		stoneTile: 'Stone blocker cannot be cleared.',
+		frozenTile: 'Frozen tile — clear an adjacent cluster to thaw it first.',
 		perfectClear: 'Perfect Clear! +1,000 bonus points awarded!',
 		noMovesLeft: 'No more moves available. Final score: {{score}}.',
 		undone: 'Last move undone.',
@@ -109,6 +127,11 @@ export const enCascade = {
 	aria: {
 		boardLabel: 'Cascade {{cols}} by {{rows}} tile grid',
 		tileLabel: 'Row {{row}}, Column {{col}}: {{color}} ({{shape}})',
+		stoneTile: 'Row {{row}}, Column {{col}}: Stone blocker',
+		stoneLabel: 'Stone blocker',
+		prismTile: 'Row {{row}}, Column {{col}}: Prism wildcard',
+		prismLabel: 'Prism wildcard',
+		frozenState: 'frozen in ice',
 		emptyCell: 'Row {{row}}, Column {{col}}: empty',
 		selectedState: 'selected in group of {{count}} for {{points}} points',
 		orphanState: 'isolated orphan tile',

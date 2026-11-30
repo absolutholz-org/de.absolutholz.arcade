@@ -19,7 +19,3 @@ export const DifficultyGrid = styled.div`
 	grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
 	gap: 1rem;
 `;
-
-export const RulesSection = styled.div`
-	margin-top: 1.5rem;
-`;

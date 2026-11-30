@@ -10,7 +10,15 @@ import {
 import { recordGameResult } from '@arcade/lib-medals';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CASCADE_MEDAL_DEFINITIONS } from '../../config/medals';
-import { calculateClusterScore, executeMove, findCluster, findOrphanTiles } from '../../engine/board';
+import {
+	calculateClusterScore,
+	countRemainingTiles,
+	executeMove,
+	findCluster,
+	findOrphanTiles,
+	isFrozenTile,
+	isStoneTile,
+} from '../../engine/board';
 import { generateBoard } from '../../engine/generator';
 import {
 	canRedo as checkCanRedo,
@@ -34,12 +42,12 @@ import {
 } from '../../engine/storage';
 import {
 	type Board,
+	type BoardGenerationOptions,
 	type BoardOrientation,
 	type CascadeSettings,
 	type CellCoord,
 	DEFAULT_CASCADE_SETTINGS,
 	DIFFICULTIES,
-	DIFFICULTY_CONFIGS,
 	type Difficulty,
 	MEGA_CLUSTER_THRESHOLD,
 } from '../../engine/types';
@@ -70,6 +78,14 @@ function parseDifficultyFromUrl(fallback: Difficulty): {
 	};
 }
 
+function settingsToGenerationOptions(settings: CascadeSettings): BoardGenerationOptions {
+	return {
+		stone: settings.enableStoneTiles,
+		ice: settings.enableIceTiles,
+		prism: settings.enablePrismTiles,
+	};
+}
+
 export function useCascadeGame(initialDifficulty: Difficulty = 'easy') {
 	const initialGenerated = useMemo(
 		() => generateBoard(initialDifficulty, undefined, detectViewportOrientation()),
@@ -78,16 +94,16 @@ export function useCascadeGame(initialDifficulty: Difficulty = 'easy') {
 
 	const [difficulty, setDifficulty] = useState<Difficulty>(initialGenerated.difficulty);
 	const [seed, setSeed] = useState<number>(initialGenerated.seed);
-	const [history, setHistory] = useState<MoveHistory>(() => {
-		const cfg = DIFFICULTY_CONFIGS[initialGenerated.difficulty];
-		return createHistory({
+	const [generationOptions, setGenerationOptions] = useState<BoardGenerationOptions>({});
+	const [history, setHistory] = useState<MoveHistory>(() =>
+		createHistory({
 			board: initialGenerated.board,
 			score: 0,
 			movesCount: 0,
 			maxClusterCleared: 0,
-			remainingTiles: cfg.cols * cfg.rows,
-		});
-	});
+			remainingTiles: countRemainingTiles(initialGenerated.board),
+		}),
+	);
 	const [undosUsed, setUndosUsed] = useState<number>(0);
 	const [highScore, setHighScore] = useState<number>(0);
 	const [isNewHighScore, setIsNewHighScore] = useState<boolean>(false);
@@ -146,6 +162,7 @@ export function useCascadeGame(initialDifficulty: Difficulty = 'easy') {
 					targetDifficulty = saved.difficulty;
 					setDifficulty(saved.difficulty);
 					setSeed(saved.seed);
+					setGenerationOptions(saved.options ?? {});
 					setHistory({
 						entries: saved.history,
 						index: saved.historyIndex,
@@ -164,17 +181,18 @@ export function useCascadeGame(initialDifficulty: Difficulty = 'easy') {
 				await clearActiveGame();
 			}
 
-			const fresh = generateBoard(targetDifficulty, undefined, detectViewportOrientation());
-			const cfg = DIFFICULTY_CONFIGS[targetDifficulty];
+			const nextOptions = settingsToGenerationOptions(loadedSettings);
+			const fresh = generateBoard(targetDifficulty, undefined, detectViewportOrientation(), nextOptions);
 			setDifficulty(targetDifficulty);
 			setSeed(fresh.seed);
+			setGenerationOptions(nextOptions);
 			setHistory(
 				createHistory({
 					board: fresh.board,
 					score: 0,
 					movesCount: 0,
 					maxClusterCleared: 0,
-					remainingTiles: cfg.cols * cfg.rows,
+					remainingTiles: countRemainingTiles(fresh.board),
 				}),
 			);
 			setUndosUsed(0);
@@ -214,6 +232,7 @@ export function useCascadeGame(initialDifficulty: Difficulty = 'easy') {
 		void saveActiveGame({
 			difficulty,
 			seed,
+			options: generationOptions,
 			board,
 			score,
 			movesCount,
@@ -230,6 +249,7 @@ export function useCascadeGame(initialDifficulty: Difficulty = 'easy') {
 		isGameOver,
 		difficulty,
 		seed,
+		generationOptions,
 		board,
 		score,
 		movesCount,
@@ -240,42 +260,46 @@ export function useCascadeGame(initialDifficulty: Difficulty = 'easy') {
 		history,
 	]);
 
-	const handleStartNewGame = useCallback(async (nextDifficulty: Difficulty, customSeed?: number) => {
-		await clearActiveGame();
-		const fresh = generateBoard(nextDifficulty, customSeed, detectViewportOrientation());
-		const cfg = DIFFICULTY_CONFIGS[nextDifficulty];
-		setDifficulty(nextDifficulty);
-		setSeed(fresh.seed);
-		setHistory(
-			createHistory({
-				board: fresh.board,
-				score: 0,
-				movesCount: 0,
-				maxClusterCleared: 0,
-				remainingTiles: cfg.cols * cfg.rows,
-			}),
-		);
-		setUndosUsed(0);
-		setElapsedSeconds(0);
-		setIsPaused(false);
-		setIsGameOver(false);
-		setIsPerfectClear(false);
-		setOrphanTiles([]);
-		setSelectedCluster([]);
-		setHoveredCluster([]);
-		setIsVictoryOpen(false);
-		setIsNewHighScore(false);
-		setLastBurst(null);
-		setFocusedCoord({ row: 0, col: 0 });
+	const handleStartNewGame = useCallback(
+		async (nextDifficulty: Difficulty, customSeed?: number, overrideOptions?: BoardGenerationOptions) => {
+			await clearActiveGame();
+			const activeOptions = overrideOptions ?? settingsToGenerationOptions(settings);
+			const fresh = generateBoard(nextDifficulty, customSeed, detectViewportOrientation(), activeOptions);
+			setDifficulty(nextDifficulty);
+			setSeed(fresh.seed);
+			setGenerationOptions(activeOptions);
+			setHistory(
+				createHistory({
+					board: fresh.board,
+					score: 0,
+					movesCount: 0,
+					maxClusterCleared: 0,
+					remainingTiles: countRemainingTiles(fresh.board),
+				}),
+			);
+			setUndosUsed(0);
+			setElapsedSeconds(0);
+			setIsPaused(false);
+			setIsGameOver(false);
+			setIsPerfectClear(false);
+			setOrphanTiles([]);
+			setSelectedCluster([]);
+			setHoveredCluster([]);
+			setIsVictoryOpen(false);
+			setIsNewHighScore(false);
+			setLastBurst(null);
+			setFocusedCoord({ row: 0, col: 0 });
 
-		const best = await loadHighScore(nextDifficulty);
-		setHighScore(best);
-		void saveLastConfig({ difficulty: nextDifficulty });
-	}, []);
+			const best = await loadHighScore(nextDifficulty);
+			setHighScore(best);
+			void saveLastConfig({ difficulty: nextDifficulty });
+		},
+		[settings],
+	);
 
 	const handleRestart = useCallback(() => {
-		void handleStartNewGame(difficulty, seed);
-	}, [difficulty, seed, handleStartNewGame]);
+		void handleStartNewGame(difficulty, seed, generationOptions);
+	}, [difficulty, seed, generationOptions, handleStartNewGame]);
 
 	const handleHoverCell = useCallback(
 		(coord: CellCoord | null) => {
@@ -365,7 +389,7 @@ export function useCascadeGame(initialDifficulty: Difficulty = 'easy') {
 		(
 			coord: CellCoord,
 		): {
-			action: 'selected' | 'cleared' | 'isolated' | 'empty';
+			action: 'selected' | 'cleared' | 'isolated' | 'stone' | 'frozen' | 'empty';
 			clusterSize: number;
 			points: number;
 			remaining: number;
@@ -390,6 +414,21 @@ export function useCascadeGame(initialDifficulty: Difficulty = 'easy') {
 				setSelectedCluster([]);
 				return {
 					action: 'empty',
+					clusterSize: 0,
+					points: 0,
+					remaining: remainingTiles,
+					isGameOver: false,
+					isPerfectClear: false,
+					finalScore: score,
+				};
+			}
+
+			if (isStoneTile(tile) || isFrozenTile(tile)) {
+				setSelectedCluster([]);
+				playRegression();
+				triggerHaptic('light');
+				return {
+					action: isStoneTile(tile) ? 'stone' : 'frozen',
 					clusterSize: 0,
 					points: 0,
 					remaining: remainingTiles,

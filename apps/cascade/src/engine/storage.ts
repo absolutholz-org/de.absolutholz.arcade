@@ -61,6 +61,18 @@ export async function loadSettings(): Promise<CascadeSettings> {
 				typeof saved.showHoverPreview === 'boolean'
 					? saved.showHoverPreview
 					: DEFAULT_CASCADE_SETTINGS.showHoverPreview,
+			enableStoneTiles:
+				typeof saved.enableStoneTiles === 'boolean'
+					? saved.enableStoneTiles
+					: DEFAULT_CASCADE_SETTINGS.enableStoneTiles,
+			enableIceTiles:
+				typeof saved.enableIceTiles === 'boolean'
+					? saved.enableIceTiles
+					: DEFAULT_CASCADE_SETTINGS.enableIceTiles,
+			enablePrismTiles:
+				typeof saved.enablePrismTiles === 'boolean'
+					? saved.enablePrismTiles
+					: DEFAULT_CASCADE_SETTINGS.enablePrismTiles,
 		};
 	} catch {
 		return DEFAULT_CASCADE_SETTINGS;

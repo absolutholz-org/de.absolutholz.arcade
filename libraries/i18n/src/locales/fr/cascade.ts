@@ -19,6 +19,8 @@ export const frCascade = {
 		masterDesc: '150 tuiles • 5 couleurs • Plateau tactique à 5 couleurs',
 		chaos: 'Chaos',
 		chaosDesc: '300 tuiles • 5 couleurs • Marathon ultime à 5 couleurs',
+		ultra: 'Ultra',
+		ultraDesc: '300 tuiles • 6 couleurs • Défi grand maître à 6 formes',
 	},
 	colors: {
 		c0: 'Corail',
@@ -26,6 +28,7 @@ export const frCascade = {
 		c2: 'Émeraude',
 		c3: 'Ambre',
 		c4: 'Violet',
+		c5: 'Turquoise',
 	},
 	shapes: {
 		s0: 'Cercle',
@@ -33,6 +36,7 @@ export const frCascade = {
 		s2: 'Carré',
 		s3: 'Losange',
 		s4: 'Étoile',
+		s5: 'Triangle',
 	},
 	hud: {
 		score: 'Score',
@@ -60,11 +64,23 @@ export const frCascade = {
 		showTileShapes: {
 			label: 'Formes de tuiles uniques',
 			description:
-				'Donne à chaque couleur sa propre forme extérieure (Cercle, Hexagone, Carré, Losange, Étoile).',
+				'Donne à chaque couleur sa propre forme extérieure (Cercle, Hexagone, Carré, Losange, Étoile, Triangle).',
 		},
 		showHoverPreview: {
 			label: 'Aperçu au survol',
 			description: 'Met en surbrillance les groupes et prévisualise les points au survol du pointeur.',
+		},
+		enableStoneTiles: {
+			label: 'Blocs de pierre',
+			description: 'Ajoute des blocs indestructibles formant des étagères et séparant les colonnes.',
+		},
+		enableIceTiles: {
+			label: 'Tuiles gelées',
+			description: 'Emprisonne certaines tuiles dans la glace ; éliminez un groupe adjacent pour les dégeler.',
+		},
+		enablePrismTiles: {
+			label: 'Jokers prisme',
+			description: 'Place de rares tuiles arc-en-ciel reliant n’importe quels groupes adjacents.',
 		},
 	},
 	status: {
@@ -75,6 +91,8 @@ export const frCascade = {
 		clusterCleared: '{{count}} tuiles éliminées pour +{{points}} points. {{remaining}} tuiles restantes.',
 		megaClusterCleared: 'Méga chaîne ! {{count}} tuiles éliminées pour +{{points}} points !',
 		isolatedTile: 'Une tuile isolée ne peut pas être éliminée.',
+		stoneTile: 'Un bloc de pierre ne peut pas être éliminé.',
+		frozenTile: 'Tuile gelée — éliminez d’abord un groupe adjacent pour la dégeler.',
 		perfectClear: 'Plateau parfait ! Bonus de +1 000 points !',
 		noMovesLeft: 'Plus aucun coup disponible. Score final : {{score}}.',
 		undone: 'Dernier coup annulé.',
@@ -110,6 +128,11 @@ export const frCascade = {
 	aria: {
 		boardLabel: 'Grille Cascade de {{cols}} par {{rows}} tuiles',
 		tileLabel: 'Ligne {{row}}, Colonne {{col}} : {{color}} ({{shape}})',
+		stoneTile: 'Ligne {{row}}, Colonne {{col}} : Bloc de pierre',
+		stoneLabel: 'Bloc de pierre',
+		prismTile: 'Ligne {{row}}, Colonne {{col}} : Joker prisme',
+		prismLabel: 'Joker prisme',
+		frozenState: 'gelée dans la glace',
 		emptyCell: 'Ligne {{row}}, Colonne {{col}} : vide',
 		selectedState: 'sélectionnée dans un groupe de {{count}} pour {{points}} points',
 		orphanState: 'tuile isolée',

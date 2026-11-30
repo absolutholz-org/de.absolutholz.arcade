@@ -35,6 +35,15 @@ Larger groups award dramatically more points:
 - **Expert:** 300 tiles, 4 colors (marathon board)
 - **Master:** 150 tiles, 5 colors (tactical 5-color board)
 - **Chaos:** 300 tiles, 5 colors (ultimate 5-color marathon)
+- **Ultra:** 300 tiles, 6 colors & 6 shapes (grandmaster challenge)
+
+## Optional Board Modifiers
+
+Enable optional modifiers in Settings before starting a new board:
+
+- **Stone Blockers:** Indestructible bedrock tiles that cannot be cleared, create gravity shelves, and split horizontal column shifts. Stones do not count against a Perfect Clear.
+- **Frozen Ice Tiles:** Normal colored tiles encased in ice. Clear any orthogonally adjacent cluster to thaw them into regular tiles.
+- **Prism Wildcards:** Rare rainbow tiles that bridge and match *any* adjacent color cluster, enabling massive `(n - 2)²` chain clears.
 
 ## Keyboard Shortcuts
 

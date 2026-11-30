@@ -34,6 +34,12 @@ export const BoardFrame = styled.div`
 	--cascade-tile-3-border: oklch(from ${themeColor('rainbow-4')} calc(l - 0.12) c h);
 	--cascade-tile-4: ${themeColor('rainbow-5')};
 	--cascade-tile-4-border: oklch(from ${themeColor('rainbow-5')} calc(l - 0.12) c h);
+	--cascade-tile-5: ${themeColor('rainbow-6')};
+	--cascade-tile-5-border: oklch(from ${themeColor('rainbow-6')} calc(l - 0.12) c h);
+	--cascade-tile-stone: ${themeColor('container-2')};
+	--cascade-tile-stone-border: oklch(from ${themeColor('text-2')} l c h / 0.55);
+	--cascade-tile-ice-tint: color-mix(in oklch, ${themeColor('status-info')} 34%, ${themeColor('surface')});
+	--cascade-tile-ice-border: ${themeColor('status-info')};
 
 	@media (min-width: 640px) {
 		padding: 0.75rem;
@@ -172,6 +178,45 @@ export const CellButton = styled.button`
 		border-color: var(--cascade-tile-4-border);
 	}
 
+	&[data-color='5'] {
+		background-color: var(--cascade-tile-5);
+		border-color: var(--cascade-tile-5-border);
+	}
+
+	&[data-kind='stone'] {
+		background-color: var(--cascade-tile-stone);
+		border-color: var(--cascade-tile-stone-border);
+		border-width: 2px;
+		cursor: not-allowed;
+		box-shadow: inset 0 2px 0 oklch(from ${themeColor('surface')} l c h / 0.25),
+			inset 0 -2px 0 oklch(from ${themeColor('text-1')} l c h / 0.25);
+	}
+
+	&[data-kind='prism'] {
+		background-image: conic-gradient(
+			from 30deg,
+			var(--cascade-tile-0),
+			var(--cascade-tile-1),
+			var(--cascade-tile-2),
+			var(--cascade-tile-3),
+			var(--cascade-tile-4),
+			var(--cascade-tile-5),
+			var(--cascade-tile-0)
+		);
+		border-color: ${themeColor('text-1')};
+		border-width: 2px;
+		box-shadow: inset 0 0 0 1px ${themeColor('surface')};
+	}
+
+	&[data-frozen='true'] {
+		cursor: not-allowed;
+		border-color: var(--cascade-tile-ice-border);
+		border-width: 2px;
+		box-shadow:
+			inset 0 0 0 2px var(--cascade-tile-ice-tint),
+			inset 0 0 8px var(--cascade-tile-ice-border);
+	}
+
 	&[data-hovered='true'] {
 		filter: brightness(1.1);
 		transform: scale(0.95);
@@ -235,6 +280,34 @@ export const CellButton = styled.button`
 			--tile-shape-fill: var(--cascade-tile-4);
 			--tile-shape-stroke: var(--cascade-tile-4-border);
 		}
+		&[data-color='5'] {
+			--tile-shape-fill: var(--cascade-tile-5);
+			--tile-shape-stroke: var(--cascade-tile-5-border);
+		}
+
+		&[data-kind='stone'] {
+			background-color: var(--cascade-tile-stone);
+			border: 2px solid var(--cascade-tile-stone-border);
+		}
+
+		&[data-kind='prism'] {
+			background-image: conic-gradient(
+				from 30deg,
+				var(--cascade-tile-0),
+				var(--cascade-tile-1),
+				var(--cascade-tile-2),
+				var(--cascade-tile-3),
+				var(--cascade-tile-4),
+				var(--cascade-tile-5),
+				var(--cascade-tile-0)
+			);
+			border: 2px solid ${themeColor('text-1')};
+		}
+
+		&[data-frozen='true'] {
+			border: 2px solid var(--cascade-tile-ice-border);
+			box-shadow: inset 0 0 0 2px var(--cascade-tile-ice-tint);
+		}
 
 		&[data-hovered='true'] {
 			box-shadow: none;
@@ -283,6 +356,20 @@ export const CellButton = styled.button`
 		}
 		&[data-tile-style='shapes'][data-orphan='true'] {
 			border: none;
+		}
+		&[data-kind='stone'] {
+			border: 2px solid GrayText;
+			background-color: Canvas;
+			color: GrayText;
+		}
+		&[data-kind='prism'] {
+			border: 3px double Highlight;
+			background-image: none;
+			background-color: ButtonFace;
+			color: Highlight;
+		}
+		&[data-frozen='true'] {
+			border: 2px dotted CanvasText;
 		}
 	}
 `;
@@ -349,6 +436,58 @@ export const TileShapeSvg = styled.svg`
 			stroke: Mark;
 			stroke-dasharray: 3 2;
 		}
+	}
+`;
+
+export const SpecialTileIcon = styled.svg`
+	position: relative;
+	z-index: 2;
+	width: 64%;
+	height: 64%;
+	pointer-events: none;
+
+	&[data-kind='stone'] {
+		fill: none;
+		stroke: ${themeColor('text-2')};
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	&[data-kind='prism'] {
+		fill: ${themeColor('surface')};
+		stroke: ${themeColor('text-1')};
+		stroke-width: 1.6;
+		stroke-linejoin: round;
+	}
+
+	@media (forced-colors: active) {
+		&[data-kind='stone'] {
+			stroke: GrayText;
+		}
+		&[data-kind='prism'] {
+			fill: Highlight;
+			stroke: CanvasText;
+		}
+	}
+`;
+
+export const IceOverlaySvg = styled.svg`
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	fill: none;
+	stroke: ${themeColor('surface')};
+	stroke-width: 1.75;
+	stroke-linecap: round;
+	opacity: 0.92;
+
+	@media (forced-colors: active) {
+		stroke: CanvasText;
+		opacity: 1;
 	}
 `;
 

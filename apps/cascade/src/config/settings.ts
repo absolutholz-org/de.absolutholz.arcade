@@ -36,5 +36,35 @@ export const CASCADE_SETTINGS_CONFIG: GameSettingsConfig<CascadeSettings> = {
 				descriptionKey: 'cascade.settings.showHoverPreview.description',
 			},
 		},
+		{
+			key: 'enableStoneTiles',
+			control: 'boolean',
+			defaultValue: false,
+			availableInGame: true,
+			i18n: {
+				labelKey: 'cascade.settings.enableStoneTiles.label',
+				descriptionKey: 'cascade.settings.enableStoneTiles.description',
+			},
+		},
+		{
+			key: 'enableIceTiles',
+			control: 'boolean',
+			defaultValue: false,
+			availableInGame: true,
+			i18n: {
+				labelKey: 'cascade.settings.enableIceTiles.label',
+				descriptionKey: 'cascade.settings.enableIceTiles.description',
+			},
+		},
+		{
+			key: 'enablePrismTiles',
+			control: 'boolean',
+			defaultValue: false,
+			availableInGame: true,
+			i18n: {
+				labelKey: 'cascade.settings.enablePrismTiles.label',
+				descriptionKey: 'cascade.settings.enablePrismTiles.description',
+			},
+		},
 	],
 };

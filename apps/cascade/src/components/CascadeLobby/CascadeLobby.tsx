@@ -2,10 +2,9 @@ import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
 import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
 import { type GameStats, getGameStats } from '@arcade/lib-storage';
-import { Collapsible } from '@arcade/lib-ui';
 import { GameSelectionCard } from '@arcade/lib-ui/components/GameSelectionCard';
 import { GameLandingTemplate } from '@arcade/lib-ui/layouts/GameLandingTemplate';
-import { type JSX, type ReactNode, useEffect, useState } from 'react';
+import { type JSX, useEffect, useState } from 'react';
 import { countRemainingTiles } from '../../engine/board';
 import { loadActiveGame, saveLastConfig } from '../../engine/storage';
 import { DIFFICULTIES, type Difficulty, type GameSnapshot } from '../../engine/types';
@@ -13,10 +12,9 @@ import * as S from './CascadeLobby.styles';
 
 export interface CascadeLobbyProps {
 	readonly lang: SupportedLanguageCode;
-	readonly rulesContent?: ReactNode;
 }
 
-function LobbyContent({ rulesContent }: { readonly rulesContent?: ReactNode }): JSX.Element {
+function LobbyContent(): JSX.Element {
 	const { t, language } = useI18n('cascade');
 	const { t: tCommon } = useI18n('common');
 	const [activeGame, setActiveGame] = useState<GameSnapshot | null>(null);
@@ -93,22 +91,14 @@ function LobbyContent({ rulesContent }: { readonly rulesContent?: ReactNode }): 
 					})}
 				</S.DifficultyGrid>
 			</S.Section>
-
-			{rulesContent && (
-				<S.RulesSection>
-					<Collapsible title={t('lobby.howToPlayTitle')} variant="card">
-						{rulesContent}
-					</Collapsible>
-				</S.RulesSection>
-			)}
 		</GameLandingTemplate>
 	);
 }
 
-export function CascadeLobby({ lang, rulesContent }: CascadeLobbyProps): JSX.Element {
+export function CascadeLobby({ lang }: CascadeLobbyProps): JSX.Element {
 	return (
 		<I18nProvider language={lang}>
-			<LobbyContent rulesContent={rulesContent} />
+			<LobbyContent />
 		</I18nProvider>
 	);
 }

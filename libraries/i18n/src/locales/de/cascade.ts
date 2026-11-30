@@ -19,6 +19,8 @@ export const deCascade = {
 		masterDesc: '150 Steine • 5 Farben • Taktisches 5-Farben-Feld',
 		chaos: 'Chaos',
 		chaosDesc: '300 Steine • 5 Farben • Ultimatives 5-Farben-Marathon-Feld',
+		ultra: 'Ultra',
+		ultraDesc: '300 Steine • 6 Farben • Sechs-Formen-Großmeisterfeld',
 	},
 	colors: {
 		c0: 'Koralle',
@@ -26,6 +28,7 @@ export const deCascade = {
 		c2: 'Smaragd',
 		c3: 'Bernstein',
 		c4: 'Violett',
+		c5: 'Türkis',
 	},
 	shapes: {
 		s0: 'Kreis',
@@ -33,6 +36,7 @@ export const deCascade = {
 		s2: 'Quadrat',
 		s3: 'Raute',
 		s4: 'Stern',
+		s5: 'Dreieck',
 	},
 	hud: {
 		score: 'Punkte',
@@ -59,11 +63,23 @@ export const deCascade = {
 		},
 		showTileShapes: {
 			label: 'Eindeutige Steinformen',
-			description: 'Gibt jeder Farbe eine eigene äußere Form (Kreis, Sechseck, Quadrat, Raute, Stern).',
+			description: 'Gibt jeder Farbe eine eigene äußere Form (Kreis, Sechseck, Quadrat, Raute, Stern, Dreieck).',
 		},
 		showHoverPreview: {
 			label: 'Gruppenvorschau beim Zeigen',
 			description: 'Hebt zusammenhängende Steine und mögliche Punkte beim Überfahren mit dem Zeiger hervor.',
+		},
+		enableStoneTiles: {
+			label: 'Steinblocker',
+			description: 'Fügt unzerstörbare Felsblöcke hinzu, die Regale bilden und Spaltenverschiebungen trennen.',
+		},
+		enableIceTiles: {
+			label: 'Eissteine',
+			description: 'Friert einige Steine ein; räume eine angrenzende Gruppe ab, um sie aufzutauen.',
+		},
+		enablePrismTiles: {
+			label: 'Prisma-Joker',
+			description: 'Platziert seltene Regenbogensteine, die beliebige angrenzende Farbgruppen verbinden.',
 		},
 	},
 	status: {
@@ -74,6 +90,8 @@ export const deCascade = {
 		clusterCleared: '{{count}} Steine für +{{points}} Punkte entfernt. Noch {{remaining}} Steine.',
 		megaClusterCleared: 'Mega-Zug! {{count}} Steine für +{{points}} Punkte entfernt!',
 		isolatedTile: 'Einzelner Stein kann nicht entfernt werden.',
+		stoneTile: 'Steinblocker kann nicht entfernt werden.',
+		frozenTile: 'Gefrorener Stein – räume zuerst eine angrenzende Gruppe ab, um ihn aufzutauen.',
 		perfectClear: 'Perfekt geräumt! +1.000 Bonuspunkte!',
 		noMovesLeft: 'Keine Züge mehr möglich. Endpunktzahl: {{score}}.',
 		undone: 'Letzter Zug rückgängig gemacht.',
@@ -109,6 +127,11 @@ export const deCascade = {
 	aria: {
 		boardLabel: 'Kaskade-Spielfeld mit {{cols}} mal {{rows}} Feldern',
 		tileLabel: 'Zeile {{row}}, Spalte {{col}}: {{color}} ({{shape}})',
+		stoneTile: 'Zeile {{row}}, Spalte {{col}}: Steinblocker',
+		stoneLabel: 'Steinblocker',
+		prismTile: 'Zeile {{row}}, Spalte {{col}}: Prisma-Joker',
+		prismLabel: 'Prisma-Joker',
+		frozenState: 'in Eis eingefroren',
 		emptyCell: 'Zeile {{row}}, Spalte {{col}}: leer',
 		selectedState: 'ausgewählt in Gruppe mit {{count}} Steinen für {{points}} Punkte',
 		orphanState: 'isolierter Einzelstein',

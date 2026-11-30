@@ -19,6 +19,8 @@ export const cascadeSchema = {
 		masterDesc: 'difficulty.masterDesc',
 		chaos: 'difficulty.chaos',
 		chaosDesc: 'difficulty.chaosDesc',
+		ultra: 'difficulty.ultra',
+		ultraDesc: 'difficulty.ultraDesc',
 	},
 	colors: {
 		c0: 'colors.c0',
@@ -26,6 +28,7 @@ export const cascadeSchema = {
 		c2: 'colors.c2',
 		c3: 'colors.c3',
 		c4: 'colors.c4',
+		c5: 'colors.c5',
 	},
 	shapes: {
 		s0: 'shapes.s0',
@@ -33,6 +36,7 @@ export const cascadeSchema = {
 		s2: 'shapes.s2',
 		s3: 'shapes.s3',
 		s4: 'shapes.s4',
+		s5: 'shapes.s5',
 	},
 	hud: {
 		score: 'hud.score',
@@ -65,6 +69,18 @@ export const cascadeSchema = {
 			label: 'settings.showHoverPreview.label',
 			description: 'settings.showHoverPreview.description',
 		},
+		enableStoneTiles: {
+			label: 'settings.enableStoneTiles.label',
+			description: 'settings.enableStoneTiles.description',
+		},
+		enableIceTiles: {
+			label: 'settings.enableIceTiles.label',
+			description: 'settings.enableIceTiles.description',
+		},
+		enablePrismTiles: {
+			label: 'settings.enablePrismTiles.label',
+			description: 'settings.enablePrismTiles.description',
+		},
 	},
 	status: {
 		paused: 'status.paused',
@@ -74,6 +90,8 @@ export const cascadeSchema = {
 		clusterCleared: 'status.clusterCleared',
 		megaClusterCleared: 'status.megaClusterCleared',
 		isolatedTile: 'status.isolatedTile',
+		stoneTile: 'status.stoneTile',
+		frozenTile: 'status.frozenTile',
 		perfectClear: 'status.perfectClear',
 		noMovesLeft: 'status.noMovesLeft',
 		undone: 'status.undone',
@@ -109,6 +127,11 @@ export const cascadeSchema = {
 	aria: {
 		boardLabel: 'aria.boardLabel',
 		tileLabel: 'aria.tileLabel',
+		stoneTile: 'aria.stoneTile',
+		stoneLabel: 'aria.stoneLabel',
+		prismTile: 'aria.prismTile',
+		prismLabel: 'aria.prismLabel',
+		frozenState: 'aria.frozenState',
 		emptyCell: 'aria.emptyCell',
 		selectedState: 'aria.selectedState',
 		orphanState: 'aria.orphanState',

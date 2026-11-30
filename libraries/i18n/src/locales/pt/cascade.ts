@@ -19,6 +19,8 @@ export const ptCascade = {
 		masterDesc: '150 peças • 5 cores • Tabuleiro tático de 5 cores',
 		chaos: 'Caos',
 		chaosDesc: '300 peças • 5 cores • Maratona definitiva de 5 cores',
+		ultra: 'Ultra',
+		ultraDesc: '300 peças • 6 cores • Desafio grão-mestre de 6 formas',
 	},
 	colors: {
 		c0: 'Coral',
@@ -26,6 +28,7 @@ export const ptCascade = {
 		c2: 'Esmeralda',
 		c3: 'Âmbar',
 		c4: 'Violeta',
+		c5: 'Turquesa',
 	},
 	shapes: {
 		s0: 'Círculo',
@@ -33,6 +36,7 @@ export const ptCascade = {
 		s2: 'Quadrado',
 		s3: 'Losango',
 		s4: 'Estrela',
+		s5: 'Triângulo',
 	},
 	hud: {
 		score: 'Pontos',
@@ -59,11 +63,24 @@ export const ptCascade = {
 		},
 		showTileShapes: {
 			label: 'Formas únicas de peças',
-			description: 'Dá a cada cor sua própria forma externa (Círculo, Hexágono, Quadrado, Losango, Estrela).',
+			description:
+				'Dá a cada cor sua própria forma externa (Círculo, Hexágono, Quadrado, Losango, Estrela, Triângulo).',
 		},
 		showHoverPreview: {
 			label: 'Prévia ao passar o cursor',
 			description: 'Destaca grupos conectados e mostra os pontos potenciais ao passar o cursor.',
+		},
+		enableStoneTiles: {
+			label: 'Blocos de pedra',
+			description: 'Adiciona blocos indestrutíveis que criam prateleiras e dividem o deslocamento de colunas.',
+		},
+		enableIceTiles: {
+			label: 'Peças congeladas',
+			description: 'Envolve algumas peças em gelo; elimine um grupo adjacente para descongelá-las.',
+		},
+		enablePrismTiles: {
+			label: 'Curingas prisma',
+			description: 'Coloca peças arco-íris raras que conectam quaisquer grupos adjacentes em grandes cadeias.',
 		},
 	},
 	status: {
@@ -74,6 +91,8 @@ export const ptCascade = {
 		clusterCleared: '{{count}} peças removidas por +{{points}} pontos. {{remaining}} peças restantes.',
 		megaClusterCleared: 'Mega jogada! {{count}} peças removidas por +{{points}} pontos!',
 		isolatedTile: 'Peça isolada não pode ser removida.',
+		stoneTile: 'Bloco de pedra não pode ser removido.',
+		frozenTile: 'Peça congelada — elimine primeiro um grupo adjacente para descongelá-la.',
 		perfectClear: 'Limpeza Perfeita! Bônus de +1.000 pontos!',
 		noMovesLeft: 'Sem mais jogadas disponíveis. Pontuação final: {{score}}.',
 		undone: 'Última jogada desfeita.',
@@ -109,6 +128,11 @@ export const ptCascade = {
 	aria: {
 		boardLabel: 'Grade Cascata de {{cols}} por {{rows}} peças',
 		tileLabel: 'Linha {{row}}, Coluna {{col}}: {{color}} ({{shape}})',
+		stoneTile: 'Linha {{row}}, Coluna {{col}}: Bloco de pedra',
+		stoneLabel: 'Bloco de pedra',
+		prismTile: 'Linha {{row}}, Coluna {{col}}: Curinga prisma',
+		prismLabel: 'Curinga prisma',
+		frozenState: 'congelada no gelo',
 		emptyCell: 'Linha {{row}}, Coluna {{col}}: vazia',
 		selectedState: 'selecionada em grupo de {{count}} por {{points}} pontos',
 		orphanState: 'peça isolada',

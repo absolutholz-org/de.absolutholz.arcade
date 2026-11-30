@@ -1,9 +1,7 @@
 ---
-import { getEntry, render } from 'astro:content';
 import { resources } from '@arcade/lib-i18n/config/i18n';
-import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '@arcade/lib-i18n/constants/languages';
+import { SUPPORTED_LANGUAGES } from '@arcade/lib-i18n/constants/languages';
 import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
-import { MarkdownContent } from '@arcade/lib-ui/components/MarkdownContent';
 import BaseLayoutWithSiteHeaderAndSiteFooter from '@arcade/lib-ui/layouts/BaseLayoutWithSiteHeaderAndSiteFooter/BaseLayoutWithSiteHeaderAndSiteFooter.astro';
 import { CascadeLobby } from '../../components/CascadeLobby/CascadeLobby';
 
@@ -16,10 +14,6 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const currentLanguage = lang as SupportedLanguageCode;
 const currentCascade = resources[currentLanguage]?.cascade ?? resources.en.cascade;
-
-const rulesEntry = (await getEntry('pages', `${lang}/rules`)) ?? (await getEntry('pages', `${DEFAULT_LANGUAGE}/rules`));
-const renderedRules = rulesEntry ? await render(rulesEntry) : null;
-const RulesContent = renderedRules?.Content;
 ---
 
 <BaseLayoutWithSiteHeaderAndSiteFooter
@@ -30,11 +24,5 @@ const RulesContent = renderedRules?.Content;
 	lang={currentLanguage}
 	currentSlug=""
 >
-	<CascadeLobby client:load lang={currentLanguage}>
-		<div slot="rulesContent">
-			<MarkdownContent>
-				{RulesContent && <RulesContent />}
-			</MarkdownContent>
-		</div>
-	</CascadeLobby>
+	<CascadeLobby client:load lang={currentLanguage} />
 </BaseLayoutWithSiteHeaderAndSiteFooter>

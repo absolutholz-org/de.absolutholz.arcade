@@ -32,6 +32,15 @@ description: Règles, calcul des points, gravité et astuces pour Cascade.
 - **Expert :** 300 tuiles, 4 couleurs (grand plateau marathon)
 - **Maître :** 150 tuiles, 5 couleurs (plateau tactique à 5 couleurs)
 - **Chaos :** 300 tuiles, 5 couleurs (marathon ultime à 5 couleurs)
+- **Ultra :** 300 tuiles, 6 couleurs et 6 formes (défi grand maître)
+
+## Modificateurs optionnels
+
+Activez ces modificateurs dans les Paramètres avant de lancer une nouvelle grille :
+
+- **Blocs de pierre :** Tuiles indestructibles qui créent des étagères de gravité et séparent le décalage horizontal des colonnes. Elles ne comptent pas contre le Plateau parfait.
+- **Tuiles gelées :** Tuiles colorées prises dans la glace. Éliminez un groupe orthogonalement adjacent pour les dégeler.
+- **Jokers prisme :** Rares tuiles arc-en-ciel qui relient *n'importe quels* groupes adjacents pour déclencher d'énormes chaînes `(n - 2)²`.
 
 ## Raccourcis clavier
 
