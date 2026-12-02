@@ -31,20 +31,20 @@ export const EdgeLine = styled.line`
 	stroke-linecap: round;
 	transition: stroke 120ms ease, opacity 120ms ease;
 	pointer-events: none;
-	stroke: ${themeColor('status-success')};
+	stroke: ${themeColor('rainbow-3')};
 	stroke-width: 3.5;
 	stroke-dasharray: none;
-	opacity: 0.78;
+	opacity: 0.85;
 
 	&[data-dense='true'] {
 		stroke-width: 2.6;
 	}
 
-	/* Layer B (PCB bottom trace): secondary color + wider base for double-rail cutout */
+	/* Layer B (PCB bottom trace): distinct rainbow color + wider base for double-rail cutout */
 	&[data-layer='1'] {
-		stroke: ${themeColor('status-info')};
+		stroke: ${themeColor('rainbow-2')};
 		stroke-width: 7.5;
-		opacity: 0.85;
+		opacity: 0.9;
 	}
 
 	&[data-layer='1'][data-dense='true'] {
@@ -58,34 +58,36 @@ export const EdgeLine = styled.line`
 	}
 
 	&[data-layer='1'][data-connected='true'] {
-		stroke: ${themeColor('accent')};
+		stroke: ${themeColor('accent-secondary')};
 		stroke-width: 8.5;
 		opacity: 1;
 	}
 
+	/* Intersecting Layer A: coral-red dashed */
 	&[data-intersecting='true'] {
-		stroke: ${themeColor('status-danger')};
+		stroke: ${themeColor('rainbow-1')};
 		stroke-width: 4.5;
 		stroke-dasharray: 10 6;
-		opacity: 0.92;
+		opacity: 0.95;
 	}
 
+	/* Intersecting Layer B: purple double-rail dashed so layers remain distinct */
 	&[data-layer='1'][data-intersecting='true'] {
-		stroke: ${themeColor('status-danger')};
+		stroke: ${themeColor('rainbow-5')};
 		stroke-width: 8;
 		stroke-dasharray: 12 6;
-		opacity: 0.94;
+		opacity: 0.95;
 	}
 
 	&[data-intersecting='true'][data-connected='true'] {
-		stroke: ${themeColor('status-danger')};
+		stroke: ${themeColor('rainbow-1')};
 		stroke-width: 5.5;
 		stroke-dasharray: 10 6;
 		opacity: 1;
 	}
 
 	&[data-layer='1'][data-intersecting='true'][data-connected='true'] {
-		stroke: ${themeColor('status-danger')};
+		stroke: ${themeColor('rainbow-5')};
 		stroke-width: 9;
 		stroke-dasharray: 12 6;
 		opacity: 1;
@@ -210,8 +212,8 @@ export const FocusRing = styled.circle`
 `;
 
 export const VertexCircle = styled.circle`
-	fill: oklch(from ${themeColor('status-success')} calc(l - 0.15) c h);
-	stroke: ${themeColor('status-success')};
+	fill: ${themeColor('rainbow-3')};
+	stroke: oklch(from ${themeColor('rainbow-3')} calc(l - 0.14) c h);
 	stroke-width: 4;
 	stroke-dasharray: none;
 	transition: fill 120ms ease, stroke 120ms ease, transform 120ms ease;
@@ -224,14 +226,14 @@ export const VertexCircle = styled.circle`
 
 	/* Non-color crossing cue: thicker dashed ring around vertices with intersecting edges */
 	&[data-has-crossings='true'] {
-		fill: oklch(from ${themeColor('status-danger')} calc(l - 0.15) c h);
+		fill: ${themeColor('rainbow-1')};
 		stroke: ${themeColor('text-1')};
-		stroke-width: 5.5;
+		stroke-width: 5;
 		stroke-dasharray: 6 4;
 	}
 
 	&[data-pinned='true'][data-has-crossings='true'] {
-		fill: oklch(from ${themeColor('status-danger')} calc(l - 0.25) calc(c * 0.6) h);
+		fill: ${themeColor('rainbow-7')};
 		stroke: ${themeColor('text-1')};
 		stroke-width: 5;
 		stroke-dasharray: 6 4;
@@ -269,7 +271,7 @@ export const VertexCircle = styled.circle`
 `;
 
 export const VertexLabel = styled.text`
-	fill: oklch(from ${themeColor('status-success')} 0.99 0 h);
+	fill: oklch(from ${themeColor('rainbow-3')} clamp(0.12, (0.62 - l) * 100, 0.98) 0.02 h);
 	font-size: 1.625rem;
 	font-weight: 800;
 	font-variant-numeric: tabular-nums;
@@ -294,9 +296,12 @@ export const VertexLabel = styled.text`
 		fill: ${themeColor('text-1')};
 	}
 
-	&[data-has-crossings='true'],
+	&[data-has-crossings='true'] {
+		fill: oklch(from ${themeColor('rainbow-1')} clamp(0.12, (0.62 - l) * 100, 0.98) 0.02 h);
+	}
+
 	&[data-pinned='true'][data-has-crossings='true'] {
-		fill: oklch(from ${themeColor('status-danger')} 0.99 0 h);
+		fill: oklch(from ${themeColor('rainbow-7')} clamp(0.12, (0.62 - l) * 100, 0.98) 0.02 h);
 	}
 
 	&[data-active='true'] {
