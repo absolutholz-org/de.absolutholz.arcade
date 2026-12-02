@@ -294,6 +294,11 @@ export const VertexLabel = styled.text`
 		fill: ${themeColor('text-1')};
 	}
 
+	&[data-has-crossings='true'],
+	&[data-pinned='true'][data-has-crossings='true'] {
+		fill: oklch(from ${themeColor('status-danger')} 0.99 0 h);
+	}
+
 	&[data-active='true'] {
 		fill: ${themeColor('accent-contrast')};
 	}

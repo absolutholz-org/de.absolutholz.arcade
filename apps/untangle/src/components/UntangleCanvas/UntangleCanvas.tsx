@@ -459,6 +459,7 @@ export function UntangleCanvas({
 								<S.VertexLabel
 									data-size={metrics.sizeTier}
 									data-pinned={isPinned ? 'true' : 'false'}
+									data-has-crossings={hasCrossings ? 'true' : 'false'}
 									data-active={isSelected || isDragging ? 'true' : 'false'}
 								>
 									{vertexIndex}
