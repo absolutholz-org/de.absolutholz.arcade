@@ -15,6 +15,8 @@ import type { SiteFooterLinkItem, SiteFooterProps } from './_SiteFooter.types';
 
 const GITHUB_REPO_URL = 'https://github.com/absolutholz-org/de.absolutholz.arcade';
 const STORYBOOK_URL = '/storybook';
+const DEFAULT_APP_VERSION =
+	(import.meta.env as Record<string, string | undefined> | undefined)?.PUBLIC_APP_VERSION || packageJson.version;
 
 /**
  * Reusable structured site footer establishing information hierarchy for
@@ -41,7 +43,7 @@ export function SiteFooter({
 	legalLinks: propLegalLinks,
 	resourceLinks,
 	resourcesAriaLabel,
-	version = packageJson.version,
+	version = DEFAULT_APP_VERSION,
 }: SiteFooterProps) {
 	const { t, language } = useI18n('common');
 	const currentLang = (language ?? 'en') as SupportedLanguageCode;

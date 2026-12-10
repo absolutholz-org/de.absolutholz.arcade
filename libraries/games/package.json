@@ -1,6 +1,6 @@
 {
 	"name": "@arcade/lib-games",
-	"version": "0.1.0",
+	"version": "1.0.0",
 	"private": true,
 	"description": "Central registry and metadata types for all absolutholz Arcade games",
 	"type": "module",

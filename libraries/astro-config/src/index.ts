@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '@arcade/lib-i18n/constants/languages';
 import react from '@astrojs/react';
@@ -15,8 +17,23 @@ export interface ArcadeBaseConfigOptions extends AstroUserConfig {
 	themes?: ThemesModule;
 }
 
+function resolveAppVersion(rootEnvDir: string): string {
+	const candidates = [join(process.cwd(), 'package.json'), join(rootEnvDir, 'package.json')];
+	for (const pkgPath of candidates) {
+		if (!existsSync(pkgPath)) continue;
+		try {
+			const pkg = JSON.parse(readFileSync(pkgPath, 'utf8')) as { version?: string };
+			if (pkg.version) return pkg.version;
+		} catch {
+			// Fall through to next candidate
+		}
+	}
+	return '1.0.0';
+}
+
 export function createBaseConfig(overrides: ArcadeBaseConfigOptions = {}): AstroUserConfig {
 	const rootEnvDir = fileURLToPath(new URL('../../../', import.meta.url));
+	const appVersion = resolveAppVersion(rootEnvDir);
 	const browserList = browserslist(undefined, { path: rootEnvDir });
 	const lightningTargets = browserslistToTargets(browserList);
 	const { vite: overrideVite, themes, ...restOverrides } = overrides;
@@ -38,6 +55,10 @@ export function createBaseConfig(overrides: ArcadeBaseConfigOptions = {}): Astro
 			envDir: overrideVite?.envDir ?? rootEnvDir,
 			envPrefix: overrideVite?.envPrefix ?? ['PUBLIC_', 'VITE_'],
 			...overrideVite,
+			define: {
+				'import.meta.env.PUBLIC_APP_VERSION': JSON.stringify(appVersion),
+				...(overrideVite?.define || {}),
+			},
 			css: {
 				transformer: 'lightningcss',
 				lightningcss: {

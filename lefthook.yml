@@ -15,6 +15,9 @@ pre-push:
       run: pnpm test:conformance
 
 commit-msg:
+  piped: true
   commands:
-    validate-commit-msg:
+    1-validate-commit-msg:
       run: node scripts/validate-commit-msg.mjs {1}
+    2-bump-versions:
+      run: node scripts/bump-versions.mjs {1}
