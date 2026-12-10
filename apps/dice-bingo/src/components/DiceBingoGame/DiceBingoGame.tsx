@@ -94,7 +94,6 @@ function GameContent({
 	const [focusedCoord, setFocusedCoord] = useState<GridCoord>({ row: 0, col: 0 });
 	const [hoveredCoord, setHoveredCoord] = useState<GridCoord | null>(null);
 	const [settings, setSettings] = useState<DiceBingoSettings>({
-		confirmRestart: true,
 		highlightPotentialLines: true,
 		showPointPreview: true,
 	});

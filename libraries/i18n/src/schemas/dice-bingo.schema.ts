@@ -64,10 +64,6 @@ export const diceBingoSchema = {
 	},
 	settings: {
 		title: 'settings.title',
-		confirmRestart: {
-			label: 'settings.confirmRestart.label',
-			description: 'settings.confirmRestart.description',
-		},
 		highlightPotentialLines: {
 			label: 'settings.highlightPotentialLines.label',
 			description: 'settings.highlightPotentialLines.description',

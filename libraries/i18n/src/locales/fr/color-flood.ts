@@ -59,9 +59,5 @@ export const frColorFlood: ColorFloodTranslationContract = {
 			label: 'Formes d’accessibilité',
 			description: 'Affiche des symboles géométriques pour distinguer les couleurs.',
 		},
-		confirmRestart: {
-			label: 'Confirmer le redémarrage',
-			description: 'Demander confirmation avant de réinitialiser la partie.',
-		},
 	},
 };

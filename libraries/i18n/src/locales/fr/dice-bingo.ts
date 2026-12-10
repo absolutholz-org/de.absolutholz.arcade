@@ -64,10 +64,6 @@ export const frDiceBingo: DiceBingoTranslationContract = {
 	},
 	settings: {
 		title: 'Paramètres du Bingo aux dés',
-		confirmRestart: {
-			label: 'Confirmer le redémarrage',
-			description: 'Afficher une boîte de dialogue avant de réinitialiser la grille.',
-		},
 		highlightPotentialLines: {
 			label: 'Mettre en surbrillance les lignes',
 			description: 'Mettre en valeur les lignes, colonnes et diagonales de la case ciblée.',

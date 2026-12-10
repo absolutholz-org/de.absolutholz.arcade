@@ -59,9 +59,5 @@ export const deColorFlood: ColorFloodTranslationContract = {
 			label: 'Symbole für Farbenblinde',
 			description: 'Zeigt geometrische Formen auf Farben für verbesserte Zugänglichkeit an.',
 		},
-		confirmRestart: {
-			label: 'Neustart bestätigen',
-			description: 'Vor dem Zurücksetzen des aktuellen Spiels nachfragen.',
-		},
 	},
 };

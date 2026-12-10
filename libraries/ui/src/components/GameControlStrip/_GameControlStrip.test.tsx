@@ -82,6 +82,7 @@ describe('GameControlStrip / GameControls', () => {
 					onNewPuzzle={onNewPuzzle}
 					newPuzzleLabel="New Puzzle"
 					hasActiveProgress={false}
+					requireConfirmation={false}
 				/>,
 			);
 		});
@@ -169,7 +170,7 @@ describe('GameControlStrip / GameControls', () => {
 	});
 
 	describe('Modal Dialog Confirmation Guard for Destructive Actions', () => {
-		it('executes both Restart and New Game immediately when hasActiveProgress is false', async () => {
+		it('requires confirmation for both Restart and New Game by default even when hasActiveProgress is false', async () => {
 			const onRestart = vi.fn();
 			const onNewGame = vi.fn();
 
@@ -184,17 +185,35 @@ describe('GameControlStrip / GameControls', () => {
 			await act(async () => {
 				restartBtn?.click();
 			});
+			expect(onRestart).not.toHaveBeenCalled();
+
+			let dialog = utils?.container.querySelector('dialog');
+			const confirmRestartBtn = Array.from(dialog?.querySelectorAll('button') ?? []).find((btn) =>
+				btn.textContent?.includes('Restart'),
+			);
+			await act(async () => {
+				confirmRestartBtn?.click();
+			});
 			expect(onRestart).toHaveBeenCalledTimes(1);
 
 			await act(async () => {
 				newGameBtn?.click();
+			});
+			expect(onNewGame).not.toHaveBeenCalled();
+
+			dialog = utils?.container.querySelector('dialog');
+			const confirmNewGameBtn = Array.from(dialog?.querySelectorAll('button') ?? []).find((btn) =>
+				btn.textContent?.includes('New Game'),
+			);
+			await act(async () => {
+				confirmNewGameBtn?.click();
 			});
 			expect(onNewGame).toHaveBeenCalledTimes(1);
 
 			utils?.unmount();
 		});
 
-		it('executes New Game immediately when puzzle is already completed even if hasActiveProgress is true', async () => {
+		it('executes Restart and New Game immediately only when requireConfirmation is false and hasActiveProgress is false or isComplete is true', async () => {
 			const onRestart = vi.fn();
 			const onNewGame = vi.fn();
 
@@ -206,12 +225,18 @@ describe('GameControlStrip / GameControls', () => {
 						onNewGame={onNewGame}
 						hasActiveProgress={true}
 						isComplete={true}
+						requireConfirmation={false}
 					/>,
 				);
 			});
 
 			const toolbar = utils?.container.querySelector('[role="toolbar"]');
-			const [, newGameBtn] = Array.from(toolbar?.querySelectorAll('button') ?? []);
+			const [restartBtn, newGameBtn] = Array.from(toolbar?.querySelectorAll('button') ?? []);
+
+			await act(async () => {
+				restartBtn?.click();
+			});
+			expect(onRestart).toHaveBeenCalledTimes(1);
 
 			await act(async () => {
 				newGameBtn?.click();

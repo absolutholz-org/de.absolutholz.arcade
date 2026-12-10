@@ -11,7 +11,7 @@ export const GameControlButton = S.ActionButton;
  * Standardized reusable game controls / action toolbar component rendered below the game board.
  * Wraps common history controls (Undo, Redo) and session lifecycle controls (Restart, New Game)
  * inside a single WAI-ARIA `role="toolbar"` with roving tabindex and arrow key navigation.
- * Uses the shared accessible `Dialog` component to confirm destructive actions when progress is active.
+ * Uses the shared accessible `Dialog` component to confirm destructive actions (Restart, New Game) by default.
  */
 export function GameControlStrip({
 	onUndo,
@@ -35,7 +35,7 @@ export function GameControlStrip({
 	hasActiveProgress,
 	hasProgress,
 	isComplete = false,
-	requireConfirmation = false,
+	requireConfirmation = true,
 	cancelLabel,
 	align = 'center',
 	'aria-label': ariaLabel,

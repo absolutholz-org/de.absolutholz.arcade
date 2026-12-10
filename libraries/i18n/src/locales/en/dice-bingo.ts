@@ -64,10 +64,6 @@ export const enDiceBingo: DiceBingoTranslationContract = {
 	},
 	settings: {
 		title: 'Dice Bingo Settings',
-		confirmRestart: {
-			label: 'Confirm Restart',
-			description: 'Show a confirmation dialog before resetting your active board.',
-		},
 		highlightPotentialLines: {
 			label: 'Highlight Active Lines',
 			description: 'Highlight rows, columns, and diagonals intersecting the selected cell.',

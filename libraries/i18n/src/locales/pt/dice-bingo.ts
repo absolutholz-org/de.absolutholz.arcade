@@ -64,10 +64,6 @@ export const ptDiceBingo: DiceBingoTranslationContract = {
 	},
 	settings: {
 		title: 'Configurações do Bingo de dados',
-		confirmRestart: {
-			label: 'Confirmar reinício',
-			description: 'Exibir confirmação antes de reiniciar a partida ativa.',
-		},
 		highlightPotentialLines: {
 			label: 'Destacar linhas ativas',
 			description: 'Destacar linhas, colunas e diagonais associadas à casa selecionada.',

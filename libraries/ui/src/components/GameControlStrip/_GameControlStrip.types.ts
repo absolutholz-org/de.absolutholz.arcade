@@ -78,8 +78,8 @@ export interface GameControlStripProps {
 	 */
 	newGameLabel?: string;
 	/**
-	 * Guard Rule: Only require confirmation if the game has active progress (e.g. moves > 0 or timer > 0)
-	 * and is not completed. When false and requireConfirmation is false, destructive actions execute immediately.
+	 * Guard Rule: Indicates whether the game has active progress (e.g. moves > 0 or timer > 0).
+	 * When `requireConfirmation` is `false`, destructive actions only prompt when this is `true` and `isComplete` is `false`.
 	 */
 	hasActiveProgress?: boolean;
 	/**
@@ -88,11 +88,12 @@ export interface GameControlStripProps {
 	hasProgress?: boolean;
 	/**
 	 * Indicates whether the current game/puzzle is completed or won.
-	 * When true, destructive actions execute immediately without a confirmation dialog.
+	 * Only bypasses confirmation when `requireConfirmation` is explicitly `false`.
 	 */
 	isComplete?: boolean;
 	/**
-	 * Explicitly require confirmation regardless of hasActiveProgress / isComplete.
+	 * Whether Restart and New Game actions require a confirmation dialog before proceeding.
+	 * Defaults to `true`.
 	 */
 	requireConfirmation?: boolean;
 	/**

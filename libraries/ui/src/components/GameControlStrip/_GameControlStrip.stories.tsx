@@ -72,7 +72,7 @@ export const InitialBoardState: Story = {
 	parameters: {
 		docs: {
 			description: {
-				story: 'Control strip state at move 0 where Undo, Redo, and Restart are disabled, and New Game executes immediately without prompting.',
+				story: 'Control strip state at move 0 where Undo, Redo, and Restart are disabled, and New Game still prompts for confirmation before proceeding.',
 			},
 		},
 	},

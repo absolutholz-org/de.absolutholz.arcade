@@ -59,10 +59,6 @@ export const colorFloodSchema = {
 			label: 'settings.showColorblindShapes.label',
 			description: 'settings.showColorblindShapes.description',
 		},
-		confirmRestart: {
-			label: 'settings.confirmRestart.label',
-			description: 'settings.confirmRestart.description',
-		},
 	},
 } as const;
 

@@ -59,9 +59,5 @@ export const ptColorFlood: ColorFloodTranslationContract = {
 			label: 'Símbolos de acessibilidade',
 			description: 'Exibe formas geométricas nas cores para melhor distinção.',
 		},
-		confirmRestart: {
-			label: 'Confirmar reinício',
-			description: 'Perguntar antes de reiniciar a partida ativa.',
-		},
 	},
 };

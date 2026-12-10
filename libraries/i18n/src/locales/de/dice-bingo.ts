@@ -64,10 +64,6 @@ export const deDiceBingo: DiceBingoTranslationContract = {
 	},
 	settings: {
 		title: 'Würfel-Bingo Einstellungen',
-		confirmRestart: {
-			label: 'Neustart bestätigen',
-			description: 'Bestätigungsdialog vor dem Zurücksetzen des aktuellen Spiels anzeigen.',
-		},
 		highlightPotentialLines: {
 			label: 'Aktive Linien hervorheben',
 			description: 'Reihen, Spalten und Diagonalen des ausgewählten Feldes hervorheben.',

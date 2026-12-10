@@ -59,9 +59,5 @@ export const enColorFlood: ColorFloodTranslationContract = {
 			label: 'Colorblind Assist Shapes',
 			description: 'Display distinct geometric symbols over colors for accessible distinction.',
 		},
-		confirmRestart: {
-			label: 'Confirm Restart',
-			description: 'Show a confirmation dialog before resetting the active board.',
-		},
 	},
 };
