@@ -19,7 +19,12 @@ export const tubeContainer = css`
 	outline: none;
 	user-select: none;
 	-webkit-tap-highlight-color: transparent;
-	transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+	&[data-fluid='true'] {
+		@media (prefers-reduced-motion: no-preference) {
+			transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+		}
+	}
 
 	&:focus-visible {
 		outline: 0.1875rem solid ${themeColor('accent')};
@@ -52,8 +57,17 @@ export const tubeContainer = css`
 		z-index: 4;
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		transition: none;
+	&[data-complete='true'][data-fluid='true']::after {
+		@media (prefers-reduced-motion: no-preference) {
+			transition:
+				transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+				opacity 0.2s ease-out;
+
+			@starting-style {
+				transform: scale(0.4);
+				opacity: 0;
+			}
+		}
 	}
 
 	@media (forced-colors: active) {
@@ -208,6 +222,7 @@ export const segment = css`
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	transform-origin: bottom center;
 	background-color: ${themeColor('text-3')};
 	color: oklch(from ${themeColor('text-3')} clamp(0.12, (0.62 - l) * 100, 0.98) 0.02 h);
 	box-shadow:
@@ -232,8 +247,39 @@ export const segment = css`
 		color: oklch(from var(--seg-color, ${themeColor('text-3')}) clamp(0.12, (0.62 - l) * 100, 0.98) 0.02 h);
 	}
 
+	&[data-filled='false'] {
+		transform: scaleY(0);
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	&[data-filled='true'] {
+		transform: scaleY(1);
+		opacity: 1;
+	}
+
 	&[data-fluid='true'] {
-		transition: height 0.25s ease-out;
+		@media (prefers-reduced-motion: no-preference) {
+			transition:
+				transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+				opacity 0.18s ease-out;
+
+			/* Subtle sequential stagger for multi-segment pours */
+			&[data-filled='true']:nth-child(2) { transition-delay: 0.03s; }
+			&[data-filled='true']:nth-child(3) { transition-delay: 0.06s; }
+			&[data-filled='true']:nth-child(4) { transition-delay: 0.09s; }
+
+			&[data-filled='false']:nth-child(3) { transition-delay: 0.02s; }
+			&[data-filled='false']:nth-child(2) { transition-delay: 0.04s; }
+			&[data-filled='false']:nth-child(1) { transition-delay: 0.06s; }
+
+			@starting-style {
+				&[data-filled='true'] {
+					transform: scaleY(0);
+					opacity: 0;
+				}
+			}
+		}
 	}
 
 	&::before {
@@ -248,6 +294,11 @@ export const segment = css`
 		z-index: 1;
 	}
 
+	&[data-top='true']::before {
+		height: 0.1875rem;
+		background: oklch(from ${themeColor('surface')} l c h / 0.4);
+	}
+
 	${createPatternOverlay({ pseudo: 'after', attr: 'data-color', variant: 'tile', tileSize: '1.5rem' })}
 
 	@media (forced-colors: active) {
@@ -259,6 +310,10 @@ export const segment = css`
 		&[data-color] {
 			background-color: Canvas;
 			color: CanvasText;
+		}
+
+		&[data-filled='false'] {
+			border-top-color: transparent;
 		}
 
 		&::before {
