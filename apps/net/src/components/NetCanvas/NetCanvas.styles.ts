@@ -174,7 +174,7 @@ export const cableCore = css`
 
 export const nodeBody = css`
 	fill: ${themeColor('surface')};
-	stroke: ${themeColor('container-2')};
+	stroke: ${themeColor('text-3')};
 
 	&[data-energized='true'] {
 		stroke: ${themeColor('accent')};
@@ -233,7 +233,7 @@ export const serverLed = css`
 `;
 
 export const terminalScreen = css`
-	fill: oklch(from ${themeColor('container-2')} l c h / 0.4);
+	fill: oklch(from ${themeColor('text-3')} l c h / 0.25);
 
 	&[data-energized='true'] {
 		fill: oklch(from ${themeColor('accent')} l c h / 0.25);

@@ -204,7 +204,7 @@ export function NetCanvas({
 							width="34"
 							height="26"
 							rx="4"
-							strokeWidth="3"
+							strokeWidth="3.5"
 							className={S.nodeBody}
 							data-energized={energizedAttr}
 						/>
