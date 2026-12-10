@@ -21,3 +21,8 @@ commit-msg:
       run: node scripts/validate-commit-msg.mjs {1}
     2-bump-versions:
       run: node scripts/bump-versions.mjs {1}
+
+post-commit:
+  commands:
+    amend-bumped-versions:
+      run: node scripts/bump-versions.mjs --amend

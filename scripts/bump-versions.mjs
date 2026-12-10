@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -212,10 +212,47 @@ function writePackageVersion(filePath, nextVersion) {
 	}
 }
 
+function getPendingFilePath(rootDir) {
+	const gitDir = execFileSync('git', ['rev-parse', '--git-dir'], {
+		cwd: rootDir,
+		encoding: 'utf8',
+	}).trim();
+	return resolve(rootDir, gitDir, 'bump-versions-pending.json');
+}
+
+function handlePostCommitAmend(rootDir) {
+	const pendingPath = getPendingFilePath(rootDir);
+	if (!existsSync(pendingPath)) {
+		process.exit(0);
+	}
+
+	const filesToStage = JSON.parse(readFileSync(pendingPath, 'utf8'));
+	unlinkSync(pendingPath);
+
+	if (!Array.isArray(filesToStage) || filesToStage.length === 0) {
+		process.exit(0);
+	}
+
+	execFileSync('git', ['add', '--', ...filesToStage], {
+		cwd: rootDir,
+		stdio: 'inherit',
+	});
+	execFileSync('git', ['commit', '--amend', '--no-edit', '--no-verify'], {
+		cwd: rootDir,
+		stdio: 'inherit',
+	});
+}
+
 function main() {
 	// biome-ignore lint/suspicious/noUndeclaredEnvVars: Git hook opt-out flag, not a Turborepo task input
 	const skipFlag = process.env.SKIP_VERSION_BUMP;
 	if (skipFlag === '1' || skipFlag === 'true') {
+		process.exit(0);
+	}
+
+	const rootDir = resolve(process.cwd());
+	if (process.argv[2] === '--amend') {
+		handlePostCommitAmend(rootDir);
 		process.exit(0);
 	}
 
@@ -231,7 +268,6 @@ function main() {
 		process.exit(0);
 	}
 
-	const rootDir = resolve(process.cwd());
 	const stagedOutput = execFileSync('git', ['diff', '--cached', '--name-only'], {
 		cwd: rootDir,
 		encoding: 'utf8',
@@ -294,10 +330,7 @@ function main() {
 	}
 
 	if (filesToStage.length > 0) {
-		execFileSync('git', ['add', '--', ...filesToStage], {
-			cwd: rootDir,
-			stdio: 'inherit',
-		});
+		writeFileSync(getPendingFilePath(rootDir), JSON.stringify(filesToStage), 'utf8');
 
 		const preview =
 			summary.length > 6 ? `${summary.slice(0, 6).join(', ')} (+${summary.length - 6} more)` : summary.join(', ');
