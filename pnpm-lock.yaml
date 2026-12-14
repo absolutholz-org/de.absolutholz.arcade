@@ -1630,6 +1630,15 @@ importers:
         specifier: ^5.1.1
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@20.14.5)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
 
+  libraries/cards:
+    devDependencies:
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: ^5.1.1
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@20.14.5)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
+
   libraries/consent:
     devDependencies:
       typescript:
