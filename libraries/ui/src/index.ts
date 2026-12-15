@@ -12,6 +12,19 @@ export type {
 	LinkBadgeProps,
 	StaticBadgeProps,
 } from './components/Badge/_Badge.types';
+export { CardCascade } from './components/CardCascade';
+export type {
+	CardCascadeDensity,
+	CardCascadeOrientation,
+	CardCascadeProps,
+	CardCascadeRole,
+} from './components/CardCascade/_CardCascade.types';
+export { CardSlot } from './components/CardSlot';
+export type {
+	CardSlotElement,
+	CardSlotProps,
+	CardSlotSuit,
+} from './components/CardSlot/_CardSlot.types';
 export { Collapsible } from './components/Collapsible';
 export type { CollapsibleProps, CollapsibleVariant } from './components/Collapsible/_Collapsible.types';
 export type { ConfettiProps } from './components/Confetti';
@@ -38,6 +51,12 @@ export type { GameStatusState, GameStatusStripProps } from './components/GameSta
 export { GameStatusStrip } from './components/GameStatusStrip';
 export { PlayerProfileView } from './components/PlayerProfileView';
 export type { PlayerProfileViewProps } from './components/PlayerProfileView/_PlayerProfileView.types';
+export { PlayingCard } from './components/PlayingCard';
+export type {
+	PlayingCardElement,
+	PlayingCardProps,
+	PlayingCardSuit,
+} from './components/PlayingCard/_PlayingCard.types';
 export type { IShareDialog, ShareContentProps } from './components/ShareDialog';
 export { ShareContent, ShareDialog } from './components/ShareDialog';
 export { TurnDialog } from './components/TurnDialog';

@@ -11,6 +11,7 @@ export {
 	setSoundEnabled,
 } from './settings-bridge';
 export {
+	playCardFlip,
 	playDrop,
 	playMedalChime,
 	playPickup,
