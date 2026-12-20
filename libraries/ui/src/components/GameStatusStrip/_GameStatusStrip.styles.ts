@@ -25,6 +25,11 @@ export const GameStatusStrip = styled.div`
 		white-space: nowrap;
 		color: ${themeColor('text-1')};
 
+		@media (max-width: 480px) {
+			white-space: normal;
+			text-align: center;
+		}
+
 		&[data-state='warning'],
 		&[data-state='danger'] {
 			color: ${themeColor('status-danger')};

@@ -1052,4 +1052,124 @@ export const enMedals = {
 			desc: 'Solve a Medium, Hard, or Expert laser grid in under 60 seconds.',
 		},
 	},
+	freecell: {
+		first_win: {
+			title: 'First Foundation',
+			desc: 'Clear your first FreeCell deal on any difficulty.',
+		},
+		victories: {
+			title: 'Card Architect',
+			desc: 'Win FreeCell deals: Bronze at 5, Silver at 25, and Gold at 100.',
+		},
+		streaks: {
+			title: 'Unbroken Run',
+			desc: 'Reach a consecutive win streak: Bronze at 3, Silver at 7, and Gold at 15.',
+		},
+		speedrun: {
+			title: 'Swift Deal',
+			desc: 'Win a deal within the speed target: Bronze under 5m, Silver under 3m, and Gold under 2m.',
+		},
+		flawless: {
+			title: 'Pure Foresight',
+			desc: 'Win a Classic, Challenge, or Tight Cells deal with zero Undos.',
+		},
+		minimalist: {
+			title: 'Minimalist Tactician',
+			desc: 'Win a Classic or Challenge 4-cell deal without ever occupying more than 2 free cells at once.',
+		},
+		tight_master: {
+			title: 'Tight Cells Master',
+			desc: 'Win a deal in Tight Cells (2 Free Cells) Expert mode.',
+		},
+	},
+	klondike: {
+		first_win: {
+			title: 'First Tableau Clear',
+			desc: 'Win your first Klondike deal on any difficulty.',
+		},
+		victories: {
+			title: 'Klondike Veteran',
+			desc: 'Win Klondike deals: Bronze at 5, Silver at 25, and Gold at 100.',
+		},
+		streaks: {
+			title: 'Golden Streak',
+			desc: 'Reach a consecutive win streak: Bronze at 3, Silver at 7, and Gold at 15.',
+		},
+		speedrun: {
+			title: 'Quick Draw',
+			desc: 'Win a deal within the speed target: Bronze under 5m, Silver under 3m, and Gold under 2m.',
+		},
+		flawless: {
+			title: 'Clean Sweep',
+			desc: 'Win a Draw 1 Classic, Draw 3 Winnable, or Draw 3 Strict deal with zero Undos.',
+		},
+		draw3_master: {
+			title: 'Draw 3 Tactician',
+			desc: 'Win a Klondike deal in Draw 3 mode (Hard or Expert).',
+		},
+		strict_champion: {
+			title: 'Strict 3-Pass Champion',
+			desc: 'Win a deal in Draw 3 (Strict) Expert mode within the 3-pass stock limit.',
+		},
+	},
+	spider: {
+		first_win: {
+			title: 'First Web Cleared',
+			desc: 'Win your first Spider deal on any difficulty.',
+		},
+		victories: {
+			title: 'Spider Veteran',
+			desc: 'Win Spider deals: Bronze at 5, Silver at 25, and Gold at 100.',
+		},
+		streaks: {
+			title: 'Silk Streak',
+			desc: 'Reach a consecutive win streak: Bronze at 3, Silver at 7, and Gold at 15.',
+		},
+		speedrun: {
+			title: 'Swift Weaver',
+			desc: 'Win a deal within the speed target: Bronze under 10m, Silver under 6m, and Gold under 4m.',
+		},
+		flawless: {
+			title: 'Untangled',
+			desc: 'Win a 2-Suit or 4-Suit deal with zero Undos.',
+		},
+		two_suit_master: {
+			title: 'Two-Suit Tactician',
+			desc: 'Win a Spider deal with 2 or more suits (Medium, Hard, or Expert).',
+		},
+		four_suit_champion: {
+			title: 'Four-Suit Champion',
+			desc: 'Win a Spider deal using all 4 suits (Hard or Expert).',
+		},
+	},
+	tripeaks: {
+		first_win: {
+			title: 'First Summit',
+			desc: 'Clear your first TriPeaks deal on any difficulty.',
+		},
+		victories: {
+			title: 'Peak Climber',
+			desc: 'Win TriPeaks deals: Bronze at 5, Silver at 25, and Gold at 100.',
+		},
+		streaks: {
+			title: 'Alpine Streak',
+			desc: 'Reach a consecutive win streak: Bronze at 3, Silver at 7, and Gold at 15.',
+		},
+		speedrun: {
+			title: 'Summit Sprint',
+			desc: 'Win a deal within the speed target: Bronze under 3m, Silver under 2m, and Gold under 75s.',
+		},
+		flawless: {
+			title: 'Sure-Footed',
+			desc: 'Win a Classic Wrap, Strict No-Wrap, or Razor Margin deal with zero Undos.',
+		},
+		combo_king: {
+			title: 'Combo King',
+			desc: 'Chain consecutive tableau cards without drawing: Bronze at 8, Silver at 12, and Gold at 16.',
+		},
+		nowrap_master: {
+			title: 'No-Wrap Master',
+			desc: 'Win a TriPeaks deal with K-A wrap disabled (Strict No-Wrap or Razor Margin).',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

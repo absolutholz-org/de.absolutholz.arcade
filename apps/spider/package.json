@@ -1,0 +1,39 @@
+{
+	"name": "@arcade/spider",
+	"version": "0.3.1",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev --port 4347",
+		"build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+		"preview": "astro preview",
+		"test": "vitest run",
+		"typecheck": "ASTRO_TELEMETRY_DISABLED=1 astro sync && tsc --noEmit"
+	},
+	"dependencies": {
+		"@arcade/lib-astro-config": "workspace:*",
+		"@arcade/lib-audio": "workspace:*",
+		"@arcade/lib-cards": "workspace:*",
+		"@arcade/lib-games": "workspace:*",
+		"@arcade/lib-i18n": "workspace:*",
+		"@arcade/lib-medals": "workspace:*",
+		"@arcade/lib-storage": "workspace:*",
+		"@arcade/lib-ui": "workspace:*",
+		"@arcade/lib-user": "workspace:*",
+		"@astrojs/react": "catalog:",
+		"@linaria/core": "catalog:",
+		"@linaria/react": "catalog:",
+		"astro": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:"
+	},
+	"devDependencies": {
+		"@babel/preset-react": "catalog:",
+		"@babel/preset-typescript": "catalog:",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"@wyw-in-js/vite": "catalog:",
+		"typescript": "catalog:",
+		"vitest": "^5.1.1"
+	}
+}

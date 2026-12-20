@@ -1,0 +1,30 @@
+{
+	"name": "@arcade/lib-cards",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Headless playing card primitives, deterministic PRNG, deck utilities, and French 52-card domain logic for absolutholz Arcade monorepo",
+	"type": "module",
+	"exports": {
+		"./rng": {
+			"types": "./src/rng.ts",
+			"default": "./src/rng.ts"
+		},
+		"./deck": {
+			"types": "./src/deck.ts",
+			"default": "./src/deck.ts"
+		},
+		"./french": {
+			"types": "./src/french.ts",
+			"default": "./src/french.ts"
+		}
+	},
+	"scripts": {
+		"build": "tsc",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run"
+	},
+	"devDependencies": {
+		"typescript": "catalog:",
+		"vitest": "^5.1.1"
+	}
+}

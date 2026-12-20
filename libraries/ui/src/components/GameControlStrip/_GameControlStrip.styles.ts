@@ -9,9 +9,35 @@ export const ControlBar = styled(Toolbar)`
 	align-items: center;
 	justify-content: center;
 	width: 100%;
-	max-width: var(--game-toolbar-max-width, 36rem);
+	min-width: 0;
+	max-width: min(var(--game-toolbar-max-width, 36rem), 100%);
+	flex-shrink: 1;
 	margin-inline: auto;
 	gap: 0.5rem;
+
+	@media (max-width: 480px) {
+		/* Bump specificity above Toolbar[data-size='md'] so compact 0.25rem gap applies and wraps on narrow phones */
+		&& {
+			gap: 0.25rem;
+			flex-wrap: wrap;
+			justify-content: center;
+			padding-inline: 0;
+			min-width: 0;
+			max-width: 100%;
+		}
+	}
+
+	/* Flatten control groups on very narrow phones so 6 buttons wrap evenly into a balanced 3×2 layout */
+	@media (max-width: 380px) {
+		&& {
+			gap: 0.375rem;
+			max-width: 11rem;
+		}
+
+		&& > [role='group'] {
+			display: contents;
+		}
+	}
 
 	&[data-align='start'] {
 		justify-content: flex-start;
@@ -36,6 +62,12 @@ export const ControlGroup = styled.div`
 	justify-content: center;
 	gap: 0.5rem;
 	flex-wrap: wrap;
+
+	@media (max-width: 480px) {
+		gap: 0.25rem;
+		flex-wrap: wrap;
+		min-width: 0;
+	}
 `;
 
 export const Divider = styled.hr`
@@ -46,6 +78,10 @@ export const Divider = styled.hr`
 	background-color: ${themeColor('container-2')};
 	flex-shrink: 0;
 	align-self: center;
+
+	@media (max-width: 480px) {
+		display: none;
+	}
 `;
 
 export const ActionButton = styled.button`
@@ -83,6 +119,20 @@ export const ActionButton = styled.button`
 			> span:not([aria-hidden='true']) {
 				display: none;
 			}
+		}
+	}
+
+	/* Keep 6-button mobile rows centered without horizontal clipping at ~375px while preserving 44×44px targets */
+	@media (max-width: 480px) {
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		padding: 0.375rem;
+		gap: 0.25rem;
+
+		&[data-collapse-mobile='true'] {
+			width: 2.75rem;
+			height: 2.75rem;
+			padding: 0;
 		}
 	}
 

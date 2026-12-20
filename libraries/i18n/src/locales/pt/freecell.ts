@@ -1,0 +1,113 @@
+import type { FreeCellTranslationContract } from '../../schemas/freecell.schema.js';
+
+export const ptFreeCell = {
+	title: 'FreeCell',
+	description: 'Mova todas as cartas para as quatro bases usando as células livres.',
+	difficulty: {
+		label: 'Dificuldade',
+		easy: 'Relaxado',
+		easyDesc: '4 células livres · distribuições acessíveis com Ases e Dois livres',
+		medium: 'Clássico',
+		mediumDesc: '4 células livres · distribuições equilibradas verificadas por solucionador',
+		hard: 'Desafio',
+		hardDesc: '4 células livres · cartas baixas enterradas e planejamento tático',
+		expert: 'Células Justas',
+		expertDesc: '2 células livres · distribuições solucionáveis sob capacidade reduzida',
+	},
+	controls: {
+		undo: 'Desfazer',
+		redo: 'Refazer',
+		hint: 'Dica',
+		autoComplete: 'Autocompletar',
+		pause: 'Pausar',
+		resume: 'Retomar',
+		restart: 'Reiniciar Distribuição',
+		newDeal: 'Nova Distribuição',
+		backToLobby: 'Voltar ao Lobby',
+	},
+	settings: {
+		title: 'Configurações do FreeCell',
+		autoMoveToFoundation: {
+			label: 'Envio Seguro à Fundação',
+			description:
+				'Move cartas automaticamente para as fundações quando isso nunca pode bloquear cartas de cor oposta no tabuleiro.',
+		},
+		tapToAutoMove: {
+			label: 'Toque Único Automático',
+			description:
+				'Tocar em uma carta ou sequência move imediatamente para o melhor destino legal em vez de selecionar primeiro.',
+		},
+		confirmDealAbandon: {
+			label: 'Confirmar Abandono',
+			description:
+				'Perguntar antes de iniciar uma nova distribuição quando já houve jogadas e abandonar contará como derrota.',
+		},
+	},
+	status: {
+		movesCount: '{{count}} jogadas',
+		dealNumber: 'Jogo #{{seed}}',
+		paused: 'Jogo pausado',
+		pausedDescription: 'Sua distribuição e o cronômetro estão pausados. Retome quando estiver pronto.',
+		resumed: 'Jogo retomado',
+		solved: 'Todas as fundações completas!',
+		deadlock: 'Sem jogadas legais restantes',
+		autoCompleteReady: 'Pronto para autocompletar',
+		hintApplied: 'Dica destacada',
+		noHintAvailable: 'Nenhuma jogada legal disponível',
+	},
+	dialogs: {
+		abandonTitle: 'Iniciar Nova Distribuição?',
+		abandonDescription:
+			'Iniciar uma nova distribuição agora conta o jogo atual como derrota. Use Reiniciar Distribuição para recomeçar do lance 0 sem derrota.',
+		abandonConfirm: 'Abandonar e Novo Jogo',
+		abandonCancel: 'Continuar Jogando',
+		deadlockTitle: 'Sem Jogadas Legais',
+		deadlockDescription:
+			'Não há mais jogadas legais nesta posição. Você pode Desfazer sem penalidade ou iniciar uma nova distribuição (conta como derrota).',
+		deadlockUndo: 'Desfazer Última Jogada',
+		deadlockNewDeal: 'Nova Distribuição',
+	},
+	victory: {
+		title: 'Distribuição Concluída!',
+		congratulations: 'Todos os quatro naipes empilhados do Ás ao Rei.',
+		timeElapsed: 'Tempo',
+		moves: 'Jogadas',
+		undos: 'Desfazer',
+		playAgain: 'Nova Distribuição',
+	},
+	stats: {
+		title: 'Estatísticas do FreeCell',
+		gamesPlayed: 'Jogos Disputados',
+		gamesWon: 'Jogos Vencidos',
+		winRate: 'Taxa de Vitória',
+		bestTime: 'Melhor Tempo',
+		bestMoves: 'Menos Jogadas',
+		noStatsYet: 'Conclua uma distribuição para começar a registrar seus recordes no FreeCell.',
+	},
+	lobby: {
+		chooseDifficulty: 'Escolher Dificuldade',
+		resumeSubtitle: '{{difficulty}} · Jogo #{{seed}} · {{moves}} jogadas',
+		resumeAction: 'Retomar Jogo',
+	},
+	aria: {
+		boardLabel: 'Tabuleiro de FreeCell',
+		topRowLabel: 'Células livres e fundações',
+		tableauLabel: 'Oito colunas do tabuleiro',
+		freeCellLabel: 'Célula livre {{number}}',
+		freeCellEmpty: 'Célula livre {{number}} vazia',
+		foundationLabel: 'Fundação de {{suit}}',
+		foundationEmpty: 'Fundação de {{suit}} vazia',
+		cascadeLabel: 'Coluna {{number}}',
+		cascadeEmpty: 'Coluna {{number}} vazia',
+		selectedCard: '{{card}} selecionada',
+		selectedStack: '{{count}} cartas selecionadas a partir de {{card}}',
+		selectionCleared: 'Seleção limpa',
+		movedCard: '{{card}} movida para {{target}}',
+		movedStack: '{{count}} cartas movidas para {{target}}',
+		autoFoundationMoved: '{{count}} cartas seguras enviadas às fundações',
+		invalidMove: 'Essa jogada não é legal',
+		capacityExceeded: 'Não é possível mover {{required}} cartas; capacidade atual é {{available}}',
+		deadlockAnnounce: 'Sem jogadas legais restantes. Desfaça para recuperar ou inicie uma nova distribuição.',
+		victoryAnnounce: 'Distribuição concluída! Todas as 52 cartas estão nas fundações.',
+	},
+} as const satisfies FreeCellTranslationContract;

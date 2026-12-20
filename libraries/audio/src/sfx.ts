@@ -199,3 +199,56 @@ export function playMedalChime(): void {
 		peakGain: 0.16,
 	});
 }
+
+/**
+ * Soft filtered-envelope cardstock flip pulse (35ms) for dealing or turning playing cards.
+ */
+export function playCardFlip(): void {
+	if (!isSoundEnabled()) return;
+	const ctx = getAudioContext();
+	if (!ctx) return;
+
+	const now = ctx.currentTime;
+	const duration = 0.035;
+
+	try {
+		const sampleCount = Math.max(1, Math.floor(ctx.sampleRate * duration));
+		const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+		const channel = buffer.getChannelData(0);
+		for (let i = 0; i < sampleCount; i += 1) {
+			channel[i] = Math.random() * 2 - 1;
+		}
+
+		const source = ctx.createBufferSource();
+		source.buffer = buffer;
+
+		const filter = ctx.createBiquadFilter();
+		filter.type = 'bandpass';
+		filter.Q.setValueAtTime(1.4, now);
+		filter.frequency.setValueAtTime(1800, now);
+		filter.frequency.exponentialRampToValueAtTime(900, now + duration);
+
+		const gain = ctx.createGain();
+		gain.gain.setValueAtTime(0.0001, now);
+		gain.gain.linearRampToValueAtTime(0.09, now + 0.004);
+		gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+		source.connect(filter);
+		filter.connect(gain);
+		gain.connect(ctx.destination);
+
+		source.start(now);
+		source.stop(now + duration + 0.01);
+	} catch {
+		// Ignore any audio synthesis errors
+	}
+
+	playTone({
+		type: 'triangle',
+		startFreq: 520,
+		endFreq: 260,
+		startTime: now,
+		duration: 0.022,
+		peakGain: 0.035,
+	});
+}

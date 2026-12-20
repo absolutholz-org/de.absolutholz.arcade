@@ -24,12 +24,16 @@ export type GameId =
 	| 'undead'
 	| 'color-map'
 	| 'cascade'
-	| 'lasers';
+	| 'lasers'
+	| 'freecell'
+	| 'klondike'
+	| 'spider'
+	| 'tripeaks';
 
 /**
  * Canonical identifiers for standalone utility tools in the Arcade monorepo.
  */
-export type ToolId = 'dice' | 'coin' | 'table-compass';
+export type ToolId = 'dice' | 'coin' | 'table-compass' | 'card-deck';
 
 /**
  * Visual and media assets associated with a game or tool.

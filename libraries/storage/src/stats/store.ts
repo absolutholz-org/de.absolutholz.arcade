@@ -26,6 +26,10 @@ export const DEFAULT_REGISTERED_GAMES: readonly string[] = [
 	'color-map',
 	'cascade',
 	'lasers',
+	'freecell',
+	'klondike',
+	'spider',
+	'tripeaks',
 ];
 
 /**

@@ -147,6 +147,52 @@ export interface GameCustomStatsMap {
 	'color-map': ColorMapCustomStats;
 	cascade: CascadeCustomStats;
 	lasers: LasersCustomStats;
+	freecell: FreeCellCustomStats;
+	klondike: KlondikeCustomStats;
+	spider: SpiderCustomStats;
+	tripeaks: TriPeaksCustomStats;
+}
+
+export interface TriPeaksCustomStats {
+	readonly easyWins?: number;
+	readonly mediumWins?: number;
+	readonly hardWins?: number;
+	readonly expertWins?: number;
+	readonly noWrapWins?: number;
+	readonly flawlessMediumPlusWins?: number;
+	readonly bestCardStreak?: number;
+	readonly fastestWinSeconds?: number | null;
+}
+
+export interface SpiderCustomStats {
+	readonly easyWins?: number;
+	readonly mediumWins?: number;
+	readonly hardWins?: number;
+	readonly expertWins?: number;
+	readonly twoSuitPlusWins?: number;
+	readonly fourSuitWins?: number;
+	readonly flawlessMediumPlusWins?: number;
+	readonly fastestWinSeconds?: number | null;
+}
+
+export interface KlondikeCustomStats {
+	readonly easyWins?: number;
+	readonly mediumWins?: number;
+	readonly hardWins?: number;
+	readonly expertWins?: number;
+	readonly draw3Wins?: number;
+	readonly flawlessMediumPlusWins?: number;
+	readonly fastestWinSeconds?: number | null;
+}
+
+export interface FreeCellCustomStats {
+	readonly easyWins?: number;
+	readonly mediumWins?: number;
+	readonly hardWins?: number;
+	readonly expertWins?: number;
+	readonly flawlessMediumPlusWins?: number;
+	readonly minimalistWins?: number;
+	readonly fastestWinSeconds?: number | null;
 }
 
 export interface LasersCustomStats {

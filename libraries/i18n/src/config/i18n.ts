@@ -9,7 +9,9 @@ import { deColorFlood } from '../locales/de/color-flood.js';
 import { deColorMap } from '../locales/de/color-map.js';
 import { deCommon } from '../locales/de/common.js';
 import { deDiceBingo } from '../locales/de/dice-bingo.js';
+import { deFreeCell } from '../locales/de/freecell.js';
 import { deFutoshiki } from '../locales/de/futoshiki.js';
+import { deKlondike } from '../locales/de/klondike.js';
 import { deLasers } from '../locales/de/lasers.js';
 import { deLiquidSort } from '../locales/de/liquid-sort.js';
 import { deMedals } from '../locales/de/medals.js';
@@ -17,12 +19,14 @@ import { deMinesweeper } from '../locales/de/minesweeper.js';
 import { deNet } from '../locales/de/net.js';
 import { deNonogram } from '../locales/de/nonogram.js';
 import { dePentominoes } from '../locales/de/pentominoes.js';
+import { deSpider } from '../locales/de/spider.js';
 import { deStarBattle } from '../locales/de/star-battle.js';
 import { deSudoku } from '../locales/de/sudoku.js';
 import { deTaxonomy } from '../locales/de/taxonomy.js';
 import { deTents } from '../locales/de/tents.js';
 import { deTicTacToe } from '../locales/de/tictactoe.js';
 import { deTracks } from '../locales/de/tracks.js';
+import { deTriPeaks } from '../locales/de/tripeaks.js';
 import { deUndead } from '../locales/de/undead.js';
 import { deUntangle } from '../locales/de/untangle.js';
 import { enAnagram } from '../locales/en/anagram.js';
@@ -33,7 +37,9 @@ import { enColorFlood } from '../locales/en/color-flood.js';
 import { enColorMap } from '../locales/en/color-map.js';
 import { enCommon } from '../locales/en/common.js';
 import { enDiceBingo } from '../locales/en/dice-bingo.js';
+import { enFreeCell } from '../locales/en/freecell.js';
 import { enFutoshiki } from '../locales/en/futoshiki.js';
+import { enKlondike } from '../locales/en/klondike.js';
 import { enLasers } from '../locales/en/lasers.js';
 import { enLiquidSort } from '../locales/en/liquid-sort.js';
 import { enMedals } from '../locales/en/medals.js';
@@ -41,12 +47,14 @@ import { enMinesweeper } from '../locales/en/minesweeper.js';
 import { enNet } from '../locales/en/net.js';
 import { enNonogram } from '../locales/en/nonogram.js';
 import { enPentominoes } from '../locales/en/pentominoes.js';
+import { enSpider } from '../locales/en/spider.js';
 import { enStarBattle } from '../locales/en/star-battle.js';
 import { enSudoku } from '../locales/en/sudoku.js';
 import { enTaxonomy } from '../locales/en/taxonomy.js';
 import { enTents } from '../locales/en/tents.js';
 import { enTicTacToe } from '../locales/en/tictactoe.js';
 import { enTracks } from '../locales/en/tracks.js';
+import { enTriPeaks } from '../locales/en/tripeaks.js';
 import { enUndead } from '../locales/en/undead.js';
 import { enUntangle } from '../locales/en/untangle.js';
 import { frAnagram } from '../locales/fr/anagram.js';
@@ -57,7 +65,9 @@ import { frColorFlood } from '../locales/fr/color-flood.js';
 import { frColorMap } from '../locales/fr/color-map.js';
 import { frCommon } from '../locales/fr/common.js';
 import { frDiceBingo } from '../locales/fr/dice-bingo.js';
+import { frFreeCell } from '../locales/fr/freecell.js';
 import { frFutoshiki } from '../locales/fr/futoshiki.js';
+import { frKlondike } from '../locales/fr/klondike.js';
 import { frLasers } from '../locales/fr/lasers.js';
 import { frLiquidSort } from '../locales/fr/liquid-sort.js';
 import { frMedals } from '../locales/fr/medals.js';
@@ -65,12 +75,14 @@ import { frMinesweeper } from '../locales/fr/minesweeper.js';
 import { frNet } from '../locales/fr/net.js';
 import { frNonogram } from '../locales/fr/nonogram.js';
 import { frPentominoes } from '../locales/fr/pentominoes.js';
+import { frSpider } from '../locales/fr/spider.js';
 import { frStarBattle } from '../locales/fr/star-battle.js';
 import { frSudoku } from '../locales/fr/sudoku.js';
 import { frTaxonomy } from '../locales/fr/taxonomy.js';
 import { frTents } from '../locales/fr/tents.js';
 import { frTicTacToe } from '../locales/fr/tictactoe.js';
 import { frTracks } from '../locales/fr/tracks.js';
+import { frTriPeaks } from '../locales/fr/tripeaks.js';
 import { frUndead } from '../locales/fr/undead.js';
 import { frUntangle } from '../locales/fr/untangle.js';
 import { ptAnagram } from '../locales/pt/anagram.js';
@@ -81,7 +93,9 @@ import { ptColorFlood } from '../locales/pt/color-flood.js';
 import { ptColorMap } from '../locales/pt/color-map.js';
 import { ptCommon } from '../locales/pt/common.js';
 import { ptDiceBingo } from '../locales/pt/dice-bingo.js';
+import { ptFreeCell } from '../locales/pt/freecell.js';
 import { ptFutoshiki } from '../locales/pt/futoshiki.js';
+import { ptKlondike } from '../locales/pt/klondike.js';
 import { ptLasers } from '../locales/pt/lasers.js';
 import { ptLiquidSort } from '../locales/pt/liquid-sort.js';
 import { ptMedals } from '../locales/pt/medals.js';
@@ -89,12 +103,14 @@ import { ptMinesweeper } from '../locales/pt/minesweeper.js';
 import { ptNet } from '../locales/pt/net.js';
 import { ptNonogram } from '../locales/pt/nonogram.js';
 import { ptPentominoes } from '../locales/pt/pentominoes.js';
+import { ptSpider } from '../locales/pt/spider.js';
 import { ptStarBattle } from '../locales/pt/star-battle.js';
 import { ptSudoku } from '../locales/pt/sudoku.js';
 import { ptTaxonomy } from '../locales/pt/taxonomy.js';
 import { ptTents } from '../locales/pt/tents.js';
 import { ptTicTacToe } from '../locales/pt/tictactoe.js';
 import { ptTracks } from '../locales/pt/tracks.js';
+import { ptTriPeaks } from '../locales/pt/tripeaks.js';
 import { ptUndead } from '../locales/pt/undead.js';
 import { ptUntangle } from '../locales/pt/untangle.js';
 import type { TranslationResources } from '../types/i18n.types.js';
@@ -124,6 +140,10 @@ export const resources: TranslationResources = {
 		undead: enUndead,
 		cascade: enCascade,
 		lasers: enLasers,
+		freecell: enFreeCell,
+		klondike: enKlondike,
+		spider: enSpider,
+		tripeaks: enTriPeaks,
 		medals: enMedals,
 		taxonomy: enTaxonomy,
 	},
@@ -150,6 +170,10 @@ export const resources: TranslationResources = {
 		undead: deUndead,
 		cascade: deCascade,
 		lasers: deLasers,
+		freecell: deFreeCell,
+		klondike: deKlondike,
+		spider: deSpider,
+		tripeaks: deTriPeaks,
 		medals: deMedals,
 		taxonomy: deTaxonomy,
 	},
@@ -176,6 +200,10 @@ export const resources: TranslationResources = {
 		undead: frUndead,
 		cascade: frCascade,
 		lasers: frLasers,
+		freecell: frFreeCell,
+		klondike: frKlondike,
+		spider: frSpider,
+		tripeaks: frTriPeaks,
 		medals: frMedals,
 		taxonomy: frTaxonomy,
 	},
@@ -202,6 +230,10 @@ export const resources: TranslationResources = {
 		undead: ptUndead,
 		cascade: ptCascade,
 		lasers: ptLasers,
+		freecell: ptFreeCell,
+		klondike: ptKlondike,
+		spider: ptSpider,
+		tripeaks: ptTriPeaks,
 		medals: ptMedals,
 		taxonomy: ptTaxonomy,
 	},
@@ -238,6 +270,10 @@ i18n.use(initReactI18next).init({
 		'undead',
 		'cascade',
 		'lasers',
+		'freecell',
+		'klondike',
+		'spider',
+		'tripeaks',
 		'medals',
 		'taxonomy',
 	],

@@ -6,18 +6,22 @@ import { CODEBREAKER_MEDAL_DEFINITIONS } from '../../../codebreaker/src/config/m
 import { COLOR_FLOOD_MEDAL_DEFINITIONS } from '../../../color-flood/src/config/medals';
 import { COLOR_MAP_MEDAL_DEFINITIONS } from '../../../color-map/src/config/medals';
 import { DICE_BINGO_MEDAL_DEFINITIONS } from '../../../dice-bingo/src/config/medals';
+import { FREECELL_MEDAL_DEFINITIONS } from '../../../freecell/src/config/medals';
 import { FUTOSHIKI_MEDAL_DEFINITIONS } from '../../../futoshiki/src/config/medals';
+import { KLONDIKE_MEDAL_DEFINITIONS } from '../../../klondike/src/config/medals';
 import { LASERS_MEDAL_DEFINITIONS } from '../../../lasers/src/config/medals';
 import { LIQUID_SORT_MEDAL_DEFINITIONS } from '../../../liquid-sort/src/config/medals';
 import { MINESWEEPER_MEDAL_DEFINITIONS } from '../../../minesweeper/src/config/medals';
 import { NET_MEDAL_DEFINITIONS } from '../../../net/src/config/medals';
 import { NONOGRAM_MEDAL_DEFINITIONS } from '../../../nonogram/src/config/medals';
 import { PENTOMINOES_MEDAL_DEFINITIONS } from '../../../pentominoes/src/config/medals';
+import { SPIDER_MEDAL_DEFINITIONS } from '../../../spider/src/config/medals';
 import { STAR_BATTLE_MEDAL_DEFINITIONS } from '../../../star-battle/src/config/medals';
 import { SUDOKU_MEDAL_DEFINITIONS } from '../../../sudoku/src/config/medals';
 import { TENTS_MEDAL_DEFINITIONS } from '../../../tents/src/config/medals';
 import { TICTACTOE_MEDAL_DEFINITIONS } from '../../../tictactoe/src/config/medals';
 import { TRACKS_MEDAL_DEFINITIONS } from '../../../tracks/src/config/medals';
+import { TRIPEAKS_MEDAL_DEFINITIONS } from '../../../tripeaks/src/config/medals';
 import { UNDEAD_MEDAL_DEFINITIONS } from '../../../undead/src/config/medals';
 import { UNTANGLE_MEDAL_DEFINITIONS } from '../../../untangle/src/config/medals';
 
@@ -45,6 +49,10 @@ export const HUB_MEDAL_DEFINITIONS: {
 	'color-map': COLOR_MAP_MEDAL_DEFINITIONS,
 	cascade: CASCADE_MEDAL_DEFINITIONS,
 	lasers: LASERS_MEDAL_DEFINITIONS,
+	freecell: FREECELL_MEDAL_DEFINITIONS,
+	klondike: KLONDIKE_MEDAL_DEFINITIONS,
+	spider: SPIDER_MEDAL_DEFINITIONS,
+	tripeaks: TRIPEAKS_MEDAL_DEFINITIONS,
 };
 
 export function getHubMedalDefinitionsForGame<G extends GameId>(gameId: G): readonly AchievementDefinition<G>[] {

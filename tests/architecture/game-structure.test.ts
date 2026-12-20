@@ -28,7 +28,7 @@ import { frTaxonomy } from '../../libraries/i18n/src/locales/fr/taxonomy.ts';
 import { ptTaxonomy } from '../../libraries/i18n/src/locales/pt/taxonomy.ts';
 
 const APPS_ROOT = path.resolve(import.meta.dirname, '../../apps');
-const EXCLUDED_APP_DIRS = new Set(['hub', 'table-compass', '.DS_Store']);
+const EXCLUDED_APP_DIRS = new Set(['hub', 'table-compass', 'card-deck', '.DS_Store']);
 
 const REQUIRED_CANONICAL_FILES = [
 	'src/pages/index.astro',
@@ -51,11 +51,11 @@ const gameDirectories = fs
 	.sort();
 
 describe('ADR 0008 Canonical Game Architecture Conformance', () => {
-	it('should discover all 21 expected arcade game packages', () => {
+	it('should discover all 25 expected arcade game packages', () => {
 		assert.equal(
 			gameDirectories.length,
-			21,
-			`Expected 21 arcade game packages under apps/*, but discovered ${gameDirectories.length}: ${gameDirectories.join(', ')}`,
+			25,
+			`Expected 25 arcade game packages under apps/*, but discovered ${gameDirectories.length}: ${gameDirectories.join(', ')}`,
 		);
 	});
 

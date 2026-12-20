@@ -1,0 +1,113 @@
+import type { FreeCellTranslationContract } from '../../schemas/freecell.schema.js';
+
+export const enFreeCell = {
+	title: 'FreeCell',
+	description: 'Move all cards to the four suit foundations using open cells.',
+	difficulty: {
+		label: 'Difficulty',
+		easy: 'Relaxed',
+		easyDesc: '4 free cells · approachable deals with accessible Aces and Twos',
+		medium: 'Classic',
+		mediumDesc: '4 free cells · balanced solver-verified standard deals',
+		hard: 'Challenge',
+		hardDesc: '4 free cells · buried low cards and deeper tactical planning',
+		expert: 'Tight Cells',
+		expertDesc: '2 free cells · solver-verified deals under tight capacity',
+	},
+	controls: {
+		undo: 'Undo',
+		redo: 'Redo',
+		hint: 'Hint',
+		autoComplete: 'Auto-Complete',
+		pause: 'Pause',
+		resume: 'Resume',
+		restart: 'Restart Deal',
+		newDeal: 'New Deal',
+		backToLobby: 'Back to Lobby',
+	},
+	settings: {
+		title: 'FreeCell Settings',
+		autoMoveToFoundation: {
+			label: 'Safe Auto-Foundation',
+			description:
+				'Automatically send cards to foundations when doing so can never block opposite-color cards on the tableau.',
+		},
+		tapToAutoMove: {
+			label: 'Single-Tap Auto-Move',
+			description:
+				'Tapping a card or stack immediately moves it to its best legal destination instead of selecting first.',
+		},
+		confirmDealAbandon: {
+			label: 'Confirm Deal Abandon',
+			description:
+				'Ask before starting a new deal when moves have already been made and abandoning will count as a loss.',
+		},
+	},
+	status: {
+		movesCount: '{{count}} moves',
+		dealNumber: 'Deal #{{seed}}',
+		paused: 'Game paused',
+		pausedDescription: 'Your deal and timer are paused. Resume whenever you are ready.',
+		resumed: 'Game resumed',
+		solved: 'All foundations complete!',
+		deadlock: 'No legal moves remaining',
+		autoCompleteReady: 'Ready to auto-complete',
+		hintApplied: 'Hint highlighted',
+		noHintAvailable: 'No legal moves available',
+	},
+	dialogs: {
+		abandonTitle: 'Start a New Deal?',
+		abandonDescription:
+			'Starting a new deal now counts the current deal as a loss. Use Restart Deal to replay this deal from move 0 without a loss.',
+		abandonConfirm: 'Abandon & New Deal',
+		abandonCancel: 'Keep Playing',
+		deadlockTitle: 'No Legal Moves Left',
+		deadlockDescription:
+			'This position has no legal moves remaining. You can Undo to recover without penalty or start a new deal (counts as a loss).',
+		deadlockUndo: 'Undo Last Move',
+		deadlockNewDeal: 'Start New Deal',
+	},
+	victory: {
+		title: 'Deal Cleared!',
+		congratulations: 'Every suit is stacked from Ace to King.',
+		timeElapsed: 'Time',
+		moves: 'Moves',
+		undos: 'Undos',
+		playAgain: 'New Deal',
+	},
+	stats: {
+		title: 'FreeCell Statistics',
+		gamesPlayed: 'Deals Played',
+		gamesWon: 'Deals Won',
+		winRate: 'Win Rate',
+		bestTime: 'Best Time',
+		bestMoves: 'Fewest Moves',
+		noStatsYet: 'Complete a deal to start tracking your FreeCell records.',
+	},
+	lobby: {
+		chooseDifficulty: 'Choose Difficulty',
+		resumeSubtitle: '{{difficulty}} · Deal #{{seed}} · {{moves}} moves',
+		resumeAction: 'Resume Deal',
+	},
+	aria: {
+		boardLabel: 'FreeCell playing field',
+		topRowLabel: 'Free cells and foundations',
+		tableauLabel: 'Eight tableau cascades',
+		freeCellLabel: 'Free cell {{number}}',
+		freeCellEmpty: 'Empty free cell {{number}}',
+		foundationLabel: '{{suit}} foundation',
+		foundationEmpty: 'Empty {{suit}} foundation',
+		cascadeLabel: 'Cascade {{number}}',
+		cascadeEmpty: 'Empty cascade {{number}}',
+		selectedCard: 'Selected {{card}}',
+		selectedStack: 'Selected {{count}} cards starting with {{card}}',
+		selectionCleared: 'Selection cleared',
+		movedCard: 'Moved {{card}} to {{target}}',
+		movedStack: 'Moved {{count}} cards to {{target}}',
+		autoFoundationMoved: 'Auto-moved {{count}} safe cards to foundations',
+		invalidMove: 'That move is not legal',
+		capacityExceeded: 'Cannot move {{required}} cards; current supermove capacity is {{available}}',
+		deadlockAnnounce: 'No legal moves remaining. Undo to recover or start a new deal.',
+		victoryAnnounce: 'Deal cleared! All 52 cards placed on foundations.',
+	},
+} as const satisfies FreeCellTranslationContract;

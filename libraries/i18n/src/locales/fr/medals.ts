@@ -1053,4 +1053,124 @@ export const frMedals = {
 			desc: 'Résolvez une grille Moyen, Difficile ou Expert en moins de 60 secondes.',
 		},
 	},
+	freecell: {
+		first_win: {
+			title: 'Première Fondation',
+			desc: 'Réussissez votre première donne de FreeCell quelle que soit la difficulté.',
+		},
+		victories: {
+			title: 'Architecte des Cartes',
+			desc: 'Gagnez des donnes de FreeCell : Bronze à 5, Argent à 25 et Or à 100.',
+		},
+		streaks: {
+			title: 'Série Ininterrompue',
+			desc: 'Atteignez une série de victoires consécutives : Bronze à 3, Argent à 7 et Or à 15.',
+		},
+		speedrun: {
+			title: 'Donne Éclair',
+			desc: 'Gagnez une donne sous le temps cible : Bronze sous 5 min, Argent sous 3 min et Or sous 2 min.',
+		},
+		flawless: {
+			title: 'Clairvoyance Pure',
+			desc: 'Gagnez une donne Classique, Défi ou Cellules réduites sans aucune annulation.',
+		},
+		minimalist: {
+			title: 'Tacticien Minimaliste',
+			desc: 'Gagnez une donne 4 cellules (Classique ou Défi) sans jamais occuper plus de 2 cellules libres à la fois.',
+		},
+		tight_master: {
+			title: 'Maître des Cellules Réduites',
+			desc: 'Gagnez une donne en mode Expert Cellules réduites (2 cellules libres).',
+		},
+	},
+	klondike: {
+		first_win: {
+			title: 'Premier Tableau Réussi',
+			desc: 'Gagnez votre première donne de Klondike quelle que soit la difficulté.',
+		},
+		victories: {
+			title: 'Vétéran du Klondike',
+			desc: 'Gagnez des donnes de Klondike : Bronze à 5, Argent à 25 et Or à 100.',
+		},
+		streaks: {
+			title: 'Série Dorée',
+			desc: 'Atteignez une série de victoires consécutives : Bronze à 3, Argent à 7 et Or à 15.',
+		},
+		speedrun: {
+			title: 'Pioche Éclair',
+			desc: 'Gagnez une donne sous le temps cible : Bronze sous 5 min, Argent sous 3 min et Or sous 2 min.',
+		},
+		flawless: {
+			title: 'Parcours Parfait',
+			desc: 'Gagnez une donne Pioche 1 Classique, Pioche 3 Gagnable ou Pioche 3 Strict sans aucune annulation.',
+		},
+		draw3_master: {
+			title: 'Tacticien Pioche 3',
+			desc: 'Gagnez une donne de Klondike en mode Pioche 3 (Difficile ou Expert).',
+		},
+		strict_champion: {
+			title: 'Champion des 3 Passages',
+			desc: 'Gagnez une donne en mode Expert Pioche 3 (Strict) dans la limite des 3 passages.',
+		},
+	},
+	spider: {
+		first_win: {
+			title: 'Première Toile Démêlée',
+			desc: 'Gagnez votre première donne de Spider dans n’importe quelle difficulté.',
+		},
+		victories: {
+			title: 'Vétéran du Spider',
+			desc: 'Gagnez des donnes de Spider : Bronze à 5, Argent à 25 et Or à 100.',
+		},
+		streaks: {
+			title: 'Série de Soie',
+			desc: 'Atteignez une série de victoires : Bronze à 3, Argent à 7 et Or à 15.',
+		},
+		speedrun: {
+			title: 'Tisseur Rapide',
+			desc: 'Gagnez sous le temps cible : Bronze sous 10 min, Argent sous 6 min et Or sous 4 min.',
+		},
+		flawless: {
+			title: 'Sans Faute',
+			desc: 'Gagnez une donne à 2 ou 4 couleurs sans aucune annulation.',
+		},
+		two_suit_master: {
+			title: 'Tacticien 2 Couleurs',
+			desc: 'Gagnez une donne de Spider avec 2 couleurs ou plus (Moyen, Difficile ou Expert).',
+		},
+		four_suit_champion: {
+			title: 'Champion 4 Couleurs',
+			desc: 'Gagnez une donne de Spider avec les 4 couleurs (Difficile ou Expert).',
+		},
+	},
+	tripeaks: {
+		first_win: {
+			title: 'Premier Sommet',
+			desc: 'Réussissez votre première donne de TriPeaks dans n’importe quelle difficulté.',
+		},
+		victories: {
+			title: 'Alpiniste des Cartes',
+			desc: 'Gagnez des donnes de TriPeaks : Bronze à 5, Argent à 25 et Or à 100.',
+		},
+		streaks: {
+			title: 'Série Alpine',
+			desc: 'Atteignez une série de victoires : Bronze à 3, Argent à 7 et Or à 15.',
+		},
+		speedrun: {
+			title: 'Ascension Éclair',
+			desc: 'Gagnez sous le temps cible : Bronze sous 3 min, Argent sous 2 min et Or sous 75 s.',
+		},
+		flawless: {
+			title: 'Pas Assuré',
+			desc: 'Gagnez une donne Classique, Strict ou Marge Critique sans aucune annulation.',
+		},
+		combo_king: {
+			title: 'Roi du Combo',
+			desc: 'Enchaînez les cartes sans piocher : Bronze à 8, Argent à 12 et Or à 16.',
+		},
+		nowrap_master: {
+			title: 'Maître Sans Boucle',
+			desc: 'Gagnez une donne de TriPeaks sans boucle Roi-As (Difficile ou Expert).',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

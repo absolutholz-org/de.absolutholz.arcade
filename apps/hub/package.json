@@ -1,6 +1,6 @@
 {
 	"name": "@arcade/hub",
-	"version": "1.0.2",
+	"version": "1.10.1",
 	"private": true,
 	"type": "module",
 	"scripts": {
@@ -17,6 +17,7 @@
 		"@arcade/lib-storage": "workspace:*",
 		"@arcade/lib-ui": "workspace:*",
 		"@arcade/lib-user": "workspace:*",
+		"@arcade/card-deck": "workspace:*",
 		"@arcade/table-compass": "workspace:*",
 		"@astrojs/react": "catalog:",
 		"astro": "catalog:",

@@ -440,6 +440,90 @@ export const GAME_REGISTRY: Readonly<Record<GameId, GameMetadata>> = {
 			sessionLength: ['snack-under-3m', 'standard-5-10m'],
 		},
 	},
+	freecell: {
+		id: 'freecell',
+		route: '/freecell',
+		assets: {
+			icon: '♠️',
+		},
+		i18nNamespace: 'freecell',
+		mode: 'singleplayer',
+		statsOutcomeModel: 'win-loss',
+		category: {
+			primary: 'card-board',
+			secondary: 'logic-deduction',
+		},
+		tags: {
+			mechanics: ['sorting', 'deduction', 'number-logic', 'hand-management'],
+			inputs: ['touch-optimized', 'keyboard-controls', 'tap-only', 'drag-and-drop'],
+			pacing: ['speedrun-timer', 'undo-friendly', 'move-efficiency'],
+			modes: ['single-player', 'procedural-endless'],
+			sessionLength: ['standard-5-10m', 'deep-15m-plus'],
+		},
+	},
+	klondike: {
+		id: 'klondike',
+		route: '/klondike',
+		assets: {
+			icon: '🃏',
+		},
+		i18nNamespace: 'klondike',
+		mode: 'singleplayer',
+		statsOutcomeModel: 'win-loss',
+		category: {
+			primary: 'card-board',
+			secondary: 'casual-sorting',
+		},
+		tags: {
+			mechanics: ['sorting', 'number-logic', 'hand-management'],
+			inputs: ['touch-optimized', 'keyboard-controls', 'tap-only', 'drag-and-drop'],
+			pacing: ['speedrun-timer', 'undo-friendly', 'move-efficiency'],
+			modes: ['single-player', 'procedural-endless'],
+			sessionLength: ['snack-under-3m', 'standard-5-10m'],
+		},
+	},
+	spider: {
+		id: 'spider',
+		route: '/spider',
+		assets: {
+			icon: '🕷️',
+		},
+		i18nNamespace: 'spider',
+		mode: 'singleplayer',
+		statsOutcomeModel: 'win-loss',
+		category: {
+			primary: 'card-board',
+			secondary: 'casual-sorting',
+		},
+		tags: {
+			mechanics: ['sorting', 'number-logic', 'hand-management'],
+			inputs: ['touch-optimized', 'keyboard-controls', 'tap-only', 'drag-and-drop'],
+			pacing: ['speedrun-timer', 'undo-friendly', 'move-efficiency'],
+			modes: ['single-player', 'procedural-endless'],
+			sessionLength: ['standard-5-10m', 'deep-15m-plus'],
+		},
+	},
+	tripeaks: {
+		id: 'tripeaks',
+		route: '/tripeaks',
+		assets: {
+			icon: '⛰️',
+		},
+		i18nNamespace: 'tripeaks',
+		mode: 'singleplayer',
+		statsOutcomeModel: 'win-loss',
+		category: {
+			primary: 'card-board',
+			secondary: 'casual-sorting',
+		},
+		tags: {
+			mechanics: ['sorting', 'number-logic', 'pattern-recognition', 'hand-management'],
+			inputs: ['touch-optimized', 'keyboard-controls', 'tap-only'],
+			pacing: ['speedrun-timer', 'undo-friendly', 'move-efficiency'],
+			modes: ['single-player', 'procedural-endless'],
+			sessionLength: ['snack-under-3m', 'standard-5-10m'],
+		},
+	},
 };
 
 /**
@@ -492,6 +576,16 @@ export const TOOL_REGISTRY: Readonly<Record<ToolId, ToolDefinition>> = {
 		},
 		i18nKey: 'tools.table-compass',
 		tags: ['tool', 'tabletop', 'utility', 'turn-order', 'first-player'],
+	},
+	'card-deck': {
+		id: 'card-deck',
+		name: 'Card Deck',
+		route: '/tools/card-deck',
+		assets: {
+			icon: '🃏',
+		},
+		i18nKey: 'tools.card-deck',
+		tags: ['tool', 'tabletop', 'utility', 'cards', 'deck'],
 	},
 };
 

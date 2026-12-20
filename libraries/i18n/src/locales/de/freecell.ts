@@ -1,0 +1,113 @@
+import type { FreeCellTranslationContract } from '../../schemas/freecell.schema.js';
+
+export const deFreeCell = {
+	title: 'FreeCell',
+	description: 'Sortiere alle Karten mithilfe freier Zellen auf die vier Ablagen.',
+	difficulty: {
+		label: 'Schwierigkeit',
+		easy: 'Entspannt',
+		easyDesc: '4 freie Zellen · zugängliche Partien mit freien Assen und Zweien',
+		medium: 'Klassisch',
+		mediumDesc: '4 freie Zellen · ausgewogene, vom Solver geprüfte Partien',
+		hard: 'Herausforderung',
+		hardDesc: '4 freie Zellen · tief liegende niedrige Karten und taktisches Planen',
+		expert: 'Enge Zellen',
+		expertDesc: '2 freie Zellen · geprüfte lösbare Partien bei knapper Kapazität',
+	},
+	controls: {
+		undo: 'Rückgängig',
+		redo: 'Wiederholen',
+		hint: 'Hinweis',
+		autoComplete: 'Auto-Abschluss',
+		pause: 'Pause',
+		resume: 'Fortsetzen',
+		restart: 'Partie neu starten',
+		newDeal: 'Neue Partie',
+		backToLobby: 'Zur Lobby',
+	},
+	settings: {
+		title: 'FreeCell-Einstellungen',
+		autoMoveToFoundation: {
+			label: 'Sicheres Auto-Ablegen',
+			description:
+				'Karten automatisch auf die Ablagen legen, sobald sie keine andersfarbigen Karten mehr blockieren können.',
+		},
+		tapToAutoMove: {
+			label: 'Einzelklick-Zug',
+			description:
+				'Tippen bewegt eine Karte oder Sequenz direkt auf das beste gültige Ziel statt sie erst auszuwählen.',
+		},
+		confirmDealAbandon: {
+			label: 'Abbruch bestätigen',
+			description:
+				'Nachfragen, bevor eine begonnene Partie für eine neue Partie abgebrochen und als Niederlage gewertet wird.',
+		},
+	},
+	status: {
+		movesCount: '{{count}} Züge',
+		dealNumber: 'Partie #{{seed}}',
+		paused: 'Spiel pausiert',
+		pausedDescription: 'Deine Partie und der Timer sind pausiert. Setze fort, sobald du bereit bist.',
+		resumed: 'Spiel fortgesetzt',
+		solved: 'Alle Ablagen vollständig!',
+		deadlock: 'Keine gültigen Züge mehr',
+		autoCompleteReady: 'Bereit für Auto-Abschluss',
+		hintApplied: 'Hinweis markiert',
+		noHintAvailable: 'Keine gültigen Züge verfügbar',
+	},
+	dialogs: {
+		abandonTitle: 'Neue Partie starten?',
+		abandonDescription:
+			'Eine neue Partie zu starten wertet die aktuelle Partie als Niederlage. Mit „Partie neu starten“ spielst du dieselbe Verteilung ab Zug 0 ohne Niederlage.',
+		abandonConfirm: 'Abbrechen & Neu geben',
+		abandonCancel: 'Weiterspielen',
+		deadlockTitle: 'Keine gültigen Züge mehr',
+		deadlockDescription:
+			'In dieser Stellung gibt es keine erlaubten Züge. Du kannst ohne Nachteil rückgängig machen oder eine neue Partie starten (zählt als Niederlage).',
+		deadlockUndo: 'Letzten Zug rückgängig',
+		deadlockNewDeal: 'Neue Partie starten',
+	},
+	victory: {
+		title: 'Partie gelöst!',
+		congratulations: 'Alle vier Farben liegen vollständig vom Ass bis zum König.',
+		timeElapsed: 'Zeit',
+		moves: 'Züge',
+		undos: 'Rückgängig',
+		playAgain: 'Neue Partie',
+	},
+	stats: {
+		title: 'FreeCell-Statistiken',
+		gamesPlayed: 'Gespielte Partien',
+		gamesWon: 'Gewonnene Partien',
+		winRate: 'Siegquote',
+		bestTime: 'Bestzeit',
+		bestMoves: 'Wenigste Züge',
+		noStatsYet: 'Schließe eine Partie ab, um deine FreeCell-Bestwerte zu erfassen.',
+	},
+	lobby: {
+		chooseDifficulty: 'Schwierigkeit wählen',
+		resumeSubtitle: '{{difficulty}} · Partie #{{seed}} · {{moves}} Züge',
+		resumeAction: 'Partie fortsetzen',
+	},
+	aria: {
+		boardLabel: 'FreeCell-Spielfeld',
+		topRowLabel: 'Freie Zellen und Ablagen',
+		tableauLabel: 'Acht Tableau-Spalten',
+		freeCellLabel: 'Freie Zelle {{number}}',
+		freeCellEmpty: 'Leere freie Zelle {{number}}',
+		foundationLabel: '{{suit}}-Ablage',
+		foundationEmpty: 'Leere {{suit}}-Ablage',
+		cascadeLabel: 'Spalte {{number}}',
+		cascadeEmpty: 'Leere Spalte {{number}}',
+		selectedCard: '{{card}} ausgewählt',
+		selectedStack: '{{count}} Karten ab {{card}} ausgewählt',
+		selectionCleared: 'Auswahl aufgehoben',
+		movedCard: '{{card}} nach {{target}} bewegt',
+		movedStack: '{{count}} Karten nach {{target}} bewegt',
+		autoFoundationMoved: '{{count}} sichere Karten automatisch abgelegt',
+		invalidMove: 'Dieser Zug ist nicht erlaubt',
+		capacityExceeded: 'Kann {{required}} Karten nicht bewegen; aktuelle Kapazität ist {{available}}',
+		deadlockAnnounce: 'Keine gültigen Züge mehr. Mache einen Zug rückgängig oder starte eine neue Partie.',
+		victoryAnnounce: 'Partie gelöst! Alle 52 Karten liegen auf den Ablagen.',
+	},
+} as const satisfies FreeCellTranslationContract;

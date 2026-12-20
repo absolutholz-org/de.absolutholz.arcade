@@ -1053,4 +1053,124 @@ export const ptMedals = {
 			desc: 'Resolva uma grade Médio, Difícil ou Especialista em menos de 60 segundos.',
 		},
 	},
+	freecell: {
+		first_win: {
+			title: 'Primeira Fundação',
+			desc: 'Conclua sua primeira distribuição de FreeCell em qualquer dificuldade.',
+		},
+		victories: {
+			title: 'Arquiteto de Cartas',
+			desc: 'Vença distribuições de FreeCell: Bronze em 5, Prata em 25 e Ouro em 100.',
+		},
+		streaks: {
+			title: 'Sequência Imbatível',
+			desc: 'Alcance uma sequência de vitórias consecutivas: Bronze em 3, Prata em 7 e Ouro em 15.',
+		},
+		speedrun: {
+			title: 'Distribuição Veloz',
+			desc: 'Vença dentro da meta de tempo: Bronze abaixo de 5 min, Prata abaixo de 3 min e Ouro abaixo de 2 min.',
+		},
+		flawless: {
+			title: 'Visão Pura',
+			desc: 'Vença uma distribuição Clássico, Desafio ou Células Justas sem usar Desfazer.',
+		},
+		minimalist: {
+			title: 'Estrategista Minimalista',
+			desc: 'Vença uma distribuição de 4 células (Clássico ou Desafio) sem nunca ocupar mais de 2 células livres ao mesmo tempo.',
+		},
+		tight_master: {
+			title: 'Mestre das Células Justas',
+			desc: 'Vença uma distribuição no modo Especialista Células Justas (2 células livres).',
+		},
+	},
+	klondike: {
+		first_win: {
+			title: 'Primeira Vitória no Klondike',
+			desc: 'Vença sua primeira distribuição de Klondike em qualquer dificuldade.',
+		},
+		victories: {
+			title: 'Veterano do Klondike',
+			desc: 'Vença distribuições de Klondike: Bronze em 5, Prata em 25 e Ouro em 100.',
+		},
+		streaks: {
+			title: 'Sequência Dourada',
+			desc: 'Alcance uma sequência de vitórias consecutivas: Bronze em 3, Prata em 7 e Ouro em 15.',
+		},
+		speedrun: {
+			title: 'Compra Veloz',
+			desc: 'Vença dentro da meta de tempo: Bronze abaixo de 5 min, Prata abaixo de 3 min e Ouro abaixo de 2 min.',
+		},
+		flawless: {
+			title: 'Jogada Impecável',
+			desc: 'Vença em Comprar 1 (Clássico), Comprar 3 (Vencível) ou Comprar 3 (Estrito) sem usar Desfazer.',
+		},
+		draw3_master: {
+			title: 'Estrategista de 3 Cartas',
+			desc: 'Vença uma distribuição de Klondike no modo Comprar 3 (Difícil ou Especialista).',
+		},
+		strict_champion: {
+			title: 'Campeão das 3 Passagens',
+			desc: 'Vença no modo Especialista Comprar 3 (Estrito) dentro do limite de 3 passagens pelo monte.',
+		},
+	},
+	spider: {
+		first_win: {
+			title: 'Primeira Teia Resolvida',
+			desc: 'Vença sua primeira partida de Spider em qualquer dificuldade.',
+		},
+		victories: {
+			title: 'Veterano de Spider',
+			desc: 'Vença partidas de Spider: Bronze em 5, Prata em 25 e Ouro em 100.',
+		},
+		streaks: {
+			title: 'Sequência de Seda',
+			desc: 'Alcance uma sequência de vitórias: Bronze em 3, Prata em 7 e Ouro em 15.',
+		},
+		speedrun: {
+			title: 'Tecelão Veloz',
+			desc: 'Vença abaixo do tempo alvo: Bronze em menos de 10m, Prata em 6m e Ouro em 4m.',
+		},
+		flawless: {
+			title: 'Sem Desfazer',
+			desc: 'Vença uma partida de 2 ou 4 naipes sem usar Desfazer.',
+		},
+		two_suit_master: {
+			title: 'Estrategista de 2 Naipes',
+			desc: 'Vença uma partida de Spider com 2 ou mais naipes (Médio, Difícil ou Especialista).',
+		},
+		four_suit_champion: {
+			title: 'Campeão dos 4 Naipes',
+			desc: 'Vença uma partida de Spider usando todos os 4 naipes (Difícil ou Especialista).',
+		},
+	},
+	tripeaks: {
+		first_win: {
+			title: 'Primeiro Cume',
+			desc: 'Limpe sua primeira partida de TriPeaks em qualquer dificuldade.',
+		},
+		victories: {
+			title: 'Alpinista de Cartas',
+			desc: 'Vença partidas de TriPeaks: Bronze em 5, Prata em 25 e Ouro em 100.',
+		},
+		streaks: {
+			title: 'Sequência Alpina',
+			desc: 'Alcance uma sequência de vitórias: Bronze em 3, Prata em 7 e Ouro em 15.',
+		},
+		speedrun: {
+			title: 'Escalada Veloz',
+			desc: 'Vença abaixo do tempo alvo: Bronze em 3m, Prata em 2m e Ouro em 75s.',
+		},
+		flawless: {
+			title: 'Passo Firme',
+			desc: 'Vença em Clássico, Estrito ou Margem Exata sem usar Desfazer.',
+		},
+		combo_king: {
+			title: 'Rei do Combo',
+			desc: 'Encadeie cartas seguidas sem comprar: Bronze em 8, Prata em 12 e Ouro em 16.',
+		},
+		nowrap_master: {
+			title: 'Mestre Sem Ciclo',
+			desc: 'Vença uma partida de TriPeaks sem ciclo Rei-Ás (Difícil ou Especialista).',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

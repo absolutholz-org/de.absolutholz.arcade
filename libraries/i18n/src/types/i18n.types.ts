@@ -7,7 +7,9 @@ import type { ColorFloodSchema, ColorFloodTranslationContract } from '../schemas
 import type { ColorMapSchema, ColorMapTranslationContract } from '../schemas/color-map.schema.js';
 import type { CommonSchema, CommonTranslationContract } from '../schemas/common.schema.js';
 import type { DiceBingoSchema, DiceBingoTranslationContract } from '../schemas/dice-bingo.schema.js';
+import type { FreeCellSchema, FreeCellTranslationContract } from '../schemas/freecell.schema.js';
 import type { FutoshikiSchema, FutoshikiTranslationContract } from '../schemas/futoshiki.schema.js';
+import type { KlondikeSchema, KlondikeTranslationContract } from '../schemas/klondike.schema.js';
 import type { LasersSchema, LasersTranslationContract } from '../schemas/lasers.schema.js';
 import type { LiquidSortSchema, LiquidSortTranslationContract } from '../schemas/liquid-sort.schema.js';
 import type { MedalsSchema, MedalsTranslationContract } from '../schemas/medals.schema.js';
@@ -15,12 +17,14 @@ import type { MinesweeperSchema, MinesweeperTranslationContract } from '../schem
 import type { NetSchema, NetTranslationContract } from '../schemas/net.schema.js';
 import type { NonogramSchema, NonogramTranslationContract } from '../schemas/nonogram.schema.js';
 import type { PentominoesSchema, PentominoesTranslationContract } from '../schemas/pentominoes.schema.js';
+import type { SpiderSchema, SpiderTranslationContract } from '../schemas/spider.schema.js';
 import type { StarBattleSchema, StarBattleTranslationContract } from '../schemas/star-battle.schema.js';
 import type { SudokuSchema, SudokuTranslationContract } from '../schemas/sudoku.schema.js';
 import type { TaxonomySchema, TaxonomyTranslationContract } from '../schemas/taxonomy.schema.js';
 import type { TentsSchema, TentsTranslationContract } from '../schemas/tents.schema.js';
 import type { TicTacToeSchema, TicTacToeTranslationContract } from '../schemas/tictactoe.schema.js';
 import type { TracksSchema, TracksTranslationContract } from '../schemas/tracks.schema.js';
+import type { TriPeaksSchema, TriPeaksTranslationContract } from '../schemas/tripeaks.schema.js';
 import type { UndeadSchema, UndeadTranslationContract } from '../schemas/undead.schema.js';
 import type { UntangleSchema, UntangleTranslationContract } from '../schemas/untangle.schema.js';
 
@@ -55,6 +59,10 @@ export type CodebreakerTranslationKey = LeafKeys<CodebreakerSchema> | `codebreak
 export type UndeadTranslationKey = LeafKeys<UndeadSchema> | `undead.${LeafKeys<UndeadSchema>}`;
 export type CascadeTranslationKey = LeafKeys<CascadeSchema> | `cascade.${LeafKeys<CascadeSchema>}`;
 export type LasersTranslationKey = LeafKeys<LasersSchema> | `lasers.${LeafKeys<LasersSchema>}`;
+export type FreeCellTranslationKey = LeafKeys<FreeCellSchema> | `freecell.${LeafKeys<FreeCellSchema>}`;
+export type KlondikeTranslationKey = LeafKeys<KlondikeSchema> | `klondike.${LeafKeys<KlondikeSchema>}`;
+export type SpiderTranslationKey = LeafKeys<SpiderSchema> | `spider.${LeafKeys<SpiderSchema>}`;
+export type TriPeaksTranslationKey = LeafKeys<TriPeaksSchema> | `tripeaks.${LeafKeys<TriPeaksSchema>}`;
 export type MedalsTranslationKey = LeafKeys<MedalsSchema> | `medals.${LeafKeys<MedalsSchema>}`;
 export type TaxonomyTranslationKey = LeafKeys<TaxonomySchema> | `taxonomy.${LeafKeys<TaxonomySchema>}`;
 
@@ -81,6 +89,10 @@ export type TranslationKey =
 	| UndeadTranslationKey
 	| CascadeTranslationKey
 	| LasersTranslationKey
+	| FreeCellTranslationKey
+	| KlondikeTranslationKey
+	| SpiderTranslationKey
+	| TriPeaksTranslationKey
 	| MedalsTranslationKey
 	| TaxonomyTranslationKey;
 
@@ -117,6 +129,10 @@ export type TranslationResources = Record<
 		readonly undead: UndeadTranslationContract;
 		readonly cascade: CascadeTranslationContract;
 		readonly lasers: LasersTranslationContract;
+		readonly freecell: FreeCellTranslationContract;
+		readonly klondike: KlondikeTranslationContract;
+		readonly spider: SpiderTranslationContract;
+		readonly tripeaks: TriPeaksTranslationContract;
 		readonly medals: MedalsTranslationContract;
 		readonly taxonomy: TaxonomyTranslationContract;
 	}

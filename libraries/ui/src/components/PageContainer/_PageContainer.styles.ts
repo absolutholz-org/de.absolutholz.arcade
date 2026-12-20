@@ -14,6 +14,8 @@ export const PageContainer = styled.div`
 	margin-inline: auto;
 	padding-inline: var(--page-content-padding);
 	width: 100%;
+	min-width: 0;
+	max-width: 100%;
 
 	&[data-padding='slim'] {
 		--page-content-padding: ${space('sm')};

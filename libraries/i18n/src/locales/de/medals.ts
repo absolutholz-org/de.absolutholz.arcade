@@ -1053,4 +1053,124 @@ export const deMedals = {
 			desc: 'Löse ein mittleres, schweres oder Experten-Rätsel in unter 60 Sekunden.',
 		},
 	},
+	freecell: {
+		first_win: {
+			title: 'Erste Ablage',
+			desc: 'Löse deine erste FreeCell-Partie auf beliebiger Schwierigkeit.',
+		},
+		victories: {
+			title: 'Kartenarchitekt',
+			desc: 'Gewinne FreeCell-Partien: Bronze bei 5, Silber bei 25 und Gold bei 100.',
+		},
+		streaks: {
+			title: 'Siegesfolge',
+			desc: 'Erreiche eine Gewinnserie: Bronze bei 3, Silber bei 7 und Gold bei 15.',
+		},
+		speedrun: {
+			title: 'Schnellspieler',
+			desc: 'Gewinne eine Partie im Zeitlimit: Bronze unter 5 Min., Silber unter 3 Min. und Gold unter 2 Min.',
+		},
+		flawless: {
+			title: 'Reine Weitsicht',
+			desc: 'Gewinne eine Partie auf Klassisch, Herausforderung oder Enge Zellen ganz ohne Rückgängig.',
+		},
+		minimalist: {
+			title: 'Minimalist',
+			desc: 'Gewinne eine 4-Zellen-Partie (Klassisch oder Herausforderung) mit höchstens 2 gleichzeitig belegten freien Zellen.',
+		},
+		tight_master: {
+			title: 'Meister der engen Zellen',
+			desc: 'Gewinne eine Partie im Experten-Modus „Enge Zellen“ (2 freie Zellen).',
+		},
+	},
+	klondike: {
+		first_win: {
+			title: 'Erster Durchbruch',
+			desc: 'Gewinne deine erste Klondike-Partie auf beliebiger Schwierigkeit.',
+		},
+		victories: {
+			title: 'Klondike-Veteran',
+			desc: 'Gewinne Klondike-Partien: Bronze bei 5, Silber bei 25 und Gold bei 100.',
+		},
+		streaks: {
+			title: 'Goldene Serie',
+			desc: 'Erreiche eine Gewinnserie: Bronze bei 3, Silber bei 7 und Gold bei 15.',
+		},
+		speedrun: {
+			title: 'Schnellzieher',
+			desc: 'Gewinne eine Partie im Zeitlimit: Bronze unter 5 Min., Silber unter 3 Min. und Gold unter 2 Min.',
+		},
+		flawless: {
+			title: 'Makelloser Durchgang',
+			desc: 'Gewinne eine Partie auf 1 Karte (Klassisch), 3 Karten (Lösbar) oder 3 Karten (Streng) ganz ohne Rückgängig.',
+		},
+		draw3_master: {
+			title: '3-Karten-Taktiker',
+			desc: 'Gewinne eine Klondike-Partie im 3-Karten-Modus (Schwer oder Experte).',
+		},
+		strict_champion: {
+			title: 'Meister der 3 Durchläufe',
+			desc: 'Gewinne eine Partie im Experten-Modus „3 Karten (Streng)“ innerhalb des 3-Durchlauf-Limits.',
+		},
+	},
+	spider: {
+		first_win: {
+			title: 'Erstes Netz gelöst',
+			desc: 'Gewinne deine erste Spider-Partie auf einer beliebigen Schwierigkeit.',
+		},
+		victories: {
+			title: 'Spider-Veteran',
+			desc: 'Gewinne Spider-Partien: Bronze ab 5, Silber ab 25 und Gold ab 100.',
+		},
+		streaks: {
+			title: 'Seidenserie',
+			desc: 'Erreiche eine Siegesserie: Bronze ab 3, Silber ab 7 und Gold ab 15.',
+		},
+		speedrun: {
+			title: 'Flinker Weber',
+			desc: 'Gewinne eine Partie unter der Zielzeit: Bronze unter 10 Min., Silber unter 6 Min., Gold unter 4 Min.',
+		},
+		flawless: {
+			title: 'Fehlerfrei entwirrt',
+			desc: 'Gewinne eine Partie mit 2 oder 4 Farben ganz ohne Rückgängig.',
+		},
+		two_suit_master: {
+			title: 'Zweifarben-Taktiker',
+			desc: 'Gewinne eine Spider-Partie mit 2 oder mehr Farben (Mittel, Schwer oder Experte).',
+		},
+		four_suit_champion: {
+			title: 'Vierfarben-Champion',
+			desc: 'Gewinne eine Spider-Partie mit allen 4 Farben (Schwer oder Experte).',
+		},
+	},
+	tripeaks: {
+		first_win: {
+			title: 'Erster Gipfel',
+			desc: 'Räume deine erste TriPeaks-Partie auf beliebiger Schwierigkeit ab.',
+		},
+		victories: {
+			title: 'Gipfelstürmer',
+			desc: 'Gewinne TriPeaks-Partien: Bronze ab 5, Silber ab 25 und Gold ab 100.',
+		},
+		streaks: {
+			title: 'Höhenflug',
+			desc: 'Erreiche eine Siegesserie: Bronze ab 3, Silber ab 7 und Gold ab 15.',
+		},
+		speedrun: {
+			title: 'Gipfelsprint',
+			desc: 'Gewinne unter der Zielzeit: Bronze unter 3 Min., Silber unter 2 Min. und Gold unter 75 Sek.',
+		},
+		flawless: {
+			title: 'Trittsicher',
+			desc: 'Gewinne eine Partie ab Klassisch (Übergang) ganz ohne Rückgängig.',
+		},
+		combo_king: {
+			title: 'Kombo-König',
+			desc: 'Spiele Karten in Folge ohne Nachziehen: Bronze ab 8, Silber ab 12 und Gold ab 16.',
+		},
+		nowrap_master: {
+			title: 'Meister ohne Übergang',
+			desc: 'Gewinne eine TriPeaks-Partie ohne König-Ass-Übergang (Schwer oder Experte).',
+		},
+	},
 } as const satisfies MedalsTranslationContract;
