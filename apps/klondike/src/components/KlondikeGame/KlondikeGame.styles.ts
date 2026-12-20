@@ -17,6 +17,11 @@ export const BoardContainer = styled.div`
 		gap: 0.5rem;
 		padding: 0;
 	}
+
+	@media (max-width: 480px) {
+		gap: 0.375rem;
+		padding: 0;
+	}
 `;
 
 export const TopRowGrid = styled.div`
@@ -168,4 +173,10 @@ export const DialogActions = styled.div`
 	justify-content: flex-end;
 	gap: 0.75rem;
 	width: 100%;
+`;
+
+export const MobileHiddenSuffix = styled.span`
+	@media (max-width: 480px) {
+		display: none;
+	}
 `;

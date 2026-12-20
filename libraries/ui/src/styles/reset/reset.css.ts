@@ -24,6 +24,8 @@ export const reset = `
 	html,
 	body {
 		min-height: 100dvh;
+		max-width: 100%;
+		overflow-x: clip;
 		scrollbar-gutter: stable; /* Preserves layout during scroll */
 		@media (prefers-reduced-motion: no-preference) {
 			scroll-behavior: smooth;

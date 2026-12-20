@@ -69,6 +69,9 @@ export const globalStyles = css`
 		/* Main content landmark flex expansion for sticky footer */
 		main#main-content {
 			flex: 1;
+			width: 100%;
+			min-width: 0;
+			max-width: 100%;
 		}
 
 		/* Global link styling (Option 1: Context-aware underline) */
@@ -155,6 +158,9 @@ export const getGlobalStyles = (themesetCss: string = themesetBaseCss): string =
 	/* Main content landmark flex expansion for sticky footer */
 	main#main-content {
 		flex: 1;
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
 	}
 
 	/* Global link styling (Option 1: Context-aware underline) */

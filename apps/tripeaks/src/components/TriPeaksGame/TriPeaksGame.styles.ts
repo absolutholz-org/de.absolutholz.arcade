@@ -8,7 +8,7 @@ export const BoardContainer = styled.div`
 	gap: 1.25rem;
 	width: 100%;
 	min-width: 0;
-	max-width: 56rem;
+	max-width: min(56rem, 100%);
 	margin: 0 auto;
 	flex: 1;
 	min-height: 0;
@@ -17,6 +17,25 @@ export const BoardContainer = styled.div`
 	@media (max-width: 600px) {
 		gap: 0.875rem;
 		padding: 0.25rem 0;
+	}
+`;
+
+/**
+ * Horizontal pan container on narrow viewports (<= 600px) so all 10 base cards
+ * stay legible and tappable while the Stock + Waste row remains pinned below.
+ */
+export const PyramidScrollContainer = styled.div`
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+
+	@media (max-width: 600px) {
+		overflow-x: auto;
+		overflow-y: visible;
+		-webkit-overflow-scrolling: touch;
+		overscroll-behavior-x: contain;
+		padding-inline: 0.25rem;
+		padding-bottom: 0.375rem;
 	}
 `;
 
@@ -33,7 +52,9 @@ export const PyramidGrid = styled.div`
 	min-width: 0;
 
 	@media (max-width: 600px) {
-		column-gap: 0.0625rem;
+		min-width: 34rem;
+		column-gap: 0.125rem;
+		margin-inline: auto;
 	}
 `;
 
@@ -201,4 +222,10 @@ export const DialogActions = styled.div`
 	justify-content: flex-end;
 	gap: 0.75rem;
 	width: 100%;
+`;
+
+export const MobileHiddenSuffix = styled.span`
+	@media (max-width: 480px) {
+		display: none;
+	}
 `;

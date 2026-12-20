@@ -986,13 +986,23 @@ function FreeCellGameInner({
 	const statusState =
 		status === 'won' ? 'solved' : status === 'deadlock' ? 'danger' : autoCompleteAvailable ? 'warning' : 'default';
 
+	const fullDifficultyLabel = t(`difficulty.${difficulty}`);
+	const parenIndex = fullDifficultyLabel.indexOf(' (');
+	const primaryDifficultyLabel = parenIndex === -1 ? fullDifficultyLabel : fullDifficultyLabel.slice(0, parenIndex);
+	const difficultySuffix = parenIndex === -1 ? null : fullDifficultyLabel.slice(parenIndex);
+
 	return (
 		<GameLayout
 			header={
 				<GameHeader
 					backHref={`/freecell/${activeLang}/`}
 					backLabel={t('controls.backToLobby')}
-					title={`${t('title')} · ${t(`difficulty.${difficulty}`)}`}
+					title={
+						<>
+							{t('title')} · {primaryDifficultyLabel}
+							{difficultySuffix && <S.MobileHiddenSuffix>{difficultySuffix}</S.MobileHiddenSuffix>}
+						</>
+					}
 					onOpenRules={() => setIsRulesOpen(true)}
 					rulesLabel={tCommon('navigation.rules')}
 					onOpenSettings={() => setIsSettingsOpen(true)}

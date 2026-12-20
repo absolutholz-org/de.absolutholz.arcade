@@ -5,6 +5,9 @@ import { PageContainer } from '../PageContainer';
 import { Text } from '../Text';
 
 export const Header = styled.header`
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
 	padding-top: env(safe-area-inset-top, 0px);
 	border-bottom: 1px solid ${themeColor('container-2')};
 	background-color: ${themeColor('surface')};
@@ -43,4 +46,11 @@ export const Title = styled(Text)`
 	overflow: hidden;
 	font-weight: 600;
 	color: ${themeColor('text-1')};
+
+	@media (max-width: 480px) {
+		display: block;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		overflow: hidden;
+	}
 `;

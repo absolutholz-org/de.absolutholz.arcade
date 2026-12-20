@@ -1,5 +1,7 @@
 import type { FrenchCard, FrenchSuit } from '@arcade/lib-cards/french';
 import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
+import { Button } from '@arcade/lib-ui/components/Button';
+import { Icon } from '@arcade/lib-ui/components/Icon';
 import { PlayingCard } from '@arcade/lib-ui/components/PlayingCard';
 import { PlayingCardCascade } from '@arcade/lib-ui/components/PlayingCardCascade';
 import { PlayingCardSlot } from '@arcade/lib-ui/components/PlayingCardSlot';
@@ -163,7 +165,12 @@ export function SpiderBoard({
 	return (
 		<S.BoardContainer ref={boardRef} role="application" aria-label={t('aria.boardLabel')} onKeyDown={onKeyDown}>
 			<S.TopRowGrid role="group" aria-label={t('aria.topRowLabel')}>
-				{/* Columns 1-8: 8 Completed K->A Set Slots */}
+				{/* Stacked mobile heading (<= 600px): Completed Sets: X/8 */}
+				<S.MobileCompletedHeading>
+					{t('status.completedSetsHeading', { count: board.completedSets })}
+				</S.MobileCompletedHeading>
+
+				{/* Columns 1-8: 8 Full-Width Completed K->A Set Slots */}
 				{COMPLETED_SLOTS.map((slotIndex) => {
 					const completedSuit: FrenchSuit | undefined = board.completedSuits[slotIndex];
 					if (completedSuit) {
@@ -192,11 +199,11 @@ export function SpiderBoard({
 					);
 				})}
 
-				{/* Column 9: Spacer */}
+				{/* Column 9: Spacer (desktop only) */}
 				<S.TopRowSpacer aria-hidden="true" />
 
-				{/* Column 10: Stock (5 batches of 10 cards) */}
-				<S.PileCell>
+				{/* Column 10: Card-back Stock pile (desktop > 600px) */}
+				<S.PileCell data-desktop-stock="true">
 					{stockCount > 0 ? (
 						<PlayingCard
 							id={getFocusElementId({ zone: 'stock' })}
@@ -225,133 +232,153 @@ export function SpiderBoard({
 						</S.StockBadge>
 					)}
 				</S.PileCell>
+
+				{/* Mobile Deal Button (<= 600px) below the 8 set slots */}
+				<S.MobileDealRow>
+					<Button
+						type="button"
+						variant="secondary"
+						size="sm"
+						leadingIcon={<Icon name="shuffle" size="sm" />}
+						disabled={disabled || remainingDeals === 0}
+						aria-label={stockAriaLabel}
+						onClick={onActivateStock}
+					>
+						{remainingDeals > 0
+							? t('controls.dealCards', { count: remainingDeals })
+							: t('controls.dealCardsEmpty')}
+					</Button>
+				</S.MobileDealRow>
 			</S.TopRowGrid>
 
-			<S.TableauGrid role="group" aria-label={t('aria.tableauLabel')}>
-				{board.tableau.map((column, colIndex) => {
-					const targetKey = `tableau-${colIndex}`;
-					const runStart = getMovableRunStartIndex(column);
-					const density = getCascadeDensity(column.length);
+			<S.TableauScrollContainer>
+				<S.TableauGrid role="group" aria-label={t('aria.tableauLabel')}>
+					{board.tableau.map((column, colIndex) => {
+						const targetKey = `tableau-${colIndex}`;
+						const runStart = getMovableRunStartIndex(column);
+						const density = getCascadeDensity(column.length);
 
-					return (
-						<S.PileCell
-							key={targetKey}
-							data-drop-target={dragOverKey === targetKey ? 'true' : undefined}
-							onDragOver={(e) => handleDragOver(e, targetKey)}
-							onDragLeave={() => setDragOverKey(null)}
-							onDrop={(e) => handleDrop(e, { zone: 'tableau', col: colIndex })}
-						>
-							{column.length === 0 ? (
-								<PlayingCardSlot
-									id={getFocusElementId({ zone: 'tableau', col: colIndex, cardIndex: 0 })}
-									as="button"
-									ariaLabel={t('aria.tableauColumnEmpty', { number: colIndex + 1 })}
-									highlighted={isHintTargetTableau(colIndex)}
-									disabled={disabled}
-									tabIndex={
-										isSameFocus(focusTarget, { zone: 'tableau', col: colIndex, cardIndex: 0 })
-											? 0
-											: -1
-									}
-									onFocus={() => onFocusChange({ zone: 'tableau', col: colIndex, cardIndex: 0 })}
-									onClick={() => onSelectOrPlaceTableau(colIndex, 0)}
-								/>
-							) : (
-								<PlayingCardCascade
-									orientation="vertical"
-									density={density}
-									ariaLabel={t('aria.tableauColumnLabel', { number: colIndex + 1 })}
-									role="group"
-								>
-									{column.map((card, cardIndex) => {
-										const isMovable = card.faceUp && runStart !== -1 && cardIndex >= runStart;
-										const isBlocked = card.faceUp && !isMovable;
-										const isBottom = cardIndex === column.length - 1;
-										const isSelected =
-											selection?.zone === 'tableau' &&
-											selection.col === colIndex &&
-											cardIndex >= selection.cardIndex;
-										const isHinted =
-											isHintSourceTableau(colIndex, cardIndex) ||
-											(isBottom && isHintTargetTableau(colIndex));
-										const isFocused = isSameFocus(focusTarget, {
-											zone: 'tableau',
-											col: colIndex,
-											cardIndex,
-										});
-										const elementId = getFocusElementId({
-											zone: 'tableau',
-											col: colIndex,
-											cardIndex,
-										});
-										const spokenCard = getCardAriaLabel(card);
-										const cardAria = isBlocked
-											? `${t('aria.tableauColumnLabel', { number: colIndex + 1 })}, ${t('aria.blockedCard', { card: spokenCard })}`
-											: `${t('aria.tableauColumnLabel', { number: colIndex + 1 })}, ${spokenCard}`;
+						return (
+							<S.PileCell
+								key={targetKey}
+								data-tableau-col="true"
+								data-drop-target={dragOverKey === targetKey ? 'true' : undefined}
+								onDragOver={(e) => handleDragOver(e, targetKey)}
+								onDragLeave={() => setDragOverKey(null)}
+								onDrop={(e) => handleDrop(e, { zone: 'tableau', col: colIndex })}
+							>
+								{column.length === 0 ? (
+									<PlayingCardSlot
+										id={getFocusElementId({ zone: 'tableau', col: colIndex, cardIndex: 0 })}
+										as="button"
+										ariaLabel={t('aria.tableauColumnEmpty', { number: colIndex + 1 })}
+										highlighted={isHintTargetTableau(colIndex)}
+										disabled={disabled}
+										tabIndex={
+											isSameFocus(focusTarget, { zone: 'tableau', col: colIndex, cardIndex: 0 })
+												? 0
+												: -1
+										}
+										onFocus={() => onFocusChange({ zone: 'tableau', col: colIndex, cardIndex: 0 })}
+										onClick={() => onSelectOrPlaceTableau(colIndex, 0)}
+									/>
+								) : (
+									<PlayingCardCascade
+										orientation="vertical"
+										density={density}
+										ariaLabel={t('aria.tableauColumnLabel', { number: colIndex + 1 })}
+										role="group"
+									>
+										{column.map((card, cardIndex) => {
+											const isMovable = card.faceUp && runStart !== -1 && cardIndex >= runStart;
+											const isBlocked = card.faceUp && !isMovable;
+											const isBottom = cardIndex === column.length - 1;
+											const isSelected =
+												selection?.zone === 'tableau' &&
+												selection.col === colIndex &&
+												cardIndex >= selection.cardIndex;
+											const isHinted =
+												isHintSourceTableau(colIndex, cardIndex) ||
+												(isBottom && isHintTargetTableau(colIndex));
+											const isFocused = isSameFocus(focusTarget, {
+												zone: 'tableau',
+												col: colIndex,
+												cardIndex,
+											});
+											const elementId = getFocusElementId({
+												zone: 'tableau',
+												col: colIndex,
+												cardIndex,
+											});
+											const spokenCard = getCardAriaLabel(card);
+											const cardAria = isBlocked
+												? `${t('aria.tableauColumnLabel', { number: colIndex + 1 })}, ${t('aria.blockedCard', { card: spokenCard })}`
+												: `${t('aria.tableauColumnLabel', { number: colIndex + 1 })}, ${spokenCard}`;
 
-										return (
-											<S.DraggableCardWrapper
-												key={card.id}
-												data-face-down={!card.faceUp ? 'true' : undefined}
-												data-blocked={isBlocked ? 'true' : undefined}
-												draggable={!disabled && isMovable}
-												onDragStart={(e) =>
-													handleDragStart(e, {
-														zone: 'tableau',
-														col: colIndex,
-														cardIndex,
-													})
-												}
-												onDragEnd={handleDragEnd}
-											>
-												{card.faceUp ? (
-													<PlayingCard
-														id={elementId}
-														as="button"
-														faceUp
-														suit={card.suit}
-														rankLabel={getRankLabel(card)}
-														ariaLabel={cardAria}
-														selected={isSelected}
-														ariaPressed={isSelected}
-														hinted={isHinted}
-														disabled={disabled}
-														tabIndex={isFocused ? 0 : -1}
-														onFocus={() =>
-															onFocusChange({
-																zone: 'tableau',
-																col: colIndex,
-																cardIndex,
-															})
-														}
-														onClick={() => onSelectOrPlaceTableau(colIndex, cardIndex)}
-														onDoubleClick={() => {
-															if (isMovable) {
-																onDoubleClickCard({
+											return (
+												<S.DraggableCardWrapper
+													key={card.id}
+													data-face-down={!card.faceUp ? 'true' : undefined}
+													data-blocked={isBlocked ? 'true' : undefined}
+													draggable={!disabled && isMovable}
+													onDragStart={(e) =>
+														handleDragStart(e, {
+															zone: 'tableau',
+															col: colIndex,
+															cardIndex,
+														})
+													}
+													onDragEnd={handleDragEnd}
+												>
+													{card.faceUp ? (
+														<PlayingCard
+															id={elementId}
+															as="button"
+															faceUp
+															suit={card.suit}
+															rankLabel={getRankLabel(card)}
+															ariaLabel={cardAria}
+															selected={isSelected}
+															ariaPressed={isSelected}
+															hinted={isHinted}
+															disabled={disabled}
+															tabIndex={isFocused ? 0 : -1}
+															onFocus={() =>
+																onFocusChange({
 																	zone: 'tableau',
 																	col: colIndex,
 																	cardIndex,
-																});
+																})
 															}
-														}}
-													/>
-												) : (
-													<PlayingCard
-														as="div"
-														faceUp={false}
-														ariaLabel={`${t('aria.tableauColumnLabel', { number: colIndex + 1 })}, ${t('aria.faceDownCard')}`}
-														disabled
-													/>
-												)}
-											</S.DraggableCardWrapper>
-										);
-									})}
-								</PlayingCardCascade>
-							)}
-						</S.PileCell>
-					);
-				})}
-			</S.TableauGrid>
+															onClick={() => onSelectOrPlaceTableau(colIndex, cardIndex)}
+															onDoubleClick={() => {
+																if (isMovable) {
+																	onDoubleClickCard({
+																		zone: 'tableau',
+																		col: colIndex,
+																		cardIndex,
+																	});
+																}
+															}}
+														/>
+													) : (
+														<PlayingCard
+															as="div"
+															faceUp={false}
+															ariaLabel={`${t('aria.tableauColumnLabel', { number: colIndex + 1 })}, ${t('aria.faceDownCard')}`}
+															disabled
+														/>
+													)}
+												</S.DraggableCardWrapper>
+											);
+										})}
+									</PlayingCardCascade>
+								)}
+							</S.PileCell>
+						);
+					})}
+				</S.TableauGrid>
+			</S.TableauScrollContainer>
 		</S.BoardContainer>
 	);
 }

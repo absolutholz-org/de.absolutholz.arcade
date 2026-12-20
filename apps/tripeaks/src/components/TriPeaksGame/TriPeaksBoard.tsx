@@ -45,6 +45,15 @@ export function TriPeaksBoard({
 	const { t } = useI18n('tripeaks');
 	const { t: tCommon } = useI18n('common');
 	const boardRef = useRef<HTMLDivElement | null>(null);
+	const pyramidScrollRef = useRef<HTMLDivElement | null>(null);
+
+	// Center the scrollable pyramid horizontally on narrow mobile viewports on mount
+	useEffect(() => {
+		const container = pyramidScrollRef.current;
+		if (container && container.scrollWidth > container.clientWidth) {
+			container.scrollLeft = Math.round((container.scrollWidth - container.clientWidth) / 2);
+		}
+	}, []);
 
 	const prevFocusIdRef = useRef<string | null>(null);
 	useEffect(() => {
@@ -76,66 +85,68 @@ export function TriPeaksBoard({
 
 	return (
 		<S.BoardContainer ref={boardRef} role="application" aria-label={t('aria.boardLabel')} onKeyDown={onKeyDown}>
-			<S.PyramidGrid role="group" aria-label={t('aria.peaksLabel')}>
-				{board.tableau.map((slot) => {
-					if (slot.card === null) {
-						return null;
-					}
+			<S.PyramidScrollContainer ref={pyramidScrollRef}>
+				<S.PyramidGrid role="group" aria-label={t('aria.peaksLabel')}>
+					{board.tableau.map((slot) => {
+						if (slot.card === null) {
+							return null;
+						}
 
-					const uncovered = isSlotUncovered(board, slot.index);
-					const isPlayable =
-						!disabled &&
-						uncovered &&
-						slot.card.faceUp &&
-						topWaste !== null &&
-						canMatchRank(slot.card.rank, topWaste.rank, board.allowWrap);
-					const isHinted = hintMove?.type === 'play-card' && hintMove.slotIndex === slot.index;
-					const isFocused = isSameFocus(focusTarget, { zone: 'tableau', slotIndex: slot.index });
-					const elementId = getFocusElementId({ zone: 'tableau', slotIndex: slot.index });
+						const uncovered = isSlotUncovered(board, slot.index);
+						const isPlayable =
+							!disabled &&
+							uncovered &&
+							slot.card.faceUp &&
+							topWaste !== null &&
+							canMatchRank(slot.card.rank, topWaste.rank, board.allowWrap);
+						const isHinted = hintMove?.type === 'play-card' && hintMove.slotIndex === slot.index;
+						const isFocused = isSameFocus(focusTarget, { zone: 'tableau', slotIndex: slot.index });
+						const elementId = getFocusElementId({ zone: 'tableau', slotIndex: slot.index });
 
-					return (
-						<S.PyramidSlotCell
-							key={`slot-${slot.index}`}
-							data-row={String(slot.row)}
-							data-col={String(slot.col)}
-							data-covered={!uncovered ? 'true' : undefined}
-							data-playable={isPlayable ? 'true' : undefined}
-						>
-							{slot.card.faceUp && uncovered ? (
-								<PlayingCard
-									id={elementId}
-									as="button"
-									faceUp
-									suit={slot.card.suit}
-									rankLabel={getRankLabel(slot.card)}
-									ariaLabel={t('aria.peakSlotLabel', {
-										row: slot.row + 1,
-										card: getCardAriaLabel(slot.card),
-									})}
-									hinted={isHinted}
-									disabled={disabled}
-									tabIndex={isFocused ? 0 : -1}
-									onFocus={() => onFocusChange({ zone: 'tableau', slotIndex: slot.index })}
-									onClick={() => onPlayCard(slot.index)}
-								/>
-							) : (
-								<PlayingCard
-									as="div"
-									faceUp={slot.card.faceUp}
-									suit={slot.card.faceUp ? slot.card.suit : undefined}
-									rankLabel={slot.card.faceUp ? getRankLabel(slot.card) : undefined}
-									ariaLabel={
-										slot.card.faceUp
-											? t('aria.coveredCard', { card: getCardAriaLabel(slot.card) })
-											: t('aria.faceDownCard')
-									}
-									disabled
-								/>
-							)}
-						</S.PyramidSlotCell>
-					);
-				})}
-			</S.PyramidGrid>
+						return (
+							<S.PyramidSlotCell
+								key={`slot-${slot.index}`}
+								data-row={String(slot.row)}
+								data-col={String(slot.col)}
+								data-covered={!uncovered ? 'true' : undefined}
+								data-playable={isPlayable ? 'true' : undefined}
+							>
+								{slot.card.faceUp && uncovered ? (
+									<PlayingCard
+										id={elementId}
+										as="button"
+										faceUp
+										suit={slot.card.suit}
+										rankLabel={getRankLabel(slot.card)}
+										ariaLabel={t('aria.peakSlotLabel', {
+											row: slot.row + 1,
+											card: getCardAriaLabel(slot.card),
+										})}
+										hinted={isHinted}
+										disabled={disabled}
+										tabIndex={isFocused ? 0 : -1}
+										onFocus={() => onFocusChange({ zone: 'tableau', slotIndex: slot.index })}
+										onClick={() => onPlayCard(slot.index)}
+									/>
+								) : (
+									<PlayingCard
+										as="div"
+										faceUp={slot.card.faceUp}
+										suit={slot.card.faceUp ? slot.card.suit : undefined}
+										rankLabel={slot.card.faceUp ? getRankLabel(slot.card) : undefined}
+										ariaLabel={
+											slot.card.faceUp
+												? t('aria.coveredCard', { card: getCardAriaLabel(slot.card) })
+												: t('aria.faceDownCard')
+										}
+										disabled
+									/>
+								)}
+							</S.PyramidSlotCell>
+						);
+					})}
+				</S.PyramidGrid>
+			</S.PyramidScrollContainer>
 
 			<S.DeckRow role="group" aria-label={t('aria.deckRowLabel')}>
 				<S.DeckPileCell>
