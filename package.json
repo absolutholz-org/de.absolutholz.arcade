@@ -1,6 +1,6 @@
 {
 	"name": "@arcade/monorepo",
-	"version": "1.5.0",
+	"version": "1.6.0",
 	"private": true,
 	"type": "module",
 	"scripts": {
@@ -94,7 +94,10 @@
 		"dev:freecell": "pnpm --filter @arcade/freecell dev",
 		"build:freecell": "pnpm --filter @arcade/freecell build",
 		"preview:freecell": "pnpm --filter @arcade/freecell preview",
-		"build:all": "pnpm build:hub && pnpm build:sudoku && pnpm build:minesweeper && pnpm build:nonogram && pnpm build:star-battle && pnpm build:bridges && pnpm build:storybook && pnpm build:tracks && pnpm build:tents && pnpm build:anagram && pnpm build:liquid-sort && pnpm build:untangle && pnpm build:net && pnpm build:color-flood && pnpm build:dice-bingo && pnpm build:pentominoes && pnpm build:tictactoe && pnpm build:futoshiki && pnpm build:codebreaker && pnpm build:undead && pnpm build:color-map && pnpm build:cascade && pnpm build:lasers && pnpm build:freecell && pnpm build:table-compass && pnpm build:card-deck",
+		"dev:klondike": "pnpm --filter @arcade/klondike dev",
+		"build:klondike": "pnpm --filter @arcade/klondike build",
+		"preview:klondike": "pnpm --filter @arcade/klondike preview",
+		"build:all": "pnpm build:hub && pnpm build:sudoku && pnpm build:minesweeper && pnpm build:nonogram && pnpm build:star-battle && pnpm build:bridges && pnpm build:storybook && pnpm build:tracks && pnpm build:tents && pnpm build:anagram && pnpm build:liquid-sort && pnpm build:untangle && pnpm build:net && pnpm build:color-flood && pnpm build:dice-bingo && pnpm build:pentominoes && pnpm build:tictactoe && pnpm build:futoshiki && pnpm build:codebreaker && pnpm build:undead && pnpm build:color-map && pnpm build:cascade && pnpm build:lasers && pnpm build:freecell && pnpm build:klondike && pnpm build:table-compass && pnpm build:card-deck",
 		"build": "turbo run build",
 		"clean": "rm -rf apps/*/.astro apps/*/dist libraries/*/dist apps/*/node_modules/.vite node_modules/.vite node_modules/.cache",
 		"fix": "biome check --write --unsafe",

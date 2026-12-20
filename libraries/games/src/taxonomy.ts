@@ -154,6 +154,7 @@ const GAME_ID_LOOKUP = {
 	cascade: true,
 	lasers: true,
 	freecell: true,
+	klondike: true,
 } as const satisfies Readonly<Record<GameId, true>>;
 
 const PLAY_MODE_SET: ReadonlySet<string> = new Set(GAME_PLAY_MODES);

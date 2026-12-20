@@ -337,6 +337,15 @@ export interface MedalsSchema {
 		readonly minimalist: { readonly title: string; readonly desc: string };
 		readonly tight_master: { readonly title: string; readonly desc: string };
 	};
+	readonly klondike: {
+		readonly first_win: { readonly title: string; readonly desc: string };
+		readonly victories: { readonly title: string; readonly desc: string };
+		readonly streaks: { readonly title: string; readonly desc: string };
+		readonly speedrun: { readonly title: string; readonly desc: string };
+		readonly flawless: { readonly title: string; readonly desc: string };
+		readonly draw3_master: { readonly title: string; readonly desc: string };
+		readonly strict_champion: { readonly title: string; readonly desc: string };
+	};
 }
 
 export type MedalsTranslationContract = MedalsSchema;

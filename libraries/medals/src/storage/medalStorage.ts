@@ -255,6 +255,16 @@ export function createInitialCustomStats<G extends GameId>(gameId: G): GameCusto
 				minimalistWins: 0,
 				fastestWinSeconds: null,
 			} as unknown as GameCustomStatsMap[G];
+		case 'klondike':
+			return {
+				easyWins: 0,
+				mediumWins: 0,
+				hardWins: 0,
+				expertWins: 0,
+				draw3Wins: 0,
+				flawlessMediumPlusWins: 0,
+				fastestWinSeconds: null,
+			} as unknown as GameCustomStatsMap[G];
 		default:
 			throw new Error(`createInitialCustomStats error: Unknown gameId "${String(gameId)}"`);
 	}

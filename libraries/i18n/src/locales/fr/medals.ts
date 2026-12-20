@@ -1083,4 +1083,34 @@ export const frMedals = {
 			desc: 'Gagnez une donne en mode Expert Cellules réduites (2 cellules libres).',
 		},
 	},
+	klondike: {
+		first_win: {
+			title: 'Premier Tableau Réussi',
+			desc: 'Gagnez votre première donne de Klondike quelle que soit la difficulté.',
+		},
+		victories: {
+			title: 'Vétéran du Klondike',
+			desc: 'Gagnez des donnes de Klondike : Bronze à 5, Argent à 25 et Or à 100.',
+		},
+		streaks: {
+			title: 'Série Dorée',
+			desc: 'Atteignez une série de victoires consécutives : Bronze à 3, Argent à 7 et Or à 15.',
+		},
+		speedrun: {
+			title: 'Pioche Éclair',
+			desc: 'Gagnez une donne sous le temps cible : Bronze sous 5 min, Argent sous 3 min et Or sous 2 min.',
+		},
+		flawless: {
+			title: 'Parcours Parfait',
+			desc: 'Gagnez une donne Pioche 1 Classique, Pioche 3 Gagnable ou Pioche 3 Strict sans aucune annulation.',
+		},
+		draw3_master: {
+			title: 'Tacticien Pioche 3',
+			desc: 'Gagnez une donne de Klondike en mode Pioche 3 (Difficile ou Expert).',
+		},
+		strict_champion: {
+			title: 'Champion des 3 Passages',
+			desc: 'Gagnez une donne en mode Expert Pioche 3 (Strict) dans la limite des 3 passages.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

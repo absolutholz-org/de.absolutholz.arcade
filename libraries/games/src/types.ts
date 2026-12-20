@@ -25,7 +25,8 @@ export type GameId =
 	| 'color-map'
 	| 'cascade'
 	| 'lasers'
-	| 'freecell';
+	| 'freecell'
+	| 'klondike';
 
 /**
  * Canonical identifiers for standalone utility tools in the Arcade monorepo.

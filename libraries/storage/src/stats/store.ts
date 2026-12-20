@@ -27,6 +27,7 @@ export const DEFAULT_REGISTERED_GAMES: readonly string[] = [
 	'cascade',
 	'lasers',
 	'freecell',
+	'klondike',
 ];
 
 /**

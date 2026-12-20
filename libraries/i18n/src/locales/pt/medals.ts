@@ -1083,4 +1083,34 @@ export const ptMedals = {
 			desc: 'Vença uma distribuição no modo Especialista Células Justas (2 células livres).',
 		},
 	},
+	klondike: {
+		first_win: {
+			title: 'Primeira Vitória no Klondike',
+			desc: 'Vença sua primeira distribuição de Klondike em qualquer dificuldade.',
+		},
+		victories: {
+			title: 'Veterano do Klondike',
+			desc: 'Vença distribuições de Klondike: Bronze em 5, Prata em 25 e Ouro em 100.',
+		},
+		streaks: {
+			title: 'Sequência Dourada',
+			desc: 'Alcance uma sequência de vitórias consecutivas: Bronze em 3, Prata em 7 e Ouro em 15.',
+		},
+		speedrun: {
+			title: 'Compra Veloz',
+			desc: 'Vença dentro da meta de tempo: Bronze abaixo de 5 min, Prata abaixo de 3 min e Ouro abaixo de 2 min.',
+		},
+		flawless: {
+			title: 'Jogada Impecável',
+			desc: 'Vença em Comprar 1 (Clássico), Comprar 3 (Vencível) ou Comprar 3 (Estrito) sem usar Desfazer.',
+		},
+		draw3_master: {
+			title: 'Estrategista de 3 Cartas',
+			desc: 'Vença uma distribuição de Klondike no modo Comprar 3 (Difícil ou Especialista).',
+		},
+		strict_champion: {
+			title: 'Campeão das 3 Passagens',
+			desc: 'Vença no modo Especialista Comprar 3 (Estrito) dentro do limite de 3 passagens pelo monte.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

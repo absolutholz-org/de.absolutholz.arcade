@@ -1082,4 +1082,34 @@ export const enMedals = {
 			desc: 'Win a deal in Tight Cells (2 Free Cells) Expert mode.',
 		},
 	},
+	klondike: {
+		first_win: {
+			title: 'First Tableau Clear',
+			desc: 'Win your first Klondike deal on any difficulty.',
+		},
+		victories: {
+			title: 'Klondike Veteran',
+			desc: 'Win Klondike deals: Bronze at 5, Silver at 25, and Gold at 100.',
+		},
+		streaks: {
+			title: 'Golden Streak',
+			desc: 'Reach a consecutive win streak: Bronze at 3, Silver at 7, and Gold at 15.',
+		},
+		speedrun: {
+			title: 'Quick Draw',
+			desc: 'Win a deal within the speed target: Bronze under 5m, Silver under 3m, and Gold under 2m.',
+		},
+		flawless: {
+			title: 'Clean Sweep',
+			desc: 'Win a Draw 1 Classic, Draw 3 Winnable, or Draw 3 Strict deal with zero Undos.',
+		},
+		draw3_master: {
+			title: 'Draw 3 Tactician',
+			desc: 'Win a Klondike deal in Draw 3 mode (Hard or Expert).',
+		},
+		strict_champion: {
+			title: 'Strict 3-Pass Champion',
+			desc: 'Win a deal in Draw 3 (Strict) Expert mode within the 3-pass stock limit.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

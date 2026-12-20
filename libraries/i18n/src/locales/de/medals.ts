@@ -1083,4 +1083,34 @@ export const deMedals = {
 			desc: 'Gewinne eine Partie im Experten-Modus „Enge Zellen“ (2 freie Zellen).',
 		},
 	},
+	klondike: {
+		first_win: {
+			title: 'Erster Durchbruch',
+			desc: 'Gewinne deine erste Klondike-Partie auf beliebiger Schwierigkeit.',
+		},
+		victories: {
+			title: 'Klondike-Veteran',
+			desc: 'Gewinne Klondike-Partien: Bronze bei 5, Silber bei 25 und Gold bei 100.',
+		},
+		streaks: {
+			title: 'Goldene Serie',
+			desc: 'Erreiche eine Gewinnserie: Bronze bei 3, Silber bei 7 und Gold bei 15.',
+		},
+		speedrun: {
+			title: 'Schnellzieher',
+			desc: 'Gewinne eine Partie im Zeitlimit: Bronze unter 5 Min., Silber unter 3 Min. und Gold unter 2 Min.',
+		},
+		flawless: {
+			title: 'Makelloser Durchgang',
+			desc: 'Gewinne eine Partie auf 1 Karte (Klassisch), 3 Karten (Lösbar) oder 3 Karten (Streng) ganz ohne Rückgängig.',
+		},
+		draw3_master: {
+			title: '3-Karten-Taktiker',
+			desc: 'Gewinne eine Klondike-Partie im 3-Karten-Modus (Schwer oder Experte).',
+		},
+		strict_champion: {
+			title: 'Meister der 3 Durchläufe',
+			desc: 'Gewinne eine Partie im Experten-Modus „3 Karten (Streng)“ innerhalb des 3-Durchlauf-Limits.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

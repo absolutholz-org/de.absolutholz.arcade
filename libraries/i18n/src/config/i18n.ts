@@ -11,6 +11,7 @@ import { deCommon } from '../locales/de/common.js';
 import { deDiceBingo } from '../locales/de/dice-bingo.js';
 import { deFreeCell } from '../locales/de/freecell.js';
 import { deFutoshiki } from '../locales/de/futoshiki.js';
+import { deKlondike } from '../locales/de/klondike.js';
 import { deLasers } from '../locales/de/lasers.js';
 import { deLiquidSort } from '../locales/de/liquid-sort.js';
 import { deMedals } from '../locales/de/medals.js';
@@ -36,6 +37,7 @@ import { enCommon } from '../locales/en/common.js';
 import { enDiceBingo } from '../locales/en/dice-bingo.js';
 import { enFreeCell } from '../locales/en/freecell.js';
 import { enFutoshiki } from '../locales/en/futoshiki.js';
+import { enKlondike } from '../locales/en/klondike.js';
 import { enLasers } from '../locales/en/lasers.js';
 import { enLiquidSort } from '../locales/en/liquid-sort.js';
 import { enMedals } from '../locales/en/medals.js';
@@ -61,6 +63,7 @@ import { frCommon } from '../locales/fr/common.js';
 import { frDiceBingo } from '../locales/fr/dice-bingo.js';
 import { frFreeCell } from '../locales/fr/freecell.js';
 import { frFutoshiki } from '../locales/fr/futoshiki.js';
+import { frKlondike } from '../locales/fr/klondike.js';
 import { frLasers } from '../locales/fr/lasers.js';
 import { frLiquidSort } from '../locales/fr/liquid-sort.js';
 import { frMedals } from '../locales/fr/medals.js';
@@ -86,6 +89,7 @@ import { ptCommon } from '../locales/pt/common.js';
 import { ptDiceBingo } from '../locales/pt/dice-bingo.js';
 import { ptFreeCell } from '../locales/pt/freecell.js';
 import { ptFutoshiki } from '../locales/pt/futoshiki.js';
+import { ptKlondike } from '../locales/pt/klondike.js';
 import { ptLasers } from '../locales/pt/lasers.js';
 import { ptLiquidSort } from '../locales/pt/liquid-sort.js';
 import { ptMedals } from '../locales/pt/medals.js';
@@ -129,6 +133,7 @@ export const resources: TranslationResources = {
 		cascade: enCascade,
 		lasers: enLasers,
 		freecell: enFreeCell,
+		klondike: enKlondike,
 		medals: enMedals,
 		taxonomy: enTaxonomy,
 	},
@@ -156,6 +161,7 @@ export const resources: TranslationResources = {
 		cascade: deCascade,
 		lasers: deLasers,
 		freecell: deFreeCell,
+		klondike: deKlondike,
 		medals: deMedals,
 		taxonomy: deTaxonomy,
 	},
@@ -183,6 +189,7 @@ export const resources: TranslationResources = {
 		cascade: frCascade,
 		lasers: frLasers,
 		freecell: frFreeCell,
+		klondike: frKlondike,
 		medals: frMedals,
 		taxonomy: frTaxonomy,
 	},
@@ -210,6 +217,7 @@ export const resources: TranslationResources = {
 		cascade: ptCascade,
 		lasers: ptLasers,
 		freecell: ptFreeCell,
+		klondike: ptKlondike,
 		medals: ptMedals,
 		taxonomy: ptTaxonomy,
 	},
@@ -247,6 +255,7 @@ i18n.use(initReactI18next).init({
 		'cascade',
 		'lasers',
 		'freecell',
+		'klondike',
 		'medals',
 		'taxonomy',
 	],
