@@ -1143,4 +1143,34 @@ export const frMedals = {
 			desc: 'Gagnez une donne de Spider avec les 4 couleurs (Difficile ou Expert).',
 		},
 	},
+	tripeaks: {
+		first_win: {
+			title: 'Premier Sommet',
+			desc: 'Réussissez votre première donne de TriPeaks dans n’importe quelle difficulté.',
+		},
+		victories: {
+			title: 'Alpiniste des Cartes',
+			desc: 'Gagnez des donnes de TriPeaks : Bronze à 5, Argent à 25 et Or à 100.',
+		},
+		streaks: {
+			title: 'Série Alpine',
+			desc: 'Atteignez une série de victoires : Bronze à 3, Argent à 7 et Or à 15.',
+		},
+		speedrun: {
+			title: 'Ascension Éclair',
+			desc: 'Gagnez sous le temps cible : Bronze sous 3 min, Argent sous 2 min et Or sous 75 s.',
+		},
+		flawless: {
+			title: 'Pas Assuré',
+			desc: 'Gagnez une donne Classique, Strict ou Marge Critique sans aucune annulation.',
+		},
+		combo_king: {
+			title: 'Roi du Combo',
+			desc: 'Enchaînez les cartes sans piocher : Bronze à 8, Argent à 12 et Or à 16.',
+		},
+		nowrap_master: {
+			title: 'Maître Sans Boucle',
+			desc: 'Gagnez une donne de TriPeaks sans boucle Roi-As (Difficile ou Expert).',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

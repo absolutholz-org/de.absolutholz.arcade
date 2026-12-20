@@ -21,6 +21,7 @@ import { SUDOKU_MEDAL_DEFINITIONS } from '../../../sudoku/src/config/medals';
 import { TENTS_MEDAL_DEFINITIONS } from '../../../tents/src/config/medals';
 import { TICTACTOE_MEDAL_DEFINITIONS } from '../../../tictactoe/src/config/medals';
 import { TRACKS_MEDAL_DEFINITIONS } from '../../../tracks/src/config/medals';
+import { TRIPEAKS_MEDAL_DEFINITIONS } from '../../../tripeaks/src/config/medals';
 import { UNDEAD_MEDAL_DEFINITIONS } from '../../../undead/src/config/medals';
 import { UNTANGLE_MEDAL_DEFINITIONS } from '../../../untangle/src/config/medals';
 
@@ -51,6 +52,7 @@ export const HUB_MEDAL_DEFINITIONS: {
 	freecell: FREECELL_MEDAL_DEFINITIONS,
 	klondike: KLONDIKE_MEDAL_DEFINITIONS,
 	spider: SPIDER_MEDAL_DEFINITIONS,
+	tripeaks: TRIPEAKS_MEDAL_DEFINITIONS,
 };
 
 export function getHubMedalDefinitionsForGame<G extends GameId>(gameId: G): readonly AchievementDefinition<G>[] {

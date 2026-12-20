@@ -1143,4 +1143,34 @@ export const deMedals = {
 			desc: 'Gewinne eine Spider-Partie mit allen 4 Farben (Schwer oder Experte).',
 		},
 	},
+	tripeaks: {
+		first_win: {
+			title: 'Erster Gipfel',
+			desc: 'Räume deine erste TriPeaks-Partie auf beliebiger Schwierigkeit ab.',
+		},
+		victories: {
+			title: 'Gipfelstürmer',
+			desc: 'Gewinne TriPeaks-Partien: Bronze ab 5, Silber ab 25 und Gold ab 100.',
+		},
+		streaks: {
+			title: 'Höhenflug',
+			desc: 'Erreiche eine Siegesserie: Bronze ab 3, Silber ab 7 und Gold ab 15.',
+		},
+		speedrun: {
+			title: 'Gipfelsprint',
+			desc: 'Gewinne unter der Zielzeit: Bronze unter 3 Min., Silber unter 2 Min. und Gold unter 75 Sek.',
+		},
+		flawless: {
+			title: 'Trittsicher',
+			desc: 'Gewinne eine Partie ab Klassisch (Übergang) ganz ohne Rückgängig.',
+		},
+		combo_king: {
+			title: 'Kombo-König',
+			desc: 'Spiele Karten in Folge ohne Nachziehen: Bronze ab 8, Silber ab 12 und Gold ab 16.',
+		},
+		nowrap_master: {
+			title: 'Meister ohne Übergang',
+			desc: 'Gewinne eine TriPeaks-Partie ohne König-Ass-Übergang (Schwer oder Experte).',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

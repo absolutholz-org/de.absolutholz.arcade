@@ -24,6 +24,7 @@ import type { TaxonomySchema, TaxonomyTranslationContract } from '../schemas/tax
 import type { TentsSchema, TentsTranslationContract } from '../schemas/tents.schema.js';
 import type { TicTacToeSchema, TicTacToeTranslationContract } from '../schemas/tictactoe.schema.js';
 import type { TracksSchema, TracksTranslationContract } from '../schemas/tracks.schema.js';
+import type { TriPeaksSchema, TriPeaksTranslationContract } from '../schemas/tripeaks.schema.js';
 import type { UndeadSchema, UndeadTranslationContract } from '../schemas/undead.schema.js';
 import type { UntangleSchema, UntangleTranslationContract } from '../schemas/untangle.schema.js';
 
@@ -61,6 +62,7 @@ export type LasersTranslationKey = LeafKeys<LasersSchema> | `lasers.${LeafKeys<L
 export type FreeCellTranslationKey = LeafKeys<FreeCellSchema> | `freecell.${LeafKeys<FreeCellSchema>}`;
 export type KlondikeTranslationKey = LeafKeys<KlondikeSchema> | `klondike.${LeafKeys<KlondikeSchema>}`;
 export type SpiderTranslationKey = LeafKeys<SpiderSchema> | `spider.${LeafKeys<SpiderSchema>}`;
+export type TriPeaksTranslationKey = LeafKeys<TriPeaksSchema> | `tripeaks.${LeafKeys<TriPeaksSchema>}`;
 export type MedalsTranslationKey = LeafKeys<MedalsSchema> | `medals.${LeafKeys<MedalsSchema>}`;
 export type TaxonomyTranslationKey = LeafKeys<TaxonomySchema> | `taxonomy.${LeafKeys<TaxonomySchema>}`;
 
@@ -90,6 +92,7 @@ export type TranslationKey =
 	| FreeCellTranslationKey
 	| KlondikeTranslationKey
 	| SpiderTranslationKey
+	| TriPeaksTranslationKey
 	| MedalsTranslationKey
 	| TaxonomyTranslationKey;
 
@@ -129,6 +132,7 @@ export type TranslationResources = Record<
 		readonly freecell: FreeCellTranslationContract;
 		readonly klondike: KlondikeTranslationContract;
 		readonly spider: SpiderTranslationContract;
+		readonly tripeaks: TriPeaksTranslationContract;
 		readonly medals: MedalsTranslationContract;
 		readonly taxonomy: TaxonomyTranslationContract;
 	}

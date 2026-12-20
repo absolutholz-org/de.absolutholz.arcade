@@ -1,6 +1,6 @@
 {
 	"name": "@arcade/monorepo",
-	"version": "1.9.0",
+	"version": "1.10.0",
 	"private": true,
 	"type": "module",
 	"scripts": {
@@ -100,7 +100,10 @@
 		"dev:spider": "pnpm --filter @arcade/spider dev",
 		"build:spider": "pnpm --filter @arcade/spider build",
 		"preview:spider": "pnpm --filter @arcade/spider preview",
-		"build:all": "pnpm build:hub && pnpm build:sudoku && pnpm build:minesweeper && pnpm build:nonogram && pnpm build:star-battle && pnpm build:bridges && pnpm build:storybook && pnpm build:tracks && pnpm build:tents && pnpm build:anagram && pnpm build:liquid-sort && pnpm build:untangle && pnpm build:net && pnpm build:color-flood && pnpm build:dice-bingo && pnpm build:pentominoes && pnpm build:tictactoe && pnpm build:futoshiki && pnpm build:codebreaker && pnpm build:undead && pnpm build:color-map && pnpm build:cascade && pnpm build:lasers && pnpm build:freecell && pnpm build:klondike && pnpm build:spider && pnpm build:table-compass && pnpm build:card-deck",
+		"dev:tripeaks": "pnpm --filter @arcade/tripeaks dev",
+		"build:tripeaks": "pnpm --filter @arcade/tripeaks build",
+		"preview:tripeaks": "pnpm --filter @arcade/tripeaks preview",
+		"build:all": "pnpm build:hub && pnpm build:sudoku && pnpm build:minesweeper && pnpm build:nonogram && pnpm build:star-battle && pnpm build:bridges && pnpm build:storybook && pnpm build:tracks && pnpm build:tents && pnpm build:anagram && pnpm build:liquid-sort && pnpm build:untangle && pnpm build:net && pnpm build:color-flood && pnpm build:dice-bingo && pnpm build:pentominoes && pnpm build:tictactoe && pnpm build:futoshiki && pnpm build:codebreaker && pnpm build:undead && pnpm build:color-map && pnpm build:cascade && pnpm build:lasers && pnpm build:freecell && pnpm build:klondike && pnpm build:spider && pnpm build:tripeaks && pnpm build:table-compass && pnpm build:card-deck",
 		"build": "turbo run build",
 		"clean": "rm -rf apps/*/.astro apps/*/dist libraries/*/dist apps/*/node_modules/.vite node_modules/.vite node_modules/.cache",
 		"fix": "biome check --write --unsafe",

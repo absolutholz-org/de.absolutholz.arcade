@@ -355,6 +355,15 @@ export interface MedalsSchema {
 		readonly two_suit_master: { readonly title: string; readonly desc: string };
 		readonly four_suit_champion: { readonly title: string; readonly desc: string };
 	};
+	readonly tripeaks: {
+		readonly first_win: { readonly title: string; readonly desc: string };
+		readonly victories: { readonly title: string; readonly desc: string };
+		readonly streaks: { readonly title: string; readonly desc: string };
+		readonly speedrun: { readonly title: string; readonly desc: string };
+		readonly flawless: { readonly title: string; readonly desc: string };
+		readonly combo_king: { readonly title: string; readonly desc: string };
+		readonly nowrap_master: { readonly title: string; readonly desc: string };
+	};
 }
 
 export type MedalsTranslationContract = MedalsSchema;

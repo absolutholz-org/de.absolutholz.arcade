@@ -26,6 +26,7 @@ export type GameId =
 	| 'freecell'
 	| 'klondike'
 	| 'spider'
+	| 'tripeaks'
 	| (string & {});
 
 /**

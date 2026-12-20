@@ -276,6 +276,17 @@ export function createInitialCustomStats<G extends GameId>(gameId: G): GameCusto
 				flawlessMediumPlusWins: 0,
 				fastestWinSeconds: null,
 			} as unknown as GameCustomStatsMap[G];
+		case 'tripeaks':
+			return {
+				easyWins: 0,
+				mediumWins: 0,
+				hardWins: 0,
+				expertWins: 0,
+				noWrapWins: 0,
+				flawlessMediumPlusWins: 0,
+				bestCardStreak: 0,
+				fastestWinSeconds: null,
+			} as unknown as GameCustomStatsMap[G];
 		default:
 			throw new Error(`createInitialCustomStats error: Unknown gameId "${String(gameId)}"`);
 	}

@@ -1142,4 +1142,34 @@ export const enMedals = {
 			desc: 'Win a Spider deal using all 4 suits (Hard or Expert).',
 		},
 	},
+	tripeaks: {
+		first_win: {
+			title: 'First Summit',
+			desc: 'Clear your first TriPeaks deal on any difficulty.',
+		},
+		victories: {
+			title: 'Peak Climber',
+			desc: 'Win TriPeaks deals: Bronze at 5, Silver at 25, and Gold at 100.',
+		},
+		streaks: {
+			title: 'Alpine Streak',
+			desc: 'Reach a consecutive win streak: Bronze at 3, Silver at 7, and Gold at 15.',
+		},
+		speedrun: {
+			title: 'Summit Sprint',
+			desc: 'Win a deal within the speed target: Bronze under 3m, Silver under 2m, and Gold under 75s.',
+		},
+		flawless: {
+			title: 'Sure-Footed',
+			desc: 'Win a Classic Wrap, Strict No-Wrap, or Razor Margin deal with zero Undos.',
+		},
+		combo_king: {
+			title: 'Combo King',
+			desc: 'Chain consecutive tableau cards without drawing: Bronze at 8, Silver at 12, and Gold at 16.',
+		},
+		nowrap_master: {
+			title: 'No-Wrap Master',
+			desc: 'Win a TriPeaks deal with K-A wrap disabled (Strict No-Wrap or Razor Margin).',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

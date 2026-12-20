@@ -1143,4 +1143,34 @@ export const ptMedals = {
 			desc: 'Vença uma partida de Spider usando todos os 4 naipes (Difícil ou Especialista).',
 		},
 	},
+	tripeaks: {
+		first_win: {
+			title: 'Primeiro Cume',
+			desc: 'Limpe sua primeira partida de TriPeaks em qualquer dificuldade.',
+		},
+		victories: {
+			title: 'Alpinista de Cartas',
+			desc: 'Vença partidas de TriPeaks: Bronze em 5, Prata em 25 e Ouro em 100.',
+		},
+		streaks: {
+			title: 'Sequência Alpina',
+			desc: 'Alcance uma sequência de vitórias: Bronze em 3, Prata em 7 e Ouro em 15.',
+		},
+		speedrun: {
+			title: 'Escalada Veloz',
+			desc: 'Vença abaixo do tempo alvo: Bronze em 3m, Prata em 2m e Ouro em 75s.',
+		},
+		flawless: {
+			title: 'Passo Firme',
+			desc: 'Vença em Clássico, Estrito ou Margem Exata sem usar Desfazer.',
+		},
+		combo_king: {
+			title: 'Rei do Combo',
+			desc: 'Encadeie cartas seguidas sem comprar: Bronze em 8, Prata em 12 e Ouro em 16.',
+		},
+		nowrap_master: {
+			title: 'Mestre Sem Ciclo',
+			desc: 'Vença uma partida de TriPeaks sem ciclo Rei-Ás (Difícil ou Especialista).',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

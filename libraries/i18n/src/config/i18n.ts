@@ -26,6 +26,7 @@ import { deTaxonomy } from '../locales/de/taxonomy.js';
 import { deTents } from '../locales/de/tents.js';
 import { deTicTacToe } from '../locales/de/tictactoe.js';
 import { deTracks } from '../locales/de/tracks.js';
+import { deTriPeaks } from '../locales/de/tripeaks.js';
 import { deUndead } from '../locales/de/undead.js';
 import { deUntangle } from '../locales/de/untangle.js';
 import { enAnagram } from '../locales/en/anagram.js';
@@ -53,6 +54,7 @@ import { enTaxonomy } from '../locales/en/taxonomy.js';
 import { enTents } from '../locales/en/tents.js';
 import { enTicTacToe } from '../locales/en/tictactoe.js';
 import { enTracks } from '../locales/en/tracks.js';
+import { enTriPeaks } from '../locales/en/tripeaks.js';
 import { enUndead } from '../locales/en/undead.js';
 import { enUntangle } from '../locales/en/untangle.js';
 import { frAnagram } from '../locales/fr/anagram.js';
@@ -80,6 +82,7 @@ import { frTaxonomy } from '../locales/fr/taxonomy.js';
 import { frTents } from '../locales/fr/tents.js';
 import { frTicTacToe } from '../locales/fr/tictactoe.js';
 import { frTracks } from '../locales/fr/tracks.js';
+import { frTriPeaks } from '../locales/fr/tripeaks.js';
 import { frUndead } from '../locales/fr/undead.js';
 import { frUntangle } from '../locales/fr/untangle.js';
 import { ptAnagram } from '../locales/pt/anagram.js';
@@ -107,6 +110,7 @@ import { ptTaxonomy } from '../locales/pt/taxonomy.js';
 import { ptTents } from '../locales/pt/tents.js';
 import { ptTicTacToe } from '../locales/pt/tictactoe.js';
 import { ptTracks } from '../locales/pt/tracks.js';
+import { ptTriPeaks } from '../locales/pt/tripeaks.js';
 import { ptUndead } from '../locales/pt/undead.js';
 import { ptUntangle } from '../locales/pt/untangle.js';
 import type { TranslationResources } from '../types/i18n.types.js';
@@ -139,6 +143,7 @@ export const resources: TranslationResources = {
 		freecell: enFreeCell,
 		klondike: enKlondike,
 		spider: enSpider,
+		tripeaks: enTriPeaks,
 		medals: enMedals,
 		taxonomy: enTaxonomy,
 	},
@@ -168,6 +173,7 @@ export const resources: TranslationResources = {
 		freecell: deFreeCell,
 		klondike: deKlondike,
 		spider: deSpider,
+		tripeaks: deTriPeaks,
 		medals: deMedals,
 		taxonomy: deTaxonomy,
 	},
@@ -197,6 +203,7 @@ export const resources: TranslationResources = {
 		freecell: frFreeCell,
 		klondike: frKlondike,
 		spider: frSpider,
+		tripeaks: frTriPeaks,
 		medals: frMedals,
 		taxonomy: frTaxonomy,
 	},
@@ -226,6 +233,7 @@ export const resources: TranslationResources = {
 		freecell: ptFreeCell,
 		klondike: ptKlondike,
 		spider: ptSpider,
+		tripeaks: ptTriPeaks,
 		medals: ptMedals,
 		taxonomy: ptTaxonomy,
 	},
@@ -265,6 +273,7 @@ i18n.use(initReactI18next).init({
 		'freecell',
 		'klondike',
 		'spider',
+		'tripeaks',
 		'medals',
 		'taxonomy',
 	],

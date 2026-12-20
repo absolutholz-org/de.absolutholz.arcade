@@ -503,6 +503,27 @@ export const GAME_REGISTRY: Readonly<Record<GameId, GameMetadata>> = {
 			sessionLength: ['standard-5-10m', 'deep-15m-plus'],
 		},
 	},
+	tripeaks: {
+		id: 'tripeaks',
+		route: '/tripeaks',
+		assets: {
+			icon: '⛰️',
+		},
+		i18nNamespace: 'tripeaks',
+		mode: 'singleplayer',
+		statsOutcomeModel: 'win-loss',
+		category: {
+			primary: 'card-board',
+			secondary: 'casual-sorting',
+		},
+		tags: {
+			mechanics: ['sorting', 'number-logic', 'pattern-recognition', 'hand-management'],
+			inputs: ['touch-optimized', 'keyboard-controls', 'tap-only'],
+			pacing: ['speedrun-timer', 'undo-friendly', 'move-efficiency'],
+			modes: ['single-player', 'procedural-endless'],
+			sessionLength: ['snack-under-3m', 'standard-5-10m'],
+		},
+	},
 };
 
 /**

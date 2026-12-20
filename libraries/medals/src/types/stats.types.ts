@@ -150,6 +150,18 @@ export interface GameCustomStatsMap {
 	freecell: FreeCellCustomStats;
 	klondike: KlondikeCustomStats;
 	spider: SpiderCustomStats;
+	tripeaks: TriPeaksCustomStats;
+}
+
+export interface TriPeaksCustomStats {
+	readonly easyWins?: number;
+	readonly mediumWins?: number;
+	readonly hardWins?: number;
+	readonly expertWins?: number;
+	readonly noWrapWins?: number;
+	readonly flawlessMediumPlusWins?: number;
+	readonly bestCardStreak?: number;
+	readonly fastestWinSeconds?: number | null;
 }
 
 export interface SpiderCustomStats {

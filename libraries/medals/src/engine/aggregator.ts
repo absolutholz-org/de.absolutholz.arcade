@@ -933,6 +933,43 @@ export function updateCustomStats<G extends GameId>(
 			};
 		}
 
+		case 'tripeaks': {
+			const stats = (current as GameCustomStatsMap['tripeaks']) ?? {};
+			const difficulty = (result.roundContext?.difficulty as string | undefined) ?? result.levelKey;
+			const undoCount = Number(result.roundContext?.undoCount ?? 0);
+			const maxStreak = Number(result.roundContext?.maxStreak ?? 0);
+			const isMediumPlus = difficulty === 'medium' || difficulty === 'hard' || difficulty === 'expert';
+			const isNoWrap = difficulty === 'hard' || difficulty === 'expert';
+			const isFlawlessMediumPlus = result.won && isMediumPlus && undoCount === 0;
+
+			const prevFastest = stats.fastestWinSeconds ?? null;
+			const nextFastest =
+				result.won && safeTime > 0
+					? prevFastest === null
+						? safeTime
+						: Math.min(prevFastest, safeTime)
+					: prevFastest;
+
+			if (result.won && safeTime > 0 && (prevFastest === null || safeTime < prevFastest)) {
+				isNewBestTime = true;
+			}
+
+			return {
+				updatedCustom: {
+					...stats,
+					easyWins: (stats.easyWins ?? 0) + (result.won && difficulty === 'easy' ? 1 : 0),
+					mediumWins: (stats.mediumWins ?? 0) + (result.won && difficulty === 'medium' ? 1 : 0),
+					hardWins: (stats.hardWins ?? 0) + (result.won && difficulty === 'hard' ? 1 : 0),
+					expertWins: (stats.expertWins ?? 0) + (result.won && difficulty === 'expert' ? 1 : 0),
+					noWrapWins: (stats.noWrapWins ?? 0) + (result.won && isNoWrap ? 1 : 0),
+					flawlessMediumPlusWins: (stats.flawlessMediumPlusWins ?? 0) + (isFlawlessMediumPlus ? 1 : 0),
+					bestCardStreak: Math.max(stats.bestCardStreak ?? 0, maxStreak),
+					fastestWinSeconds: nextFastest,
+				} as unknown as GameCustomStatsMap[G],
+				isNewBestTime,
+			};
+		}
+
 		case 'undead': {
 			const stats = (current as GameCustomStatsMap['undead']) ?? {};
 			const difficulty = (result.roundContext?.difficulty as string | undefined) ?? result.levelKey;

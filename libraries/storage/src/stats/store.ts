@@ -29,6 +29,7 @@ export const DEFAULT_REGISTERED_GAMES: readonly string[] = [
 	'freecell',
 	'klondike',
 	'spider',
+	'tripeaks',
 ];
 
 /**
