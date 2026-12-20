@@ -62,15 +62,13 @@ export interface FreeCellMove {
 
 export type FreeCellStatus = 'playing' | 'won' | 'deadlock' | 'abandoned';
 
-export interface FreeCellSettings {
-	readonly fourColorDeck: boolean;
+export type FreeCellSettings = {
 	readonly autoMoveToFoundation: boolean;
 	readonly tapToAutoMove: boolean;
 	readonly confirmDealAbandon: boolean;
-}
+};
 
 export const DEFAULT_FREECELL_SETTINGS: FreeCellSettings = {
-	fourColorDeck: false,
 	autoMoveToFoundation: true,
 	tapToAutoMove: false,
 	confirmDealAbandon: true,

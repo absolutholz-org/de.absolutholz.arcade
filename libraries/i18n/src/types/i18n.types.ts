@@ -7,6 +7,7 @@ import type { ColorFloodSchema, ColorFloodTranslationContract } from '../schemas
 import type { ColorMapSchema, ColorMapTranslationContract } from '../schemas/color-map.schema.js';
 import type { CommonSchema, CommonTranslationContract } from '../schemas/common.schema.js';
 import type { DiceBingoSchema, DiceBingoTranslationContract } from '../schemas/dice-bingo.schema.js';
+import type { FreeCellSchema, FreeCellTranslationContract } from '../schemas/freecell.schema.js';
 import type { FutoshikiSchema, FutoshikiTranslationContract } from '../schemas/futoshiki.schema.js';
 import type { LasersSchema, LasersTranslationContract } from '../schemas/lasers.schema.js';
 import type { LiquidSortSchema, LiquidSortTranslationContract } from '../schemas/liquid-sort.schema.js';
@@ -55,6 +56,7 @@ export type CodebreakerTranslationKey = LeafKeys<CodebreakerSchema> | `codebreak
 export type UndeadTranslationKey = LeafKeys<UndeadSchema> | `undead.${LeafKeys<UndeadSchema>}`;
 export type CascadeTranslationKey = LeafKeys<CascadeSchema> | `cascade.${LeafKeys<CascadeSchema>}`;
 export type LasersTranslationKey = LeafKeys<LasersSchema> | `lasers.${LeafKeys<LasersSchema>}`;
+export type FreeCellTranslationKey = LeafKeys<FreeCellSchema> | `freecell.${LeafKeys<FreeCellSchema>}`;
 export type MedalsTranslationKey = LeafKeys<MedalsSchema> | `medals.${LeafKeys<MedalsSchema>}`;
 export type TaxonomyTranslationKey = LeafKeys<TaxonomySchema> | `taxonomy.${LeafKeys<TaxonomySchema>}`;
 
@@ -81,6 +83,7 @@ export type TranslationKey =
 	| UndeadTranslationKey
 	| CascadeTranslationKey
 	| LasersTranslationKey
+	| FreeCellTranslationKey
 	| MedalsTranslationKey
 	| TaxonomyTranslationKey;
 
@@ -117,6 +120,7 @@ export type TranslationResources = Record<
 		readonly undead: UndeadTranslationContract;
 		readonly cascade: CascadeTranslationContract;
 		readonly lasers: LasersTranslationContract;
+		readonly freecell: FreeCellTranslationContract;
 		readonly medals: MedalsTranslationContract;
 		readonly taxonomy: TaxonomyTranslationContract;
 	}

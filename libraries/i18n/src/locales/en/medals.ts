@@ -1052,4 +1052,34 @@ export const enMedals = {
 			desc: 'Solve a Medium, Hard, or Expert laser grid in under 60 seconds.',
 		},
 	},
+	freecell: {
+		first_win: {
+			title: 'First Foundation',
+			desc: 'Clear your first FreeCell deal on any difficulty.',
+		},
+		victories: {
+			title: 'Card Architect',
+			desc: 'Win FreeCell deals: Bronze at 5, Silver at 25, and Gold at 100.',
+		},
+		streaks: {
+			title: 'Unbroken Run',
+			desc: 'Reach a consecutive win streak: Bronze at 3, Silver at 7, and Gold at 15.',
+		},
+		speedrun: {
+			title: 'Swift Deal',
+			desc: 'Win a deal within the speed target: Bronze under 5m, Silver under 3m, and Gold under 2m.',
+		},
+		flawless: {
+			title: 'Pure Foresight',
+			desc: 'Win a Classic, Challenge, or Tight Cells deal with zero Undos.',
+		},
+		minimalist: {
+			title: 'Minimalist Tactician',
+			desc: 'Win a Classic or Challenge 4-cell deal without ever occupying more than 2 free cells at once.',
+		},
+		tight_master: {
+			title: 'Tight Cells Master',
+			desc: 'Win a deal in Tight Cells (2 Free Cells) Expert mode.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

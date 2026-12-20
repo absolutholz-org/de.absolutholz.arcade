@@ -328,6 +328,15 @@ export interface MedalsSchema {
 		readonly pure_optics: { readonly title: string; readonly desc: string };
 		readonly light_speed: { readonly title: string; readonly desc: string };
 	};
+	readonly freecell: {
+		readonly first_win: { readonly title: string; readonly desc: string };
+		readonly victories: { readonly title: string; readonly desc: string };
+		readonly streaks: { readonly title: string; readonly desc: string };
+		readonly speedrun: { readonly title: string; readonly desc: string };
+		readonly flawless: { readonly title: string; readonly desc: string };
+		readonly minimalist: { readonly title: string; readonly desc: string };
+		readonly tight_master: { readonly title: string; readonly desc: string };
+	};
 }
 
 export type MedalsTranslationContract = MedalsSchema;

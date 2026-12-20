@@ -9,6 +9,7 @@ import { deColorFlood } from '../locales/de/color-flood.js';
 import { deColorMap } from '../locales/de/color-map.js';
 import { deCommon } from '../locales/de/common.js';
 import { deDiceBingo } from '../locales/de/dice-bingo.js';
+import { deFreeCell } from '../locales/de/freecell.js';
 import { deFutoshiki } from '../locales/de/futoshiki.js';
 import { deLasers } from '../locales/de/lasers.js';
 import { deLiquidSort } from '../locales/de/liquid-sort.js';
@@ -33,6 +34,7 @@ import { enColorFlood } from '../locales/en/color-flood.js';
 import { enColorMap } from '../locales/en/color-map.js';
 import { enCommon } from '../locales/en/common.js';
 import { enDiceBingo } from '../locales/en/dice-bingo.js';
+import { enFreeCell } from '../locales/en/freecell.js';
 import { enFutoshiki } from '../locales/en/futoshiki.js';
 import { enLasers } from '../locales/en/lasers.js';
 import { enLiquidSort } from '../locales/en/liquid-sort.js';
@@ -57,6 +59,7 @@ import { frColorFlood } from '../locales/fr/color-flood.js';
 import { frColorMap } from '../locales/fr/color-map.js';
 import { frCommon } from '../locales/fr/common.js';
 import { frDiceBingo } from '../locales/fr/dice-bingo.js';
+import { frFreeCell } from '../locales/fr/freecell.js';
 import { frFutoshiki } from '../locales/fr/futoshiki.js';
 import { frLasers } from '../locales/fr/lasers.js';
 import { frLiquidSort } from '../locales/fr/liquid-sort.js';
@@ -81,6 +84,7 @@ import { ptColorFlood } from '../locales/pt/color-flood.js';
 import { ptColorMap } from '../locales/pt/color-map.js';
 import { ptCommon } from '../locales/pt/common.js';
 import { ptDiceBingo } from '../locales/pt/dice-bingo.js';
+import { ptFreeCell } from '../locales/pt/freecell.js';
 import { ptFutoshiki } from '../locales/pt/futoshiki.js';
 import { ptLasers } from '../locales/pt/lasers.js';
 import { ptLiquidSort } from '../locales/pt/liquid-sort.js';
@@ -124,6 +128,7 @@ export const resources: TranslationResources = {
 		undead: enUndead,
 		cascade: enCascade,
 		lasers: enLasers,
+		freecell: enFreeCell,
 		medals: enMedals,
 		taxonomy: enTaxonomy,
 	},
@@ -150,6 +155,7 @@ export const resources: TranslationResources = {
 		undead: deUndead,
 		cascade: deCascade,
 		lasers: deLasers,
+		freecell: deFreeCell,
 		medals: deMedals,
 		taxonomy: deTaxonomy,
 	},
@@ -176,6 +182,7 @@ export const resources: TranslationResources = {
 		undead: frUndead,
 		cascade: frCascade,
 		lasers: frLasers,
+		freecell: frFreeCell,
 		medals: frMedals,
 		taxonomy: frTaxonomy,
 	},
@@ -202,6 +209,7 @@ export const resources: TranslationResources = {
 		undead: ptUndead,
 		cascade: ptCascade,
 		lasers: ptLasers,
+		freecell: ptFreeCell,
 		medals: ptMedals,
 		taxonomy: ptTaxonomy,
 	},
@@ -238,6 +246,7 @@ i18n.use(initReactI18next).init({
 		'undead',
 		'cascade',
 		'lasers',
+		'freecell',
 		'medals',
 		'taxonomy',
 	],

@@ -13,6 +13,11 @@ export const ControlBar = styled(Toolbar)`
 	margin-inline: auto;
 	gap: 0.5rem;
 
+	@media (max-width: 480px) {
+		gap: 0.25rem;
+		flex-wrap: nowrap;
+	}
+
 	&[data-align='start'] {
 		justify-content: flex-start;
 	}
@@ -36,6 +41,11 @@ export const ControlGroup = styled.div`
 	justify-content: center;
 	gap: 0.5rem;
 	flex-wrap: wrap;
+
+	@media (max-width: 480px) {
+		gap: 0.25rem;
+		flex-wrap: nowrap;
+	}
 `;
 
 export const Divider = styled.hr`
@@ -46,6 +56,10 @@ export const Divider = styled.hr`
 	background-color: ${themeColor('container-2')};
 	flex-shrink: 0;
 	align-self: center;
+
+	@media (max-width: 480px) {
+		display: none;
+	}
 `;
 
 export const ActionButton = styled.button`

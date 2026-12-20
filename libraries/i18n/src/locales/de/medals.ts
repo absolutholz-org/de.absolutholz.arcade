@@ -1053,4 +1053,34 @@ export const deMedals = {
 			desc: 'Löse ein mittleres, schweres oder Experten-Rätsel in unter 60 Sekunden.',
 		},
 	},
+	freecell: {
+		first_win: {
+			title: 'Erste Ablage',
+			desc: 'Löse deine erste FreeCell-Partie auf beliebiger Schwierigkeit.',
+		},
+		victories: {
+			title: 'Kartenarchitekt',
+			desc: 'Gewinne FreeCell-Partien: Bronze bei 5, Silber bei 25 und Gold bei 100.',
+		},
+		streaks: {
+			title: 'Siegesfolge',
+			desc: 'Erreiche eine Gewinnserie: Bronze bei 3, Silber bei 7 und Gold bei 15.',
+		},
+		speedrun: {
+			title: 'Schnellspieler',
+			desc: 'Gewinne eine Partie im Zeitlimit: Bronze unter 5 Min., Silber unter 3 Min. und Gold unter 2 Min.',
+		},
+		flawless: {
+			title: 'Reine Weitsicht',
+			desc: 'Gewinne eine Partie auf Klassisch, Herausforderung oder Enge Zellen ganz ohne Rückgängig.',
+		},
+		minimalist: {
+			title: 'Minimalist',
+			desc: 'Gewinne eine 4-Zellen-Partie (Klassisch oder Herausforderung) mit höchstens 2 gleichzeitig belegten freien Zellen.',
+		},
+		tight_master: {
+			title: 'Meister der engen Zellen',
+			desc: 'Gewinne eine Partie im Experten-Modus „Enge Zellen“ (2 freie Zellen).',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

@@ -49,8 +49,8 @@ describe('FreeCell storage & Restart vs. New Deal loss logic', () => {
 
 		expect(await loadSettings(storage)).toEqual(DEFAULT_FREECELL_SETTINGS);
 
-		await saveSettings({ ...DEFAULT_FREECELL_SETTINGS, fourColorDeck: true }, storage);
-		expect(await loadSettings(storage)).toEqual({ ...DEFAULT_FREECELL_SETTINGS, fourColorDeck: true });
+		await saveSettings({ ...DEFAULT_FREECELL_SETTINGS, tapToAutoMove: true }, storage);
+		expect(await loadSettings(storage)).toEqual({ ...DEFAULT_FREECELL_SETTINGS, tapToAutoMove: true });
 
 		const snapshot = createSnapshot();
 		await saveActiveGame(snapshot, storage);

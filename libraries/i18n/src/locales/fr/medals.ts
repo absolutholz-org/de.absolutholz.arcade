@@ -1053,4 +1053,34 @@ export const frMedals = {
 			desc: 'Résolvez une grille Moyen, Difficile ou Expert en moins de 60 secondes.',
 		},
 	},
+	freecell: {
+		first_win: {
+			title: 'Première Fondation',
+			desc: 'Réussissez votre première donne de FreeCell quelle que soit la difficulté.',
+		},
+		victories: {
+			title: 'Architecte des Cartes',
+			desc: 'Gagnez des donnes de FreeCell : Bronze à 5, Argent à 25 et Or à 100.',
+		},
+		streaks: {
+			title: 'Série Ininterrompue',
+			desc: 'Atteignez une série de victoires consécutives : Bronze à 3, Argent à 7 et Or à 15.',
+		},
+		speedrun: {
+			title: 'Donne Éclair',
+			desc: 'Gagnez une donne sous le temps cible : Bronze sous 5 min, Argent sous 3 min et Or sous 2 min.',
+		},
+		flawless: {
+			title: 'Clairvoyance Pure',
+			desc: 'Gagnez une donne Classique, Défi ou Cellules réduites sans aucune annulation.',
+		},
+		minimalist: {
+			title: 'Tacticien Minimaliste',
+			desc: 'Gagnez une donne 4 cellules (Classique ou Défi) sans jamais occuper plus de 2 cellules libres à la fois.',
+		},
+		tight_master: {
+			title: 'Maître des Cellules Réduites',
+			desc: 'Gagnez une donne en mode Expert Cellules réduites (2 cellules libres).',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

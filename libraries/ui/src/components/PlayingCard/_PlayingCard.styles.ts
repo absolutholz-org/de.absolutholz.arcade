@@ -90,6 +90,7 @@ export const PlayingCard = styled.button`
 		grid-template-rows: auto 1fr auto;
 		width: 100%;
 		height: 100%;
+		overflow: hidden;
 		pointer-events: none;
 	}
 
@@ -138,6 +139,35 @@ export const PlayingCard = styled.button`
 		width: clamp(1.25rem, 46cqi, 3.25rem);
 		height: clamp(1.25rem, 46cqi, 3.25rem);
 		fill: currentColor;
+	}
+
+	/* Compact single-header face when card width is narrow (e.g. 8-column solitaire on mobile) */
+	@container (max-width: 4.5rem) {
+		> [data-slot='french-face'] {
+			grid-template-rows: auto;
+			align-content: start;
+		}
+
+		[data-slot='corner-top'] {
+			justify-content: center;
+			gap: clamp(0.0625rem, 2cqi, 0.125rem);
+			padding: clamp(0.1875rem, 7cqi, 0.3125rem) clamp(0.125rem, 5cqi, 0.25rem);
+		}
+
+		[data-slot='rank'] {
+			font-size: clamp(0.6875rem, 28cqi, 0.9375rem);
+			letter-spacing: -0.06em;
+		}
+
+		[data-slot='corner-pip'] {
+			width: clamp(0.5625rem, 22cqi, 0.8125rem);
+			height: clamp(0.5625rem, 22cqi, 0.8125rem);
+		}
+
+		[data-slot='center'],
+		[data-slot='corner-bottom'] {
+			display: none;
+		}
 	}
 
 	/* Face-down cardstock frame + geometric SVG lattice */

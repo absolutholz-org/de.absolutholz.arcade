@@ -1053,4 +1053,34 @@ export const ptMedals = {
 			desc: 'Resolva uma grade Médio, Difícil ou Especialista em menos de 60 segundos.',
 		},
 	},
+	freecell: {
+		first_win: {
+			title: 'Primeira Fundação',
+			desc: 'Conclua sua primeira distribuição de FreeCell em qualquer dificuldade.',
+		},
+		victories: {
+			title: 'Arquiteto de Cartas',
+			desc: 'Vença distribuições de FreeCell: Bronze em 5, Prata em 25 e Ouro em 100.',
+		},
+		streaks: {
+			title: 'Sequência Imbatível',
+			desc: 'Alcance uma sequência de vitórias consecutivas: Bronze em 3, Prata em 7 e Ouro em 15.',
+		},
+		speedrun: {
+			title: 'Distribuição Veloz',
+			desc: 'Vença dentro da meta de tempo: Bronze abaixo de 5 min, Prata abaixo de 3 min e Ouro abaixo de 2 min.',
+		},
+		flawless: {
+			title: 'Visão Pura',
+			desc: 'Vença uma distribuição Clássico, Desafio ou Células Justas sem usar Desfazer.',
+		},
+		minimalist: {
+			title: 'Estrategista Minimalista',
+			desc: 'Vença uma distribuição de 4 células (Clássico ou Desafio) sem nunca ocupar mais de 2 células livres ao mesmo tempo.',
+		},
+		tight_master: {
+			title: 'Mestre das Células Justas',
+			desc: 'Vença uma distribuição no modo Especialista Células Justas (2 células livres).',
+		},
+	},
 } as const satisfies MedalsTranslationContract;
