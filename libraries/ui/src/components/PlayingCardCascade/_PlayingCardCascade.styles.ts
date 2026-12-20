@@ -1,6 +1,6 @@
 import { styled } from '@linaria/react';
 
-export const CardCascade = styled.div`
+export const PlayingCardCascade = styled.div`
 	--cascade-step: 2.25rem;
 	position: relative;
 

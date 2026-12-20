@@ -1,8 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PlayingCard } from '../PlayingCard';
 import type { PlayingCardSuit } from '../PlayingCard/_PlayingCard.types';
-import { CardCascade } from './_CardCascade';
-import { CARD_CASCADE_DENSITIES, CARD_CASCADE_ORIENTATIONS, CARD_CASCADE_ROLES } from './_CardCascade.constants';
+import { PlayingCardCascade } from './_PlayingCardCascade';
+import {
+	PLAYING_CARD_CASCADE_DENSITIES,
+	PLAYING_CARD_CASCADE_ORIENTATIONS,
+	PLAYING_CARD_CASCADE_ROLES,
+} from './_PlayingCardCascade.constants';
 
 interface DemoCardSpec {
 	readonly id: string;
@@ -72,20 +76,20 @@ function renderPile(cards: readonly DemoCardSpec[]) {
 }
 
 const meta = {
-	title: 'Components/Cards/CardCascade',
-	component: CardCascade,
+	title: 'Components/PlayingCards/PlayingCardCascade',
+	component: PlayingCardCascade,
 	argTypes: {
 		orientation: {
 			control: 'inline-radio',
-			options: CARD_CASCADE_ORIENTATIONS,
+			options: PLAYING_CARD_CASCADE_ORIENTATIONS,
 		},
 		density: {
 			control: 'select',
-			options: [undefined, ...CARD_CASCADE_DENSITIES],
+			options: [undefined, ...PLAYING_CARD_CASCADE_DENSITIES],
 		},
 		role: {
 			control: 'select',
-			options: [undefined, ...CARD_CASCADE_ROLES],
+			options: [undefined, ...PLAYING_CARD_CASCADE_ROLES],
 		},
 	},
 	args: {
@@ -93,7 +97,7 @@ const meta = {
 		role: 'group',
 		ariaLabel: 'Tableau column',
 	},
-} satisfies Meta<typeof CardCascade>;
+} satisfies Meta<typeof PlayingCardCascade>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -106,7 +110,7 @@ export const ComfortableVertical: Story = {
 			</div>
 		),
 	],
-	render: (args) => <CardCascade {...args}>{renderPile(COMFORTABLE_PILE)}</CardCascade>,
+	render: (args) => <PlayingCardCascade {...args}>{renderPile(COMFORTABLE_PILE)}</PlayingCardCascade>,
 	parameters: {
 		docs: {
 			description: {
@@ -124,7 +128,7 @@ export const CompactVertical: Story = {
 			</div>
 		),
 	],
-	render: (args) => <CardCascade {...args}>{renderPile(COMPACT_PILE)}</CardCascade>,
+	render: (args) => <PlayingCardCascade {...args}>{renderPile(COMPACT_PILE)}</PlayingCardCascade>,
 	parameters: {
 		docs: {
 			description: {
@@ -142,7 +146,7 @@ export const DeepTightVertical: Story = {
 			</div>
 		),
 	],
-	render: (args) => <CardCascade {...args}>{renderPile(DEEP_TIGHT_PILE)}</CardCascade>,
+	render: (args) => <PlayingCardCascade {...args}>{renderPile(DEEP_TIGHT_PILE)}</PlayingCardCascade>,
 	parameters: {
 		docs: {
 			description: {
@@ -157,7 +161,7 @@ export const HorizontalFan: Story = {
 		orientation: 'horizontal',
 		ariaLabel: 'Waste pile fan',
 	},
-	render: (args) => <CardCascade {...args}>{renderPile(HORIZONTAL_FAN_PILE)}</CardCascade>,
+	render: (args) => <PlayingCardCascade {...args}>{renderPile(HORIZONTAL_FAN_PILE)}</PlayingCardCascade>,
 	parameters: {
 		docs: {
 			description: {
@@ -179,7 +183,7 @@ export const FlatPile: Story = {
 		orientation: 'flat',
 		ariaLabel: 'Foundation stack',
 	},
-	render: (args) => <CardCascade {...args}>{renderPile(HORIZONTAL_FAN_PILE)}</CardCascade>,
+	render: (args) => <PlayingCardCascade {...args}>{renderPile(HORIZONTAL_FAN_PILE)}</PlayingCardCascade>,
 	parameters: {
 		docs: {
 			description: {

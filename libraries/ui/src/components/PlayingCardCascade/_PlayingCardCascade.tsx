@@ -1,16 +1,19 @@
 import { Children, type ReactElement } from 'react';
-import { COMPACT_DENSITY_THRESHOLD, TIGHT_DENSITY_THRESHOLD } from './_CardCascade.constants';
-import * as S from './_CardCascade.styles';
-import type { CardCascadeDensity, CardCascadeProps } from './_CardCascade.types';
+import { COMPACT_DENSITY_THRESHOLD, TIGHT_DENSITY_THRESHOLD } from './_PlayingCardCascade.constants';
+import * as S from './_PlayingCardCascade.styles';
+import type { PlayingCardCascadeDensity, PlayingCardCascadeProps } from './_PlayingCardCascade.types';
 
-function resolveDensity(explicitDensity: CardCascadeDensity | undefined, itemCount: number): CardCascadeDensity {
+function resolveDensity(
+	explicitDensity: PlayingCardCascadeDensity | undefined,
+	itemCount: number,
+): PlayingCardCascadeDensity {
 	if (explicitDensity) return explicitDensity;
 	if (itemCount >= TIGHT_DENSITY_THRESHOLD) return 'tight';
 	if (itemCount >= COMPACT_DENSITY_THRESHOLD) return 'compact';
 	return 'comfortable';
 }
 
-export function CardCascade({
+export function PlayingCardCascade({
 	orientation = 'vertical',
 	density,
 	ariaLabel,
@@ -18,12 +21,12 @@ export function CardCascade({
 	id,
 	className,
 	children,
-}: CardCascadeProps): ReactElement {
+}: PlayingCardCascadeProps): ReactElement {
 	const itemCount = Children.count(children);
 	const resolvedDensity = resolveDensity(density, itemCount);
 
 	return (
-		<S.CardCascade
+		<S.PlayingCardCascade
 			id={id}
 			className={className}
 			role={role}
@@ -32,6 +35,6 @@ export function CardCascade({
 			data-density={resolvedDensity}
 		>
 			{children}
-		</S.CardCascade>
+		</S.PlayingCardCascade>
 	);
 }

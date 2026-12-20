@@ -1,8 +1,8 @@
-export const CARD_SLOT_SUITS = ['spades', 'hearts', 'diamonds', 'clubs'] as const;
+export const PLAYING_CARD_SLOT_SUITS = ['spades', 'hearts', 'diamonds', 'clubs'] as const;
 
-export const CARD_SLOT_ELEMENTS = ['button', 'div'] as const;
+export const PLAYING_CARD_SLOT_ELEMENTS = ['button', 'div'] as const;
 
-export const CARD_SLOT_SUIT_PATHS = {
+export const PLAYING_CARD_SLOT_SUIT_PATHS = {
 	spades: 'M12 2C12 2 4 9.2 4 14.2C4 17.1 6.2 19 8.7 19C10.1 19 11.2 18.3 11.8 17.4C11.7 19.2 10.9 20.8 9.2 22H14.8C13.1 20.8 12.3 19.2 12.2 17.4C12.8 18.3 13.9 19 15.3 19C17.8 19 20 17.1 20 14.2C20 9.2 12 2 12 2Z',
 	hearts: 'M12 21.2C12 21.2 3.5 15.1 3.5 8.9C3.5 5.6 6 3.2 8.9 3.2C10.6 3.2 11.6 4.1 12 5.2C12.4 4.1 13.4 3.2 15.1 3.2C18 3.2 20.5 5.6 20.5 8.9C20.5 15.1 12 21.2 12 21.2Z',
 	diamonds: 'M12 2L20.5 12L12 22L3.5 12L12 2Z',

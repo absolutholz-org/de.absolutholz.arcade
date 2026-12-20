@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react';
-import { CARD_SLOT_SUIT_PATHS } from './_CardSlot.constants';
-import * as S from './_CardSlot.styles';
-import type { CardSlotProps } from './_CardSlot.types';
+import { PLAYING_CARD_SLOT_SUIT_PATHS } from './_PlayingCardSlot.constants';
+import * as S from './_PlayingCardSlot.styles';
+import type { PlayingCardSlotProps } from './_PlayingCardSlot.types';
 
-export function CardSlot({
+export function PlayingCardSlot({
 	ariaLabel,
 	as = 'button',
 	suitWatermark,
@@ -20,8 +20,8 @@ export function CardSlot({
 	onPointerUp,
 	onFocus,
 	onBlur,
-}: CardSlotProps): ReactElement {
-	const suitPath = suitWatermark ? CARD_SLOT_SUIT_PATHS[suitWatermark] : undefined;
+}: PlayingCardSlotProps): ReactElement {
+	const suitPath = suitWatermark ? PLAYING_CARD_SLOT_SUIT_PATHS[suitWatermark] : undefined;
 
 	const content =
 		children ??
@@ -37,7 +37,7 @@ export function CardSlot({
 
 	if (as === 'div') {
 		return (
-			<S.CardSlot
+			<S.PlayingCardSlot
 				as="div"
 				id={id}
 				className={className}
@@ -49,12 +49,12 @@ export function CardSlot({
 				data-interactive="false"
 			>
 				<span data-slot="inner">{content}</span>
-			</S.CardSlot>
+			</S.PlayingCardSlot>
 		);
 	}
 
 	return (
-		<S.CardSlot
+		<S.PlayingCardSlot
 			type="button"
 			id={id}
 			className={className}
@@ -72,6 +72,6 @@ export function CardSlot({
 			data-interactive="true"
 		>
 			<span data-slot="inner">{content}</span>
-		</S.CardSlot>
+		</S.PlayingCardSlot>
 	);
 }

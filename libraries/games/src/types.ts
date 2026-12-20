@@ -29,7 +29,7 @@ export type GameId =
 /**
  * Canonical identifiers for standalone utility tools in the Arcade monorepo.
  */
-export type ToolId = 'dice' | 'coin' | 'table-compass';
+export type ToolId = 'dice' | 'coin' | 'table-compass' | 'card-deck';
 
 /**
  * Visual and media assets associated with a game or tool.

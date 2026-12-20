@@ -2,7 +2,7 @@ import { styled } from '@linaria/react';
 import { radiusScale } from '../../styles/radius/radius.constants';
 import { themeColor } from '../../styles/theme/theme.utils';
 
-export const CardSlot = styled.button`
+export const PlayingCardSlot = styled.button`
 	position: relative;
 	display: block;
 	width: 100%;

@@ -493,6 +493,16 @@ export const TOOL_REGISTRY: Readonly<Record<ToolId, ToolDefinition>> = {
 		i18nKey: 'tools.table-compass',
 		tags: ['tool', 'tabletop', 'utility', 'turn-order', 'first-player'],
 	},
+	'card-deck': {
+		id: 'card-deck',
+		name: 'Card Deck',
+		route: '/tools/card-deck',
+		assets: {
+			icon: '🃏',
+		},
+		i18nKey: 'tools.card-deck',
+		tags: ['tool', 'tabletop', 'utility', 'cards', 'deck'],
+	},
 };
 
 /**

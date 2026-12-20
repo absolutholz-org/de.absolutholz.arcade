@@ -34,7 +34,7 @@ flowchart TD
         LC_CORE["@arcade/lib-cards/core\n(BaseCard, Seeded PRNG, Fisher-Yates, Deck Filtering)"]
         LC_FR["@arcade/lib-cards/french\n(52-Card, Multi-Deck Spider, Stripped Euchre/Skat)"]
         LC_FUT["Future Subpaths (Not Bundled in Wave 1)\n@arcade/lib-cards/german (Schafkopf)\n@arcade/lib-cards/color-action (Uno)"]
-        LUI["@arcade/lib-ui\n(PlayingCard, CardSlot, CardCascade)"]
+        LUI["@arcade/lib-ui\n(PlayingCard, PlayingCardSlot, PlayingCardCascade)"]
         LI18N["@arcade/lib-i18n\n(Localized Rank Indices & Spoken Card Labels)"]
     end
 
@@ -130,15 +130,15 @@ All components adhere strictly to [`libraries/ui/AGENTS.md`](../libraries/ui/AGE
   - **Face-Down Back (`data-face-up='false'`):** Inner geometric SVG lattice framed by `themeColor('surface')` border and `themeColor('accent')` tint so adjacent overlapped face-down cards remain individually countable.
   - **Forced Colors Mode (`@media (forced-colors: active)`):** Explicit `1px solid CanvasText` card border; `2px solid Highlight` + top-right selection check indicator when `data-selected='true'`; `dashed ButtonBorder` when `data-hinted='true'`.
 
-#### B. `CardSlot` (`@arcade/lib-ui/components/CardSlot`)
+#### B. `PlayingCardSlot` (`@arcade/lib-ui/components/PlayingCardSlot`)
 - **Purpose:** Empty pile well / placeholder target (Foundation suit target, FreeCell slot, empty Tableau column, or Stock recycle trigger).
 - **Key Props:** `as?: 'button' | 'div'`, `ariaLabel: string`, `suitWatermark?: 'spades' | 'hearts' | 'diamonds' | 'clubs'`, `label?: string`, `highlighted?: boolean`, `disabled?: boolean`, `size?: 'sm' | 'md' | 'lg' | 'fluid'`.
 - **Styling:** `aspect-ratio: 5 / 7`, `2px dashed ${themeColor('container-2')}` (`>= 3:1` graphical boundary), subtle `container-1` well background, and `Highlight` outline when `data-highlighted='true'` (valid drop/place destination).
 
-#### C. `CardCascade` (`@arcade/lib-ui/components/CardCascade`)
+#### C. `PlayingCardCascade` (`@arcade/lib-ui/components/PlayingCardCascade`)
 - **Purpose:** Overlap layout primitive for stacked piles (`orientation: 'flat' | 'vertical' | 'horizontal'`).
 - **Viewport & Touch Target Invariant:** Uses static `data-density="comfortable" | "compact" | "tight"` tiers calculated from pile length so deep cascades (up to 19 cards in Klondike/Spider) fit within `GameLayout`'s zero-window-scroll playfield while guaranteeing every exposed interactive face-up card header maintains at least **24×24 CSS pixels** (`>= 1.5rem` vertical step) for WCAG 2.2 AA touch/pointer compliance and unobscured corner indices.
-- *(Note: Future hand-based games like Uno, Schafkopf, and Euchre will add a sibling `CardHand` fanned-arc/row component in `@arcade/lib-ui` without complicating `CardCascade`.)*
+- *(Note: Future hand-based games like Uno, Schafkopf, and Euchre will add a sibling `CardHand` fanned-arc/row component in `@arcade/lib-ui` without complicating `PlayingCardCascade`.)*
 
 ---
 
@@ -267,7 +267,7 @@ A lightweight headless A* / bounded-BFS FreeCell solver (`src/engine/solver.ts`,
 2. **Step 2 — Shared i18n, Audio & UI Card Primitives (`@arcade/lib-i18n`, `@arcade/lib-audio`, `@arcade/lib-ui`):**
    - Add localized card rank/suit schemas across `en`, `de`, `fr`, `pt`.
    - Add `playCardFlip` to `@arcade/lib-audio`.
-   - Build `PlayingCard`, `CardSlot`, and `CardCascade` in `@arcade/lib-ui` with Storybook stories and update `libraries/ui/CATALOG.md`.
+   - Build `PlayingCard`, `PlayingCardSlot`, and `PlayingCardCascade` in `@arcade/lib-ui` with Storybook stories and update `libraries/ui/CATALOG.md`.
 3. **Step 3 — FreeCell Headless Engine (`apps/freecell/src/engine/`):**
    - Implement `types.ts`, `validator.ts` (supermove math + Horne safe-autoplay), `solver.ts`, `generator.ts`, `history.ts`, `storage.ts`, and unit tests.
 4. **Step 4 — Shared Registry Types, Medals & FreeCell 6-Route App (`apps/freecell`):**

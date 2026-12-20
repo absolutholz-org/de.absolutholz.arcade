@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CardSlot } from './_CardSlot';
-import { CARD_SLOT_ELEMENTS, CARD_SLOT_SUITS } from './_CardSlot.constants';
+import { PlayingCardSlot } from './_PlayingCardSlot';
+import { PLAYING_CARD_SLOT_ELEMENTS, PLAYING_CARD_SLOT_SUITS } from './_PlayingCardSlot.constants';
 
 const meta = {
-	title: 'Components/Cards/CardSlot',
-	component: CardSlot,
+	title: 'Components/PlayingCards/PlayingCardSlot',
+	component: PlayingCardSlot,
 	decorators: [
 		(Story) => (
 			<div style={{ width: '6.5rem' }}>
@@ -15,11 +15,11 @@ const meta = {
 	argTypes: {
 		suitWatermark: {
 			control: 'select',
-			options: [undefined, ...CARD_SLOT_SUITS],
+			options: [undefined, ...PLAYING_CARD_SLOT_SUITS],
 		},
 		as: {
 			control: 'inline-radio',
-			options: CARD_SLOT_ELEMENTS,
+			options: PLAYING_CARD_SLOT_ELEMENTS,
 		},
 	},
 	args: {
@@ -28,7 +28,7 @@ const meta = {
 		highlighted: false,
 		disabled: false,
 	},
-} satisfies Meta<typeof CardSlot>;
+} satisfies Meta<typeof PlayingCardSlot>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

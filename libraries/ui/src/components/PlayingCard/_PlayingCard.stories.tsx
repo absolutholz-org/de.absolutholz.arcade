@@ -3,7 +3,7 @@ import { PlayingCard } from './_PlayingCard';
 import { CARD_ELEMENTS, CARD_SUITS } from './_PlayingCard.constants';
 
 const meta = {
-	title: 'Components/Cards/PlayingCard',
+	title: 'Components/PlayingCards/PlayingCard',
 	component: PlayingCard,
 	decorators: [
 		(Story) => (
