@@ -23,6 +23,7 @@ export type GameId =
 	| 'color-map'
 	| 'cascade'
 	| 'lasers'
+	| 'freecell'
 	| (string & {});
 
 /**

@@ -245,6 +245,16 @@ export function createInitialCustomStats<G extends GameId>(gameId: G): GameCusto
 				hintFreeWins: 0,
 				fastestMediumPlusSeconds: null,
 			} as unknown as GameCustomStatsMap[G];
+		case 'freecell':
+			return {
+				easyWins: 0,
+				mediumWins: 0,
+				hardWins: 0,
+				expertWins: 0,
+				flawlessMediumPlusWins: 0,
+				minimalistWins: 0,
+				fastestWinSeconds: null,
+			} as unknown as GameCustomStatsMap[G];
 		default:
 			throw new Error(`createInitialCustomStats error: Unknown gameId "${String(gameId)}"`);
 	}

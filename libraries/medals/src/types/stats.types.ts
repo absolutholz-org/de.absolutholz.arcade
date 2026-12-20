@@ -147,6 +147,17 @@ export interface GameCustomStatsMap {
 	'color-map': ColorMapCustomStats;
 	cascade: CascadeCustomStats;
 	lasers: LasersCustomStats;
+	freecell: FreeCellCustomStats;
+}
+
+export interface FreeCellCustomStats {
+	readonly easyWins?: number;
+	readonly mediumWins?: number;
+	readonly hardWins?: number;
+	readonly expertWins?: number;
+	readonly flawlessMediumPlusWins?: number;
+	readonly minimalistWins?: number;
+	readonly fastestWinSeconds?: number | null;
 }
 
 export interface LasersCustomStats {

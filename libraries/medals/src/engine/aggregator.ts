@@ -15,7 +15,6 @@ import type {
 	MinesweeperDifficulty,
 	NetCustomStats,
 	NonogramCustomStats,
-	QueensCustomStats,
 	StarBattleCustomStats,
 	SudokuCustomStats,
 	SudokuDifficulty,
@@ -821,6 +820,43 @@ export function updateCustomStats<G extends GameId>(
 					parWins: (stats.parWins ?? 0) + (isParWin ? 1 : 0),
 					hintFreeWins: (stats.hintFreeWins ?? 0) + (isHintFree ? 1 : 0),
 					fastestMediumPlusSeconds: nextFastest,
+				} as unknown as GameCustomStatsMap[G],
+				isNewBestTime,
+			};
+		}
+
+		case 'freecell': {
+			const stats = (current as GameCustomStatsMap['freecell']) ?? {};
+			const difficulty = (result.roundContext?.difficulty as string | undefined) ?? result.levelKey;
+			const undoCount = Number(result.roundContext?.undoCount ?? 0);
+			const maxFreeCellsUsed = Number(result.roundContext?.maxFreeCellsUsed ?? 4);
+			const isMediumPlus = difficulty === 'medium' || difficulty === 'hard' || difficulty === 'expert';
+			const isClassicFourCellMediumPlus = difficulty === 'medium' || difficulty === 'hard';
+			const isFlawlessMediumPlus = result.won && isMediumPlus && undoCount === 0;
+			const isMinimalist = result.won && isClassicFourCellMediumPlus && maxFreeCellsUsed <= 2;
+
+			const prevFastest = stats.fastestWinSeconds ?? null;
+			const nextFastest =
+				result.won && safeTime > 0
+					? prevFastest === null
+						? safeTime
+						: Math.min(prevFastest, safeTime)
+					: prevFastest;
+
+			if (result.won && safeTime > 0 && (prevFastest === null || safeTime < prevFastest)) {
+				isNewBestTime = true;
+			}
+
+			return {
+				updatedCustom: {
+					...stats,
+					easyWins: (stats.easyWins ?? 0) + (result.won && difficulty === 'easy' ? 1 : 0),
+					mediumWins: (stats.mediumWins ?? 0) + (result.won && difficulty === 'medium' ? 1 : 0),
+					hardWins: (stats.hardWins ?? 0) + (result.won && difficulty === 'hard' ? 1 : 0),
+					expertWins: (stats.expertWins ?? 0) + (result.won && difficulty === 'expert' ? 1 : 0),
+					flawlessMediumPlusWins: (stats.flawlessMediumPlusWins ?? 0) + (isFlawlessMediumPlus ? 1 : 0),
+					minimalistWins: (stats.minimalistWins ?? 0) + (isMinimalist ? 1 : 0),
+					fastestWinSeconds: nextFastest,
 				} as unknown as GameCustomStatsMap[G],
 				isNewBestTime,
 			};
