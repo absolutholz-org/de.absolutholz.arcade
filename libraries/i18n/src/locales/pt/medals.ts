@@ -1113,4 +1113,34 @@ export const ptMedals = {
 			desc: 'Vença no modo Especialista Comprar 3 (Estrito) dentro do limite de 3 passagens pelo monte.',
 		},
 	},
+	spider: {
+		first_win: {
+			title: 'Primeira Teia Resolvida',
+			desc: 'Vença sua primeira partida de Spider em qualquer dificuldade.',
+		},
+		victories: {
+			title: 'Veterano de Spider',
+			desc: 'Vença partidas de Spider: Bronze em 5, Prata em 25 e Ouro em 100.',
+		},
+		streaks: {
+			title: 'Sequência de Seda',
+			desc: 'Alcance uma sequência de vitórias: Bronze em 3, Prata em 7 e Ouro em 15.',
+		},
+		speedrun: {
+			title: 'Tecelão Veloz',
+			desc: 'Vença abaixo do tempo alvo: Bronze em menos de 10m, Prata em 6m e Ouro em 4m.',
+		},
+		flawless: {
+			title: 'Sem Desfazer',
+			desc: 'Vença uma partida de 2 ou 4 naipes sem usar Desfazer.',
+		},
+		two_suit_master: {
+			title: 'Estrategista de 2 Naipes',
+			desc: 'Vença uma partida de Spider com 2 ou mais naipes (Médio, Difícil ou Especialista).',
+		},
+		four_suit_champion: {
+			title: 'Campeão dos 4 Naipes',
+			desc: 'Vença uma partida de Spider usando todos os 4 naipes (Difícil ou Especialista).',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

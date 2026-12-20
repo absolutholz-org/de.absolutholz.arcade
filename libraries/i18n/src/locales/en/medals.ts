@@ -1112,4 +1112,34 @@ export const enMedals = {
 			desc: 'Win a deal in Draw 3 (Strict) Expert mode within the 3-pass stock limit.',
 		},
 	},
+	spider: {
+		first_win: {
+			title: 'First Web Cleared',
+			desc: 'Win your first Spider deal on any difficulty.',
+		},
+		victories: {
+			title: 'Spider Veteran',
+			desc: 'Win Spider deals: Bronze at 5, Silver at 25, and Gold at 100.',
+		},
+		streaks: {
+			title: 'Silk Streak',
+			desc: 'Reach a consecutive win streak: Bronze at 3, Silver at 7, and Gold at 15.',
+		},
+		speedrun: {
+			title: 'Swift Weaver',
+			desc: 'Win a deal within the speed target: Bronze under 10m, Silver under 6m, and Gold under 4m.',
+		},
+		flawless: {
+			title: 'Untangled',
+			desc: 'Win a 2-Suit or 4-Suit deal with zero Undos.',
+		},
+		two_suit_master: {
+			title: 'Two-Suit Tactician',
+			desc: 'Win a Spider deal with 2 or more suits (Medium, Hard, or Expert).',
+		},
+		four_suit_champion: {
+			title: 'Four-Suit Champion',
+			desc: 'Win a Spider deal using all 4 suits (Hard or Expert).',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

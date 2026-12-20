@@ -149,6 +149,18 @@ export interface GameCustomStatsMap {
 	lasers: LasersCustomStats;
 	freecell: FreeCellCustomStats;
 	klondike: KlondikeCustomStats;
+	spider: SpiderCustomStats;
+}
+
+export interface SpiderCustomStats {
+	readonly easyWins?: number;
+	readonly mediumWins?: number;
+	readonly hardWins?: number;
+	readonly expertWins?: number;
+	readonly twoSuitPlusWins?: number;
+	readonly fourSuitWins?: number;
+	readonly flawlessMediumPlusWins?: number;
+	readonly fastestWinSeconds?: number | null;
 }
 
 export interface KlondikeCustomStats {

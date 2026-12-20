@@ -482,6 +482,27 @@ export const GAME_REGISTRY: Readonly<Record<GameId, GameMetadata>> = {
 			sessionLength: ['snack-under-3m', 'standard-5-10m'],
 		},
 	},
+	spider: {
+		id: 'spider',
+		route: '/spider',
+		assets: {
+			icon: '🕷️',
+		},
+		i18nNamespace: 'spider',
+		mode: 'singleplayer',
+		statsOutcomeModel: 'win-loss',
+		category: {
+			primary: 'card-board',
+			secondary: 'casual-sorting',
+		},
+		tags: {
+			mechanics: ['sorting', 'number-logic', 'hand-management'],
+			inputs: ['touch-optimized', 'keyboard-controls', 'tap-only', 'drag-and-drop'],
+			pacing: ['speedrun-timer', 'undo-friendly', 'move-efficiency'],
+			modes: ['single-player', 'procedural-endless'],
+			sessionLength: ['standard-5-10m', 'deep-15m-plus'],
+		},
+	},
 };
 
 /**

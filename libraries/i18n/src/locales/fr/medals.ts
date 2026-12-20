@@ -1113,4 +1113,34 @@ export const frMedals = {
 			desc: 'Gagnez une donne en mode Expert Pioche 3 (Strict) dans la limite des 3 passages.',
 		},
 	},
+	spider: {
+		first_win: {
+			title: 'Première Toile Démêlée',
+			desc: 'Gagnez votre première donne de Spider dans n’importe quelle difficulté.',
+		},
+		victories: {
+			title: 'Vétéran du Spider',
+			desc: 'Gagnez des donnes de Spider : Bronze à 5, Argent à 25 et Or à 100.',
+		},
+		streaks: {
+			title: 'Série de Soie',
+			desc: 'Atteignez une série de victoires : Bronze à 3, Argent à 7 et Or à 15.',
+		},
+		speedrun: {
+			title: 'Tisseur Rapide',
+			desc: 'Gagnez sous le temps cible : Bronze sous 10 min, Argent sous 6 min et Or sous 4 min.',
+		},
+		flawless: {
+			title: 'Sans Faute',
+			desc: 'Gagnez une donne à 2 ou 4 couleurs sans aucune annulation.',
+		},
+		two_suit_master: {
+			title: 'Tacticien 2 Couleurs',
+			desc: 'Gagnez une donne de Spider avec 2 couleurs ou plus (Moyen, Difficile ou Expert).',
+		},
+		four_suit_champion: {
+			title: 'Champion 4 Couleurs',
+			desc: 'Gagnez une donne de Spider avec les 4 couleurs (Difficile ou Expert).',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

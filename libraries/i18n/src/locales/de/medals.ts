@@ -1113,4 +1113,34 @@ export const deMedals = {
 			desc: 'Gewinne eine Partie im Experten-Modus „3 Karten (Streng)“ innerhalb des 3-Durchlauf-Limits.',
 		},
 	},
+	spider: {
+		first_win: {
+			title: 'Erstes Netz gelöst',
+			desc: 'Gewinne deine erste Spider-Partie auf einer beliebigen Schwierigkeit.',
+		},
+		victories: {
+			title: 'Spider-Veteran',
+			desc: 'Gewinne Spider-Partien: Bronze ab 5, Silber ab 25 und Gold ab 100.',
+		},
+		streaks: {
+			title: 'Seidenserie',
+			desc: 'Erreiche eine Siegesserie: Bronze ab 3, Silber ab 7 und Gold ab 15.',
+		},
+		speedrun: {
+			title: 'Flinker Weber',
+			desc: 'Gewinne eine Partie unter der Zielzeit: Bronze unter 10 Min., Silber unter 6 Min., Gold unter 4 Min.',
+		},
+		flawless: {
+			title: 'Fehlerfrei entwirrt',
+			desc: 'Gewinne eine Partie mit 2 oder 4 Farben ganz ohne Rückgängig.',
+		},
+		two_suit_master: {
+			title: 'Zweifarben-Taktiker',
+			desc: 'Gewinne eine Spider-Partie mit 2 oder mehr Farben (Mittel, Schwer oder Experte).',
+		},
+		four_suit_champion: {
+			title: 'Vierfarben-Champion',
+			desc: 'Gewinne eine Spider-Partie mit allen 4 Farben (Schwer oder Experte).',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

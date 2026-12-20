@@ -17,6 +17,7 @@ import type { MinesweeperSchema, MinesweeperTranslationContract } from '../schem
 import type { NetSchema, NetTranslationContract } from '../schemas/net.schema.js';
 import type { NonogramSchema, NonogramTranslationContract } from '../schemas/nonogram.schema.js';
 import type { PentominoesSchema, PentominoesTranslationContract } from '../schemas/pentominoes.schema.js';
+import type { SpiderSchema, SpiderTranslationContract } from '../schemas/spider.schema.js';
 import type { StarBattleSchema, StarBattleTranslationContract } from '../schemas/star-battle.schema.js';
 import type { SudokuSchema, SudokuTranslationContract } from '../schemas/sudoku.schema.js';
 import type { TaxonomySchema, TaxonomyTranslationContract } from '../schemas/taxonomy.schema.js';
@@ -59,6 +60,7 @@ export type CascadeTranslationKey = LeafKeys<CascadeSchema> | `cascade.${LeafKey
 export type LasersTranslationKey = LeafKeys<LasersSchema> | `lasers.${LeafKeys<LasersSchema>}`;
 export type FreeCellTranslationKey = LeafKeys<FreeCellSchema> | `freecell.${LeafKeys<FreeCellSchema>}`;
 export type KlondikeTranslationKey = LeafKeys<KlondikeSchema> | `klondike.${LeafKeys<KlondikeSchema>}`;
+export type SpiderTranslationKey = LeafKeys<SpiderSchema> | `spider.${LeafKeys<SpiderSchema>}`;
 export type MedalsTranslationKey = LeafKeys<MedalsSchema> | `medals.${LeafKeys<MedalsSchema>}`;
 export type TaxonomyTranslationKey = LeafKeys<TaxonomySchema> | `taxonomy.${LeafKeys<TaxonomySchema>}`;
 
@@ -87,6 +89,7 @@ export type TranslationKey =
 	| LasersTranslationKey
 	| FreeCellTranslationKey
 	| KlondikeTranslationKey
+	| SpiderTranslationKey
 	| MedalsTranslationKey
 	| TaxonomyTranslationKey;
 
@@ -125,6 +128,7 @@ export type TranslationResources = Record<
 		readonly lasers: LasersTranslationContract;
 		readonly freecell: FreeCellTranslationContract;
 		readonly klondike: KlondikeTranslationContract;
+		readonly spider: SpiderTranslationContract;
 		readonly medals: MedalsTranslationContract;
 		readonly taxonomy: TaxonomyTranslationContract;
 	}
