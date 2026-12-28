@@ -78,3 +78,18 @@ export const Multiplayer: Story = {
 		modeBadge: { label: '👥 2 Players', tone: 'accent' },
 	},
 };
+
+export const SavedOffline: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story: 'Game card displaying the subtle offline availability indicator next to the favorite button.',
+			},
+		},
+	},
+	args: {
+		gameId: 'sudoku',
+		badge: 'Logic & Deduction',
+		savedOffline: true,
+	},
+};

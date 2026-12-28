@@ -29,6 +29,8 @@ export interface GameCardBaseProps {
 	gameId?: string;
 	/** Optional flag to show/hide the favorite toggle button (default: true if gameId provided) */
 	showFavorite?: boolean;
+	/** Whether the game is saved locally for offline play (renders a subtle accessible indicator when true) */
+	savedOffline?: boolean;
 }
 
 export type GameCardProps<C extends ElementType = 'a'> = GameCardBaseProps &

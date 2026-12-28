@@ -3,14 +3,47 @@ import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { I18nProvider } from '@arcade/lib-i18n/provider/I18nProvider';
 import { getGameDescription, getGameTitle } from '@arcade/lib-i18n/utils/gameTitle';
 import { getCategoryLabel, getPlayersLabel, getPlayModeLabel } from '@arcade/lib-i18n/utils/taxonomy';
+import { getAppCachePrefix } from '@arcade/lib-storage/pwa/offlineBridge';
 import { GameCard } from '@arcade/lib-ui/components/GameCard';
 import { GamesGrid } from '@arcade/lib-ui/components/GamesGrid';
 import { Text } from '@arcade/lib-ui/components/Text';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import * as S from './HubGamesCatalog.styles';
 import type { HubGamesCatalogProps } from './HubGamesCatalog.types';
 
-function renderGameCard(game: GameMetadata, lang: HubGamesCatalogProps['lang']) {
+function useSavedOfflineGameIds(games: readonly GameMetadata[]): ReadonlySet<string> {
+	const [savedIds, setSavedIds] = useState<ReadonlySet<string>>(() => new Set());
+
+	useEffect(() => {
+		if (typeof window === 'undefined' || !('caches' in window)) return;
+
+		let cancelled = false;
+		void window.caches
+			.keys()
+			.then((keys) => {
+				if (cancelled) return;
+				const next = new Set<string>();
+				for (const game of games) {
+					const prefix = getAppCachePrefix(game.id, 'game');
+					if (keys.some((key) => key.startsWith(prefix))) {
+						next.add(game.id);
+					}
+				}
+				setSavedIds(next);
+			})
+			.catch(() => {
+				// Ignore cache lookup errors
+			});
+
+		return () => {
+			cancelled = true;
+		};
+	}, [games]);
+
+	return savedIds;
+}
+
+function renderGameCard(game: GameMetadata, lang: HubGamesCatalogProps['lang'], savedOffline: boolean) {
 	const isMultiplayer = game.mode === 'multiplayer' || game.mode === 'both';
 	const playersLabel = getPlayersLabel(game.players, lang);
 	const modeLabel = getPlayModeLabel(game.mode, lang);
@@ -26,12 +59,14 @@ function renderGameCard(game: GameMetadata, lang: HubGamesCatalogProps['lang']) 
 			icon={game.assets.icon}
 			badge={getCategoryLabel(game.category.primary, lang)}
 			modeBadge={isMultiplayer ? { label: modeChipText, variant: 'subtle', tone: 'accent' } : undefined}
+			savedOffline={savedOffline}
 		/>
 	);
 }
 
 function HubGamesCatalogContent({ lang }: HubGamesCatalogProps) {
 	const { t } = useI18n('common');
+	const savedOfflineIds = useSavedOfflineGameIds(ALL_GAMES);
 
 	const singlePlayerGames = useMemo(
 		() => ALL_GAMES.filter((game) => game.mode === 'singleplayer' || game.mode === 'both'),
@@ -59,7 +94,7 @@ function HubGamesCatalogContent({ lang }: HubGamesCatalogProps) {
 							</Text>
 						</div>
 					) : (
-						singlePlayerGames.map((game) => renderGameCard(game, lang))
+						singlePlayerGames.map((game) => renderGameCard(game, lang, savedOfflineIds.has(game.id)))
 					)}
 				</GamesGrid>
 			</section>
@@ -78,7 +113,7 @@ function HubGamesCatalogContent({ lang }: HubGamesCatalogProps) {
 							</Text>
 						</div>
 					) : (
-						multiplayerGames.map((game) => renderGameCard(game, lang))
+						multiplayerGames.map((game) => renderGameCard(game, lang, savedOfflineIds.has(game.id)))
 					)}
 				</GamesGrid>
 			</section>

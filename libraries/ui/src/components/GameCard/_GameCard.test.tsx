@@ -111,4 +111,20 @@ describe('GameCard', () => {
 
 		unmount();
 	});
+
+	it('renders accessible offline indicator only when savedOffline is true', () => {
+		const { container: defaultContainer, unmount: unmountDefault } = render(
+			<GameCard title="Sudoku" icon="🔢" gameId="sudoku" href="/sudoku/en/" />,
+		);
+		expect(defaultContainer.querySelector('[role="img"][aria-label="Available Offline"]')).toBeNull();
+		unmountDefault();
+
+		const { container: offlineContainer, unmount: unmountOffline } = render(
+			<GameCard title="Sudoku" icon="🔢" gameId="sudoku" href="/sudoku/en/" savedOffline />,
+		);
+		const indicator = offlineContainer.querySelector('[role="img"][aria-label="Available Offline"]');
+		expect(indicator).not.toBeNull();
+		expect(indicator?.getAttribute('title')).toBe('Available Offline');
+		unmountOffline();
+	});
 });

@@ -1,10 +1,23 @@
+import { useI18n } from '@arcade/lib-i18n/hooks/useI18n';
 import { type ElementType, type ForwardedRef, forwardRef, type ReactNode } from 'react';
 import { Badge } from '../Badge';
 import { ClickableCard } from '../ClickableCard';
 import type { ClickableCardProps } from '../ClickableCard/_ClickableCard.types';
 import { FavoriteButton } from '../FavoriteButton';
+import { Icon } from '../Icon';
 import * as S from './_GameCard.styles';
 import type { GameCardBadge, GameCardProps } from './_GameCard.types';
+
+function OfflineIndicatorBadge() {
+	const { t } = useI18n('common');
+	const label = t('offline.installed');
+
+	return (
+		<S.OfflineIndicator role="img" aria-label={label} title={label}>
+			<Icon name="hard-drive" size="sm" aria-hidden="true" />
+		</S.OfflineIndicator>
+	);
+}
 
 function isBadgeObject(badge: unknown): badge is GameCardBadge {
 	return typeof badge === 'object' && badge !== null && 'label' in badge;
@@ -39,6 +52,7 @@ function GameCardInner<C extends ElementType = 'a'>(
 		as,
 		gameId,
 		showFavorite = true,
+		savedOffline = false,
 		...cardProps
 	}: GameCardProps<C>,
 	ref: ForwardedRef<HTMLElement>,
@@ -54,11 +68,15 @@ function GameCardInner<C extends ElementType = 'a'>(
 
 	const stringTitle = typeof title === 'string' ? title : '';
 	const hasFavorite = Boolean(gameId && showFavorite);
+	const hasActions = hasFavorite || savedOffline;
 
 	return (
 		<S.CardContainer>
 			<ClickableCard as={Component} ref={ref} {...(cardProps as ClickableCardProps<C>)}>
-				<S.Header data-has-favorite={hasFavorite ? 'true' : undefined}>
+				<S.Header
+					data-has-favorite={hasFavorite ? 'true' : undefined}
+					data-has-offline={savedOffline ? 'true' : undefined}
+				>
 					<S.Icon aria-hidden="true">{icon}</S.Icon>
 					<S.Title>{title}</S.Title>
 				</S.Header>
@@ -71,14 +89,19 @@ function GameCardInner<C extends ElementType = 'a'>(
 					</S.Footer>
 				)}
 			</ClickableCard>
-			{hasFavorite && gameId && (
-				<S.FavoriteWrapper
-					onClick={(e) => {
-						e.stopPropagation();
-					}}
-				>
-					<FavoriteButton gameId={gameId} gameTitle={stringTitle} size="sm" />
-				</S.FavoriteWrapper>
+			{hasActions && (
+				<S.ActionsWrapper>
+					{savedOffline && <OfflineIndicatorBadge />}
+					{hasFavorite && gameId && (
+						<S.FavoriteSlot
+							onClick={(e) => {
+								e.stopPropagation();
+							}}
+						>
+							<FavoriteButton gameId={gameId} gameTitle={stringTitle} size="sm" />
+						</S.FavoriteSlot>
+					)}
+				</S.ActionsWrapper>
 			)}
 		</S.CardContainer>
 	);
