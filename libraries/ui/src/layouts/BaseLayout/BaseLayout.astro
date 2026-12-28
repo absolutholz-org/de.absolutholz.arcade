@@ -4,6 +4,7 @@ import { resources } from '@arcade/lib-i18n/config/i18n';
 import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
 import { ConsentBanner } from '../../components/ConsentBanner';
 import { MedalToastListener } from '../../components/MedalToastListener';
+import { OfflineUpdateListener } from '../../components/OfflineUpdateListener';
 import { SkipLink } from '../../components/SkipLink';
 import { Toast } from '../../components/Toast';
 import { buildGameSeoMetadata, formatPageTitle, resolveGameIdFromPath } from '../../utils/seo';
@@ -46,6 +47,11 @@ const resolvedOgTitle = gameSeo ? gameSeo.openGraph.title : resolvedTitle;
 const resolvedOgDescription = gameSeo ? gameSeo.openGraph.description : resolvedDescription;
 
 const currentCommon = resources[currentLanguage]?.common ?? resources.en.common;
+
+const toolPathMatch = Astro.url?.pathname?.match(/^\/(?:[a-z]{2}\/)?tools\/([a-z0-9-]+)(?:\/|$)/);
+const resolvedToolId = !resolvedGameId && toolPathMatch ? toolPathMatch[1] : undefined;
+const offlineAppKind: 'hub' | 'game' | 'tool' = resolvedGameId ? 'game' : resolvedToolId ? 'tool' : 'hub';
+const offlineAppId = resolvedGameId ?? resolvedToolId ?? 'hub';
 ---
 
 <!doctype html>
@@ -99,7 +105,7 @@ const currentCommon = resources[currentLanguage]?.common ?? resources.en.common;
 		<script is:inline>
 			if ("serviceWorker" in navigator) {
 				window.addEventListener("load", () => {
-					navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch((err) => {
+					navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).catch((err) => {
 						console.error("Service Worker registration failed:", err);
 					});
 				});
@@ -127,5 +133,11 @@ const currentCommon = resources[currentLanguage]?.common ?? resources.en.common;
 		<Toast client:load />
 		<ConsentBanner client:load />
 		<MedalToastListener client:load lang={lang as SupportedLanguageCode} />
+		<OfflineUpdateListener
+			client:idle
+			lang={lang as SupportedLanguageCode}
+			appId={offlineAppId}
+			kind={offlineAppKind}
+		/>
 	</body>
 </html>

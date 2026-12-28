@@ -462,6 +462,11 @@ export const enCommon = {
 		totalStorageUsed: 'Total Offline Storage Used',
 		allGamesTitle: 'Installed absolutholz Arcade Games',
 		allGamesDescription: 'Choose which games to save to this device for offline play.',
+		allToolsTitle: 'Tabletop Companion Tools',
+		allToolsDescription: 'Choose which tabletop tools to save to this device for offline use.',
+		updateReadyTitle: 'Update Ready',
+		updateReadyMessage: 'A newer version has been downloaded for offline use.',
+		reloadAction: 'Reload',
 	},
 	settings: {
 		title: 'Settings',

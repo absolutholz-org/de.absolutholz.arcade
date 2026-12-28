@@ -8,13 +8,15 @@ import type { AstroUserConfig } from 'astro';
 import browserslist from 'browserslist';
 import browserslistToEsbuild from 'browserslist-to-esbuild';
 import { browserslistToTargets } from 'lightningcss';
-import { vitePluginArcadeManifest } from './plugins/vitePluginArcadeManifest.js';
+import { astroIntegrationArcadeManifest } from './plugins/astroIntegrationArcadeManifest.js';
 import { type ThemesModule, vitePluginArcadeThemes } from './plugins/vitePluginArcadeThemes.js';
 
 type VitePluginOption = NonNullable<NonNullable<AstroUserConfig['vite']>['plugins']>[number];
 
 export interface ArcadeBaseConfigOptions extends AstroUserConfig {
 	themes?: ThemesModule;
+	registeredGames?: readonly string[];
+	registeredTools?: readonly string[];
 }
 
 function resolveAppVersion(rootEnvDir: string): string {
@@ -36,12 +38,28 @@ export function createBaseConfig(overrides: ArcadeBaseConfigOptions = {}): Astro
 	const appVersion = resolveAppVersion(rootEnvDir);
 	const browserList = browserslist(undefined, { path: rootEnvDir });
 	const lightningTargets = browserslistToTargets(browserList);
-	const { vite: overrideVite, themes, ...restOverrides } = overrides;
+	const {
+		vite: overrideVite,
+		themes,
+		registeredGames,
+		registeredTools,
+		integrations: overrideIntegrations,
+		...restOverrides
+	} = overrides;
 	const wywPlugin = typeof wyw === 'function' ? wyw : (wyw as unknown as { default: typeof wyw }).default;
 
 	return {
 		output: 'static',
-		integrations: [react()],
+		integrations: [
+			react(),
+			astroIntegrationArcadeManifest({
+				base: restOverrides.base,
+				appVersion,
+				registeredGames,
+				registeredTools,
+			}),
+			...(overrideIntegrations || []),
+		],
 		i18n: {
 			defaultLocale: DEFAULT_LANGUAGE,
 			locales: SUPPORTED_LANGUAGES.map((item) => item.code),
@@ -79,7 +97,6 @@ export function createBaseConfig(overrides: ArcadeBaseConfigOptions = {}): Astro
 				wywPlugin({
 					include: ['**/*.{ts,tsx,js,jsx}'],
 				}) as VitePluginOption,
-				vitePluginArcadeManifest({ base: restOverrides.base }) as VitePluginOption,
 				vitePluginArcadeThemes({ themes, targets: lightningTargets }) as VitePluginOption,
 				...(overrideVite?.plugins || []),
 			],
@@ -90,8 +107,11 @@ export function createBaseConfig(overrides: ArcadeBaseConfigOptions = {}): Astro
 export type {
 	ArcadeManifest,
 	ArcadeManifestAsset,
-	ArcadeManifestOptions,
-} from './plugins/vitePluginArcadeManifest.js';
-export { vitePluginArcadeManifest } from './plugins/vitePluginArcadeManifest.js';
+	ArcadeManifestIntegrationOptions,
+} from './plugins/astroIntegrationArcadeManifest.js';
+export {
+	astroIntegrationArcadeManifest,
+	generateManifestsForDistDir,
+} from './plugins/astroIntegrationArcadeManifest.js';
 export type { ArcadeThemesPluginOptions, ThemesModule } from './plugins/vitePluginArcadeThemes.js';
 export { vitePluginArcadeThemes } from './plugins/vitePluginArcadeThemes.js';

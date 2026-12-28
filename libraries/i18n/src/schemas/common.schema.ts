@@ -447,6 +447,11 @@ export const commonSchema = {
 		totalStorageUsed: 'offline.totalStorageUsed',
 		allGamesTitle: 'offline.allGamesTitle',
 		allGamesDescription: 'offline.allGamesDescription',
+		allToolsTitle: 'offline.allToolsTitle',
+		allToolsDescription: 'offline.allToolsDescription',
+		updateReadyTitle: 'offline.updateReadyTitle',
+		updateReadyMessage: 'offline.updateReadyMessage',
+		reloadAction: 'offline.reloadAction',
 	},
 	settings: {
 		title: 'settings.title',

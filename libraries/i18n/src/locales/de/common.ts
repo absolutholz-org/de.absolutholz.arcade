@@ -463,6 +463,11 @@ export const deCommon = {
 		totalStorageUsed: 'Gesamter Offline-Speicher',
 		allGamesTitle: 'Installierte absolutholz Arcade-Spiele',
 		allGamesDescription: 'Wähle aus, welche Spiele auf diesem Gerät offline verfügbar sein sollen.',
+		allToolsTitle: 'Tabletop-Begleitwerkzeuge',
+		allToolsDescription: 'Wähle aus, welche Werkzeuge auf diesem Gerät offline verfügbar sein sollen.',
+		updateReadyTitle: 'Update bereit',
+		updateReadyMessage: 'Eine neuere Version wurde für die Offline-Nutzung heruntergeladen.',
+		reloadAction: 'Neu laden',
 	},
 	settings: {
 		title: 'Einstellungen',

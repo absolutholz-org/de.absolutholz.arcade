@@ -1,37 +1,37 @@
+import {
+	checkForAppUpdate,
+	fetchGameManifest,
+	formatBytes as formatBytesFromBridge,
+	type GameManifestData,
+	getInstalledAppVersion,
+	installGame as installGameViaBridge,
+	type OfflineAppKind,
+	uninstallGame as uninstallGameViaBridge,
+} from '@arcade/lib-storage/pwa/offlineBridge';
 import { useCallback, useEffect, useState } from 'react';
 
 export type OfflineGameStatus = 'idle' | 'checking' | 'installed' | 'downloading' | 'error';
 
-export interface GameManifestData {
-	gameId: string;
-	base: string;
-	version: string;
-	totalBytes: number;
-	routes: string[];
-	assets: Array<{ url: string; bytes: number }>;
-}
+export type { GameManifestData, OfflineAppKind };
 
 export interface UseOfflineGameResult {
 	status: OfflineGameStatus;
 	manifest: GameManifestData | null;
+	installedVersion: string | null;
 	totalBytes: number;
 	error: string | null;
 	installGame: () => Promise<boolean>;
 	uninstallGame: () => Promise<boolean>;
 	checkStatus: () => Promise<void>;
+	checkForUpdate: () => Promise<boolean>;
 }
 
-export function formatBytes(bytes: number): string {
-	if (bytes === 0) return '0 B';
-	const k = 1024;
-	const sizes = ['B', 'KB', 'MB', 'GB'];
-	const i = Math.floor(Math.log(bytes) / Math.log(k));
-	return `${Number.parseFloat((bytes / k ** i).toFixed(1))} ${sizes[i]}`;
-}
+export const formatBytes = formatBytesFromBridge;
 
-export function useOfflineGame(gameId: string): UseOfflineGameResult {
+export function useOfflineGame(gameId: string, kind: OfflineAppKind = 'game'): UseOfflineGameResult {
 	const [status, setStatus] = useState<OfflineGameStatus>('idle');
 	const [manifest, setManifest] = useState<GameManifestData | null>(null);
+	const [installedVersion, setInstalledVersion] = useState<string | null>(null);
 	const [error, setError] = useState<string | null>(null);
 
 	const isSupported = typeof window !== 'undefined' && 'serviceWorker' in navigator && 'caches' in window;
@@ -39,43 +39,43 @@ export function useOfflineGame(gameId: string): UseOfflineGameResult {
 	const checkStatus = useCallback(async () => {
 		if (!isSupported || !gameId) {
 			setStatus('idle');
+			setInstalledVersion(null);
 			return;
 		}
 
-		setStatus('checking');
 		setError(null);
 
 		try {
-			let currentManifest = manifest;
-			if (!currentManifest) {
-				const manifestUrl = `/${gameId}/arcade-manifest.json`;
-				try {
-					const res = await fetch(manifestUrl);
-					if (res.ok) {
-						currentManifest = await res.json();
-						setManifest(currentManifest);
-					}
-				} catch {
-					// Offline
-				}
+			// 1. Instant local CacheStorage lookup (0ms, zero network dependency)
+			const currentVersion = await getInstalledAppVersion(gameId, kind);
+			setInstalledVersion(currentVersion);
+			setStatus(currentVersion ? 'installed' : 'idle');
+
+			// 2. Non-blocking manifest lookup (short timeout, falls back to cached manifest offline)
+			const resolvedManifest = await fetchGameManifest(gameId, kind);
+			if (resolvedManifest) {
+				setManifest(resolvedManifest);
 			}
 
-			const cacheKeys = await window.caches.keys();
-			const isInstalled = cacheKeys.some((key) => key.startsWith(`arcade-game-${gameId}-`));
-
-			setStatus(isInstalled ? 'installed' : 'idle');
+			// 3. If installed & online, trigger throttled background version update check
+			if (currentVersion && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+				const updateResult = await checkForAppUpdate(gameId, kind);
+				if (updateResult.updated && updateResult.version) {
+					setInstalledVersion(updateResult.version);
+				}
+			}
 		} catch (err) {
 			setStatus('error');
 			setError(err instanceof Error ? err.message : 'Unknown status check error');
 		}
-	}, [gameId, isSupported, manifest]);
+	}, [gameId, kind, isSupported]);
 
 	useEffect(() => {
-		checkStatus();
+		void checkStatus();
 	}, [checkStatus]);
 
 	const installGame = useCallback(async (): Promise<boolean> => {
-		if (!isSupported) {
+		if (!isSupported || !gameId) {
 			setError('Service Worker not supported in this browser');
 			setStatus('error');
 			return false;
@@ -85,88 +85,59 @@ export function useOfflineGame(gameId: string): UseOfflineGameResult {
 		setError(null);
 
 		try {
-			const manifestUrl = `/${gameId}/arcade-manifest.json`;
-			const sw = navigator.serviceWorker.controller || (await navigator.serviceWorker.ready).active;
-
-			if (!sw) {
-				throw new Error('Service Worker is not active yet. Please reload the page.');
+			const ok = await installGameViaBridge(gameId, kind);
+			if (ok) {
+				const version = await getInstalledAppVersion(gameId, kind);
+				setInstalledVersion(version);
+				setStatus('installed');
+				return true;
 			}
-
-			return await new Promise<boolean>((resolve) => {
-				const messageChannel = new MessageChannel();
-
-				messageChannel.port1.onmessage = (event) => {
-					if (event.data?.success) {
-						setStatus('installed');
-						resolve(true);
-					} else {
-						setStatus('error');
-						setError(event.data?.error || 'Installation failed');
-						resolve(false);
-					}
-				};
-
-				sw.postMessage(
-					{
-						type: 'CACHE_GAME',
-						gameId,
-						manifestUrl,
-					},
-					[messageChannel.port2],
-				);
-			});
+			setStatus('error');
+			setError('Installation failed');
+			return false;
 		} catch (err) {
 			setStatus('error');
-			setError(err instanceof Error ? err.message : 'Failed to install game');
+			setError(err instanceof Error ? err.message : 'Failed to install app');
 			return false;
 		}
-	}, [gameId, isSupported]);
+	}, [gameId, kind, isSupported]);
 
 	const uninstallGame = useCallback(async (): Promise<boolean> => {
-		if (!isSupported) return false;
+		if (!isSupported || !gameId) return false;
 
 		setStatus('checking');
 		setError(null);
 
 		try {
-			const sw = navigator.serviceWorker.controller || (await navigator.serviceWorker.ready).active;
-
-			if (sw) {
-				await new Promise<boolean>((resolve) => {
-					const messageChannel = new MessageChannel();
-					messageChannel.port1.onmessage = (event) => {
-						resolve(event.data?.success ?? true);
-					};
-					sw.postMessage(
-						{
-							type: 'EVICT_GAME',
-							gameId,
-						},
-						[messageChannel.port2],
-					);
-				});
-			} else {
-				const cacheKeys = await window.caches.keys();
-				const targetCaches = cacheKeys.filter((key) => key.startsWith(`arcade-game-${gameId}-`));
-				await Promise.all(targetCaches.map((k) => window.caches.delete(k)));
-			}
-
+			await uninstallGameViaBridge(gameId, kind);
+			setInstalledVersion(null);
 			setStatus('idle');
 			return true;
 		} catch (err) {
 			setStatus('error');
-			setError(err instanceof Error ? err.message : 'Failed to uninstall game');
+			setError(err instanceof Error ? err.message : 'Failed to uninstall app');
 			return false;
 		}
-	}, [gameId, isSupported]);
+	}, [gameId, kind, isSupported]);
+
+	const checkForUpdate = useCallback(async (): Promise<boolean> => {
+		if (!isSupported || !gameId) return false;
+		const result = await checkForAppUpdate(gameId, kind);
+		if (result.updated && result.version) {
+			setInstalledVersion(result.version);
+		}
+		return result.updated;
+	}, [gameId, kind, isSupported]);
 
 	return {
 		status,
 		manifest,
+		installedVersion,
 		totalBytes: manifest?.totalBytes || 0,
 		error,
 		installGame,
 		uninstallGame,
 		checkStatus,
+		checkForUpdate,
 	};
 }

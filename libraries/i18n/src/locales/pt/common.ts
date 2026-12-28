@@ -460,6 +460,11 @@ export const ptCommon = {
 		totalStorageUsed: 'Armazenamento offline total usado',
 		allGamesTitle: 'Jogos absolutholz Arcade Instalados',
 		allGamesDescription: 'Escolha quais os jogos a guardar neste dispositivo para jogar offline.',
+		allToolsTitle: 'Ferramentas de Mesa',
+		allToolsDescription: 'Escolha quais ferramentas guardar neste dispositivo para utilização offline.',
+		updateReadyTitle: 'Atualização pronta',
+		updateReadyMessage: 'Uma versão mais recente foi transferida para utilização offline.',
+		reloadAction: 'Recarregar',
 	},
 	settings: {
 		title: 'Configurações',

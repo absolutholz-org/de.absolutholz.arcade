@@ -112,13 +112,23 @@
 # HTTP Headers & Security (mod_headers)
 # ------------------------------------------------------------------------------
 <IfModule mod_headers.c>
-  # 1-year immutable cache header for fingerprinted assets
-  <FilesMatch "\.(js|css|woff2|woff|webp|svg|png|jpg|jpeg|gif|ico)$">
+  # 1-year immutable cache header for fingerprinted build artifacts under /_astro/ and static media
+  <FilesMatch "\.(woff2|woff|webp|svg|png|jpg|jpeg|gif|ico)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 
-  # Instant revalidation for HTML, PWA manifest, and configuration JSON
-  <FilesMatch "\.(html|webmanifest|json)$">
+  # Fingerprinted JS/CSS bundles (contain Vite/Astro content hash in filename)
+  <If "%{REQUEST_URI} =~ m#/_astro/.*\.(js|css)$#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+
+  # Unhashed shared theme stylesheets must revalidate so theme updates propagate immediately
+  <If "%{REQUEST_URI} =~ m#^/themes/.*\.css$#">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </If>
+
+  # Never cache the Service Worker script, HTML entrypoints, PWA manifest, or arcade-manifest.json
+  <FilesMatch "(^sw\.js$|\.(html|webmanifest|json)$)">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
     Header set Pragma "no-cache"
     Header set Expires "0"

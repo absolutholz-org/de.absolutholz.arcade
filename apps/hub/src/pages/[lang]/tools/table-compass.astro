@@ -7,6 +7,7 @@ import { Hero } from '@arcade/lib-ui/components/Hero';
 import { PageContainer } from '@arcade/lib-ui/components/PageContainer';
 import BaseLayoutWithSiteHeaderAndSiteFooter from '@arcade/lib-ui/layouts/BaseLayoutWithSiteHeaderAndSiteFooter/BaseLayoutWithSiteHeaderAndSiteFooter.astro';
 import { TableCompass } from '@arcade/table-compass';
+import { ToolOfflineToggle } from '../../../components/ToolOfflineToggle';
 
 export function getStaticPaths() {
 	return SUPPORTED_LANGUAGES.map((item) => ({
@@ -42,7 +43,9 @@ const homeText = `${currentCommon.app.shortTitle} ${currentCommon.navigation.hom
 		<Hero
 			title={currentTools.title}
 			tagline={currentTools.tagline}
-		/>
+		>
+			<ToolOfflineToggle client:idle toolId="table-compass" lang={currentLanguage} />
+		</Hero>
 		<TableCompass client:load lang={currentLanguage} />
 	</PageContainer>
 </BaseLayoutWithSiteHeaderAndSiteFooter>

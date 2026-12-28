@@ -460,6 +460,11 @@ export const frCommon = {
 		totalStorageUsed: 'Stockage hors ligne total utilisé',
 		allGamesTitle: 'Jeux absolutholz Arcade installés',
 		allGamesDescription: 'Choisissez les jeux à enregistrer sur cet appareil pour jouer hors ligne.',
+		allToolsTitle: 'Outils compagnons de table',
+		allToolsDescription: 'Choisissez les outils à enregistrer sur cet appareil pour une utilisation hors ligne.',
+		updateReadyTitle: 'Mise à jour prête',
+		updateReadyMessage: 'Une version plus récente a été téléchargée pour une utilisation hors ligne.',
+		reloadAction: 'Recharger',
 	},
 	settings: {
 		title: 'Paramètres',
