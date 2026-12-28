@@ -84,10 +84,10 @@ export const PlayingCard = styled.button`
 		transform: none;
 	}
 
-	/* Standard French face layout */
+	/* Split-header French face layout (Option A: big rank left, suit pip right, oversized body below) */
 	> [data-slot='french-face'] {
 		display: grid;
-		grid-template-rows: auto 1fr auto;
+		grid-template-rows: auto minmax(0, 1fr);
 		width: 100%;
 		height: 100%;
 		overflow: hidden;
@@ -99,50 +99,70 @@ export const PlayingCard = styled.button`
 		display: grid;
 		width: 100%;
 		height: 100%;
+		overflow: hidden;
 		pointer-events: none;
 	}
 
-	/* Top and bottom corner indices scale fluidly with container width */
-	[data-slot='corner-top'],
-	[data-slot='corner-bottom'] {
+	/* Top header strip fills card width so stacked cascades stay readable even on narrow columns */
+	[data-slot='corner-top'] {
 		display: flex;
 		align-items: center;
-		justify-content: flex-start;
-		gap: clamp(0.125rem, 4cqi, 0.25rem);
-		padding: clamp(0.1875rem, 6cqi, 0.4375rem) clamp(0.25rem, 7cqi, 0.5rem);
-	}
-
-	[data-slot='corner-bottom'] {
-		transform: rotate(180deg);
+		justify-content: space-between;
+		gap: clamp(0.0625rem, 2cqi, 0.25rem);
+		padding: clamp(0.1875rem, 5.5cqi, 0.375rem) clamp(0.1875rem, 6cqi, 0.4375rem) clamp(0.0625rem, 2cqi, 0.125rem);
 	}
 
 	[data-slot='rank'] {
-		font-size: clamp(0.75rem, 22cqi, 1.375rem);
+		font-size: clamp(0.8125rem, 32cqi, 1.875rem);
+		font-weight: 800;
 		letter-spacing: -0.04em;
 		font-variant-numeric: tabular-nums;
 	}
 
+	[data-slot='rank'][data-rank-wide='true'] {
+		font-size: clamp(0.75rem, 29cqi, 1.625rem);
+		letter-spacing: -0.1em;
+	}
+
 	[data-slot='corner-pip'] {
-		width: clamp(0.625rem, 17cqi, 1.0625rem);
-		height: clamp(0.625rem, 17cqi, 1.0625rem);
+		width: clamp(0.5625rem, 23cqi, 1.25rem);
+		height: clamp(0.5625rem, 23cqi, 1.25rem);
 		flex-shrink: 0;
 		fill: currentColor;
 	}
 
 	[data-slot='center'] {
+		position: relative;
 		display: grid;
 		place-items: center;
-		padding: 0 0.25rem;
+		min-height: 0;
+		padding: 0 clamp(0.125rem, 4cqi, 0.25rem) clamp(0.1875rem, 5cqi, 0.375rem);
 	}
 
 	[data-slot='center-pip'] {
-		width: clamp(1.25rem, 46cqi, 3.25rem);
-		height: clamp(1.25rem, 46cqi, 3.25rem);
+		width: clamp(1.25rem, 64cqi, 4.25rem);
+		height: clamp(1.25rem, 64cqi, 4.25rem);
 		fill: currentColor;
 	}
 
-	/* Compact single-header face when card width is narrow (e.g. 8-column solitaire on mobile) */
-	@container (max-width: 4.5rem) {
+	[data-slot='center-pip'][data-watermark='true'] {
+		grid-area: 1 / 1;
+		width: clamp(1.375rem, 72cqi, 4.5rem);
+		height: clamp(1.375rem, 72cqi, 4.5rem);
+		opacity: 0.16;
+	}
+
+	[data-slot='center-rank'] {
+		grid-area: 1 / 1;
+		font-size: clamp(1.25rem, 62cqi, 3.875rem);
+		font-weight: 800;
+		line-height: 0.9;
+		letter-spacing: -0.04em;
+		color: currentColor;
+	}
+
+	/* Ultra-narrow fallback keeps header strip clear without leaving medium-narrow cards blank */
+	@container (max-width: 2.5rem) {
 		> [data-slot='french-face'] {
 			grid-template-rows: auto;
 			align-content: start;
@@ -150,22 +170,10 @@ export const PlayingCard = styled.button`
 
 		[data-slot='corner-top'] {
 			justify-content: center;
-			gap: clamp(0.0625rem, 2cqi, 0.125rem);
-			padding: clamp(0.1875rem, 7cqi, 0.3125rem) clamp(0.125rem, 5cqi, 0.25rem);
+			padding: clamp(0.125rem, 5cqi, 0.25rem) clamp(0.0625rem, 3cqi, 0.125rem);
 		}
 
-		[data-slot='rank'] {
-			font-size: clamp(0.6875rem, 28cqi, 0.9375rem);
-			letter-spacing: -0.06em;
-		}
-
-		[data-slot='corner-pip'] {
-			width: clamp(0.5625rem, 22cqi, 0.8125rem);
-			height: clamp(0.5625rem, 22cqi, 0.8125rem);
-		}
-
-		[data-slot='center'],
-		[data-slot='corner-bottom'] {
+		[data-slot='center'] {
 			display: none;
 		}
 	}
@@ -198,10 +206,10 @@ export const PlayingCard = styled.button`
 		}
 	}
 
-	/* Non-color selected cue badge seated inside top-right corner so custom clip-paths never clip it */
+	/* Non-color selected cue badge seated inside bottom-right corner so top-right suit pip stays unobstructed */
 	> [data-slot='selected-badge'] {
 		position: absolute;
-		top: clamp(0.1875rem, 5cqi, 0.375rem);
+		bottom: clamp(0.1875rem, 5cqi, 0.375rem);
 		right: clamp(0.1875rem, 5cqi, 0.375rem);
 		width: clamp(0.95rem, 22cqi, 1.25rem);
 		height: clamp(0.95rem, 22cqi, 1.25rem);

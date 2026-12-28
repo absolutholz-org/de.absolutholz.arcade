@@ -42,7 +42,7 @@ export const FaceUp: Story = {
 	parameters: {
 		docs: {
 			description: {
-				story: 'Standard face-up playing card filling its parent container width at a 5:7 aspect ratio with fluid corner indices and inline SVG suit pips.',
+				story: 'Standard face-up playing card with a split top header (bold rank left, suit pip right) and an oversized center pip or court letter filling the lower body at a 5:7 aspect ratio.',
 			},
 		},
 	},

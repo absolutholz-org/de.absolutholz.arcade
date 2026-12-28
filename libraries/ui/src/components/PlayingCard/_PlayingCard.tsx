@@ -1,5 +1,5 @@
 import { type ReactElement, useId } from 'react';
-import { CARD_SELECTED_CHECK_PATH, CARD_SUIT_PATHS } from './_PlayingCard.constants';
+import { CARD_SELECTED_CHECK_PATH, CARD_SUIT_PATHS, COURT_RANK_LABELS } from './_PlayingCard.constants';
 import * as S from './_PlayingCard.styles';
 import type { PlayingCardProps } from './_PlayingCard.types';
 
@@ -28,15 +28,21 @@ export function PlayingCard({
 }: PlayingCardProps): ReactElement {
 	const patternId = useId();
 	const suitPath = suit ? CARD_SUIT_PATHS[suit] : undefined;
+	const isCourt = rankLabel ? COURT_RANK_LABELS.has(rankLabel.toUpperCase()) : false;
+	const isWideRank = rankLabel ? rankLabel.length >= 2 : false;
 
 	const faceContent = children ? (
 		<span data-slot="custom-face" aria-hidden="true">
 			{children}
 		</span>
 	) : (
-		<span data-slot="french-face" aria-hidden="true">
+		<span data-slot="french-face" data-court={isCourt ? 'true' : 'false'} aria-hidden="true">
 			<span data-slot="corner-top">
-				{rankLabel ? <span data-slot="rank">{rankLabel}</span> : null}
+				{rankLabel ? (
+					<span data-slot="rank" data-rank-wide={isWideRank ? 'true' : 'false'}>
+						{rankLabel}
+					</span>
+				) : null}
 				{suitPath ? (
 					<svg data-slot="corner-pip" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 						<path d={suitPath} />
@@ -45,18 +51,17 @@ export function PlayingCard({
 			</span>
 			<span data-slot="center">
 				{suitPath ? (
-					<svg data-slot="center-pip" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<svg
+						data-slot="center-pip"
+						data-watermark={isCourt ? 'true' : 'false'}
+						viewBox="0 0 24 24"
+						aria-hidden="true"
+						focusable="false"
+					>
 						<path d={suitPath} />
 					</svg>
 				) : null}
-			</span>
-			<span data-slot="corner-bottom">
-				{rankLabel ? <span data-slot="rank">{rankLabel}</span> : null}
-				{suitPath ? (
-					<svg data-slot="corner-pip" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-						<path d={suitPath} />
-					</svg>
-				) : null}
+				{isCourt && rankLabel ? <span data-slot="center-rank">{rankLabel}</span> : null}
 			</span>
 		</span>
 	);
