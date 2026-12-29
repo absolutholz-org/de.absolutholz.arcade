@@ -1,4 +1,4 @@
-import type { DieState, RollDiceResult } from '@arcade/lib-dice';
+import type { DieState, DieVariant, RollDiceResult } from '@arcade/lib-dice';
 
 export interface DiceTrayHandle {
 	/** Programmatically trigger a dice roll. */
@@ -8,6 +8,8 @@ export interface DiceTrayHandle {
 }
 
 export interface DiceTrayProps {
+	/** Visual and semantic variant of the dice. Defaults to 'standard'. */
+	variant?: DieVariant;
 	/** Initial number of dice to render (1 to 6, defaults to 5). */
 	defaultCount?: number;
 	/** Controlled number of dice (1 to 6). */

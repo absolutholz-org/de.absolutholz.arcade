@@ -1,10 +1,19 @@
-import { createDice, type DieState, type RollDiceResult, resetDice, rollDice, toggleDieHold } from '@arcade/lib-dice';
+import {
+	createDice,
+	type DieState,
+	getLcrFaceName,
+	type RollDiceResult,
+	resetDice,
+	rollDice,
+	toggleDieHold,
+} from '@arcade/lib-dice';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { playDiceRollSound as defaultPlayDiceRollSound } from '../../audio/diceAudio';
 import { DEFAULT_TRAY_DICE, MAX_TRAY_DICE, MIN_TRAY_DICE } from './_DiceTray.constants';
 import type { DiceTrayProps } from './_DiceTray.types';
 
 export function useDiceTray({
+	variant = 'standard',
 	defaultCount = DEFAULT_TRAY_DICE,
 	count: controlledCount,
 	onCountChange,
@@ -14,7 +23,14 @@ export function useDiceTray({
 	playRollSound = defaultPlayDiceRollSound,
 }: Pick<
 	DiceTrayProps,
-	'defaultCount' | 'count' | 'onCountChange' | 'onRollComplete' | 'dice' | 'onToggleHold' | 'playRollSound'
+	| 'variant'
+	| 'defaultCount'
+	| 'count'
+	| 'onCountChange'
+	| 'onRollComplete'
+	| 'dice'
+	| 'onToggleHold'
+	| 'playRollSound'
 >) {
 	const initialCount = Math.max(MIN_TRAY_DICE, Math.min(MAX_TRAY_DICE, controlledCount ?? defaultCount));
 	const [internalCount, setInternalCount] = useState<number>(initialCount);
@@ -131,25 +147,32 @@ export function useDiceTray({
 
 			setIsRolling(false);
 
-			const valuesString = finalResult.dice.map((d) => d.value).join(', ');
+			const isLcr = variant === 'lcr';
+			const valuesString = finalResult.dice
+				.map((d) => (isLcr ? getLcrFaceName(d.value) : `${d.value}`))
+				.join(', ');
 			setAnnouncement(
-				`Rolled ${finalResult.dice.length} ${finalResult.dice.length === 1 ? 'die' : 'dice'}: ${valuesString}. Total ${finalResult.total}.`,
+				isLcr
+					? `Rolled ${finalResult.dice.length} ${finalResult.dice.length === 1 ? 'die' : 'dice'}: ${valuesString}.`
+					: `Rolled ${finalResult.dice.length} ${finalResult.dice.length === 1 ? 'die' : 'dice'}: ${valuesString}. Total ${finalResult.total}.`,
 			);
 
 			onRollComplete?.(finalResult);
 		}, 520);
-	}, [activeDice, controlledDice, isRolling, onRollComplete, playRollSound]);
+	}, [activeDice, controlledDice, isRolling, onRollComplete, playRollSound, variant]);
 
 	const handleReset = useCallback(() => {
 		if (controlledDice === undefined) {
 			setInternalDice((prev) => {
 				const reset = resetDice(prev);
 				const sum = reset.reduce((acc, d) => acc + d.value, 0);
-				setAnnouncement(`Reset ${reset.length} dice. Total ${sum}.`);
+				setAnnouncement(
+					variant === 'lcr' ? `Reset ${reset.length} dice.` : `Reset ${reset.length} dice. Total ${sum}.`,
+				);
 				return reset;
 			});
 		}
-	}, [controlledDice]);
+	}, [controlledDice, variant]);
 
 	const handleSelectCount = useCallback(
 		(newCount: number) => {

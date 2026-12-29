@@ -369,7 +369,14 @@ export const Face = styled.div`
 		transform: rotateY(180deg) translateZ(calc(var(--die-size, 3.5rem) / 2));
 	}
 
-	> span {
+	&[data-variant='lcr'] {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0;
+	}
+
+	> span[data-pip] {
 		width: calc(var(--die-size, 3.5rem) * 0.18);
 		height: calc(var(--die-size, 3.5rem) * 0.18);
 		border-radius: 50%;
@@ -378,6 +385,41 @@ export const Face = styled.div`
 		&[data-pip='false'] {
 			visibility: hidden;
 		}
+	}
+`;
+
+export const LcrDot = styled.span`
+	display: block;
+	width: calc(var(--die-size, 3.5rem) * 0.42);
+	height: calc(var(--die-size, 3.5rem) * 0.42);
+	border-radius: 50%;
+	background-color: ${themeColor('text-1')};
+
+	@media (forced-colors: active) {
+		background-color: CanvasText;
+	}
+`;
+
+export const LcrGlyph = styled.span`
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: calc(var(--die-size, 3.5rem) * 0.54);
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	color: ${themeColor('text-1')};
+
+	&[data-lcr-face='L'] {
+		color: ${themeColor('status-info')};
+	}
+
+	&[data-lcr-face='C'] {
+		color: ${themeColor('status-danger')};
+	}
+
+	&[data-lcr-face='R'] {
+		color: ${themeColor('status-warning')};
 	}
 `;
 

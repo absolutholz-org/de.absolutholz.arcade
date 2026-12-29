@@ -177,6 +177,10 @@ export const commonSchema = {
 			clearHistory: 'tools.dice.clearHistory',
 			emptyHistory: 'tools.dice.emptyHistory',
 			rollHistoryEntry: 'tools.dice.rollHistoryEntry',
+			rollHistoryLcrEntry: 'tools.dice.rollHistoryLcrEntry',
+			diceTypeLabel: 'tools.dice.diceTypeLabel',
+			standardDice: 'tools.dice.standardDice',
+			lcrDice: 'tools.dice.lcrDice',
 		},
 		coin: {
 			title: 'tools.coin.title',

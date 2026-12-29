@@ -147,4 +147,32 @@ describe('DiceTray', () => {
 
 		unmount();
 	});
+
+	it('hides total badge and omits total from announcements in lcr variant', () => {
+		const { container, unmount } = render(<DiceTray variant="lcr" defaultCount={3} />);
+
+		expect(container.querySelector('strong')).toBeNull();
+		const diceButtons = container.querySelectorAll<HTMLButtonElement>('button[data-variant="lcr"]');
+		expect(diceButtons.length).toBe(3);
+
+		const rollBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+			b.textContent?.includes('Roll Dice'),
+		);
+		act(() => {
+			rollBtn?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+			vi.advanceTimersByTime(600);
+		});
+
+		const announcer = getTrayAnnouncer(container);
+		expect(announcer?.textContent).toContain('Rolled 3 dice');
+		expect(announcer?.textContent).not.toContain('Total');
+
+		const resetBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent?.includes('Reset'));
+		act(() => {
+			resetBtn?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+		});
+		expect(announcer?.textContent).toBe('Reset 3 dice.');
+
+		unmount();
+	});
 });

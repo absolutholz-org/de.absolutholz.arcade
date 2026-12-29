@@ -9,6 +9,7 @@ import type { DiceTrayHandle, DiceTrayProps } from './_DiceTray.types';
 
 function DiceTrayInner(
 	{
+		variant = 'standard',
 		defaultCount = 5,
 		count,
 		onCountChange,
@@ -39,6 +40,7 @@ function DiceTrayInner(
 		handleToggleHold,
 		handleSelectCount,
 	} = useDiceTray({
+		variant,
 		defaultCount,
 		count,
 		onCountChange,
@@ -70,9 +72,11 @@ function DiceTrayInner(
 					decrementLabel={decrementLabel}
 					incrementLabel={incrementLabel}
 				/>
-				<S.TotalBadge>
-					{totalLabel} <strong>{total}</strong>
-				</S.TotalBadge>
+				{variant !== 'lcr' && (
+					<S.TotalBadge>
+						{totalLabel} <strong>{total}</strong>
+					</S.TotalBadge>
+				)}
 			</S.TopBar>
 
 			{/* biome-ignore lint/a11y/useSemanticElements: W3C APG pattern groups interactive dice controls using role="group" */}
@@ -81,6 +85,7 @@ function DiceTrayInner(
 					<Die
 						key={die.id}
 						state={die}
+						variant={variant}
 						index={idx}
 						tumbleIndex={idx}
 						onToggleHold={disabled ? undefined : handleToggleHold}

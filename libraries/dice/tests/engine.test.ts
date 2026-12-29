@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createSeededRng } from '../src/cryptoRng';
 import { calculateDiceStats, createDice, resetDice, rollDice, setDieHold, toggleDieHold } from '../src/engine';
-import { type DieState, STANDARD_DIE_SIDES } from '../src/types';
+import { type DieState, getLcrFace, getLcrFaceName, getLcrFaceSymbol, STANDARD_DIE_SIDES } from '../src/types';
 
 function freezeDiceSnapshot(dice: DieState[]): DieState[] {
 	for (const die of dice) {
@@ -178,6 +178,19 @@ describe('engine', () => {
 				max: 0,
 				counts: {},
 			});
+		});
+	});
+
+	describe('LCR face helpers', () => {
+		it('maps 1-3 to dot, 4 to L, 5 to C, and 6 to R', () => {
+			expect([1, 2, 3, 4, 5, 6].map(getLcrFace)).toEqual(['dot', 'dot', 'dot', 'L', 'C', 'R']);
+			expect([1, 2, 3, 4, 5, 6].map(getLcrFaceSymbol)).toEqual(['•', '•', '•', 'L', 'C', 'R']);
+			expect([1, 2, 3, 4, 5, 6].map(getLcrFaceName)).toEqual(['Dot', 'Dot', 'Dot', 'Left', 'Center', 'Right']);
+		});
+
+		it('falls back to dot for out-of-range values', () => {
+			expect(getLcrFace(0)).toBe('dot');
+			expect(getLcrFace(7)).toBe('dot');
 		});
 	});
 });

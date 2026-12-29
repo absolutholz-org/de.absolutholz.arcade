@@ -192,6 +192,10 @@ export const deCommon = {
 			clearHistory: 'Verlauf löschen',
 			emptyHistory: 'Noch keine Würfe',
 			rollHistoryEntry: 'Summe {{total}} ({{values}})',
+			rollHistoryLcrEntry: 'LCR-Wurf: {{values}}',
+			diceTypeLabel: 'Würfeltyp',
+			standardDice: 'Standard (1–6)',
+			lcrDice: 'LCR',
 		},
 		coin: {
 			title: 'Münzwurf',

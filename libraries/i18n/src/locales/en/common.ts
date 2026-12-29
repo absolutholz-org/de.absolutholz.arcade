@@ -190,6 +190,10 @@ export const enCommon = {
 			clearHistory: 'Clear history',
 			emptyHistory: 'No rolls yet',
 			rollHistoryEntry: 'Total {{total}} ({{values}})',
+			rollHistoryLcrEntry: 'LCR roll: {{values}}',
+			diceTypeLabel: 'Dice type',
+			standardDice: 'Standard (1–6)',
+			lcrDice: 'LCR',
 		},
 		coin: {
 			title: 'Coin Flipper',

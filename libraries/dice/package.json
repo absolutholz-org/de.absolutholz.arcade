@@ -1,6 +1,6 @@
 {
 	"name": "@arcade/lib-dice",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"private": true,
 	"description": "Headless core dice engine, cryptographically unbiased RNG, and notation parser for absolutholz Arcade monorepo",
 	"type": "module",

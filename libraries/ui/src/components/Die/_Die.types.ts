@@ -1,8 +1,10 @@
-import type { DieState } from '@arcade/lib-dice';
+import type { DieState, DieVariant } from '@arcade/lib-dice';
 
 export interface DieProps {
 	/** Current state of the die from @arcade/lib-dice. */
 	state: DieState;
+	/** Visual face style variant. Defaults to 'standard' (numeric pips). */
+	variant?: DieVariant;
 	/** Optional 0-indexed position of the die in the tray for accessible labeling. */
 	index?: number;
 	/** Optional tumble style index (0-5) controlling unique rotation physics and timing. */

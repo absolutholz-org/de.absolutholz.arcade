@@ -188,6 +188,10 @@ export const ptCommon = {
 			clearHistory: 'Limpar histórico',
 			emptyHistory: 'Nenhum lançamento ainda',
 			rollHistoryEntry: 'Total {{total}} ({{values}})',
+			rollHistoryLcrEntry: 'Lançamento LCR: {{values}}',
+			diceTypeLabel: 'Tipo de dado',
+			standardDice: 'Padrão (1–6)',
+			lcrDice: 'LCR',
 		},
 		coin: {
 			title: 'Cara ou Coroa',

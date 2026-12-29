@@ -189,6 +189,10 @@ export const frCommon = {
 			clearHistory: 'Effacer l’historique',
 			emptyHistory: 'Aucun lancer pour le moment',
 			rollHistoryEntry: 'Total {{total}} ({{values}})',
+			rollHistoryLcrEntry: 'Lancer LCR : {{values}}',
+			diceTypeLabel: 'Type de dés',
+			standardDice: 'Standard (1–6)',
+			lcrDice: 'LCR',
 		},
 		coin: {
 			title: 'Pile ou Face',

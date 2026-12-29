@@ -122,4 +122,24 @@ describe('Die', () => {
 
 		unmount();
 	});
+
+	it('renders LCR faces with accessible names and glyphs when variant is lcr', () => {
+		const leftDie = createMockDie({ value: 4 });
+		const dotDie = createMockDie({ value: 2 });
+		const { container: leftContainer, unmount: unmountLeft } = render(
+			<Die state={leftDie} variant="lcr" index={0} />,
+		);
+		const leftBtn = leftContainer.querySelector('button');
+		expect(leftBtn?.getAttribute('aria-label')).toBe('Die 1: Left');
+		expect(leftBtn?.getAttribute('data-variant')).toBe('lcr');
+		expect(leftContainer.querySelector('[data-lcr-face="L"]')?.textContent).toBe('L');
+		expect(leftContainer.querySelector('[data-lcr-face="C"]')?.textContent).toBe('C');
+		expect(leftContainer.querySelector('[data-lcr-face="R"]')?.textContent).toBe('R');
+		expect(leftContainer.querySelectorAll('[data-lcr-face="dot"]')).toHaveLength(3);
+		unmountLeft();
+
+		const { container: dotContainer, unmount: unmountDot } = render(<Die state={dotDie} variant="lcr" index={1} />);
+		expect(dotContainer.querySelector('button')?.getAttribute('aria-label')).toBe('Die 2: Dot');
+		unmountDot();
+	});
 });
