@@ -1,0 +1,45 @@
+---
+import { resources } from '@arcade/lib-i18n/config/i18n';
+import { SUPPORTED_LANGUAGES } from '@arcade/lib-i18n/constants/languages';
+import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
+import BaseLayoutWithSiteHeaderAndSiteFooter from '@arcade/lib-ui/layouts/BaseLayoutWithSiteHeaderAndSiteFooter/BaseLayoutWithSiteHeaderAndSiteFooter.astro';
+import { WarLobby } from '../../components/WarLobby/WarLobby.tsx';
+
+export function getStaticPaths() {
+	return SUPPORTED_LANGUAGES.map((item) => ({
+		params: { lang: item.code },
+	}));
+}
+
+const { lang } = Astro.params;
+const currentLanguage = lang as SupportedLanguageCode;
+const currentWar = resources[currentLanguage]?.war ?? resources.en.war;
+
+const videoGameJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'VideoGame',
+	name: currentWar.title,
+	description: currentWar.description,
+	genre: ['Card Game', 'Local Multiplayer'],
+	playMode: 'MultiPlayer',
+	applicationCategory: 'Game',
+	operatingSystem: 'Web Browser',
+	inLanguage: currentLanguage,
+	url: `https://arcade.absolutholz.de/war/${currentLanguage}/`,
+};
+---
+
+<BaseLayoutWithSiteHeaderAndSiteFooter
+	titleOptions={{
+		scope: currentWar.title,
+	}}
+	description={currentWar.description}
+	lang={currentLanguage}
+	currentSlug=""
+>
+	<script
+		type="application/ld+json"
+		set:html={JSON.stringify(videoGameJsonLd)}
+	/>
+	<WarLobby client:load lang={currentLanguage} />
+</BaseLayoutWithSiteHeaderAndSiteFooter>

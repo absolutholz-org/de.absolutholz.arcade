@@ -293,6 +293,12 @@ export function createInitialCustomStats<G extends GameId>(gameId: G): GameCusto
 				bestCardStreak: 0,
 				fastestWinSeconds: null,
 			} as unknown as GameCustomStatsMap[G];
+		case 'war':
+			return {
+				warsWon: 0,
+				maxWarDepth: 0,
+				classicWins: 0,
+			} as unknown as GameCustomStatsMap[G];
 		default:
 			throw new Error(`createInitialCustomStats error: Unknown gameId "${String(gameId)}"`);
 	}

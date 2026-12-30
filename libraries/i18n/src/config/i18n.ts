@@ -30,6 +30,7 @@ import { deTracks } from '../locales/de/tracks.js';
 import { deTriPeaks } from '../locales/de/tripeaks.js';
 import { deUndead } from '../locales/de/undead.js';
 import { deUntangle } from '../locales/de/untangle.js';
+import { deWar } from '../locales/de/war.js';
 import { enAnagram } from '../locales/en/anagram.js';
 import { enBridges } from '../locales/en/bridges.js';
 import { enCascade } from '../locales/en/cascade.js';
@@ -59,6 +60,7 @@ import { enTracks } from '../locales/en/tracks.js';
 import { enTriPeaks } from '../locales/en/tripeaks.js';
 import { enUndead } from '../locales/en/undead.js';
 import { enUntangle } from '../locales/en/untangle.js';
+import { enWar } from '../locales/en/war.js';
 import { frAnagram } from '../locales/fr/anagram.js';
 import { frBridges } from '../locales/fr/bridges.js';
 import { frCascade } from '../locales/fr/cascade.js';
@@ -88,6 +90,7 @@ import { frTracks } from '../locales/fr/tracks.js';
 import { frTriPeaks } from '../locales/fr/tripeaks.js';
 import { frUndead } from '../locales/fr/undead.js';
 import { frUntangle } from '../locales/fr/untangle.js';
+import { frWar } from '../locales/fr/war.js';
 import { ptAnagram } from '../locales/pt/anagram.js';
 import { ptBridges } from '../locales/pt/bridges.js';
 import { ptCascade } from '../locales/pt/cascade.js';
@@ -117,6 +120,7 @@ import { ptTracks } from '../locales/pt/tracks.js';
 import { ptTriPeaks } from '../locales/pt/tripeaks.js';
 import { ptUndead } from '../locales/pt/undead.js';
 import { ptUntangle } from '../locales/pt/untangle.js';
+import { ptWar } from '../locales/pt/war.js';
 import type { TranslationResources } from '../types/i18n.types.js';
 import { resolveInitialLanguage } from '../utils/detection.js';
 
@@ -149,6 +153,7 @@ export const resources: TranslationResources = {
 		klondike: enKlondike,
 		spider: enSpider,
 		tripeaks: enTriPeaks,
+		war: enWar,
 		medals: enMedals,
 		taxonomy: enTaxonomy,
 	},
@@ -180,6 +185,7 @@ export const resources: TranslationResources = {
 		klondike: deKlondike,
 		spider: deSpider,
 		tripeaks: deTriPeaks,
+		war: deWar,
 		medals: deMedals,
 		taxonomy: deTaxonomy,
 	},
@@ -211,6 +217,7 @@ export const resources: TranslationResources = {
 		klondike: frKlondike,
 		spider: frSpider,
 		tripeaks: frTriPeaks,
+		war: frWar,
 		medals: frMedals,
 		taxonomy: frTaxonomy,
 	},
@@ -242,6 +249,7 @@ export const resources: TranslationResources = {
 		klondike: ptKlondike,
 		spider: ptSpider,
 		tripeaks: ptTriPeaks,
+		war: ptWar,
 		medals: ptMedals,
 		taxonomy: ptTaxonomy,
 	},
@@ -283,6 +291,7 @@ i18n.use(initReactI18next).init({
 		'klondike',
 		'spider',
 		'tripeaks',
+		'war',
 		'medals',
 		'taxonomy',
 	],

@@ -1,0 +1,52 @@
+---
+import { resources } from '@arcade/lib-i18n/config/i18n';
+import { SUPPORTED_LANGUAGES } from '@arcade/lib-i18n/constants/languages';
+import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
+import { GameStatsDashboard } from '@arcade/lib-ui/components/GameStatsDashboard';
+import GameSubpageTemplate from '@arcade/lib-ui/templates/GameSubpageTemplate/GameSubpageTemplate.astro';
+
+export function getStaticPaths() {
+	return SUPPORTED_LANGUAGES.map((item) => ({
+		params: { lang: item.code },
+	}));
+}
+
+const { lang } = Astro.params;
+const currentLanguage = lang as SupportedLanguageCode;
+const currentWar = resources[currentLanguage]?.war ?? resources.en.war;
+const currentCommon = resources[currentLanguage]?.common ?? resources.en.common;
+---
+
+<GameSubpageTemplate
+	title={currentCommon.stats.title}
+	description={`${currentWar.title} - ${currentCommon.stats.title}`}
+	lang={currentLanguage}
+	breadcrumbItems={[
+		{ label: `${currentCommon.app.shortTitle} ${currentCommon.navigation.home}`, href: `/${currentLanguage}/`, isHome: true },
+		{ label: currentWar.title, href: `/war/${currentLanguage}/` },
+		{ label: currentCommon.stats.title, isCurrent: true },
+	]}
+	primaryAction={{
+		label: currentWar.playButton,
+		href: `/war/${currentLanguage}/game`,
+	}}
+	secondaryAction={{
+		label: currentWar.controls.backToLobby,
+		href: `/war/${currentLanguage}/`,
+	}}
+	containerWidth="standard"
+	currentSlug="stats"
+>
+	<GameStatsDashboard
+		client:load
+		gameId="war"
+		lang={currentLanguage}
+		hideTitle
+		bucketLabels={{
+			classic: currentWar.buckets.classic,
+			'round-limit': currentWar.buckets['round-limit'],
+			'card-target': currentWar.buckets['card-target'],
+		}}
+		playHref={`/war/${currentLanguage}/game`}
+	/>
+</GameSubpageTemplate>

@@ -152,6 +152,13 @@ export interface GameCustomStatsMap {
 	klondike: KlondikeCustomStats;
 	spider: SpiderCustomStats;
 	tripeaks: TriPeaksCustomStats;
+	war: WarCustomStats;
+}
+
+export interface WarCustomStats {
+	readonly warsWon?: number;
+	readonly maxWarDepth?: number;
+	readonly classicWins?: number;
 }
 
 export interface TriPeaksCustomStats {

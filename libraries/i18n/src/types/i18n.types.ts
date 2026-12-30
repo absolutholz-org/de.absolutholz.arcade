@@ -28,6 +28,7 @@ import type { TracksSchema, TracksTranslationContract } from '../schemas/tracks.
 import type { TriPeaksSchema, TriPeaksTranslationContract } from '../schemas/tripeaks.schema.js';
 import type { UndeadSchema, UndeadTranslationContract } from '../schemas/undead.schema.js';
 import type { UntangleSchema, UntangleTranslationContract } from '../schemas/untangle.schema.js';
+import type { WarSchema, WarTranslationContract } from '../schemas/war.schema.js';
 
 export type SupportedLanguageCode = (typeof SUPPORTED_LANGUAGES)[number]['code'];
 
@@ -65,6 +66,7 @@ export type FreeCellTranslationKey = LeafKeys<FreeCellSchema> | `freecell.${Leaf
 export type KlondikeTranslationKey = LeafKeys<KlondikeSchema> | `klondike.${LeafKeys<KlondikeSchema>}`;
 export type SpiderTranslationKey = LeafKeys<SpiderSchema> | `spider.${LeafKeys<SpiderSchema>}`;
 export type TriPeaksTranslationKey = LeafKeys<TriPeaksSchema> | `tripeaks.${LeafKeys<TriPeaksSchema>}`;
+export type WarTranslationKey = LeafKeys<WarSchema> | `war.${LeafKeys<WarSchema>}`;
 export type MedalsTranslationKey = LeafKeys<MedalsSchema> | `medals.${LeafKeys<MedalsSchema>}`;
 export type TaxonomyTranslationKey = LeafKeys<TaxonomySchema> | `taxonomy.${LeafKeys<TaxonomySchema>}`;
 
@@ -96,6 +98,7 @@ export type TranslationKey =
 	| KlondikeTranslationKey
 	| SpiderTranslationKey
 	| TriPeaksTranslationKey
+	| WarTranslationKey
 	| MedalsTranslationKey
 	| TaxonomyTranslationKey;
 
@@ -137,6 +140,7 @@ export type TranslationResources = Record<
 		readonly klondike: KlondikeTranslationContract;
 		readonly spider: SpiderTranslationContract;
 		readonly tripeaks: TriPeaksTranslationContract;
+		readonly war: WarTranslationContract;
 		readonly medals: MedalsTranslationContract;
 		readonly taxonomy: TaxonomyTranslationContract;
 	}

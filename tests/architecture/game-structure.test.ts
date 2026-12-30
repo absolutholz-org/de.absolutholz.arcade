@@ -51,11 +51,11 @@ const gameDirectories = fs
 	.sort();
 
 describe('ADR 0008 Canonical Game Architecture Conformance', () => {
-	it('should discover all 26 expected arcade game packages', () => {
+	it('should discover all 27 expected arcade game packages', () => {
 		assert.equal(
 			gameDirectories.length,
-			26,
-			`Expected 26 arcade game packages under apps/*, but discovered ${gameDirectories.length}: ${gameDirectories.join(', ')}`,
+			27,
+			`Expected 27 arcade game packages under apps/*, but discovered ${gameDirectories.length}: ${gameDirectories.join(', ')}`,
 		);
 	});
 

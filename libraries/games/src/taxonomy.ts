@@ -158,6 +158,7 @@ const GAME_ID_LOOKUP = {
 	klondike: true,
 	spider: true,
 	tripeaks: true,
+	war: true,
 } as const satisfies Readonly<Record<GameId, true>>;
 
 const PLAY_MODE_SET: ReadonlySet<string> = new Set(GAME_PLAY_MODES);

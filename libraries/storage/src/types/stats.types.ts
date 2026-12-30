@@ -28,6 +28,7 @@ export type GameId =
 	| 'klondike'
 	| 'spider'
 	| 'tripeaks'
+	| 'war'
 	| (string & {});
 
 /**

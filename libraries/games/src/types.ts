@@ -29,7 +29,8 @@ export type GameId =
 	| 'freecell'
 	| 'klondike'
 	| 'spider'
-	| 'tripeaks';
+	| 'tripeaks'
+	| 'war';
 
 /**
  * Canonical identifiers for standalone utility tools in the Arcade monorepo.

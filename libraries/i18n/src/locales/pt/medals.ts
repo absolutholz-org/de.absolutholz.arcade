@@ -1191,4 +1191,22 @@ export const ptMedals = {
 			desc: 'Vença uma partida de Queda de Quatro com 12 ou menos fichas jogadas no total.',
 		},
 	},
+	war: {
+		first_win: {
+			title: 'Primeira Batalha',
+			desc: 'Vença sua primeira partida local de Guerra.',
+		},
+		victories: {
+			title: 'Comandante do Baralho',
+			desc: 'Vença partidas de Guerra: Bronze em 1, Prata em 10 e Ouro em 25.',
+		},
+		war_survivor: {
+			title: 'Sobrevivente de Guerra Dupla',
+			desc: 'Sobreviva a uma Guerra Dupla encadeada (profundidade 2+) durante uma partida.',
+		},
+		classic_conqueror: {
+			title: 'Conquista Total',
+			desc: 'Capture todas as 52 cartas em uma partida de Guerra Clássica.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

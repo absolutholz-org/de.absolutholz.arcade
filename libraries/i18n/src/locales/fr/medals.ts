@@ -1191,4 +1191,22 @@ export const frMedals = {
 			desc: 'Gagnez une partie de Chute de 4 en 12 jetons posés ou moins au total.',
 		},
 	},
+	war: {
+		first_win: {
+			title: 'Première Escarmouche',
+			desc: 'Remportez votre première partie locale de Bataille.',
+		},
+		victories: {
+			title: 'Commandant du Paquet',
+			desc: 'Gagnez des parties de Bataille : Bronze à 1, Argent à 10 et Or à 25.',
+		},
+		war_survivor: {
+			title: 'Survivant de Double Bataille',
+			desc: 'Vivez une Double Bataille enchaînée (profondeur 2+) durant une partie.',
+		},
+		classic_conqueror: {
+			title: 'Conquête Totale',
+			desc: 'Capturez les 52 cartes dans une partie de Bataille Classique.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

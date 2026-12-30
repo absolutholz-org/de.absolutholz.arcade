@@ -370,6 +370,12 @@ export interface MedalsSchema {
 		readonly diagonal: { readonly title: string; readonly desc: string };
 		readonly quick_win: { readonly title: string; readonly desc: string };
 	};
+	readonly war: {
+		readonly first_win: { readonly title: string; readonly desc: string };
+		readonly victories: { readonly title: string; readonly desc: string };
+		readonly war_survivor: { readonly title: string; readonly desc: string };
+		readonly classic_conqueror: { readonly title: string; readonly desc: string };
+	};
 }
 
 export type MedalsTranslationContract = MedalsSchema;

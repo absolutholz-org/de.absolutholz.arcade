@@ -1190,4 +1190,22 @@ export const enMedals = {
 			desc: 'Win a Drop Four match in 12 or fewer total discs dropped.',
 		},
 	},
+	war: {
+		first_win: {
+			title: 'First Skirmish',
+			desc: 'Win your first local War match.',
+		},
+		victories: {
+			title: 'Deck Commander',
+			desc: 'Win War matches: Bronze at 1, Silver at 10, and Gold at 25.',
+		},
+		war_survivor: {
+			title: 'Double War Survivor',
+			desc: 'Survive a chained Double War (depth 2+) during a match.',
+		},
+		classic_conqueror: {
+			title: 'Total Conquest',
+			desc: 'Capture all 52 cards in a Classic War match.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

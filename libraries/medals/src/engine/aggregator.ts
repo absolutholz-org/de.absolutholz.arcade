@@ -970,6 +970,23 @@ export function updateCustomStats<G extends GameId>(
 			};
 		}
 
+		case 'war': {
+			const stats = (current as GameCustomStatsMap['war']) ?? {};
+			const warsTriggered = Number(result.roundContext?.warsTriggered ?? 0);
+			const maxWarDepth = Number(result.roundContext?.maxWarDepth ?? 0);
+			const isClassic = result.roundContext?.endCondition === 'classic';
+
+			return {
+				updatedCustom: {
+					...stats,
+					warsWon: (stats.warsWon ?? 0) + (result.won && warsTriggered > 0 ? warsTriggered : 0),
+					maxWarDepth: Math.max(stats.maxWarDepth ?? 0, maxWarDepth),
+					classicWins: (stats.classicWins ?? 0) + (result.won && isClassic ? 1 : 0),
+				} as unknown as GameCustomStatsMap[G],
+				isNewBestTime: false,
+			};
+		}
+
 		case 'undead': {
 			const stats = (current as GameCustomStatsMap['undead']) ?? {};
 			const difficulty = (result.roundContext?.difficulty as string | undefined) ?? result.levelKey;

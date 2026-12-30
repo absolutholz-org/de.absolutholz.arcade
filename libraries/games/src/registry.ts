@@ -546,6 +546,28 @@ export const GAME_REGISTRY: Readonly<Record<GameId, GameMetadata>> = {
 			sessionLength: ['snack-under-3m', 'standard-5-10m'],
 		},
 	},
+	war: {
+		id: 'war',
+		route: '/war',
+		assets: {
+			icon: '⚔️',
+		},
+		i18nNamespace: 'war',
+		mode: 'multiplayer',
+		statsOutcomeModel: 'win-loss',
+		players: { min: 2, max: 2 },
+		category: {
+			primary: 'card-board',
+			secondary: 'party-duel',
+		},
+		tags: {
+			mechanics: ['hand-management', 'number-logic'],
+			inputs: ['touch-optimized', 'keyboard-controls', 'tap-only'],
+			pacing: ['turn-paced', 'zen-untimed'],
+			modes: ['pass-and-play'],
+			sessionLength: ['snack-under-3m', 'standard-5-10m'],
+		},
+	},
 };
 
 /**

@@ -1,0 +1,249 @@
+import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
+import { styled } from '@linaria/react';
+
+export const ArenaRoot = styled.div`
+	display: grid;
+	grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+	gap: 0.75rem;
+	width: 100%;
+	max-width: 34rem;
+	height: 100%;
+	margin: 0 auto;
+	padding: 0.5rem 0.75rem;
+	user-select: none;
+	-webkit-user-select: none;
+`;
+
+export const PlayerZone = styled.section`
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 0.625rem;
+	padding: 0.75rem;
+	border-radius: 1rem;
+	background-color: ${themeColor('surface')};
+	border: 1px solid ${themeColor('container-2')};
+	transition: border-color 150ms ease, background-color 150ms ease;
+
+	&[data-rotated='true'] {
+		transform: rotate(180deg);
+	}
+
+	&[data-winner='true'] {
+		border-color: ${themeColor('status-success')};
+		background-color: color-mix(in oklch, ${themeColor('status-success')} 8%, ${themeColor('surface')});
+	}
+
+	&[data-war='true'] {
+		border-color: ${themeColor('status-warning')};
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+
+	@media (forced-colors: active) {
+		border: 2px solid CanvasText;
+
+		&[data-winner='true'],
+		&[data-war='true'] {
+			border-color: Highlight;
+		}
+	}
+`;
+
+export const PlayerHeaderRow = styled.div`
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+`;
+
+export const PlayerName = styled.span`
+	font-size: 1rem;
+	font-weight: 700;
+	color: ${themeColor('text-1')};
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+`;
+
+export const PlayerDeckRow = styled.div`
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	min-height: 0;
+	flex: 1;
+`;
+
+export const CardFrame = styled.div`
+	width: clamp(4.25rem, 18vw, 5.75rem);
+	flex-shrink: 0;
+	transition: transform 160ms ease;
+
+	&[data-winner='true'] {
+		transform: translateY(-0.25rem) scale(1.03);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+
+		&[data-winner='true'] {
+			transform: none;
+		}
+	}
+`;
+
+export const BurnStackColumn = styled.div`
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.25rem;
+`;
+
+export const BurnMiniCards = styled.div`
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+`;
+
+export const BurnMiniCardFrame = styled.div`
+	width: 1.75rem;
+`;
+
+export const ReadyZonePad = styled.button`
+	appearance: none;
+	width: 100%;
+	min-height: 3.5rem;
+	padding: 0.75rem 1rem;
+	border-radius: 0.875rem;
+	border: 2px dashed ${themeColor('container-2')};
+	background-color: ${themeColor('container-1')};
+	color: ${themeColor('text-1')};
+	font-family: inherit;
+	font-size: 1rem;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	cursor: pointer;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 120ms ease;
+
+	&:focus-visible {
+		outline: 2px solid ${themeColor('accent')};
+		outline-offset: 2px;
+	}
+
+	&:disabled {
+		opacity: 0.55;
+		cursor: not-allowed;
+	}
+
+	&[data-state='holding'] {
+		border-style: solid;
+		border-color: ${themeColor('accent')};
+		background-color: color-mix(in oklch, ${themeColor('accent')} 18%, ${themeColor('surface')});
+		color: ${themeColor('text-1')};
+		transform: scale(0.985);
+	}
+
+	&[data-state='locked'] {
+		border-style: solid;
+		border-color: ${themeColor('status-success')};
+		background-color: ${themeColor('status-success')};
+		color: oklch(from ${themeColor('status-success')} clamp(0.12, (0.62 - l) * 100, 0.98) 0.02 h);
+		transform: scale(0.98);
+	}
+
+	&[data-war='true'][data-state='idle'] {
+		border-color: ${themeColor('status-warning')};
+		background-color: color-mix(in oklch, ${themeColor('status-warning')} 14%, ${themeColor('surface')});
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+
+		&[data-state='holding'],
+		&[data-state='locked'] {
+			transform: none;
+		}
+	}
+
+	@media (forced-colors: active) {
+		border: 2px solid ButtonText;
+		background-color: ButtonFace;
+		color: ButtonText;
+
+		&[data-state='holding'],
+		&[data-state='locked'] {
+			border: 3px solid Highlight;
+			background-color: Highlight;
+			color: HighlightText;
+		}
+	}
+`;
+
+export const ClashDivider = styled.div`
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.375rem;
+	padding: 0.5rem 0.75rem;
+	border-radius: 0.875rem;
+	background-color: ${themeColor('container-1')};
+	border: 1px solid ${themeColor('container-2')};
+	text-align: center;
+
+	&[data-war='true'] {
+		border-color: ${themeColor('status-warning')};
+		background-color: color-mix(in oklch, ${themeColor('status-warning')} 16%, ${themeColor('surface')});
+	}
+
+	@media (forced-colors: active) {
+		border: 2px solid CanvasText;
+
+		&[data-war='true'] {
+			border-color: Highlight;
+		}
+	}
+`;
+
+export const ClashRow = styled.div`
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	width: 100%;
+	flex-wrap: wrap;
+`;
+
+export const ClashStatusText = styled.p`
+	margin: 0;
+	font-size: 0.9375rem;
+	font-weight: 700;
+	color: ${themeColor('text-1')};
+	flex: 1;
+	text-align: left;
+
+	&[data-war='true'] {
+		color: ${themeColor('status-warning')};
+	}
+`;
+
+export const KeyboardHint = styled.p`
+	margin: 0;
+	font-size: 0.75rem;
+	color: ${themeColor('text-3')};
+	display: none;
+
+	@media (hover: hover) and (pointer: fine) {
+		display: block;
+	}
+`;

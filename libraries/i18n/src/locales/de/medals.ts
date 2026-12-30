@@ -1191,4 +1191,22 @@ export const deMedals = {
 			desc: 'Gewinne eine Partie Vierer-Drop mit höchstens 12 eingeworfenen Steinen insgesamt.',
 		},
 	},
+	war: {
+		first_win: {
+			title: 'Erstes Gefecht',
+			desc: 'Gewinne deine erste lokale War-Partie.',
+		},
+		victories: {
+			title: 'Deck-Kommandant',
+			desc: 'Gewinne War-Partien: Bronze ab 1, Silber ab 10 und Gold ab 25.',
+		},
+		war_survivor: {
+			title: 'Doppel-Krieg-Überlebender',
+			desc: 'Erlebe einen verketteten Doppel-Krieg (Tiefe 2+) in einer Partie.',
+		},
+		classic_conqueror: {
+			title: 'Vollständige Eroberung',
+			desc: 'Erobere alle 52 Karten in einer klassischen War-Partie.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

@@ -31,6 +31,7 @@ export const DEFAULT_REGISTERED_GAMES: readonly string[] = [
 	'klondike',
 	'spider',
 	'tripeaks',
+	'war',
 ];
 
 /**
