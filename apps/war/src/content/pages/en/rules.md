@@ -32,5 +32,4 @@ When both flipped cards share the same rank, **War** is declared:
 
 ## Keyboard & Accessibility Controls
 
-- **Space / Enter** or the center **Flip Both** button: Flip both cards at once with a single input.
-- **A** (Player 1) and **L** (Player 2): Hold both keys together and release to flip.
+- **A** (Player 1) and **L** (Player 2): Hold both keys together to lock in, then release to flip simultaneously.

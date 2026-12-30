@@ -19,7 +19,8 @@ Local-only face-to-face 2-player classic card duel built on `@arcade/lib-cards`,
 ## Controls & Accessibility
 
 - **Multi-Touch Hold & Lift:** Player 2 (top, rotated `180deg`) and Player 1 (bottom) press and hold their Ready zones simultaneously to lock in (with haptic pulse), then lift to flip both cards together.
-- **Keyboard & Single-Pointer Parity:** `Space` / `Enter` or the center **Flip Both** button flips both cards simultaneously; `A` (Player 1) and `L` (Player 2) support dual-key hold & lift.
+- **Dual-Key Parity:** `A` (Player 1) and `L` (Player 2) support simultaneous dual-key hold & lift on keyboards.
+- **Split-Screen War Overlay:** Ties launch a full-screen mirrored overlay with a `3…2…1` countdown, one-by-one burn dealing, simultaneous Hold-to-Flip deciding cards, and corner-archived piles on chained Wars.
 - **WCAG 2.2 AA:** Polite `aria-live` announcements, `prefers-reduced-motion: reduce`, `forced-colors: active`, and optional four-color deck setting.
 
 ## Development Commands

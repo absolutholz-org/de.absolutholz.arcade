@@ -32,5 +32,4 @@ Zeigen beide Karten denselben Wert, beginnt ein **Krieg**:
 
 ## Tastatur & Barrierefreiheit
 
-- **Leertaste / Enter** oder die Schaltfläche **Beide aufdecken**: Beide Karten mit einer einzigen Eingabe aufdecken.
-- **A** (Spieler 1) und **L** (Spieler 2): Beide Tasten gemeinsam halten und loslassen.
+- **A** (Spieler 1) und **L** (Spieler 2): Beide Tasten gemeinsam halten zum Einrasten und dann loslassen zum gleichzeitigen Aufdecken.

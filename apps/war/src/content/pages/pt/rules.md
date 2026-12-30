@@ -32,5 +32,4 @@ Quando as duas cartas viradas têm o mesmo valor, começa uma **Guerra**:
 
 ## Teclado e Acessibilidade
 
-- **Espaço / Enter** ou o botão central **Virar ambas**: vira as duas cartas com um único toque.
-- **A** (Jogador 1) e **L** (Jogador 2): segure ambas as teclas juntas e solte para virar.
+- **A** (Jogador 1) e **L** (Jogador 2): segure ambas as teclas juntas até travar e solte para virar simultaneamente.

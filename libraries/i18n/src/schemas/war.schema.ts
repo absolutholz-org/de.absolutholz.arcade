@@ -33,8 +33,8 @@ export interface WarSchema {
 		readonly holding: string;
 		readonly lockedRelease: string;
 		readonly waitingOpponent: string;
-		readonly flipBoth: string;
 		readonly warBanner: string;
+		readonly warTieOnRank: string;
 		readonly chainedWarBanner: string;
 		readonly potCount: string;
 		readonly roundNumber: string;
@@ -48,6 +48,19 @@ export interface WarSchema {
 		readonly burnCardsLabel: string;
 		readonly keyboardHint: string;
 		readonly announcedFlip: string;
+	};
+	readonly warOverlay: {
+		readonly ariaLabel: string;
+		readonly title: string;
+		readonly chainedTitle: string;
+		readonly dealingBurn: string;
+		readonly holdDecider: string;
+		readonly chainedTie: string;
+		readonly winnerBanner: string;
+		readonly drawBanner: string;
+		readonly continueButton: string;
+		readonly archivedPileLabel: string;
+		readonly deciderSlotLabel: string;
 	};
 	readonly cards: {
 		readonly rankShort: {

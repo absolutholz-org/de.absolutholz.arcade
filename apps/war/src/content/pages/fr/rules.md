@@ -32,5 +32,4 @@ Lorsque les deux cartes ont la même valeur, une **Bataille** s’engage :
 
 ## Clavier et accessibilité
 
-- **Espace / Entrée** ou le bouton **Retourner les deux** : retourne les deux cartes d’un seul geste.
-- **A** (Joueur 1) et **L** (Joueur 2) : maintenez les deux touches ensemble puis relâchez.
+- **A** (Joueur 1) et **L** (Joueur 2) : maintenez les deux touches ensemble jusqu’au verrouillage puis relâchez pour retourner simultanément.

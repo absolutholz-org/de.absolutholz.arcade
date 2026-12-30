@@ -8,12 +8,10 @@ import { isSupportedLanguage } from '@arcade/lib-i18n/utils/detection';
 import { recordGameResult } from '@arcade/lib-medals';
 import { PlayingCard, PlayingCardSlot, useUserProfile, VictoryDialog } from '@arcade/lib-ui';
 import { Badge } from '@arcade/lib-ui/components/Badge';
-import { Button } from '@arcade/lib-ui/components/Button';
 import { GameHeader } from '@arcade/lib-ui/components/GameHeader';
 import { GameRulesDialog } from '@arcade/lib-ui/components/GameRulesDialog';
 import { GameSettingsDialog } from '@arcade/lib-ui/components/GameSettingsDialog';
 import { GameSettingsPanel } from '@arcade/lib-ui/components/GameSettingsPanel';
-import { Stack } from '@arcade/lib-ui/components/Stack';
 import { VisuallyHidden } from '@arcade/lib-ui/components/VisuallyHidden';
 import { useGameWakeLock } from '@arcade/lib-ui/hooks/useGameWakeLock';
 import { GameLayout } from '@arcade/lib-ui/layouts/GameLayout';
@@ -49,6 +47,7 @@ import {
 	type WarState,
 } from '../../engine/types.ts';
 import { initGame, resolveFlip } from '../../engine/warEngine.ts';
+import { WarOverlay } from '../WarOverlay/WarOverlay.tsx';
 import * as S from './WarGame.styles.ts';
 
 export interface WarGameProps {
@@ -134,8 +133,14 @@ function WarGameContent({
 	const [settings, setSettings] = useState<WarSettings>(DEFAULT_WAR_SETTINGS);
 	const [isRulesOpen, setIsRulesOpen] = useState(false);
 	const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+	const [isWarOverlayOpen, setIsWarOverlayOpen] = useState(false);
+	const [handFeedbackId, setHandFeedbackId] = useState(0);
 	const [elapsedSeconds, setElapsedSeconds] = useState(0);
 	const [srAnnouncement, setSrAnnouncement] = useState('');
+
+	const gameStateRef = useRef<WarState>(gameState);
+	gameStateRef.current = gameState;
+	const warIntroTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
 	// Multi-touch & dual-key Hold & Lift state
 	const [p1Held, setP1Held] = useState(false);
@@ -170,6 +175,9 @@ function WarGameContent({
 					setPlayer1Name(snapshot.player1Name);
 					setPlayer2Name(snapshot.player2Name);
 					setElapsedSeconds(snapshot.elapsedSeconds);
+					if (snapshot.state.inWar) {
+						setIsWarOverlayOpen(true);
+					}
 				}
 			});
 		}
@@ -237,27 +245,8 @@ function WarGameContent({
 		setIsLocked(false);
 	}, []);
 
-	const executeFlip = useCallback(() => {
-		resetHoldState();
-
-		setGameState((prev) => {
-			if (prev.matchWinner !== null) {
-				return prev;
-			}
-			const next = resolveFlip(prev);
-
-			if (next.matchWinner !== null) {
-				playVictoryFanfare();
-				triggerHaptic('success');
-			} else if (next.inWar) {
-				playRegression();
-				triggerHaptic('warning');
-			} else {
-				playCardFlip();
-				triggerHaptic('light');
-			}
-
-			// Build polite screen-reader announcement
+	const announceFlipOutcome = useCallback(
+		(next: WarState) => {
 			let outcomeText = '';
 			if (next.matchWinner === 'player1') {
 				outcomeText = t('arena.winsMatch', { player: player1Name });
@@ -286,10 +275,55 @@ function WarGameContent({
 			} else if (outcomeText) {
 				setSrAnnouncement(outcomeText);
 			}
+		},
+		[formatCardSpokenLabel, player1Name, player2Name, t],
+	);
 
-			return next;
-		});
-	}, [formatCardSpokenLabel, player1Name, player2Name, resetHoldState, t]);
+	const executeFlip = useCallback(() => {
+		resetHoldState();
+
+		const prev = gameStateRef.current;
+		if (prev.matchWinner !== null || prev.inWar) {
+			return;
+		}
+		const next = resolveFlip(prev);
+		gameStateRef.current = next;
+		setGameState(next);
+
+		if (next.matchWinner !== null) {
+			setHandFeedbackId((id) => id + 1);
+			playVictoryFanfare();
+			triggerHaptic('success');
+		} else if (next.inWar) {
+			playRegression();
+			triggerHaptic('warning');
+			if (warIntroTimerRef.current !== null) {
+				clearTimeout(warIntroTimerRef.current);
+			}
+			const introDelay =
+				typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+					? 220
+					: 480;
+			warIntroTimerRef.current = setTimeout(() => {
+				setIsWarOverlayOpen(true);
+			}, introDelay);
+		} else {
+			setHandFeedbackId((id) => id + 1);
+			playCardFlip();
+			triggerHaptic('light');
+		}
+
+		announceFlipOutcome(next);
+	}, [announceFlipOutcome, resetHoldState]);
+
+	const handleResolveWarFlip = useCallback((): WarState => {
+		const prev = gameStateRef.current;
+		const next = resolveFlip(prev);
+		gameStateRef.current = next;
+		setGameState(next);
+		announceFlipOutcome(next);
+		return next;
+	}, [announceFlipOutcome]);
 
 	// Record stats & medals once per completed match
 	useEffect(() => {
@@ -368,7 +402,13 @@ function WarGameContent({
 
 	const handleZonePointerDown = useCallback(
 		(player: PlayerId) => (event: ReactPointerEvent<HTMLButtonElement>) => {
-			if (gameState.matchWinner !== null || isRulesOpen || isSettingsOpen) {
+			if (
+				gameState.matchWinner !== null ||
+				gameState.inWar ||
+				isWarOverlayOpen ||
+				isRulesOpen ||
+				isSettingsOpen
+			) {
 				return;
 			}
 			event.preventDefault();
@@ -381,7 +421,7 @@ function WarGameContent({
 			set.add(event.pointerId);
 			syncHoldState();
 		},
-		[gameState.matchWinner, isRulesOpen, isSettingsOpen, syncHoldState],
+		[gameState.matchWinner, gameState.inWar, isWarOverlayOpen, isRulesOpen, isSettingsOpen, syncHoldState],
 	);
 
 	const handleZonePointerUpOrCancel = useCallback(
@@ -396,10 +436,16 @@ function WarGameContent({
 		[syncHoldState],
 	);
 
-	// Keyboard parity: Space / Enter -> Flip Both, A -> P1 hold, L -> P2 hold
+	// Dual-key hold support: A -> P1 hold, L -> P2 hold (no single-key flip shortcut)
 	useEffect(() => {
 		const handleKeyDown = (event: KeyboardEvent) => {
-			if (gameState.matchWinner !== null || isRulesOpen || isSettingsOpen) {
+			if (
+				gameState.matchWinner !== null ||
+				gameState.inWar ||
+				isWarOverlayOpen ||
+				isRulesOpen ||
+				isSettingsOpen
+			) {
 				return;
 			}
 			const target = event.target as HTMLElement | null;
@@ -418,15 +464,6 @@ function WarGameContent({
 				event.preventDefault();
 				p2KeyHeldRef.current = true;
 				syncHoldState();
-				return;
-			}
-			if ((event.key === ' ' || event.key === 'Enter') && !event.repeat) {
-				// Allow native button activation if focused on a header/toolbar button
-				if (target && target.tagName === 'BUTTON' && target.dataset.readyPad !== 'true') {
-					return;
-				}
-				event.preventDefault();
-				executeFlip();
 			}
 		};
 
@@ -447,25 +484,46 @@ function WarGameContent({
 			window.removeEventListener('keydown', handleKeyDown);
 			window.removeEventListener('keyup', handleKeyUp);
 		};
-	}, [executeFlip, gameState.matchWinner, isRulesOpen, isSettingsOpen, syncHoldState]);
+	}, [gameState.matchWinner, gameState.inWar, isWarOverlayOpen, isRulesOpen, isSettingsOpen, syncHoldState]);
 
-	// Clean up timer on unmount
+	// Clean up timers on unmount
 	useEffect(() => {
 		return () => {
 			if (releaseTimerRef.current !== null) {
 				clearTimeout(releaseTimerRef.current);
+			}
+			if (warIntroTimerRef.current !== null) {
+				clearTimeout(warIntroTimerRef.current);
 			}
 		};
 	}, []);
 
 	const handlePlayAgain = useCallback(() => {
 		resetHoldState();
+		if (warIntroTimerRef.current !== null) {
+			clearTimeout(warIntroTimerRef.current);
+			warIntroTimerRef.current = null;
+		}
+		setIsWarOverlayOpen(false);
+		setHandFeedbackId(0);
 		recordedMatchRef.current = false;
 		setElapsedSeconds(0);
 		setSrAnnouncement('');
 		void clearActiveGame();
 		setGameState((prev) => initGame(prev.config));
 	}, [resetHoldState]);
+
+	const handleDismissWarOverlay = useCallback(() => {
+		setIsWarOverlayOpen(false);
+		const current = gameStateRef.current;
+		if (
+			!current.inWar &&
+			(current.lastWinner === 'player1' || current.lastWinner === 'player2') &&
+			current.lastPotSize > 0
+		) {
+			setHandFeedbackId((id) => id + 1);
+		}
+	}, []);
 
 	const getReadyState = (held: boolean): 'idle' | 'holding' | 'locked' => {
 		if (isLocked) return 'locked';
@@ -491,9 +549,13 @@ function WarGameContent({
 			return t('arena.drawMatch');
 		}
 		if (gameState.inWar) {
-			return gameState.warDepth > 1
-				? t('arena.chainedWarBanner', { depth: gameState.warDepth, count: gameState.potCards.length })
-				: t('arena.warBanner', { count: gameState.potCards.length });
+			if (gameState.warDepth > 1) {
+				return t('arena.chainedWarBanner', { depth: gameState.warDepth, count: gameState.potCards.length });
+			}
+			if (gameState.player1Card) {
+				return t('arena.warTieOnRank', { rank: formatCardShortRank(gameState.player1Card) });
+			}
+			return t('arena.warBanner', { count: gameState.potCards.length });
 		}
 		if (gameState.lastWinner === 'player1') {
 			return t('arena.winsRound', { player: player1Name, count: gameState.lastPotSize });
@@ -513,6 +575,12 @@ function WarGameContent({
 		const held = isP2 ? p2Held : p1Held;
 		const opponentHeld = isP2 ? p1Held : p2Held;
 		const isRoundWinner = gameState.lastWinner === player && !gameState.inWar;
+		const isRoundLoser =
+			(gameState.lastWinner === 'player1' || gameState.lastWinner === 'player2') &&
+			gameState.lastWinner !== player &&
+			!gameState.inWar;
+		const showDelta =
+			handFeedbackId > 0 && !isWarOverlayOpen && gameState.lastPotSize > 0 && (isRoundWinner || isRoundLoser);
 		const padState = getReadyState(held);
 
 		return (
@@ -524,14 +592,20 @@ function WarGameContent({
 			>
 				<S.PlayerHeaderRow>
 					<S.PlayerName>{name}</S.PlayerName>
-					<Badge
-						variant={isRoundWinner ? 'solid' : 'subtle'}
-						tone={isRoundWinner ? 'success' : 'neutral'}
-						size="md"
-						tabular
-					>
-						{t('arena.cardsCount', { count: deck.length })}
-					</Badge>
+					<S.StackCountAnchor>
+						<S.StackCountPill data-winner={isRoundWinner ? 'true' : undefined}>
+							{t('arena.cardsCount', { count: deck.length })}
+						</S.StackCountPill>
+						{showDelta && (
+							<S.StackDeltaBadge
+								key={`delta-${player}-${handFeedbackId}`}
+								data-delta={isRoundWinner ? 'positive' : 'negative'}
+								aria-hidden="true"
+							>
+								{isRoundWinner ? `+${gameState.lastPotSize}` : `-${gameState.lastPotSize}`}
+							</S.StackDeltaBadge>
+						)}
+					</S.StackCountAnchor>
 				</S.PlayerHeaderRow>
 
 				<S.PlayerDeckRow>
@@ -556,15 +630,20 @@ function WarGameContent({
 						data-has-burns={burnCards.length > 0 ? 'true' : undefined}
 					>
 						{activeCard ? (
-							<PlayingCard
-								faceUp
-								as="div"
-								rankLabel={formatCardShortRank(activeCard)}
-								suit={activeCard.suit}
-								fourColor={settings.fourColor}
-								ariaLabel={formatCardSpokenLabel(activeCard)}
-								selected={isRoundWinner}
-							/>
+							<>
+								<PlayingCard
+									faceUp
+									as="div"
+									rankLabel={formatCardShortRank(activeCard)}
+									suit={activeCard.suit}
+									fourColor={settings.fourColor}
+									ariaLabel={formatCardSpokenLabel(activeCard)}
+									selected={isRoundWinner}
+								/>
+								{isRoundWinner && handFeedbackId > 0 && !isWarOverlayOpen && (
+									<S.WinPulseRing key={`pulse-${player}-${handFeedbackId}`} aria-hidden="true" />
+								)}
+							</>
 						) : (
 							<PlayingCardSlot as="div" ariaLabel={t('arena.emptySlotAriaLabel', { player: name })} />
 						)}
@@ -592,7 +671,7 @@ function WarGameContent({
 					data-state={padState}
 					data-war={gameState.inWar ? 'true' : undefined}
 					aria-pressed={held}
-					disabled={gameState.matchWinner !== null}
+					disabled={gameState.matchWinner !== null || gameState.inWar || isWarOverlayOpen}
 					onPointerDown={handleZonePointerDown(player)}
 					onPointerUp={handleZonePointerUpOrCancel(player)}
 					onPointerCancel={handleZonePointerUpOrCancel(player)}
@@ -619,11 +698,6 @@ function WarGameContent({
 					rulesLabel={tCommon('navigation.rules')}
 					onOpenSettings={() => setIsSettingsOpen(true)}
 					settingsLabel={t('settings.title')}
-					actions={
-						<Button type="button" variant="ghost" size="sm" onClick={handlePlayAgain}>
-							{t('controls.restart')}
-						</Button>
-					}
 				/>
 			}
 		>
@@ -631,36 +705,36 @@ function WarGameContent({
 				{renderPlayerZone('player2')}
 
 				<S.ClashDivider data-war={gameState.inWar ? 'true' : undefined}>
-					<S.ClashRow>
-						<S.ClashStatusText data-war={gameState.inWar ? 'true' : undefined}>
-							{clashMessage}
-						</S.ClashStatusText>
+					<S.ClashStatusText data-war={gameState.inWar ? 'true' : undefined}>
+						{clashMessage}
+					</S.ClashStatusText>
 
-						<Stack direction="row" spacing="xs" align="center">
-							<Badge variant="subtle" tone={gameState.inWar ? 'warning' : 'neutral'} size="sm" tabular>
-								{t('arena.roundNumber', { count: gameState.roundCount })}
+					<S.ClashMetaRow>
+						<S.RoundSubtleText>{t('arena.roundNumber', { count: gameState.roundCount })}</S.RoundSubtleText>
+						{gameState.potCards.length > 0 && (
+							<Badge variant="solid" tone="warning" size="sm" tabular>
+								{t('arena.potCount', { count: gameState.potCards.length })}
 							</Badge>
-							{gameState.potCards.length > 0 && (
-								<Badge variant="solid" tone="warning" size="sm" tabular>
-									{t('arena.potCount', { count: gameState.potCards.length })}
-								</Badge>
-							)}
-							<Button
-								type="button"
-								variant="outline"
-								size="sm"
-								onClick={executeFlip}
-								disabled={gameState.matchWinner !== null}
-							>
-								{t('arena.flipBoth')}
-							</Button>
-						</Stack>
-					</S.ClashRow>
+						)}
+					</S.ClashMetaRow>
 					<S.KeyboardHint>{t('arena.keyboardHint')}</S.KeyboardHint>
 				</S.ClashDivider>
 
 				{renderPlayerZone('player1')}
 			</S.ArenaRoot>
+
+			{isWarOverlayOpen && (
+				<WarOverlay
+					gameState={gameState}
+					player1Name={player1Name}
+					player2Name={player2Name}
+					fourColor={settings.fourColor}
+					formatCardShortRank={formatCardShortRank}
+					formatCardSpokenLabel={formatCardSpokenLabel}
+					onResolveWarFlip={handleResolveWarFlip}
+					onDismiss={handleDismissWarOverlay}
+				/>
+			)}
 
 			<VisuallyHidden>
 				<div aria-live="polite" aria-atomic="true">
@@ -685,7 +759,7 @@ function WarGameContent({
 			</GameSettingsDialog>
 
 			<VictoryDialog
-				isOpen={gameState.matchWinner !== null}
+				isOpen={gameState.matchWinner !== null && !isWarOverlayOpen}
 				onClose={handlePlayAgain}
 				variant={isDraw ? 'draw' : 'victory'}
 				title={isDraw ? t('victory.drawTitle') : t('victory.title', { player: winnerDisplayName })}
