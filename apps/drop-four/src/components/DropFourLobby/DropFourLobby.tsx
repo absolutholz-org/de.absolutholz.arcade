@@ -50,14 +50,20 @@ function LobbyContent({ lang }: { readonly lang: SupportedLanguageCode }): JSX.E
 	const { t: tCommon } = useI18n('common');
 	const { profile, name: defaultProfileName } = useUserProfile();
 
+	const profileDisplayName = profile?.displayName?.trim() || defaultProfileName?.trim() || '';
+	const defaultPlayer1Name =
+		profileDisplayName.length > 0 && profileDisplayName !== 'Guest'
+			? profileDisplayName
+			: t('lobby.player1Default');
+	const defaultPlayer2Name = t('lobby.player2Default');
+
 	const [selectedMode, setSelectedMode] = useState<LobbyGameMode>('local');
 	const [activeGame, setActiveGame] = useState<DropFourState | null>(null);
 	const [hasCustomP1Name, setHasCustomP1Name] = useState(false);
-	const [player1Name, setPlayer1Name] = useState<string>(() => {
-		const displayName = profile?.displayName?.trim() || defaultProfileName;
-		return displayName && displayName.length > 0 ? displayName : 'Player 1';
-	});
-	const [player2Name, setPlayer2Name] = useState<string>('Player 2');
+	const [player1Name, setPlayer1Name] = useState<string>(() =>
+		profileDisplayName.length > 0 && profileDisplayName !== 'Guest' ? profileDisplayName : '',
+	);
+	const [player2Name, setPlayer2Name] = useState<string>('');
 	const [roomCode, setRoomCode] = useState<string>('');
 
 	const { rooms: onlineRooms, myUid, closeOrRemoveRoom } = useActiveRooms<DropFourState>('drop-four');
@@ -109,8 +115,7 @@ function LobbyContent({ lang }: { readonly lang: SupportedLanguageCode }): JSX.E
 	}, [onlineRooms, myUid]);
 
 	const getResolvedPlayerName = (): string => {
-		const fallbackName = profile?.displayName?.trim() || defaultProfileName || t('lobby.player1Default');
-		return player1Name.trim() || fallbackName;
+		return player1Name.trim() || defaultPlayer1Name;
 	};
 
 	const handleHostSession = () => {
@@ -129,7 +134,7 @@ function LobbyContent({ lang }: { readonly lang: SupportedLanguageCode }): JSX.E
 	const handleStartLocalGame = (e: FormEvent) => {
 		e.preventDefault();
 		const p1 = encodeURIComponent(getResolvedPlayerName());
-		const p2 = encodeURIComponent(player2Name.trim() || t('lobby.player2Default'));
+		const p2 = encodeURIComponent(player2Name.trim() || defaultPlayer2Name);
 		window.location.href = `/drop-four/${lang}/game?p1=${p1}&p2=${p2}&new=true`;
 	};
 
@@ -270,6 +275,7 @@ function LobbyContent({ lang }: { readonly lang: SupportedLanguageCode }): JSX.E
 					<Stack as="form" direction="column" spacing="md" onSubmit={handleStartLocalGame}>
 						<TextField
 							label={t('lobby.player1Label')}
+							placeholder={defaultPlayer1Name}
 							value={player1Name}
 							onChange={(e: ChangeEvent<HTMLInputElement>) => {
 								setHasCustomP1Name(true);
@@ -280,6 +286,7 @@ function LobbyContent({ lang }: { readonly lang: SupportedLanguageCode }): JSX.E
 						/>
 						<TextField
 							label={t('lobby.player2Label')}
+							placeholder={defaultPlayer2Name}
 							value={player2Name}
 							onChange={(e: ChangeEvent<HTMLInputElement>) => setPlayer2Name(e.target.value)}
 							maxLength={24}
@@ -293,6 +300,7 @@ function LobbyContent({ lang }: { readonly lang: SupportedLanguageCode }): JSX.E
 					<Stack direction="column" spacing="md">
 						<TextField
 							label={t('lobby.yourNameLabel')}
+							placeholder={defaultPlayer1Name}
 							value={player1Name}
 							onChange={(e: ChangeEvent<HTMLInputElement>) => {
 								setHasCustomP1Name(true);

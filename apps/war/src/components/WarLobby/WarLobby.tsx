@@ -34,13 +34,19 @@ function LobbyContent({ lang }: { readonly lang: SupportedLanguageCode }): JSX.E
 	const { t: tCommon } = useI18n('common');
 	const { profile, name: defaultProfileName } = useUserProfile();
 
+	const profileDisplayName = profile?.displayName?.trim() || defaultProfileName?.trim() || '';
+	const defaultPlayer1Name =
+		profileDisplayName.length > 0 && profileDisplayName !== 'Guest'
+			? profileDisplayName
+			: t('lobby.player1Default');
+	const defaultPlayer2Name = t('lobby.player2Default');
+
 	const [activeSession, setActiveSession] = useState<WarSessionSnapshot | null>(null);
 	const [hasCustomP1Name, setHasCustomP1Name] = useState(false);
-	const [player1Name, setPlayer1Name] = useState<string>(() => {
-		const profileName = profile?.displayName?.trim() || defaultProfileName;
-		return profileName && profileName !== 'Guest' ? profileName : t('lobby.player1Default');
-	});
-	const [player2Name, setPlayer2Name] = useState<string>(() => t('lobby.player2Default'));
+	const [player1Name, setPlayer1Name] = useState<string>(() =>
+		profileDisplayName.length > 0 && profileDisplayName !== 'Guest' ? profileDisplayName : '',
+	);
+	const [player2Name, setPlayer2Name] = useState<string>('');
 
 	const [acesMode, setAcesMode] = useState<AcesMode>(DEFAULT_WAR_CONFIG.acesHigh ? 'high' : 'low');
 	const [warBurnCount, setWarBurnCount] = useState<string>(String(DEFAULT_WAR_CONFIG.warBurnCount));
@@ -65,8 +71,8 @@ function LobbyContent({ lang }: { readonly lang: SupportedLanguageCode }): JSX.E
 
 	const handleStartGame = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
-		const resolvedP1 = player1Name.trim() || t('lobby.player1Default');
-		const resolvedP2 = player2Name.trim() || t('lobby.player2Default');
+		const resolvedP1 = player1Name.trim() || defaultPlayer1Name;
+		const resolvedP2 = player2Name.trim() || defaultPlayer2Name;
 		const burn: WarBurnCount = warBurnCount === '1' ? 1 : 3;
 
 		const params = new URLSearchParams({
@@ -143,6 +149,7 @@ function LobbyContent({ lang }: { readonly lang: SupportedLanguageCode }): JSX.E
 						<TextField
 							id="war-player-1"
 							label={t('lobby.player1Label')}
+							placeholder={defaultPlayer1Name}
 							value={player1Name}
 							onChange={(event) => {
 								setHasCustomP1Name(true);
@@ -154,6 +161,7 @@ function LobbyContent({ lang }: { readonly lang: SupportedLanguageCode }): JSX.E
 						<TextField
 							id="war-player-2"
 							label={t('lobby.player2Label')}
+							placeholder={defaultPlayer2Name}
 							value={player2Name}
 							onChange={(event) => setPlayer2Name(event.target.value)}
 							maxLength={24}
