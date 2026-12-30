@@ -6,10 +6,10 @@ export const ArenaRoot = styled.div`
 	grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
 	gap: 0.75rem;
 	width: 100%;
-	max-width: 34rem;
-	height: 100%;
+	max-width: 40rem;
+	min-height: calc(100dvh - 5rem);
 	margin: 0 auto;
-	padding: 0.5rem 0.75rem;
+	padding: 0.5rem 0.75rem 0.75rem;
 	user-select: none;
 	-webkit-user-select: none;
 `;
@@ -69,18 +69,26 @@ export const PlayerName = styled.span`
 `;
 
 export const PlayerDeckRow = styled.div`
+	container-type: inline-size;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 1rem;
+	gap: clamp(0.75rem, 4cqw, 1.5rem);
 	min-height: 0;
 	flex: 1;
+	padding-block: 0.25rem;
 `;
 
 export const CardFrame = styled.div`
-	width: clamp(4.25rem, 18vw, 5.75rem);
-	flex-shrink: 0;
+	/* Scale cards fluidly to fill available width and viewport height without overflowing */
+	width: clamp(4.5rem, min(38cqw, 21dvh), 11.5rem);
+	flex-shrink: 1;
+	min-width: 0;
 	transition: transform 160ms ease;
+
+	&[data-has-burns='true'] {
+		width: clamp(4rem, min(30cqw, 18dvh), 10rem);
+	}
 
 	&[data-winner='true'] {
 		transform: translateY(-0.25rem) scale(1.03);
@@ -109,7 +117,7 @@ export const BurnMiniCards = styled.div`
 `;
 
 export const BurnMiniCardFrame = styled.div`
-	width: 1.75rem;
+	width: clamp(1.75rem, 6cqw, 2.75rem);
 `;
 
 export const ReadyZonePad = styled.button`

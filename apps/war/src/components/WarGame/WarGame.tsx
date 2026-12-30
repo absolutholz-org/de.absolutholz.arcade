@@ -535,7 +535,7 @@ function WarGameContent({
 				</S.PlayerHeaderRow>
 
 				<S.PlayerDeckRow>
-					<S.CardFrame>
+					<S.CardFrame data-has-burns={burnCards.length > 0 ? 'true' : undefined}>
 						{deck.length > 0 ? (
 							<PlayingCard
 								faceUp={false}
@@ -551,7 +551,10 @@ function WarGameContent({
 						)}
 					</S.CardFrame>
 
-					<S.CardFrame data-winner={isRoundWinner ? 'true' : undefined}>
+					<S.CardFrame
+						data-winner={isRoundWinner ? 'true' : undefined}
+						data-has-burns={burnCards.length > 0 ? 'true' : undefined}
+					>
 						{activeCard ? (
 							<PlayingCard
 								faceUp
