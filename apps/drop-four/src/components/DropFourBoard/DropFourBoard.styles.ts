@@ -270,3 +270,44 @@ export const DiscSymbolSvg = styled.svg`
 	height: 54%;
 	pointer-events: none;
 `;
+
+export const MiniDisc = styled.span`
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1rem;
+	height: 1rem;
+	flex-shrink: 0;
+	border-radius: 50%;
+	box-shadow: inset 0 -1px 0 oklch(from ${themeColor('text-1')} l c h / 0.2);
+
+	&[data-disc="red"] {
+		background-color: ${themeColor('rainbow-1')};
+		color: oklch(from ${themeColor('rainbow-1')} clamp(0.12, (0.62 - l) * 100, 0.98) 0.02 h);
+		border: 1.5px solid color-mix(in oklch, ${themeColor('rainbow-1')} 75%, ${themeColor('text-1')});
+	}
+
+	&[data-disc="yellow"] {
+		background-color: ${themeColor('rainbow-4')};
+		color: oklch(from ${themeColor('rainbow-4')} clamp(0.12, (0.62 - l) * 100, 0.98) 0.02 h);
+		border: 1.5px solid color-mix(in oklch, ${themeColor('rainbow-4')} 75%, ${themeColor('text-1')});
+	}
+
+	& svg {
+		width: 66%;
+		height: 66%;
+	}
+
+	@media (forced-colors: active) {
+		background-color: CanvasText;
+		color: Canvas;
+		border: 1.5px solid CanvasText;
+		box-shadow: none;
+
+		&[data-disc="yellow"] {
+			background-color: Canvas;
+			color: CanvasText;
+			border: 2px solid CanvasText;
+		}
+	}
+`;

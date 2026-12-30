@@ -51,7 +51,7 @@ import { createInitialState, reduceDropFour } from '../../engine/dropFourEngine.
 import { loadSettings, recordDropFourRoundResult, saveSettings } from '../../engine/storage.ts';
 import type { DiscColor, DropFourAction, DropFourState } from '../../engine/types.ts';
 import { useLocalDropFour } from '../../hooks/useLocalDropFour.ts';
-import { DropFourBoard } from '../DropFourBoard/DropFourBoard.tsx';
+import { DropFourBoard, MiniDisc } from '../DropFourBoard/DropFourBoard.tsx';
 
 export interface DropFourGameProps {
 	readonly lang?: SupportedLanguageCode;
@@ -724,7 +724,12 @@ function GameInner({
 								}
 								size="md"
 							>
-								{activeState.player1Name} ({getDiscLabel('red')}) · {activeState.player1Wins}
+								<Stack direction="row" spacing="xs" align="center" as="span">
+									<MiniDisc disc="red" showSymbol={settings.showSymbols} />
+									<span>
+										{activeState.player1Name} · {activeState.player1Wins}
+									</span>
+								</Stack>
 							</Badge>
 							<Text as="span" variant="small">
 								vs
@@ -742,7 +747,12 @@ function GameInner({
 								}
 								size="md"
 							>
-								{activeState.player2Name} ({getDiscLabel('yellow')}) · {activeState.player2Wins}
+								<Stack direction="row" spacing="xs" align="center" as="span">
+									<MiniDisc disc="yellow" showSymbol={settings.showSymbols} />
+									<span>
+										{activeState.player2Name} · {activeState.player2Wins}
+									</span>
+								</Stack>
 							</Badge>
 
 							{isOnlineMode && notifPermission === 'default' && (
@@ -778,7 +788,21 @@ function GameInner({
 							)}
 						</Stack>
 
-						<GameStatusStrip statusText={statusText} statusState={statusState} hideTimer />
+						<GameStatusStrip
+							statusText={
+								!activeState.isComplete && isRoomActive ? (
+									<Stack direction="row" spacing="xs" align="center" as="span">
+										<MiniDisc disc={activeState.currentTurn} showSymbol={settings.showSymbols} />
+										<span>{statusText.replace(/\s*\([^)]+\)\s*$/, '')}</span>
+									</Stack>
+								) : (
+									statusText
+								)
+							}
+							statusAriaLabel={statusText}
+							statusState={statusState}
+							hideTimer
+						/>
 					</Stack>
 				</Stack>
 			}

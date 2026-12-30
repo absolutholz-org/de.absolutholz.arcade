@@ -43,6 +43,19 @@ function DiscSymbol({ disc }: { readonly disc: DiscColor }): JSX.Element {
 	);
 }
 
+export interface MiniDiscProps {
+	readonly disc: DiscColor;
+	readonly showSymbol?: boolean;
+}
+
+export function MiniDisc({ disc, showSymbol = false }: MiniDiscProps): JSX.Element {
+	return (
+		<S.MiniDisc data-disc={disc} aria-hidden="true">
+			{showSymbol && <DiscSymbol disc={disc} />}
+		</S.MiniDisc>
+	);
+}
+
 export function DropFourBoard({
 	board,
 	currentTurn,
