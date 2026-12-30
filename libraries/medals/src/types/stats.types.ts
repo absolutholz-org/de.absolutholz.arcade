@@ -141,6 +141,7 @@ export interface GameCustomStatsMap {
 	'dice-bingo': DiceBingoCustomStats;
 	pentominoes: PentominoesCustomStats;
 	tictactoe: TicTacToeCustomStats;
+	'drop-four': DropFourCustomStats;
 	futoshiki: FutoshikiCustomStats;
 	codebreaker: CodebreakerCustomStats;
 	undead: UndeadCustomStats;
@@ -254,6 +255,12 @@ export interface TicTacToeCustomStats {
 	readonly passAndPlayWins?: number;
 	readonly draws?: number;
 	readonly flawlessWins?: number;
+}
+
+export interface DropFourCustomStats {
+	readonly diagonalWins?: number;
+	readonly quickWins?: number;
+	readonly draws?: number;
 }
 
 export interface PentominoesCustomStats {

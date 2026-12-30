@@ -6,6 +6,7 @@ import { CODEBREAKER_MEDAL_DEFINITIONS } from '../../../codebreaker/src/config/m
 import { COLOR_FLOOD_MEDAL_DEFINITIONS } from '../../../color-flood/src/config/medals';
 import { COLOR_MAP_MEDAL_DEFINITIONS } from '../../../color-map/src/config/medals';
 import { DICE_BINGO_MEDAL_DEFINITIONS } from '../../../dice-bingo/src/config/medals';
+import { DROP_FOUR_MEDAL_DEFINITIONS } from '../../../drop-four/src/config/medals';
 import { FREECELL_MEDAL_DEFINITIONS } from '../../../freecell/src/config/medals';
 import { FUTOSHIKI_MEDAL_DEFINITIONS } from '../../../futoshiki/src/config/medals';
 import { KLONDIKE_MEDAL_DEFINITIONS } from '../../../klondike/src/config/medals';
@@ -43,6 +44,7 @@ export const HUB_MEDAL_DEFINITIONS: {
 	'dice-bingo': DICE_BINGO_MEDAL_DEFINITIONS,
 	pentominoes: PENTOMINOES_MEDAL_DEFINITIONS,
 	tictactoe: TICTACTOE_MEDAL_DEFINITIONS,
+	'drop-four': DROP_FOUR_MEDAL_DEFINITIONS,
 	futoshiki: FUTOSHIKI_MEDAL_DEFINITIONS,
 	codebreaker: CODEBREAKER_MEDAL_DEFINITIONS,
 	undead: UNDEAD_MEDAL_DEFINITIONS,

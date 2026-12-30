@@ -364,6 +364,12 @@ export interface MedalsSchema {
 		readonly combo_king: { readonly title: string; readonly desc: string };
 		readonly nowrap_master: { readonly title: string; readonly desc: string };
 	};
+	readonly 'drop-four': {
+		readonly first_win: { readonly title: string; readonly desc: string };
+		readonly victories: { readonly title: string; readonly desc: string };
+		readonly diagonal: { readonly title: string; readonly desc: string };
+		readonly quick_win: { readonly title: string; readonly desc: string };
+	};
 }
 
 export type MedalsTranslationContract = MedalsSchema;

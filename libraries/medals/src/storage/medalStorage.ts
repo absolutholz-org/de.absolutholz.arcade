@@ -190,6 +190,12 @@ export function createInitialCustomStats<G extends GameId>(gameId: G): GameCusto
 				draws: 0,
 				flawlessWins: 0,
 			} as unknown as GameCustomStatsMap[G];
+		case 'drop-four':
+			return {
+				diagonalWins: 0,
+				quickWins: 0,
+				draws: 0,
+			} as unknown as GameCustomStatsMap[G];
 		case 'futoshiki':
 			return {
 				easyWins: 0,

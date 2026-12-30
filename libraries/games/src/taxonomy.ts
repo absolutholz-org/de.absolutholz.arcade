@@ -147,6 +147,7 @@ const GAME_ID_LOOKUP = {
 	'dice-bingo': true,
 	pentominoes: true,
 	tictactoe: true,
+	'drop-four': true,
 	futoshiki: true,
 	codebreaker: true,
 	undead: true,

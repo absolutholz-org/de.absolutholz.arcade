@@ -1002,6 +1002,24 @@ export function updateCustomStats<G extends GameId>(
 			};
 		}
 
+		case 'drop-four': {
+			const stats = (current as GameCustomStatsMap['drop-four']) ?? {};
+			const isDiagonalWin = Boolean(result.won && result.roundContext?.isDiagonalWin);
+			const discsDropped = Number(result.roundContext?.discsDropped ?? result.roundContext?.moves ?? 0);
+			const isQuickWin = Boolean(result.won && discsDropped > 0 && discsDropped <= 12);
+			const isDraw = Boolean(result.roundContext?.isDraw);
+
+			return {
+				updatedCustom: {
+					...stats,
+					diagonalWins: (stats.diagonalWins ?? 0) + (isDiagonalWin ? 1 : 0),
+					quickWins: (stats.quickWins ?? 0) + (isQuickWin ? 1 : 0),
+					draws: (stats.draws ?? 0) + (isDraw ? 1 : 0),
+				} as unknown as GameCustomStatsMap[G],
+				isNewBestTime: false,
+			};
+		}
+
 		default:
 			return { updatedCustom: current, isNewBestTime: false };
 	}
@@ -1490,6 +1508,15 @@ export function mergeGameMedalState<G extends GameId>(
 				localCustom.perfectClearsWithoutUndo ?? 0,
 				remoteCustom.perfectClearsWithoutUndo ?? 0,
 			),
+		} as unknown as GameCustomStatsMap[G];
+	} else if (local.gameId === 'drop-four') {
+		const localCustom = (local.customStats as GameCustomStatsMap['drop-four']) ?? {};
+		const remoteCustom = (remote.customStats as GameCustomStatsMap['drop-four']) ?? {};
+
+		mergedCustom = {
+			diagonalWins: Math.max(localCustom.diagonalWins ?? 0, remoteCustom.diagonalWins ?? 0),
+			quickWins: Math.max(localCustom.quickWins ?? 0, remoteCustom.quickWins ?? 0),
+			draws: Math.max(localCustom.draws ?? 0, remoteCustom.draws ?? 0),
 		} as unknown as GameCustomStatsMap[G];
 	}
 

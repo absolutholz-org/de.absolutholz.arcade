@@ -17,6 +17,7 @@ export type GameId =
 	| 'dice-bingo'
 	| 'pentominoes'
 	| 'tictactoe'
+	| 'drop-four'
 	| 'futoshiki'
 	| 'codebreaker'
 	| 'undead'

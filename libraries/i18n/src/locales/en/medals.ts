@@ -1172,4 +1172,22 @@ export const enMedals = {
 			desc: 'Win a TriPeaks deal with K-A wrap disabled (Strict No-Wrap or Razor Margin).',
 		},
 	},
+	'drop-four': {
+		first_win: {
+			title: 'First Four',
+			desc: 'Win your first Drop Four match.',
+		},
+		victories: {
+			title: 'Column Commander',
+			desc: 'Win Drop Four matches: Bronze at 1, Silver at 10, and Gold at 25.',
+		},
+		diagonal: {
+			title: 'Diagonal Tactician',
+			desc: 'Win a Drop Four match with a diagonal line of four.',
+		},
+		quick_win: {
+			title: 'Swift Drop',
+			desc: 'Win a Drop Four match in 12 or fewer total discs dropped.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

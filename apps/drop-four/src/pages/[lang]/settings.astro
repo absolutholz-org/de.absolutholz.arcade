@@ -1,0 +1,47 @@
+---
+import { resources } from '@arcade/lib-i18n/config/i18n';
+import { SUPPORTED_LANGUAGES } from '@arcade/lib-i18n/constants/languages';
+import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
+import { GameSettingsPanel } from '@arcade/lib-ui/components/GameSettingsPanel';
+import GameSubpageTemplate from '@arcade/lib-ui/templates/GameSubpageTemplate/GameSubpageTemplate.astro';
+import { DROP_FOUR_SETTINGS_CONFIG } from '../../config/settings.ts';
+
+export function getStaticPaths() {
+	return SUPPORTED_LANGUAGES.map((item) => ({
+		params: { lang: item.code },
+	}));
+}
+
+const { lang } = Astro.params;
+const currentLanguage = lang as SupportedLanguageCode;
+const currentDropFour = resources[currentLanguage]?.['drop-four'] ?? resources.en['drop-four'];
+const currentCommon = resources[currentLanguage]?.common ?? resources.en.common;
+---
+
+<GameSubpageTemplate
+	title={currentDropFour.settings.title}
+	description={`${currentDropFour.title} - ${currentDropFour.settings.title}`}
+	lang={currentLanguage}
+	breadcrumbItems={[
+		{ label: currentCommon.app.title, href: `/${currentLanguage}/`, isHome: true },
+		{ label: currentDropFour.title, href: `/drop-four/${currentLanguage}/` },
+		{ label: currentDropFour.settings.title, isCurrent: true },
+	]}
+	primaryAction={{
+		label: currentDropFour.playButton,
+		href: `/drop-four/${currentLanguage}/game`,
+	}}
+	secondaryAction={{
+		label: currentDropFour.controls.backToLobby,
+		href: `/drop-four/${currentLanguage}/`,
+	}}
+	containerWidth="standard"
+	currentSlug="settings"
+>
+	<GameSettingsPanel
+		client:load
+		config={DROP_FOUR_SETTINGS_CONFIG}
+		lang={currentLanguage}
+		mode="detailed"
+	/>
+</GameSubpageTemplate>

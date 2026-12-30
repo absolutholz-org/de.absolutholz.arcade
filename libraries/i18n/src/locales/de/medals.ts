@@ -1173,4 +1173,22 @@ export const deMedals = {
 			desc: 'Gewinne eine TriPeaks-Partie ohne König-Ass-Übergang (Schwer oder Experte).',
 		},
 	},
+	'drop-four': {
+		first_win: {
+			title: 'Erste Viererreihe',
+			desc: 'Gewinne deine erste Partie Vierer-Drop.',
+		},
+		victories: {
+			title: 'Spalten-Stratege',
+			desc: 'Gewinne Vierer-Drop-Partien: Bronze ab 1, Silber ab 10 und Gold ab 25.',
+		},
+		diagonal: {
+			title: 'Diagonal-Taktiker',
+			desc: 'Gewinne eine Partie Vierer-Drop mit einer diagonalen Viererreihe.',
+		},
+		quick_win: {
+			title: 'Blitz-Sieg',
+			desc: 'Gewinne eine Partie Vierer-Drop mit höchstens 12 eingeworfenen Steinen insgesamt.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

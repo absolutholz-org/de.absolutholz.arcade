@@ -1,0 +1,45 @@
+---
+import { resources } from '@arcade/lib-i18n/config/i18n';
+import { SUPPORTED_LANGUAGES } from '@arcade/lib-i18n/constants/languages';
+import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
+import BaseLayoutWithSiteHeaderAndSiteFooter from '@arcade/lib-ui/layouts/BaseLayoutWithSiteHeaderAndSiteFooter/BaseLayoutWithSiteHeaderAndSiteFooter.astro';
+import { DropFourLobby } from '../../components/DropFourLobby/DropFourLobby.tsx';
+
+export function getStaticPaths() {
+	return SUPPORTED_LANGUAGES.map((item) => ({
+		params: { lang: item.code },
+	}));
+}
+
+const { lang } = Astro.params;
+const currentLanguage = lang as SupportedLanguageCode;
+const currentDropFour = resources[currentLanguage]?.['drop-four'] ?? resources.en['drop-four'];
+
+const videoGameJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'VideoGame',
+	name: currentDropFour.title,
+	description: currentDropFour.description,
+	genre: ['Board Game', 'Turn-Based Strategy'],
+	playMode: 'MultiPlayer',
+	applicationCategory: 'Game',
+	operatingSystem: 'Web Browser',
+	inLanguage: currentLanguage,
+	url: `https://arcade.absolutholz.de/drop-four/${currentLanguage}/`,
+};
+---
+
+<BaseLayoutWithSiteHeaderAndSiteFooter
+	titleOptions={{
+		scope: currentDropFour.title,
+	}}
+	description={currentDropFour.description}
+	lang={currentLanguage}
+	currentSlug=""
+>
+	<script
+		type="application/ld+json"
+		set:html={JSON.stringify(videoGameJsonLd)}
+	/>
+	<DropFourLobby client:load lang={currentLanguage} />
+</BaseLayoutWithSiteHeaderAndSiteFooter>

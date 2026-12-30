@@ -7,6 +7,7 @@ import type { ColorFloodSchema, ColorFloodTranslationContract } from '../schemas
 import type { ColorMapSchema, ColorMapTranslationContract } from '../schemas/color-map.schema.js';
 import type { CommonSchema, CommonTranslationContract } from '../schemas/common.schema.js';
 import type { DiceBingoSchema, DiceBingoTranslationContract } from '../schemas/dice-bingo.schema.js';
+import type { DropFourSchema, DropFourTranslationContract } from '../schemas/drop-four.schema.js';
 import type { FreeCellSchema, FreeCellTranslationContract } from '../schemas/freecell.schema.js';
 import type { FutoshikiSchema, FutoshikiTranslationContract } from '../schemas/futoshiki.schema.js';
 import type { KlondikeSchema, KlondikeTranslationContract } from '../schemas/klondike.schema.js';
@@ -54,6 +55,7 @@ export type ColorMapTranslationKey = LeafKeys<ColorMapSchema> | `color-map.${Lea
 export type DiceBingoTranslationKey = LeafKeys<DiceBingoSchema> | `dice-bingo.${LeafKeys<DiceBingoSchema>}`;
 export type PentominoesTranslationKey = LeafKeys<PentominoesSchema> | `pentominoes.${LeafKeys<PentominoesSchema>}`;
 export type TicTacToeTranslationKey = LeafKeys<TicTacToeSchema> | `tictactoe.${LeafKeys<TicTacToeSchema>}`;
+export type DropFourTranslationKey = LeafKeys<DropFourSchema> | `drop-four.${LeafKeys<DropFourSchema>}`;
 export type FutoshikiTranslationKey = LeafKeys<FutoshikiSchema> | `futoshiki.${LeafKeys<FutoshikiSchema>}`;
 export type CodebreakerTranslationKey = LeafKeys<CodebreakerSchema> | `codebreaker.${LeafKeys<CodebreakerSchema>}`;
 export type UndeadTranslationKey = LeafKeys<UndeadSchema> | `undead.${LeafKeys<UndeadSchema>}`;
@@ -84,6 +86,7 @@ export type TranslationKey =
 	| DiceBingoTranslationKey
 	| PentominoesTranslationKey
 	| TicTacToeTranslationKey
+	| DropFourTranslationKey
 	| FutoshikiTranslationKey
 	| CodebreakerTranslationKey
 	| UndeadTranslationKey
@@ -124,6 +127,7 @@ export type TranslationResources = Record<
 		readonly 'dice-bingo': DiceBingoTranslationContract;
 		readonly pentominoes: PentominoesTranslationContract;
 		readonly tictactoe: TicTacToeTranslationContract;
+		readonly 'drop-four': DropFourTranslationContract;
 		readonly futoshiki: FutoshikiTranslationContract;
 		readonly codebreaker: CodebreakerTranslationContract;
 		readonly undead: UndeadTranslationContract;

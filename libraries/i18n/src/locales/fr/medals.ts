@@ -1173,4 +1173,22 @@ export const frMedals = {
 			desc: 'Gagnez une donne de TriPeaks sans boucle Roi-As (Difficile ou Expert).',
 		},
 	},
+	'drop-four': {
+		first_win: {
+			title: 'Premier Alignement',
+			desc: 'Remportez votre première partie de Chute de 4.',
+		},
+		victories: {
+			title: 'Maître des Colonnes',
+			desc: 'Gagnez des parties de Chute de 4 : Bronze à 1, Argent à 10 et Or à 25.',
+		},
+		diagonal: {
+			title: 'Tacticien Diagonal',
+			desc: 'Gagnez une partie de Chute de 4 avec un alignement diagonal de quatre jetons.',
+		},
+		quick_win: {
+			title: 'Chute Éclair',
+			desc: 'Gagnez une partie de Chute de 4 en 12 jetons posés ou moins au total.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

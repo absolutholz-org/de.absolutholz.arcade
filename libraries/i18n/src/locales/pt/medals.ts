@@ -1173,4 +1173,22 @@ export const ptMedals = {
 			desc: 'Vença uma partida de TriPeaks sem ciclo Rei-Ás (Difícil ou Especialista).',
 		},
 	},
+	'drop-four': {
+		first_win: {
+			title: 'Primeiro Quarteto',
+			desc: 'Vença sua primeira partida de Queda de Quatro.',
+		},
+		victories: {
+			title: 'Comandante das Colunas',
+			desc: 'Vença partidas de Queda de Quatro: Bronze em 1, Prata em 10 e Ouro em 25.',
+		},
+		diagonal: {
+			title: 'Estrategista Diagonal',
+			desc: 'Vença uma partida de Queda de Quatro com uma linha diagonal de quatro fichas.',
+		},
+		quick_win: {
+			title: 'Queda Relâmpago',
+			desc: 'Vença uma partida de Queda de Quatro com 12 ou menos fichas jogadas no total.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

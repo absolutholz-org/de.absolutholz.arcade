@@ -20,6 +20,7 @@ export const DEFAULT_REGISTERED_GAMES: readonly string[] = [
 	'dice-bingo',
 	'pentominoes',
 	'tictactoe',
+	'drop-four',
 	'futoshiki',
 	'codebreaker',
 	'undead',

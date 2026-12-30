@@ -9,6 +9,7 @@ import { deColorFlood } from '../locales/de/color-flood.js';
 import { deColorMap } from '../locales/de/color-map.js';
 import { deCommon } from '../locales/de/common.js';
 import { deDiceBingo } from '../locales/de/dice-bingo.js';
+import { deDropFour } from '../locales/de/drop-four.js';
 import { deFreeCell } from '../locales/de/freecell.js';
 import { deFutoshiki } from '../locales/de/futoshiki.js';
 import { deKlondike } from '../locales/de/klondike.js';
@@ -37,6 +38,7 @@ import { enColorFlood } from '../locales/en/color-flood.js';
 import { enColorMap } from '../locales/en/color-map.js';
 import { enCommon } from '../locales/en/common.js';
 import { enDiceBingo } from '../locales/en/dice-bingo.js';
+import { enDropFour } from '../locales/en/drop-four.js';
 import { enFreeCell } from '../locales/en/freecell.js';
 import { enFutoshiki } from '../locales/en/futoshiki.js';
 import { enKlondike } from '../locales/en/klondike.js';
@@ -65,6 +67,7 @@ import { frColorFlood } from '../locales/fr/color-flood.js';
 import { frColorMap } from '../locales/fr/color-map.js';
 import { frCommon } from '../locales/fr/common.js';
 import { frDiceBingo } from '../locales/fr/dice-bingo.js';
+import { frDropFour } from '../locales/fr/drop-four.js';
 import { frFreeCell } from '../locales/fr/freecell.js';
 import { frFutoshiki } from '../locales/fr/futoshiki.js';
 import { frKlondike } from '../locales/fr/klondike.js';
@@ -93,6 +96,7 @@ import { ptColorFlood } from '../locales/pt/color-flood.js';
 import { ptColorMap } from '../locales/pt/color-map.js';
 import { ptCommon } from '../locales/pt/common.js';
 import { ptDiceBingo } from '../locales/pt/dice-bingo.js';
+import { ptDropFour } from '../locales/pt/drop-four.js';
 import { ptFreeCell } from '../locales/pt/freecell.js';
 import { ptFutoshiki } from '../locales/pt/futoshiki.js';
 import { ptKlondike } from '../locales/pt/klondike.js';
@@ -135,6 +139,7 @@ export const resources: TranslationResources = {
 		'dice-bingo': enDiceBingo,
 		pentominoes: enPentominoes,
 		tictactoe: enTicTacToe,
+		'drop-four': enDropFour,
 		futoshiki: enFutoshiki,
 		codebreaker: enCodebreaker,
 		undead: enUndead,
@@ -165,6 +170,7 @@ export const resources: TranslationResources = {
 		'dice-bingo': deDiceBingo,
 		pentominoes: dePentominoes,
 		tictactoe: deTicTacToe,
+		'drop-four': deDropFour,
 		futoshiki: deFutoshiki,
 		codebreaker: deCodebreaker,
 		undead: deUndead,
@@ -195,6 +201,7 @@ export const resources: TranslationResources = {
 		'dice-bingo': frDiceBingo,
 		pentominoes: frPentominoes,
 		tictactoe: frTicTacToe,
+		'drop-four': frDropFour,
 		futoshiki: frFutoshiki,
 		codebreaker: frCodebreaker,
 		undead: frUndead,
@@ -225,6 +232,7 @@ export const resources: TranslationResources = {
 		'dice-bingo': ptDiceBingo,
 		pentominoes: ptPentominoes,
 		tictactoe: ptTicTacToe,
+		'drop-four': ptDropFour,
 		futoshiki: ptFutoshiki,
 		codebreaker: ptCodebreaker,
 		undead: ptUndead,
@@ -265,6 +273,7 @@ i18n.use(initReactI18next).init({
 		'dice-bingo',
 		'pentominoes',
 		'tictactoe',
+		'drop-four',
 		'futoshiki',
 		'codebreaker',
 		'undead',

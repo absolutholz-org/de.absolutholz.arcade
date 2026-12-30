@@ -316,6 +316,28 @@ export const GAME_REGISTRY: Readonly<Record<GameId, GameMetadata>> = {
 			sessionLength: ['snack-under-3m'],
 		},
 	},
+	'drop-four': {
+		id: 'drop-four',
+		route: '/drop-four',
+		assets: {
+			icon: '🔴',
+		},
+		i18nNamespace: 'drop-four',
+		mode: 'multiplayer',
+		statsOutcomeModel: 'win-loss',
+		players: { min: 2, max: 2 },
+		category: {
+			primary: 'card-board',
+			secondary: 'party-duel',
+		},
+		tags: {
+			mechanics: ['grid-based', 'alignment-capture', 'pattern-recognition'],
+			inputs: ['touch-optimized', 'keyboard-controls', 'tap-only'],
+			pacing: ['turn-paced', 'zen-untimed'],
+			modes: ['pass-and-play', 'multiplayer-turn-based'],
+			sessionLength: ['snack-under-3m', 'standard-5-10m'],
+		},
+	},
 	futoshiki: {
 		id: 'futoshiki',
 		route: '/futoshiki',
