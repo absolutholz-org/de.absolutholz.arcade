@@ -1235,4 +1235,34 @@ export const ptMedals = {
 			desc: 'Limpe uma pirâmide sem reciclar o monte nenhuma vez.',
 		},
 	},
+	'clock-patience': {
+		first_win: {
+			title: 'Badalada da Meia-Noite',
+			desc: 'Conclua sua primeira rodada de Paciência do Relógio.',
+		},
+		victories: {
+			title: 'Mestre Relojoeiro',
+			desc: 'Vença rodadas de Paciência do Relógio: Bronze em 5, Prata em 25 e Ouro em 100.',
+		},
+		streaks: {
+			title: 'Como um Relógio',
+			desc: 'Vença rodadas seguidas de Paciência do Relógio: Bronze em 2, Prata em 5 e Ouro em 10.',
+		},
+		speedrun: {
+			title: 'Contra o Tempo',
+			desc: 'Vença uma rodada rapidamente: Bronze ≤ 2m, Prata ≤ 75s, Ouro ≤ 45s.',
+		},
+		flawless: {
+			title: 'Tempo Perfeito',
+			desc: 'Vença uma rodada de Paciência do Relógio com 0 erros e sem usar Resgate.',
+		},
+		expert_champion: {
+			title: 'Cronômetro Rigoroso',
+			desc: 'Vença uma rodada de Paciência do Relógio na dificuldade Rigoroso.',
+		},
+		played_10: {
+			title: 'Guardião do Tempo',
+			desc: 'Jogue 10 rodadas de Paciência do Relógio.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

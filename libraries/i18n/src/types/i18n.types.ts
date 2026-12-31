@@ -2,6 +2,7 @@ import type { SUPPORTED_LANGUAGES } from '../constants/languages.js';
 import type { AnagramSchema, AnagramTranslationContract } from '../schemas/anagram.schema.js';
 import type { BridgesSchema, BridgesTranslationContract } from '../schemas/bridges.schema.js';
 import type { CascadeSchema, CascadeTranslationContract } from '../schemas/cascade.schema.js';
+import type { ClockPatienceSchema, ClockPatienceTranslationContract } from '../schemas/clock-patience.schema.js';
 import type { CodebreakerSchema, CodebreakerTranslationContract } from '../schemas/codebreaker.schema.js';
 import type { ColorFloodSchema, ColorFloodTranslationContract } from '../schemas/color-flood.schema.js';
 import type { ColorMapSchema, ColorMapTranslationContract } from '../schemas/color-map.schema.js';
@@ -69,6 +70,9 @@ export type SpiderTranslationKey = LeafKeys<SpiderSchema> | `spider.${LeafKeys<S
 export type TriPeaksTranslationKey = LeafKeys<TriPeaksSchema> | `tripeaks.${LeafKeys<TriPeaksSchema>}`;
 export type WarTranslationKey = LeafKeys<WarSchema> | `war.${LeafKeys<WarSchema>}`;
 export type PyramidTranslationKey = LeafKeys<PyramidSchema> | `pyramid.${LeafKeys<PyramidSchema>}`;
+export type ClockPatienceTranslationKey =
+	| LeafKeys<ClockPatienceSchema>
+	| `clock-patience.${LeafKeys<ClockPatienceSchema>}`;
 export type MedalsTranslationKey = LeafKeys<MedalsSchema> | `medals.${LeafKeys<MedalsSchema>}`;
 export type TaxonomyTranslationKey = LeafKeys<TaxonomySchema> | `taxonomy.${LeafKeys<TaxonomySchema>}`;
 
@@ -102,6 +106,7 @@ export type TranslationKey =
 	| TriPeaksTranslationKey
 	| WarTranslationKey
 	| PyramidTranslationKey
+	| ClockPatienceTranslationKey
 	| MedalsTranslationKey
 	| TaxonomyTranslationKey;
 
@@ -145,6 +150,7 @@ export type TranslationResources = Record<
 		readonly tripeaks: TriPeaksTranslationContract;
 		readonly war: WarTranslationContract;
 		readonly pyramid: PyramidTranslationContract;
+		readonly 'clock-patience': ClockPatienceTranslationContract;
 		readonly medals: MedalsTranslationContract;
 		readonly taxonomy: TaxonomyTranslationContract;
 	}

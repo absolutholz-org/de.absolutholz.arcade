@@ -33,6 +33,7 @@ export const DEFAULT_REGISTERED_GAMES: readonly string[] = [
 	'tripeaks',
 	'war',
 	'pyramid',
+	'clock-patience',
 ];
 
 /**

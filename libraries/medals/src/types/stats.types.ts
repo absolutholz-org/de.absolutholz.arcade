@@ -154,6 +154,16 @@ export interface GameCustomStatsMap {
 	tripeaks: TriPeaksCustomStats;
 	war: WarCustomStats;
 	pyramid: PyramidCustomStats;
+	'clock-patience': ClockPatienceCustomStats;
+}
+
+export interface ClockPatienceCustomStats {
+	readonly easyWins?: number;
+	readonly mediumWins?: number;
+	readonly hardWins?: number;
+	readonly expertWins?: number;
+	readonly flawlessWins?: number;
+	readonly fastestWinSeconds?: number | null;
 }
 
 export interface PyramidCustomStats {

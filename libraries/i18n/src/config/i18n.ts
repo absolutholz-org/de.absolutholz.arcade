@@ -4,6 +4,7 @@ import { SUPPORTED_LANGUAGES } from '../constants/languages.js';
 import { deAnagram } from '../locales/de/anagram.js';
 import { deBridges } from '../locales/de/bridges.js';
 import { deCascade } from '../locales/de/cascade.js';
+import { deClockPatience } from '../locales/de/clock-patience.js';
 import { deCodebreaker } from '../locales/de/codebreaker.js';
 import { deColorFlood } from '../locales/de/color-flood.js';
 import { deColorMap } from '../locales/de/color-map.js';
@@ -35,6 +36,7 @@ import { deWar } from '../locales/de/war.js';
 import { enAnagram } from '../locales/en/anagram.js';
 import { enBridges } from '../locales/en/bridges.js';
 import { enCascade } from '../locales/en/cascade.js';
+import { enClockPatience } from '../locales/en/clock-patience.js';
 import { enCodebreaker } from '../locales/en/codebreaker.js';
 import { enColorFlood } from '../locales/en/color-flood.js';
 import { enColorMap } from '../locales/en/color-map.js';
@@ -66,6 +68,7 @@ import { enWar } from '../locales/en/war.js';
 import { frAnagram } from '../locales/fr/anagram.js';
 import { frBridges } from '../locales/fr/bridges.js';
 import { frCascade } from '../locales/fr/cascade.js';
+import { frClockPatience } from '../locales/fr/clock-patience.js';
 import { frCodebreaker } from '../locales/fr/codebreaker.js';
 import { frColorFlood } from '../locales/fr/color-flood.js';
 import { frColorMap } from '../locales/fr/color-map.js';
@@ -97,6 +100,7 @@ import { frWar } from '../locales/fr/war.js';
 import { ptAnagram } from '../locales/pt/anagram.js';
 import { ptBridges } from '../locales/pt/bridges.js';
 import { ptCascade } from '../locales/pt/cascade.js';
+import { ptClockPatience } from '../locales/pt/clock-patience.js';
 import { ptCodebreaker } from '../locales/pt/codebreaker.js';
 import { ptColorFlood } from '../locales/pt/color-flood.js';
 import { ptColorMap } from '../locales/pt/color-map.js';
@@ -159,6 +163,7 @@ export const resources: TranslationResources = {
 		tripeaks: enTriPeaks,
 		war: enWar,
 		pyramid: enPyramid,
+		'clock-patience': enClockPatience,
 		medals: enMedals,
 		taxonomy: enTaxonomy,
 	},
@@ -192,6 +197,7 @@ export const resources: TranslationResources = {
 		tripeaks: deTriPeaks,
 		war: deWar,
 		pyramid: dePyramid,
+		'clock-patience': deClockPatience,
 		medals: deMedals,
 		taxonomy: deTaxonomy,
 	},
@@ -225,6 +231,7 @@ export const resources: TranslationResources = {
 		tripeaks: frTriPeaks,
 		war: frWar,
 		pyramid: frPyramid,
+		'clock-patience': frClockPatience,
 		medals: frMedals,
 		taxonomy: frTaxonomy,
 	},
@@ -258,6 +265,7 @@ export const resources: TranslationResources = {
 		tripeaks: ptTriPeaks,
 		war: ptWar,
 		pyramid: ptPyramid,
+		'clock-patience': ptClockPatience,
 		medals: ptMedals,
 		taxonomy: ptTaxonomy,
 	},
@@ -301,6 +309,7 @@ i18n.use(initReactI18next).init({
 		'tripeaks',
 		'war',
 		'pyramid',
+		'clock-patience',
 		'medals',
 		'taxonomy',
 	],

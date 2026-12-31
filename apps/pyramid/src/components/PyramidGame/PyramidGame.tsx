@@ -54,7 +54,6 @@ import {
 	saveActiveGame,
 	saveLastConfig,
 	saveSettings,
-	shouldRecordAbandonLoss,
 } from '../../engine/storage';
 import {
 	DEFAULT_PYRAMID_SETTINGS,
@@ -158,13 +157,12 @@ function PyramidGameContent({ rulesContent }: { readonly rulesContent?: ReactNod
 	const [isPaused, setIsPaused] = useState(false);
 	const [isRulesOpen, setIsRulesOpen] = useState(false);
 	const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-	const [isAbandonDialogOpen, setIsAbandonDialogOpen] = useState(false);
 	const [isDeadlockDialogOpen, setIsDeadlockDialogOpen] = useState(false);
 
 	const victoryRecordedRef = useRef(false);
 	const board = history.present;
 	const moveCount = board.moveCount;
-	const isOverlayOpen = isPaused || isRulesOpen || isSettingsOpen || isAbandonDialogOpen || isDeadlockDialogOpen;
+	const isOverlayOpen = isPaused || isRulesOpen || isSettingsOpen || isDeadlockDialogOpen;
 	const isInteractive = initialized && status === 'playing' && !isOverlayOpen;
 
 	useGameWakeLock(PYRAMID_SETTINGS_CONFIG, status === 'playing' && !isOverlayOpen, settings);
@@ -507,20 +505,10 @@ function PyramidGameContent({ rulesContent }: { readonly rulesContent?: ReactNod
 	}, [buildSnapshot]);
 
 	const confirmAndStartNewDeal = useCallback(async () => {
-		setIsAbandonDialogOpen(false);
 		setIsDeadlockDialogOpen(false);
 		await abandonForNewDeal(buildSnapshot());
 		startNewDeal(difficulty);
 	}, [buildSnapshot, difficulty, startNewDeal]);
-
-	const handleRequestNewDeal = useCallback(() => {
-		const snapshot = buildSnapshot();
-		if (shouldRecordAbandonLoss(snapshot, 'new-deal') && settings.confirmDealAbandon) {
-			setIsAbandonDialogOpen(true);
-			return;
-		}
-		void confirmAndStartNewDeal();
-	}, [buildSnapshot, confirmAndStartNewDeal, settings.confirmDealAbandon]);
 
 	const handleSettingsChange = useCallback((nextSettings: PyramidSettings) => {
 		setSettings(nextSettings);
@@ -702,9 +690,10 @@ function PyramidGameContent({ rulesContent }: { readonly rulesContent?: ReactNod
 					canRedo={canRedo(history) && status !== 'won'}
 					onRestart={() => void handleRestartSameDeal()}
 					canRestart={moveCount > 0}
-					onNewGame={handleRequestNewDeal}
+					onNewGame={() => void confirmAndStartNewDeal()}
 					canNewGame
-					hasActiveProgress={false}
+					hasActiveProgress={moveCount > 0}
+					requireConfirmation={settings.confirmDealAbandon}
 					isComplete={status === 'won'}
 				>
 					<GameControlButton
@@ -762,22 +751,6 @@ function PyramidGameContent({ rulesContent }: { readonly rulesContent?: ReactNod
 					onSettingsChange={handleSettingsChange}
 				/>
 			</GameSettingsDialog>
-
-			<Dialog
-				isOpen={isAbandonDialogOpen}
-				onClose={() => setIsAbandonDialogOpen(false)}
-				title={t('dialogs.abandonTitle')}
-			>
-				<p>{t('dialogs.abandonDescription')}</p>
-				<S.DialogActions>
-					<Button type="button" variant="outline" onClick={() => setIsAbandonDialogOpen(false)}>
-						{t('dialogs.abandonCancel')}
-					</Button>
-					<Button type="button" variant="secondary" onClick={() => void confirmAndStartNewDeal()}>
-						{t('dialogs.abandonConfirm')}
-					</Button>
-				</S.DialogActions>
-			</Dialog>
 
 			<Dialog
 				isOpen={isDeadlockDialogOpen && status === 'deadlock'}

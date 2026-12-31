@@ -933,6 +933,39 @@ export function updateCustomStats<G extends GameId>(
 			};
 		}
 
+		case 'clock-patience': {
+			const stats = (current as GameCustomStatsMap['clock-patience']) ?? {};
+			const difficulty = (result.roundContext?.difficulty as string | undefined) ?? result.levelKey;
+			const mistakes = Number(result.roundContext?.mistakes ?? 0);
+			const rescueUsed = Boolean(result.roundContext?.rescueUsed);
+			const isFlawless = result.won && mistakes === 0 && !rescueUsed;
+
+			const prevFastest = stats.fastestWinSeconds ?? null;
+			const nextFastest =
+				result.won && safeTime > 0
+					? prevFastest === null
+						? safeTime
+						: Math.min(prevFastest, safeTime)
+					: prevFastest;
+
+			if (result.won && safeTime > 0 && (prevFastest === null || safeTime < prevFastest)) {
+				isNewBestTime = true;
+			}
+
+			return {
+				updatedCustom: {
+					...stats,
+					easyWins: (stats.easyWins ?? 0) + (result.won && difficulty === 'easy' ? 1 : 0),
+					mediumWins: (stats.mediumWins ?? 0) + (result.won && difficulty === 'medium' ? 1 : 0),
+					hardWins: (stats.hardWins ?? 0) + (result.won && difficulty === 'hard' ? 1 : 0),
+					expertWins: (stats.expertWins ?? 0) + (result.won && difficulty === 'expert' ? 1 : 0),
+					flawlessWins: (stats.flawlessWins ?? 0) + (isFlawless ? 1 : 0),
+					fastestWinSeconds: nextFastest,
+				} as unknown as GameCustomStatsMap[G],
+				isNewBestTime,
+			};
+		}
+
 		case 'spider': {
 			const stats = (current as GameCustomStatsMap['spider']) ?? {};
 			const difficulty = (result.roundContext?.difficulty as string | undefined) ?? result.levelKey;

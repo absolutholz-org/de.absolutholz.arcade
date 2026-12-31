@@ -1235,4 +1235,34 @@ export const deMedals = {
 			desc: 'Räume eine Pyramide ab, ohne den Ziehstapel ein einziges Mal neu zu mischen.',
 		},
 	},
+	'clock-patience': {
+		first_win: {
+			title: 'Mitternachtsschlag',
+			desc: 'Vervollständige deine erste Partie Uhr-Patience.',
+		},
+		victories: {
+			title: 'Uhrmachermeister',
+			desc: 'Gewinne Uhr-Patience-Partien: Bronze ab 5, Silber ab 25 und Gold ab 100.',
+		},
+		streaks: {
+			title: 'Wie ein Uhrwerk',
+			desc: 'Gewinne Uhr-Patience-Partien in Folge: Bronze ab 2, Silber ab 5 und Gold ab 10.',
+		},
+		speedrun: {
+			title: 'Gegen die Uhr',
+			desc: 'Gewinne eine Partie besonders schnell: Bronze ≤ 2m, Silber ≤ 75s, Gold ≤ 45s.',
+		},
+		flawless: {
+			title: 'Perfektes Timing',
+			desc: 'Gewinne eine Partie Uhr-Patience ohne Fehler und ohne Rettung.',
+		},
+		expert_champion: {
+			title: 'Strenger Chronometer',
+			desc: 'Gewinne eine Partie Uhr-Patience auf dem Schwierigkeitsgrad Streng.',
+		},
+		played_10: {
+			title: 'Zeitwächter',
+			desc: 'Spiele 10 Partien Uhr-Patience.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

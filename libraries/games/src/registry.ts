@@ -589,6 +589,27 @@ export const GAME_REGISTRY: Readonly<Record<GameId, GameMetadata>> = {
 			sessionLength: ['snack-under-3m', 'standard-5-10m'],
 		},
 	},
+	'clock-patience': {
+		id: 'clock-patience',
+		route: '/clock-patience',
+		assets: {
+			icon: '🕰️',
+		},
+		i18nNamespace: 'clock-patience',
+		mode: 'singleplayer',
+		statsOutcomeModel: 'win-loss',
+		category: {
+			primary: 'card-board',
+			secondary: 'casual-sorting',
+		},
+		tags: {
+			mechanics: ['sorting', 'pattern-recognition', 'hand-management'],
+			inputs: ['touch-optimized', 'keyboard-controls', 'tap-only'],
+			pacing: ['speedrun-timer', 'mistake-penalty'],
+			modes: ['single-player', 'procedural-endless'],
+			sessionLength: ['snack-under-3m'],
+		},
+	},
 };
 
 /**

@@ -30,6 +30,7 @@ export type GameId =
 	| 'tripeaks'
 	| 'war'
 	| 'pyramid'
+	| 'clock-patience'
 	| (string & {});
 
 /**

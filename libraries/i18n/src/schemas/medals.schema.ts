@@ -384,6 +384,15 @@ export interface MedalsSchema {
 		readonly flawless: { readonly title: string; readonly desc: string };
 		readonly single_pass: { readonly title: string; readonly desc: string };
 	};
+	readonly 'clock-patience': {
+		readonly first_win: { readonly title: string; readonly desc: string };
+		readonly victories: { readonly title: string; readonly desc: string };
+		readonly streaks: { readonly title: string; readonly desc: string };
+		readonly speedrun: { readonly title: string; readonly desc: string };
+		readonly flawless: { readonly title: string; readonly desc: string };
+		readonly expert_champion: { readonly title: string; readonly desc: string };
+		readonly played_10: { readonly title: string; readonly desc: string };
+	};
 }
 
 export type MedalsTranslationContract = MedalsSchema;

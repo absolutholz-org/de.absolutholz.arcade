@@ -31,7 +31,8 @@ export type GameId =
 	| 'spider'
 	| 'tripeaks'
 	| 'war'
-	| 'pyramid';
+	| 'pyramid'
+	| 'clock-patience';
 
 /**
  * Canonical identifiers for standalone utility tools in the Arcade monorepo.

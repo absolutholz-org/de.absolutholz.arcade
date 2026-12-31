@@ -1234,4 +1234,34 @@ export const enMedals = {
 			desc: 'Clear a Pyramid deal without recycling the stock a single time.',
 		},
 	},
+	'clock-patience': {
+		first_win: {
+			title: 'Midnight Chime',
+			desc: 'Complete your first Clock Patience deal.',
+		},
+		victories: {
+			title: 'Master Watchmaker',
+			desc: 'Win Clock Patience deals: Bronze at 5, Silver at 25, and Gold at 100.',
+		},
+		streaks: {
+			title: 'Like Clockwork',
+			desc: 'Win consecutive Clock Patience deals: Bronze at 2, Silver at 5, and Gold at 10.',
+		},
+		speedrun: {
+			title: 'Beat the Clock',
+			desc: 'Finish a winning deal rapidly: Bronze ≤ 2m, Silver ≤ 75s, Gold ≤ 45s.',
+		},
+		flawless: {
+			title: 'Perfect Timing',
+			desc: 'Win a Clock Patience deal with 0 mistakes and without using Rescue.',
+		},
+		expert_champion: {
+			title: 'Strict Chronometer',
+			desc: 'Win a Clock Patience deal on Strict difficulty.',
+		},
+		played_10: {
+			title: 'Timekeeper',
+			desc: 'Play 10 deals of Clock Patience.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

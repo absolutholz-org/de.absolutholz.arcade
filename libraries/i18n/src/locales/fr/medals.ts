@@ -1235,4 +1235,34 @@ export const frMedals = {
 			desc: 'Videz une pyramide sans jamais recycler la pioche.',
 		},
 	},
+	'clock-patience': {
+		first_win: {
+			title: 'Carillon de Minuit',
+			desc: "Terminez votre première donne d'Horloge Patience.",
+		},
+		victories: {
+			title: 'Maître Horloger',
+			desc: "Gagnez des donnes d'Horloge Patience : Bronze à 5, Argent à 25 et Or à 100.",
+		},
+		streaks: {
+			title: 'Réglé comme une Horloge',
+			desc: 'Enchaînez les victoires à Horloge Patience : Bronze à 2, Argent à 5 et Or à 10.',
+		},
+		speedrun: {
+			title: 'Contre la Montre',
+			desc: 'Remportez une donne rapidement : Bronze ≤ 2m, Argent ≤ 75s, Or ≤ 45s.',
+		},
+		flawless: {
+			title: 'Timing Parfait',
+			desc: 'Gagnez une donne sans aucune erreur ni sauvetage.',
+		},
+		expert_champion: {
+			title: 'Chronomètre Strict',
+			desc: "Remportez une donne d'Horloge Patience en difficulté Strict.",
+		},
+		played_10: {
+			title: 'Gardien du Temps',
+			desc: "Jouez 10 donnes d'Horloge Patience.",
+		},
+	},
 } as const satisfies MedalsTranslationContract;

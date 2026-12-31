@@ -43,6 +43,7 @@ export const PyramidRow = styled.div`
 	gap: var(--pyramid-gap);
 	width: 100%;
 	position: relative;
+	pointer-events: none;
 
 	&[data-row='0'] {
 		z-index: 1;
@@ -83,6 +84,7 @@ export const PyramidSlot = styled.div`
 	width: var(--pyramid-card-w);
 	flex: 0 0 var(--pyramid-card-w);
 	position: relative;
+	pointer-events: auto;
 	transition:
 		opacity 160ms ease,
 		transform 160ms ease,
