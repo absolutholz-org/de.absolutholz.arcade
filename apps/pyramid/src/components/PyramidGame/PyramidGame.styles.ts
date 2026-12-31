@@ -131,10 +131,14 @@ export const DeckRow = styled.div`
 	flex-direction: row;
 	justify-content: center;
 	align-items: center;
-	gap: 1.5rem;
+	gap: 1rem;
 	width: 100%;
 	padding-top: 0.5rem;
 	border-top: 1px solid ${themeColor('container-2')};
+
+	@media (min-width: 540px) {
+		gap: 1.5rem;
+	}
 `;
 
 export const DeckPile = styled.div`
@@ -155,9 +159,10 @@ export const DeckPile = styled.div`
 
 export const PileMeta = styled.div`
 	display: flex;
+	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 0.25rem;
+	gap: 0.1875rem;
 	font-size: 0.75rem;
 	font-weight: 600;
 	color: ${themeColor('text-2')};
@@ -165,7 +170,6 @@ export const PileMeta = styled.div`
 	text-align: center;
 	line-height: 1.2;
 	white-space: nowrap;
-	flex-wrap: nowrap;
 `;
 
 export const RemovedBadgeWrap = styled.div`

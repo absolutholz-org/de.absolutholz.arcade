@@ -41,9 +41,13 @@ export const enPyramid = {
 	},
 	status: {
 		movesCount: '{{count}} moves',
-		removedProgress: '{{removed}} / 28',
-		passesRemaining: '{{count}} recycles left',
-		passesUnlimited: 'Unlimited recycles',
+		removedProgress: '{{removed}} / 28 cleared',
+		stockLabel: 'Stock · {{count}}',
+		wasteLabel: 'Waste',
+		wasteCount: 'Waste · {{count}}',
+		lastPass: 'Last pass',
+		passesRemaining: '{{count}} passes',
+		passesUnlimited: '∞',
 		dealNumber: 'Deal #{{seed}}',
 		paused: 'Paused',
 		pausedDescription: 'Your pyramid is safely paused.',
@@ -84,7 +88,7 @@ export const enPyramid = {
 	},
 	lobby: {
 		chooseDifficulty: 'Choose Difficulty',
-		resumeSubtitle: '{{difficulty}} · Deal #{{seed}} · {{removed}}/28 cleared',
+		resumeSubtitle: '{{difficulty}} · {{removed}}/28 cleared',
 		resumeAction: 'Resume Deal',
 	},
 	aria: {

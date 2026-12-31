@@ -42,6 +42,10 @@ export const pyramidSchema = {
 	status: {
 		movesCount: 'status.movesCount',
 		removedProgress: 'status.removedProgress',
+		stockLabel: 'status.stockLabel',
+		wasteLabel: 'status.wasteLabel',
+		wasteCount: 'status.wasteCount',
+		lastPass: 'status.lastPass',
 		passesRemaining: 'status.passesRemaining',
 		passesUnlimited: 'status.passesUnlimited',
 		dealNumber: 'status.dealNumber',

@@ -41,9 +41,13 @@ export const ptPyramid = {
 	},
 	status: {
 		movesCount: '{{count}} jogadas',
-		removedProgress: '{{removed}} / 28',
-		passesRemaining: '{{count}} reciclagens restantes',
-		passesUnlimited: 'Reciclagens ilimitadas',
+		removedProgress: '{{removed}} / 28 limpas',
+		stockLabel: 'Monte · {{count}}',
+		wasteLabel: 'Descarte',
+		wasteCount: 'Descarte · {{count}}',
+		lastPass: 'Última passagem',
+		passesRemaining: '{{count}} passagens',
+		passesUnlimited: '∞',
 		dealNumber: 'Partida #{{seed}}',
 		paused: 'Pausado',
 		pausedDescription: 'Sua pirâmide está pausada com segurança.',
@@ -84,7 +88,7 @@ export const ptPyramid = {
 	},
 	lobby: {
 		chooseDifficulty: 'Escolher Dificuldade',
-		resumeSubtitle: '{{difficulty}} · Partida #{{seed}} · {{removed}}/28 limpas',
+		resumeSubtitle: '{{difficulty}} · {{removed}}/28 limpas',
 		resumeAction: 'Retomar Partida',
 	},
 	aria: {

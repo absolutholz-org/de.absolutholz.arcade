@@ -41,9 +41,13 @@ export const frPyramid = {
 	},
 	status: {
 		movesCount: '{{count}} coups',
-		removedProgress: '{{removed}} / 28',
-		passesRemaining: '{{count}} recyclages restants',
-		passesUnlimited: 'Recyclages illimités',
+		removedProgress: '{{removed}} / 28 retirées',
+		stockLabel: 'Pioche · {{count}}',
+		wasteLabel: 'Défausse',
+		wasteCount: 'Défausse · {{count}}',
+		lastPass: 'Dernier passage',
+		passesRemaining: '{{count}} passages',
+		passesUnlimited: '∞',
 		dealNumber: 'Donne #{{seed}}',
 		paused: 'En pause',
 		pausedDescription: 'Votre pyramide est en pause.',
@@ -84,7 +88,7 @@ export const frPyramid = {
 	},
 	lobby: {
 		chooseDifficulty: 'Choisir la difficulté',
-		resumeSubtitle: '{{difficulty}} · Donne #{{seed}} · {{removed}}/28 retirées',
+		resumeSubtitle: '{{difficulty}} · {{removed}}/28 retirées',
 		resumeAction: 'Reprendre la partie',
 	},
 	aria: {

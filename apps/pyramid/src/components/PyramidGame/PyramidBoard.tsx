@@ -146,12 +146,19 @@ export function PyramidBoard({
 				? t('aria.stockExhausted')
 				: t('aria.stockEmpty');
 
-	const passesBadgeText = board.passesRemaining === null ? '∞' : `${board.passesRemaining}`;
+	const passesBadgeText =
+		board.passesRemaining === null
+			? t('status.passesUnlimited')
+			: board.passesRemaining === 0
+				? t('status.lastPass')
+				: t('status.passesRemaining', { count: board.passesRemaining });
 
 	const passesBadgeLabel =
 		board.passesRemaining === null
 			? t('status.passesUnlimited')
-			: t('status.passesRemaining', { count: board.passesRemaining });
+			: board.passesRemaining === 0
+				? t('status.lastPass')
+				: t('status.passesRemaining', { count: board.passesRemaining });
 
 	return (
 		<S.BoardShell ref={boardRef} role="application" aria-label={t('aria.boardLabel')} onKeyDown={onKeyDown}>
@@ -249,7 +256,7 @@ export function PyramidBoard({
 						/>
 					)}
 					<S.PileMeta>
-						<span>{stockCount}</span>
+						<span>{t('status.stockLabel', { count: stockCount })}</span>
 						<Badge
 							as="span"
 							size="sm"
@@ -286,7 +293,11 @@ export function PyramidBoard({
 						<PlayingCardSlot id="pyr-waste" as="div" ariaLabel={t('aria.wasteEmpty')} disabled />
 					)}
 					<S.PileMeta>
-						<span>{board.waste.length}</span>
+						<span>
+							{board.waste.length > 0
+								? t('status.wasteCount', { count: board.waste.length })
+								: t('status.wasteLabel')}
+						</span>
 					</S.PileMeta>
 				</S.DeckPile>
 

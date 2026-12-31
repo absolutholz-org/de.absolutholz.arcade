@@ -35,7 +35,6 @@ function LobbyContent(): JSX.Element {
 		? {
 				message: t('lobby.resumeSubtitle', {
 					difficulty: t(`difficulty.${activeGame.difficulty}`),
-					seed: activeGame.dealSeed,
 					removed: activeGame.removedCount,
 				}),
 				onResume: () => {

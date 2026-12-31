@@ -41,9 +41,13 @@ export const dePyramid = {
 	},
 	status: {
 		movesCount: '{{count}} Züge',
-		removedProgress: '{{removed}} / 28',
-		passesRemaining: '{{count}} Durchläufe übrig',
-		passesUnlimited: 'Unbegrenzte Durchläufe',
+		removedProgress: '{{removed}} / 28 abgeräumt',
+		stockLabel: 'Stapel · {{count}}',
+		wasteLabel: 'Ablage',
+		wasteCount: 'Ablage · {{count}}',
+		lastPass: 'Letzter Durchlauf',
+		passesRemaining: '{{count}} Durchläufe',
+		passesUnlimited: '∞',
 		dealNumber: 'Spiel #{{seed}}',
 		paused: 'Pausiert',
 		pausedDescription: 'Deine Pyramide ist sicher pausiert.',
@@ -85,7 +89,7 @@ export const dePyramid = {
 	},
 	lobby: {
 		chooseDifficulty: 'Schwierigkeit wählen',
-		resumeSubtitle: '{{difficulty}} · Spiel #{{seed}} · {{removed}}/28 abgeräumt',
+		resumeSubtitle: '{{difficulty}} · {{removed}}/28 abgeräumt',
 		resumeAction: 'Partie fortsetzen',
 	},
 	aria: {
