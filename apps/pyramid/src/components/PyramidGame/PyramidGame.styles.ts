@@ -89,8 +89,8 @@ export const PyramidSlot = styled.div`
 		filter 160ms ease;
 
 	&[data-exposed='false'] {
-		opacity: 0.72;
-		filter: saturate(0.7);
+		opacity: 1;
+		filter: brightness(0.58) saturate(0.75);
 	}
 
 	&[data-exposed='true'] {
@@ -127,18 +127,14 @@ export const EmptySlotSpacer = styled.div`
 `;
 
 export const DeckRow = styled.div`
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, var(--pyramid-card-w)));
+	display: flex;
+	flex-direction: row;
 	justify-content: center;
-	align-items: start;
-	gap: 0.75rem;
+	align-items: center;
+	gap: 1.5rem;
 	width: 100%;
-	padding-top: 0.375rem;
+	padding-top: 0.5rem;
 	border-top: 1px solid ${themeColor('container-2')};
-
-	@media (min-width: 540px) {
-		gap: 1.25rem;
-	}
 `;
 
 export const DeckPile = styled.div`
@@ -146,7 +142,9 @@ export const DeckPile = styled.div`
 	flex-direction: column;
 	align-items: center;
 	gap: 0.375rem;
-	width: var(--pyramid-card-w);
+	width: clamp(3.5rem, 15vw, 4.25rem);
+	flex: 0 0 auto;
+	flex-shrink: 0;
 	position: relative;
 
 	&[data-pairable='true'] > :first-child {
@@ -167,39 +165,15 @@ export const PileMeta = styled.div`
 	text-align: center;
 	line-height: 1.2;
 	white-space: nowrap;
+	flex-wrap: nowrap;
 `;
 
-export const RemovedCounterBox = styled.div`
-	width: 100%;
-	aspect-ratio: 5 / 7;
+export const RemovedBadgeWrap = styled.div`
 	display: flex;
-	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 0.25rem;
-	border-radius: 0.5rem;
-	border: 1px dashed ${themeColor('container-2')};
-	background-color: ${themeColor('container-1')};
-	color: ${themeColor('text-1')};
-	font-variant-numeric: tabular-nums;
-	text-align: center;
-	padding: 0.25rem;
-`;
-
-export const RemovedValue = styled.span`
-	font-size: 1rem;
-	font-weight: 700;
-	line-height: 1.1;
-
-	@media (min-width: 540px) {
-		font-size: 1.125rem;
-	}
-`;
-
-export const RemovedTotal = styled.span`
-	font-size: 0.6875rem;
-	font-weight: 600;
-	color: ${themeColor('text-2')};
+	flex: 0 0 auto;
+	white-space: nowrap;
 `;
 
 export const StatusMetaGroup = styled.div`

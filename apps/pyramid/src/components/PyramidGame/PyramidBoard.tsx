@@ -5,7 +5,6 @@ import { PlayingCard } from '@arcade/lib-ui/components/PlayingCard';
 import { PlayingCardSlot } from '@arcade/lib-ui/components/PlayingCardSlot';
 import { type JSX, type KeyboardEvent, useEffect, useRef } from 'react';
 import {
-	PYRAMID_CARD_COUNT,
 	PYRAMID_ROWS,
 	type PyramidBoardState,
 	type PyramidCard,
@@ -291,15 +290,18 @@ export function PyramidBoard({
 					</S.PileMeta>
 				</S.DeckPile>
 
-				<S.DeckPile>
-					<S.RemovedCounterBox aria-label={t('aria.removedLabel', { removed: board.removedCount })}>
-						<S.RemovedValue>{board.removedCount}</S.RemovedValue>
-						<S.RemovedTotal>/ {PYRAMID_CARD_COUNT}</S.RemovedTotal>
-					</S.RemovedCounterBox>
-					<S.PileMeta>
-						<span>{t('status.removedProgress', { removed: board.removedCount })}</span>
-					</S.PileMeta>
-				</S.DeckPile>
+				<S.RemovedBadgeWrap>
+					<Badge
+						as="span"
+						size="md"
+						variant="subtle"
+						tone="neutral"
+						screenReaderLabel={t('aria.removedLabel', { removed: board.removedCount })}
+						tabular
+					>
+						{t('status.removedProgress', { removed: board.removedCount })}
+					</Badge>
+				</S.RemovedBadgeWrap>
 			</S.DeckRow>
 		</S.BoardShell>
 	);

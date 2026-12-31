@@ -691,9 +691,6 @@ function PyramidGameContent({ rulesContent }: { readonly rulesContent?: ReactNod
 						<Badge as="span" size="sm" variant="subtle" tone="neutral">
 							{t(`difficulty.${difficulty}`)}
 						</Badge>
-						<Badge as="span" size="sm" variant="subtle" tone="accent" tabular>
-							{t('status.dealNumber', { seed: dealSeed })}
-						</Badge>
 					</S.StatusMetaGroup>
 				</GameStatusStrip>
 			}
