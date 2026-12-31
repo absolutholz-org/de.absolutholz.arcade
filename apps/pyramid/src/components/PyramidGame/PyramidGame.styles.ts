@@ -130,7 +130,7 @@ export const DeckRow = styled.div`
 	display: flex;
 	flex-direction: row;
 	justify-content: center;
-	align-items: center;
+	align-items: flex-start;
 	gap: 1rem;
 	width: 100%;
 	padding-top: 0.5rem;
@@ -161,8 +161,9 @@ export const PileMeta = styled.div`
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	justify-content: center;
+	justify-content: flex-start;
 	gap: 0.1875rem;
+	min-height: 2.625rem;
 	font-size: 0.75rem;
 	font-weight: 600;
 	color: ${themeColor('text-2')};
@@ -176,6 +177,7 @@ export const RemovedBadgeWrap = styled.div`
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	height: calc(clamp(3.5rem, 15vw, 4.25rem) * 1.4);
 	flex: 0 0 auto;
 	white-space: nowrap;
 `;
