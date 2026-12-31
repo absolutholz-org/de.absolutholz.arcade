@@ -16,6 +16,7 @@ import { MINESWEEPER_MEDAL_DEFINITIONS } from '../../../minesweeper/src/config/m
 import { NET_MEDAL_DEFINITIONS } from '../../../net/src/config/medals';
 import { NONOGRAM_MEDAL_DEFINITIONS } from '../../../nonogram/src/config/medals';
 import { PENTOMINOES_MEDAL_DEFINITIONS } from '../../../pentominoes/src/config/medals';
+import { PYRAMID_MEDAL_DEFINITIONS } from '../../../pyramid/src/config/medals';
 import { SPIDER_MEDAL_DEFINITIONS } from '../../../spider/src/config/medals';
 import { STAR_BATTLE_MEDAL_DEFINITIONS } from '../../../star-battle/src/config/medals';
 import { SUDOKU_MEDAL_DEFINITIONS } from '../../../sudoku/src/config/medals';
@@ -57,6 +58,7 @@ export const HUB_MEDAL_DEFINITIONS: {
 	spider: SPIDER_MEDAL_DEFINITIONS,
 	tripeaks: TRIPEAKS_MEDAL_DEFINITIONS,
 	war: WAR_MEDAL_DEFINITIONS,
+	pyramid: PYRAMID_MEDAL_DEFINITIONS,
 };
 
 export function getHubMedalDefinitionsForGame<G extends GameId>(gameId: G): readonly AchievementDefinition<G>[] {

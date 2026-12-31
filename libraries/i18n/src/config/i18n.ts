@@ -20,6 +20,7 @@ import { deMinesweeper } from '../locales/de/minesweeper.js';
 import { deNet } from '../locales/de/net.js';
 import { deNonogram } from '../locales/de/nonogram.js';
 import { dePentominoes } from '../locales/de/pentominoes.js';
+import { dePyramid } from '../locales/de/pyramid.js';
 import { deSpider } from '../locales/de/spider.js';
 import { deStarBattle } from '../locales/de/star-battle.js';
 import { deSudoku } from '../locales/de/sudoku.js';
@@ -50,6 +51,7 @@ import { enMinesweeper } from '../locales/en/minesweeper.js';
 import { enNet } from '../locales/en/net.js';
 import { enNonogram } from '../locales/en/nonogram.js';
 import { enPentominoes } from '../locales/en/pentominoes.js';
+import { enPyramid } from '../locales/en/pyramid.js';
 import { enSpider } from '../locales/en/spider.js';
 import { enStarBattle } from '../locales/en/star-battle.js';
 import { enSudoku } from '../locales/en/sudoku.js';
@@ -80,6 +82,7 @@ import { frMinesweeper } from '../locales/fr/minesweeper.js';
 import { frNet } from '../locales/fr/net.js';
 import { frNonogram } from '../locales/fr/nonogram.js';
 import { frPentominoes } from '../locales/fr/pentominoes.js';
+import { frPyramid } from '../locales/fr/pyramid.js';
 import { frSpider } from '../locales/fr/spider.js';
 import { frStarBattle } from '../locales/fr/star-battle.js';
 import { frSudoku } from '../locales/fr/sudoku.js';
@@ -110,6 +113,7 @@ import { ptMinesweeper } from '../locales/pt/minesweeper.js';
 import { ptNet } from '../locales/pt/net.js';
 import { ptNonogram } from '../locales/pt/nonogram.js';
 import { ptPentominoes } from '../locales/pt/pentominoes.js';
+import { ptPyramid } from '../locales/pt/pyramid.js';
 import { ptSpider } from '../locales/pt/spider.js';
 import { ptStarBattle } from '../locales/pt/star-battle.js';
 import { ptSudoku } from '../locales/pt/sudoku.js';
@@ -154,6 +158,7 @@ export const resources: TranslationResources = {
 		spider: enSpider,
 		tripeaks: enTriPeaks,
 		war: enWar,
+		pyramid: enPyramid,
 		medals: enMedals,
 		taxonomy: enTaxonomy,
 	},
@@ -186,6 +191,7 @@ export const resources: TranslationResources = {
 		spider: deSpider,
 		tripeaks: deTriPeaks,
 		war: deWar,
+		pyramid: dePyramid,
 		medals: deMedals,
 		taxonomy: deTaxonomy,
 	},
@@ -218,6 +224,7 @@ export const resources: TranslationResources = {
 		spider: frSpider,
 		tripeaks: frTriPeaks,
 		war: frWar,
+		pyramid: frPyramid,
 		medals: frMedals,
 		taxonomy: frTaxonomy,
 	},
@@ -250,6 +257,7 @@ export const resources: TranslationResources = {
 		spider: ptSpider,
 		tripeaks: ptTriPeaks,
 		war: ptWar,
+		pyramid: ptPyramid,
 		medals: ptMedals,
 		taxonomy: ptTaxonomy,
 	},
@@ -292,6 +300,7 @@ i18n.use(initReactI18next).init({
 		'spider',
 		'tripeaks',
 		'war',
+		'pyramid',
 		'medals',
 		'taxonomy',
 	],

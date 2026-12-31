@@ -1209,4 +1209,30 @@ export const ptMedals = {
 			desc: 'Capture todas as 52 cartas em uma partida de Guerra Clássica.',
 		},
 	},
+	pyramid: {
+		first_win: {
+			title: 'Topo Limpo',
+			desc: 'Vença sua primeira partida de Paciência Pirâmide.',
+		},
+		victories: {
+			title: 'Arquiteto da Pirâmide',
+			desc: 'Vença partidas de Pirâmide: Bronze em 5, Prata em 25 e Ouro em 100.',
+		},
+		streaks: {
+			title: 'Ritmo do Deserto',
+			desc: 'Vença partidas seguidas de Pirâmide: Bronze em 3, Prata em 7 e Ouro em 15.',
+		},
+		speedrun: {
+			title: 'Tempestade de Areia',
+			desc: 'Limpe uma pirâmide rapidamente: Bronze ≤ 4m, Prata ≤ 2m 30s, Ouro ≤ 90s.',
+		},
+		flawless: {
+			title: 'Visão Pura',
+			desc: 'Vença no modo Clássico, Justo ou Passagem Única com 0 desfazer.',
+		},
+		single_pass: {
+			title: 'Faraó de Passagem Única',
+			desc: 'Limpe uma pirâmide sem reciclar o monte nenhuma vez.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

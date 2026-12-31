@@ -1209,4 +1209,30 @@ export const frMedals = {
 			desc: 'Capturez les 52 cartes dans une partie de Bataille Classique.',
 		},
 	},
+	pyramid: {
+		first_win: {
+			title: 'Sommet Dégagé',
+			desc: 'Remportez votre première donne de Solitaire Pyramide.',
+		},
+		victories: {
+			title: 'Architecte des Pyramides',
+			desc: 'Gagnez des donnes de Pyramide : Bronze à 5, Argent à 25 et Or à 100.',
+		},
+		streaks: {
+			title: 'Élan du Désert',
+			desc: 'Enchaînez les victoires à Pyramide : Bronze à 3, Argent à 7 et Or à 15.',
+		},
+		speedrun: {
+			title: 'Allure Tempête',
+			desc: 'Videz une pyramide rapidement : Bronze ≤ 4m, Argent ≤ 2m 30s, Or ≤ 90s.',
+		},
+		flawless: {
+			title: 'Regard Pur',
+			desc: 'Gagnez en Classique, Serré ou Passage Unique avec 0 annulation.',
+		},
+		single_pass: {
+			title: 'Pharaon d’un Passage',
+			desc: 'Videz une pyramide sans jamais recycler la pioche.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

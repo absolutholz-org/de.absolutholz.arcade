@@ -18,6 +18,7 @@ import type { MinesweeperSchema, MinesweeperTranslationContract } from '../schem
 import type { NetSchema, NetTranslationContract } from '../schemas/net.schema.js';
 import type { NonogramSchema, NonogramTranslationContract } from '../schemas/nonogram.schema.js';
 import type { PentominoesSchema, PentominoesTranslationContract } from '../schemas/pentominoes.schema.js';
+import type { PyramidSchema, PyramidTranslationContract } from '../schemas/pyramid.schema.js';
 import type { SpiderSchema, SpiderTranslationContract } from '../schemas/spider.schema.js';
 import type { StarBattleSchema, StarBattleTranslationContract } from '../schemas/star-battle.schema.js';
 import type { SudokuSchema, SudokuTranslationContract } from '../schemas/sudoku.schema.js';
@@ -67,6 +68,7 @@ export type KlondikeTranslationKey = LeafKeys<KlondikeSchema> | `klondike.${Leaf
 export type SpiderTranslationKey = LeafKeys<SpiderSchema> | `spider.${LeafKeys<SpiderSchema>}`;
 export type TriPeaksTranslationKey = LeafKeys<TriPeaksSchema> | `tripeaks.${LeafKeys<TriPeaksSchema>}`;
 export type WarTranslationKey = LeafKeys<WarSchema> | `war.${LeafKeys<WarSchema>}`;
+export type PyramidTranslationKey = LeafKeys<PyramidSchema> | `pyramid.${LeafKeys<PyramidSchema>}`;
 export type MedalsTranslationKey = LeafKeys<MedalsSchema> | `medals.${LeafKeys<MedalsSchema>}`;
 export type TaxonomyTranslationKey = LeafKeys<TaxonomySchema> | `taxonomy.${LeafKeys<TaxonomySchema>}`;
 
@@ -99,6 +101,7 @@ export type TranslationKey =
 	| SpiderTranslationKey
 	| TriPeaksTranslationKey
 	| WarTranslationKey
+	| PyramidTranslationKey
 	| MedalsTranslationKey
 	| TaxonomyTranslationKey;
 
@@ -141,6 +144,7 @@ export type TranslationResources = Record<
 		readonly spider: SpiderTranslationContract;
 		readonly tripeaks: TriPeaksTranslationContract;
 		readonly war: WarTranslationContract;
+		readonly pyramid: PyramidTranslationContract;
 		readonly medals: MedalsTranslationContract;
 		readonly taxonomy: TaxonomyTranslationContract;
 	}

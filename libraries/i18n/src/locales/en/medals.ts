@@ -1208,4 +1208,30 @@ export const enMedals = {
 			desc: 'Capture all 52 cards in a Classic War match.',
 		},
 	},
+	pyramid: {
+		first_win: {
+			title: 'Capstone Cleared',
+			desc: 'Clear your first Pyramid Solitaire deal.',
+		},
+		victories: {
+			title: 'Pyramid Architect',
+			desc: 'Win Pyramid deals: Bronze at 5, Silver at 25, and Gold at 100.',
+		},
+		streaks: {
+			title: 'Desert Momentum',
+			desc: 'Win consecutive Pyramid deals: Bronze at 3, Silver at 7, and Gold at 15.',
+		},
+		speedrun: {
+			title: 'Sandstorm Pace',
+			desc: 'Clear a Pyramid deal rapidly: Bronze ≤ 4m, Silver ≤ 2m 30s, Gold ≤ 90s.',
+		},
+		flawless: {
+			title: 'Pure Sight',
+			desc: 'Clear a Classic, Tight, or Single Pass deal with 0 Undos.',
+		},
+		single_pass: {
+			title: 'One-Pass Pharaoh',
+			desc: 'Clear a Pyramid deal without recycling the stock a single time.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

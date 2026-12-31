@@ -153,6 +153,17 @@ export interface GameCustomStatsMap {
 	spider: SpiderCustomStats;
 	tripeaks: TriPeaksCustomStats;
 	war: WarCustomStats;
+	pyramid: PyramidCustomStats;
+}
+
+export interface PyramidCustomStats {
+	readonly easyWins?: number;
+	readonly mediumWins?: number;
+	readonly hardWins?: number;
+	readonly expertWins?: number;
+	readonly singlePassWins?: number;
+	readonly flawlessMediumPlusWins?: number;
+	readonly fastestWinSeconds?: number | null;
 }
 
 export interface WarCustomStats {

@@ -568,6 +568,27 @@ export const GAME_REGISTRY: Readonly<Record<GameId, GameMetadata>> = {
 			sessionLength: ['snack-under-3m', 'standard-5-10m'],
 		},
 	},
+	pyramid: {
+		id: 'pyramid',
+		route: '/pyramid',
+		assets: {
+			icon: '🔺',
+		},
+		i18nNamespace: 'pyramid',
+		mode: 'singleplayer',
+		statsOutcomeModel: 'win-loss',
+		category: {
+			primary: 'card-board',
+			secondary: 'casual-sorting',
+		},
+		tags: {
+			mechanics: ['number-logic', 'pattern-recognition', 'hand-management'],
+			inputs: ['touch-optimized', 'keyboard-controls', 'tap-only'],
+			pacing: ['speedrun-timer', 'undo-friendly', 'move-efficiency'],
+			modes: ['single-player', 'procedural-endless'],
+			sessionLength: ['snack-under-3m', 'standard-5-10m'],
+		},
+	},
 };
 
 /**

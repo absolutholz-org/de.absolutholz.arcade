@@ -1209,4 +1209,30 @@ export const deMedals = {
 			desc: 'Erobere alle 52 Karten in einer klassischen War-Partie.',
 		},
 	},
+	pyramid: {
+		first_win: {
+			title: 'Gipfel abgeräumt',
+			desc: 'Gewinne deine erste Partie Pyramiden-Solitaire.',
+		},
+		victories: {
+			title: 'Pyramiden-Architekt',
+			desc: 'Gewinne Pyramiden-Partien: Bronze ab 5, Silber ab 25 und Gold ab 100.',
+		},
+		streaks: {
+			title: 'Wüsten-Serie',
+			desc: 'Gewinne Pyramiden-Partien in Folge: Bronze ab 3, Silber ab 7 und Gold ab 15.',
+		},
+		speedrun: {
+			title: 'Sandsturm-Tempo',
+			desc: 'Räume eine Pyramide schnell ab: Bronze ≤ 4m, Silber ≤ 2m 30s, Gold ≤ 90s.',
+		},
+		flawless: {
+			title: 'Klarer Blick',
+			desc: 'Gewinne eine Klassisch-, Knapp- oder Einzeldurchlauf-Partie mit 0 Rückgängig.',
+		},
+		single_pass: {
+			title: 'Einzeldurchlauf-Pharao',
+			desc: 'Räume eine Pyramide ab, ohne den Ziehstapel ein einziges Mal neu zu mischen.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

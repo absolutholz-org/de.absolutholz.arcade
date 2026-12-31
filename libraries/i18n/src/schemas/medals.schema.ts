@@ -376,6 +376,14 @@ export interface MedalsSchema {
 		readonly war_survivor: { readonly title: string; readonly desc: string };
 		readonly classic_conqueror: { readonly title: string; readonly desc: string };
 	};
+	readonly pyramid: {
+		readonly first_win: { readonly title: string; readonly desc: string };
+		readonly victories: { readonly title: string; readonly desc: string };
+		readonly streaks: { readonly title: string; readonly desc: string };
+		readonly speedrun: { readonly title: string; readonly desc: string };
+		readonly flawless: { readonly title: string; readonly desc: string };
+		readonly single_pass: { readonly title: string; readonly desc: string };
+	};
 }
 
 export type MedalsTranslationContract = MedalsSchema;

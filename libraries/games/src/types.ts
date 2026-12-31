@@ -30,7 +30,8 @@ export type GameId =
 	| 'klondike'
 	| 'spider'
 	| 'tripeaks'
-	| 'war';
+	| 'war'
+	| 'pyramid';
 
 /**
  * Canonical identifiers for standalone utility tools in the Arcade monorepo.
