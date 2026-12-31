@@ -90,7 +90,15 @@ export const PyramidSlot = styled.div`
 
 	&[data-exposed='false'] {
 		opacity: 1;
-		filter: brightness(0.58) saturate(0.75);
+		filter: brightness(0.55) saturate(0.65);
+
+		/* Override PlayingCard's built-in disabled opacity (0.55) so overlapping rows never bleed through. */
+		> button,
+		> [data-disabled='true'],
+		> :disabled {
+			opacity: 1;
+			background-color: ${themeColor('surface')};
+		}
 	}
 
 	&[data-exposed='true'] {
