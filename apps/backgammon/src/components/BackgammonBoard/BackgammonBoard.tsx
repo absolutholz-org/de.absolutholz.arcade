@@ -35,14 +35,14 @@ const MAX_VISIBLE_STACK = 5;
 function CheckerGlyph({ owner }: { readonly owner: BackgammonPlayer }): JSX.Element {
 	if (owner === 'player1') {
 		return (
-			<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+			<svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true">
 				<title>Player 1 ring</title>
 				<circle cx="7" cy="7" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
 			</svg>
 		);
 	}
 	return (
-		<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+		<svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true">
 			<title>Player 2 triangle</title>
 			<polygon points="7,3 11,11 3,11" fill="currentColor" />
 		</svg>
@@ -97,7 +97,7 @@ export function BackgammonBoard({
 		const isTarget = targetSet.has(index);
 		const isLastMove = state.lastMove?.to === index;
 		const visibleCount = Math.min(count, MAX_VISIBLE_STACK);
-		const compressed = count > 4;
+		const isStacked = count >= 2;
 
 		const ownerLabel = owner === 'player1' ? state.player1Name : owner === 'player2' ? state.player2Name : '';
 		const baseAria =
@@ -137,7 +137,9 @@ export function BackgammonBoard({
 								<S.Checker
 									key={`bg-pt-${index}-chk-${cIdx}`}
 									data-owner={owner}
-									data-compressed={compressed ? 'true' : 'false'}
+									data-stacked={isStacked ? 'true' : 'false'}
+									data-side={side}
+									data-half={half}
 								>
 									{showCountBadge ? (
 										`×${count}`
@@ -210,7 +212,7 @@ export function BackgammonBoard({
 
 	return (
 		<S.BoardShell>
-			{/* Player 2 face-to-face strip (rotated 180deg on portrait local viewports) */}
+			{/* Player 2 face-to-face strip (rotated 180deg on portrait local viewports only) */}
 			<S.Player2Strip data-face-to-face={isLocalMode ? 'true' : 'false'}>
 				{renderDiceAndActions('player2')}
 			</S.Player2Strip>
@@ -234,7 +236,7 @@ export function BackgammonBoard({
 					>
 						<span>{t('game.barLabel')}</span>
 						{state.bar.player2 > 0 ? (
-							<S.Checker data-owner="player2">
+							<S.Checker data-owner="player2" data-in-bar="true">
 								{state.bar.player2 > 1 ? (
 									`×${state.bar.player2}`
 								) : checkerSymbols ? (
@@ -261,7 +263,7 @@ export function BackgammonBoard({
 					>
 						<span>{t('game.barLabel')}</span>
 						{state.bar.player1 > 0 ? (
-							<S.Checker data-owner="player1">
+							<S.Checker data-owner="player1" data-in-bar="true">
 								{state.bar.player1 > 1 ? (
 									`×${state.bar.player1}`
 								) : checkerSymbols ? (
@@ -307,8 +309,15 @@ export function BackgammonBoard({
 				</S.BearOffZone>
 			</S.BoardFrame>
 
-			{/* Bottom action strip */}
-			<S.Player1Strip>{renderDiceAndActions(state.turn)}</S.Player1Strip>
+			{/* Portrait local mode: dedicated Player 1 strip at bottom */}
+			{isLocalMode && (
+				<S.PlayerStrip data-strip-mode="portrait-local">{renderDiceAndActions('player1')}</S.PlayerStrip>
+			)}
+
+			{/* Landscape / Desktop or Online mode: active player strip at bottom */}
+			<S.PlayerStrip data-strip-mode="desktop-or-online" data-local={isLocalMode ? 'true' : 'false'}>
+				{renderDiceAndActions(state.turn)}
+			</S.PlayerStrip>
 		</S.BoardShell>
 	);
 }

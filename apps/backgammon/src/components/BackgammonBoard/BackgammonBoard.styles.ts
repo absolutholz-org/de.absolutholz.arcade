@@ -1,50 +1,87 @@
 import { themeColor } from '@arcade/lib-ui/styles/theme/theme.utils';
 import { styled } from '@linaria/react';
 
+/**
+ * Outer board container.
+ * Portrait (default): fits inside a single phone viewport (~375x667 to 390x844) with zero vertical scroll.
+ * Landscape / Desktop: expands horizontally with classic 16:10 proportions.
+ */
 export const BoardShell = styled.div`
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: var(--space-sm);
+	gap: var(--space-xs);
 	width: 100%;
 	max-width: 56rem;
 	margin-inline: auto;
+	flex: 1;
+	min-height: 0;
+	height: clamp(23rem, calc(100dvh - 13.5rem), 42rem);
+
+	@media (orientation: landscape) and (min-width: 40rem), (min-width: 56rem) {
+		height: auto;
+	}
 `;
 
 /**
- * Face-to-face player control strip for Player 2 on portrait local devices.
- * Rotated 180deg in portrait local mode so opposite players sit across the screen.
+ * Player 2 face-to-face control strip (top in portrait local mode only).
+ * This is the ONLY transform: rotate(180deg) in the entire board component.
  */
 export const Player2Strip = styled.div`
 	display: none;
+	flex-shrink: 0;
 	width: 100%;
 	align-items: center;
 	justify-content: space-between;
 	gap: var(--space-xs);
-	padding: var(--space-xs) var(--space-sm);
+	padding: 0.25rem var(--space-sm);
 	border-radius: var(--radius-md);
 	background-color: ${themeColor('container-1')};
 	border: 1px solid ${themeColor('container-2')};
 
 	&[data-face-to-face='true'] {
-		@media (orientation: portrait) and (max-width: 52rem) {
-			display: flex;
-			transform: rotate(180deg);
+		display: flex;
+		transform: rotate(180deg);
+
+		@media (orientation: landscape) and (min-width: 40rem), (min-width: 56rem) {
+			display: none;
 		}
 	}
 `;
 
-export const Player1Strip = styled.div`
+/**
+ * Bottom player control strip.
+ * Portrait local mode: shows Player 1 controls.
+ * Landscape / Online mode: shows active player controls.
+ */
+export const PlayerStrip = styled.div`
 	display: flex;
+	flex-shrink: 0;
 	width: 100%;
 	align-items: center;
 	justify-content: space-between;
 	flex-wrap: wrap;
 	gap: var(--space-xs);
-	padding: var(--space-xs) var(--space-sm);
+	padding: 0.25rem var(--space-sm);
 	border-radius: var(--radius-md);
 	background-color: ${themeColor('container-1')};
 	border: 1px solid ${themeColor('container-2')};
+
+	&[data-strip-mode='portrait-local'] {
+		@media (orientation: landscape) and (min-width: 40rem), (min-width: 56rem) {
+			display: none;
+		}
+	}
+
+	&[data-strip-mode='desktop-or-online'] {
+		&[data-local='true'] {
+			display: none;
+
+			@media (orientation: landscape) and (min-width: 40rem), (min-width: 56rem) {
+				display: flex;
+			}
+		}
+	}
 `;
 
 export const DiceCluster = styled.div`
@@ -57,12 +94,12 @@ export const DiePipBox = styled.span`
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	min-width: 2rem;
-	height: 2rem;
+	min-width: 1.75rem;
+	height: 1.75rem;
 	padding-inline: 0.25rem;
 	border-radius: var(--radius-sm);
 	font-weight: 700;
-	font-size: 1rem;
+	font-size: 0.9375rem;
 	font-variant-numeric: tabular-nums;
 	background-color: ${themeColor('surface')};
 	color: ${themeColor('text-1')};
@@ -79,39 +116,41 @@ export const DiePipBox = styled.span`
 `;
 
 /**
- * Main Backgammon Board Frame.
- * Landscape / Desktop: Classic horizontal left-to-right layout.
- * Portrait (Phones): Vertical top-to-bottom layout with horizontal center bar.
+ * Main Backgammon Board Grid.
+ * Portrait (default): Vertical top-to-bottom layout with horizontal center bar.
+ * Landscape / Desktop: Classic horizontal left-to-right layout via single media query.
  */
 export const BoardFrame = styled.div`
 	display: grid;
+	flex: 1;
+	min-height: 0;
 	width: 100%;
-	aspect-ratio: 16 / 10;
-	min-height: 20rem;
-	max-height: 36rem;
-	padding: 0.5rem;
-	gap: 0.375rem;
+	padding: 0.375rem;
+	gap: 0.25rem;
 	border-radius: var(--radius-lg);
 	background-color: ${themeColor('container-2')};
 	border: 2px solid ${themeColor('container-2')};
-	grid-template-columns: 1fr 3.25rem 1fr 3.25rem;
-	grid-template-rows: 1fr 1fr;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr) auto;
 	grid-template-areas:
-		'p2-outer bar p2-home bear-p2'
-		'p1-outer bar p1-home bear-p1';
+		'bear-p2 bear-p2'
+		'p2-outer p2-home'
+		'bar bar'
+		'p1-outer p1-home'
+		'bear-p1 bear-p1';
 
-	@media (orientation: portrait) and (max-width: 52rem) {
-		aspect-ratio: auto;
-		min-height: 30rem;
-		max-height: none;
-		grid-template-columns: 1fr 1fr;
-		grid-template-rows: 3rem 1fr 3.25rem 1fr 3rem;
+	@media (orientation: landscape) and (min-width: 40rem), (min-width: 56rem) {
+		flex: none;
+		aspect-ratio: 16 / 10;
+		min-height: 20rem;
+		max-height: 36rem;
+		padding: 0.5rem;
+		gap: 0.375rem;
+		grid-template-columns: minmax(0, 1fr) 3.25rem minmax(0, 1fr) 3.25rem;
+		grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
 		grid-template-areas:
-			'bear-p2 bear-p2'
-			'p2-outer p2-home'
-			'bar bar'
-			'p1-outer p1-home'
-			'bear-p1 bear-p1';
+			'p2-outer bar p2-home bear-p2'
+			'p1-outer bar p1-home bear-p1';
 	}
 
 	@media (forced-colors: active) {
@@ -121,10 +160,12 @@ export const BoardFrame = styled.div`
 
 export const Quadrant = styled.div`
 	display: grid;
-	grid-template-columns: repeat(6, 1fr);
-	grid-template-rows: 1fr;
+	min-height: 0;
+	min-width: 0;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: repeat(6, minmax(0, 1fr));
 	gap: 0.125rem;
-	padding: 0.25rem;
+	padding: 0.1875rem;
 	border-radius: var(--radius-sm);
 	background-color: ${themeColor('surface')};
 	border: 1px solid ${themeColor('container-2')};
@@ -142,21 +183,27 @@ export const Quadrant = styled.div`
 		grid-area: p1-home;
 	}
 
-	@media (orientation: portrait) and (max-width: 52rem) {
-		grid-template-columns: 1fr;
-		grid-template-rows: repeat(6, minmax(2.25rem, 1fr));
+	@media (orientation: landscape) and (min-width: 40rem), (min-width: 56rem) {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		grid-template-rows: minmax(0, 1fr);
+		padding: 0.25rem;
 	}
 `;
 
+/**
+ * Interactive Backgammon Point.
+ * Portrait (default): horizontal row pointing inward (left column -> row, right column -> row-reverse).
+ * Landscape / Desktop: vertical column pointing inward (top half -> column, bottom half -> column-reverse).
+ */
 export const PointButton = styled.button`
 	position: relative;
 	display: flex;
-	flex-direction: column;
+	flex-direction: row;
 	align-items: center;
 	justify-content: flex-start;
 	min-width: 24px;
 	min-height: 24px;
-	padding: 0.25rem 0.125rem;
+	padding: 0.125rem 0.25rem;
 	border: 1px solid transparent;
 	border-radius: var(--radius-xs, 0.25rem);
 	background-color: transparent;
@@ -164,17 +211,17 @@ export const PointButton = styled.button`
 	overflow: hidden;
 	transition: background-color 120ms ease, border-color 120ms ease;
 
-	&[data-half='bottom'] {
-		flex-direction: column-reverse;
+	&[data-side='right'] {
+		flex-direction: row-reverse;
 	}
 
-	/* Alternating point triangle tint using theme tokens only */
+	/* Simple clip-path triangle pointing right (left column) or left (right column) */
 	&::before {
 		content: '';
 		position: absolute;
 		inset: 0.125rem;
 		pointer-events: none;
-		clip-path: polygon(50% 92%, 6% 0%, 94% 0%);
+		clip-path: polygon(92% 50%, 0% 8%, 0% 92%);
 		background-color: color-mix(in oklch, ${themeColor('container-2')} 55%, ${themeColor('surface')});
 	}
 
@@ -182,26 +229,29 @@ export const PointButton = styled.button`
 		background-color: color-mix(in oklch, ${themeColor('accent')} 18%, ${themeColor('surface')});
 	}
 
-	&[data-half='bottom']::before {
-		clip-path: polygon(50% 8%, 6% 100%, 94% 100%);
+	&[data-side='right']::before {
+		clip-path: polygon(8% 50%, 100% 8%, 100% 92%);
 	}
 
-	/* Portrait orientation: points extend horizontally inward */
-	@media (orientation: portrait) and (max-width: 52rem) {
-		flex-direction: row;
-		justify-content: flex-start;
-		padding: 0.125rem 0.25rem;
+	@media (orientation: landscape) and (min-width: 40rem), (min-width: 56rem) {
+		flex-direction: column;
+		padding: 0.25rem 0.125rem;
 
 		&[data-side='right'] {
-			flex-direction: row-reverse;
+			flex-direction: column;
 		}
 
-		&::before {
-			clip-path: polygon(92% 50%, 0% 8%, 0% 92%);
+		&[data-half='bottom'] {
+			flex-direction: column-reverse;
 		}
 
+		&::before,
 		&[data-side='right']::before {
-			clip-path: polygon(8% 50%, 100% 8%, 100% 92%);
+			clip-path: polygon(50% 92%, 6% 0%, 94% 0%);
+		}
+
+		&[data-half='bottom']::before {
+			clip-path: polygon(50% 8%, 6% 100%, 94% 100%);
 		}
 	}
 
@@ -246,6 +296,7 @@ export const PointButton = styled.button`
 export const PointNumberLabel = styled.span`
 	position: relative;
 	z-index: 2;
+	flex-shrink: 0;
 	font-size: 0.625rem;
 	font-weight: 600;
 	line-height: 1;
@@ -258,23 +309,28 @@ export const CheckerStack = styled.div`
 	position: relative;
 	z-index: 1;
 	display: flex;
-	flex-direction: column;
+	flex-direction: row;
 	align-items: center;
-	width: 100%;
-	flex: 1;
 	justify-content: flex-start;
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	height: 100%;
+	width: 100%;
 
-	&[data-half='bottom'] {
-		flex-direction: column-reverse;
+	&[data-side='right'] {
+		flex-direction: row-reverse;
 	}
 
-	@media (orientation: portrait) and (max-width: 52rem) {
-		flex-direction: row;
-		align-items: center;
-		justify-content: flex-start;
+	@media (orientation: landscape) and (min-width: 40rem), (min-width: 56rem) {
+		flex-direction: column;
 
 		&[data-side='right'] {
-			flex-direction: row-reverse;
+			flex-direction: column;
+		}
+
+		&[data-half='bottom'] {
+			flex-direction: column-reverse;
 		}
 	}
 `;
@@ -284,35 +340,51 @@ export const Checker = styled.span`
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 1.75rem;
-	height: 1.75rem;
+	aspect-ratio: 1 / 1;
+	height: min(80%, 1.75rem);
+	width: auto;
 	flex-shrink: 0;
 	border-radius: 50%;
 	border: 2px solid ${themeColor('text-1')};
-	font-size: 0.7rem;
+	font-size: 0.6875rem;
 	font-weight: 800;
 	line-height: 1;
 
-	/* Overlap gracefully when stack has more than 4 checkers */
-	&[data-compressed='true'] {
-		margin-top: -0.5rem;
+	/* Even overlap for stacks of 2-5 checkers in portrait horizontal flow */
+	&[data-stacked='true'][data-side='left']:not(:first-child) {
+		margin-inline-start: -0.45rem;
 	}
 
-	&[data-compressed='true']:first-child {
-		margin-top: 0;
+	&[data-stacked='true'][data-side='right']:not(:first-child) {
+		margin-inline-end: -0.45rem;
 	}
 
-	@media (orientation: portrait) and (max-width: 52rem) {
-		width: 1.625rem;
-		height: 1.625rem;
+	&[data-in-bar='true'] {
+		height: 1.5rem;
+		width: 1.5rem;
+	}
 
-		&[data-compressed='true'] {
-			margin-top: 0;
-			margin-inline-start: -0.45rem;
+	@media (orientation: landscape) and (min-width: 40rem), (min-width: 56rem) {
+		width: min(80%, 1.75rem);
+		height: auto;
+
+		&[data-in-bar='true'] {
+			width: 1.5rem;
+			height: 1.5rem;
 		}
 
-		&[data-compressed='true']:first-child {
+		&[data-stacked='true'][data-side='left']:not(:first-child),
+		&[data-stacked='true'][data-side='right']:not(:first-child) {
 			margin-inline-start: 0;
+			margin-inline-end: 0;
+		}
+
+		&[data-stacked='true'][data-half='top']:not(:first-child) {
+			margin-top: -0.45rem;
+		}
+
+		&[data-stacked='true'][data-half='bottom']:not(:first-child) {
+			margin-bottom: -0.45rem;
 		}
 	}
 
@@ -345,30 +417,30 @@ export const Checker = styled.span`
 export const BarZone = styled.div`
 	grid-area: bar;
 	display: flex;
-	flex-direction: column;
+	flex-direction: row;
 	align-items: center;
 	justify-content: space-around;
 	gap: 0.25rem;
-	padding: 0.25rem;
+	padding: 0.1875rem 0.375rem;
 	border-radius: var(--radius-sm);
 	background-color: ${themeColor('container-1')};
 	border: 1px solid ${themeColor('container-2')};
 
-	@media (orientation: portrait) and (max-width: 52rem) {
-		flex-direction: row;
-		justify-content: space-around;
+	@media (orientation: landscape) and (min-width: 40rem), (min-width: 56rem) {
+		flex-direction: column;
+		padding: 0.25rem;
 	}
 `;
 
 export const BarButton = styled.button`
-	display: flex;
-	flex-direction: column;
+	display: inline-flex;
+	flex-direction: row;
 	align-items: center;
 	justify-content: center;
-	gap: 0.125rem;
-	min-width: 2.5rem;
-	min-height: 2.5rem;
-	padding: 0.25rem;
+	gap: 0.375rem;
+	min-width: 24px;
+	min-height: 24px;
+	padding: 0.1875rem 0.5rem;
 	border-radius: var(--radius-sm);
 	border: 1px solid ${themeColor('container-2')};
 	background-color: ${themeColor('surface')};
@@ -376,6 +448,14 @@ export const BarButton = styled.button`
 	font-size: 0.7rem;
 	font-weight: 700;
 	cursor: pointer;
+
+	@media (orientation: landscape) and (min-width: 40rem), (min-width: 56rem) {
+		flex-direction: column;
+		gap: 0.125rem;
+		min-width: 2.5rem;
+		min-height: 2.5rem;
+		padding: 0.25rem;
+	}
 
 	&[data-selected='true'] {
 		border-color: ${themeColor('accent')};
@@ -401,8 +481,8 @@ export const CubeBadge = styled.span`
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	min-width: 2rem;
-	height: 2rem;
+	min-width: 1.75rem;
+	height: 1.75rem;
 	padding-inline: 0.25rem;
 	border-radius: var(--radius-sm);
 	background-color: ${themeColor('accent')};
@@ -418,13 +498,13 @@ export const CubeBadge = styled.span`
 
 export const BearOffZone = styled.button`
 	display: flex;
-	flex-direction: column;
+	flex-direction: row;
 	align-items: center;
 	justify-content: center;
-	gap: 0.25rem;
-	min-width: 2.5rem;
-	min-height: 2.5rem;
-	padding: 0.25rem;
+	gap: 0.5rem;
+	min-width: 24px;
+	min-height: 1.75rem;
+	padding: 0.1875rem 0.5rem;
 	border-radius: var(--radius-sm);
 	border: 1px dashed ${themeColor('container-2')};
 	background-color: ${themeColor('container-1')};
@@ -440,6 +520,14 @@ export const BearOffZone = styled.button`
 		grid-area: bear-p1;
 	}
 
+	@media (orientation: landscape) and (min-width: 40rem), (min-width: 56rem) {
+		flex-direction: column;
+		gap: 0.25rem;
+		min-width: 2.5rem;
+		min-height: 2.5rem;
+		padding: 0.25rem;
+	}
+
 	&[data-target='true'] {
 		border-style: solid;
 		border-color: ${themeColor('status-success')};
@@ -453,11 +541,6 @@ export const BearOffZone = styled.button`
 
 	&:disabled {
 		cursor: default;
-	}
-
-	@media (orientation: portrait) and (max-width: 52rem) {
-		flex-direction: row;
-		gap: 0.5rem;
 	}
 
 	@media (forced-colors: active) {
