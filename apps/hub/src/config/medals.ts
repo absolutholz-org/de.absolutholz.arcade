@@ -1,5 +1,6 @@
 import type { AchievementDefinition, GameId } from '@arcade/lib-medals';
 import { ANAGRAM_MEDAL_DEFINITIONS } from '../../../anagram/src/config/medals';
+import { BACKGAMMON_MEDAL_DEFINITIONS } from '../../../backgammon/src/config/medals';
 import { BRIDGES_MEDAL_DEFINITIONS } from '../../../bridges/src/config/medals';
 import { CASCADE_MEDAL_DEFINITIONS } from '../../../cascade/src/config/medals';
 import { CLOCK_PATIENCE_MEDAL_DEFINITIONS } from '../../../clock-patience/src/config/medals';
@@ -61,6 +62,7 @@ export const HUB_MEDAL_DEFINITIONS: {
 	war: WAR_MEDAL_DEFINITIONS,
 	pyramid: PYRAMID_MEDAL_DEFINITIONS,
 	'clock-patience': CLOCK_PATIENCE_MEDAL_DEFINITIONS,
+	backgammon: BACKGAMMON_MEDAL_DEFINITIONS,
 };
 
 export function getHubMedalDefinitionsForGame<G extends GameId>(gameId: G): readonly AchievementDefinition<G>[] {

@@ -1265,4 +1265,22 @@ export const deMedals = {
 			desc: 'Spiele 10 Partien Uhr-Patience.',
 		},
 	},
+	backgammon: {
+		first_win: {
+			title: 'Erstes Auswürfeln',
+			desc: 'Gewinne deine erste Backgammon-Partie.',
+		},
+		wins_10: {
+			title: 'Brettspiel-Veteran',
+			desc: 'Gewinne 10 Backgammon-Partien in deiner Karriere.',
+		},
+		gammon: {
+			title: 'Doppelter Triumph',
+			desc: 'Gewinne ein Backgammon-Spiel per Gammon oder Backgammon.',
+		},
+		hits_5: {
+			title: 'Blot-Jäger',
+			desc: 'Schlage 5 oder mehr gegnerische Einzelsteine in einem Match.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

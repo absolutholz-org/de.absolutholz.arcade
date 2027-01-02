@@ -1106,6 +1106,24 @@ export function updateCustomStats<G extends GameId>(
 			};
 		}
 
+		case 'backgammon': {
+			const stats = (current as GameCustomStatsMap['backgammon']) ?? {};
+			const isGammon = Boolean(result.won && result.roundContext?.isGammon);
+			const isBackgammon = Boolean(result.won && result.roundContext?.isBackgammon);
+			const hitsInMatch = Number(result.roundContext?.hitsInMatch ?? 0);
+
+			return {
+				updatedCustom: {
+					...stats,
+					gammonsWon: (stats.gammonsWon ?? 0) + (isGammon || isBackgammon ? 1 : 0),
+					backgammonsWon: (stats.backgammonsWon ?? 0) + (isBackgammon ? 1 : 0),
+					maxHitsInMatch: Math.max(stats.maxHitsInMatch ?? 0, hitsInMatch),
+					totalHits: (stats.totalHits ?? 0) + Math.max(0, hitsInMatch),
+				} as unknown as GameCustomStatsMap[G],
+				isNewBestTime: false,
+			};
+		}
+
 		default:
 			return { updatedCustom: current, isNewBestTime: false };
 	}
@@ -1603,6 +1621,16 @@ export function mergeGameMedalState<G extends GameId>(
 			diagonalWins: Math.max(localCustom.diagonalWins ?? 0, remoteCustom.diagonalWins ?? 0),
 			quickWins: Math.max(localCustom.quickWins ?? 0, remoteCustom.quickWins ?? 0),
 			draws: Math.max(localCustom.draws ?? 0, remoteCustom.draws ?? 0),
+		} as unknown as GameCustomStatsMap[G];
+	} else if (local.gameId === 'backgammon') {
+		const localCustom = (local.customStats as GameCustomStatsMap['backgammon']) ?? {};
+		const remoteCustom = (remote.customStats as GameCustomStatsMap['backgammon']) ?? {};
+
+		mergedCustom = {
+			gammonsWon: Math.max(localCustom.gammonsWon ?? 0, remoteCustom.gammonsWon ?? 0),
+			backgammonsWon: Math.max(localCustom.backgammonsWon ?? 0, remoteCustom.backgammonsWon ?? 0),
+			maxHitsInMatch: Math.max(localCustom.maxHitsInMatch ?? 0, remoteCustom.maxHitsInMatch ?? 0),
+			totalHits: Math.max(localCustom.totalHits ?? 0, remoteCustom.totalHits ?? 0),
 		} as unknown as GameCustomStatsMap[G];
 	}
 

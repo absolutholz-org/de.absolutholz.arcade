@@ -1,5 +1,6 @@
 import type { SUPPORTED_LANGUAGES } from '../constants/languages.js';
 import type { AnagramSchema, AnagramTranslationContract } from '../schemas/anagram.schema.js';
+import type { BackgammonSchema, BackgammonTranslationContract } from '../schemas/backgammon.schema.js';
 import type { BridgesSchema, BridgesTranslationContract } from '../schemas/bridges.schema.js';
 import type { CascadeSchema, CascadeTranslationContract } from '../schemas/cascade.schema.js';
 import type { ClockPatienceSchema, ClockPatienceTranslationContract } from '../schemas/clock-patience.schema.js';
@@ -73,6 +74,7 @@ export type PyramidTranslationKey = LeafKeys<PyramidSchema> | `pyramid.${LeafKey
 export type ClockPatienceTranslationKey =
 	| LeafKeys<ClockPatienceSchema>
 	| `clock-patience.${LeafKeys<ClockPatienceSchema>}`;
+export type BackgammonTranslationKey = LeafKeys<BackgammonSchema> | `backgammon.${LeafKeys<BackgammonSchema>}`;
 export type MedalsTranslationKey = LeafKeys<MedalsSchema> | `medals.${LeafKeys<MedalsSchema>}`;
 export type TaxonomyTranslationKey = LeafKeys<TaxonomySchema> | `taxonomy.${LeafKeys<TaxonomySchema>}`;
 
@@ -107,6 +109,7 @@ export type TranslationKey =
 	| WarTranslationKey
 	| PyramidTranslationKey
 	| ClockPatienceTranslationKey
+	| BackgammonTranslationKey
 	| MedalsTranslationKey
 	| TaxonomyTranslationKey;
 
@@ -151,6 +154,7 @@ export type TranslationResources = Record<
 		readonly war: WarTranslationContract;
 		readonly pyramid: PyramidTranslationContract;
 		readonly 'clock-patience': ClockPatienceTranslationContract;
+		readonly backgammon: BackgammonTranslationContract;
 		readonly medals: MedalsTranslationContract;
 		readonly taxonomy: TaxonomyTranslationContract;
 	}

@@ -1265,4 +1265,22 @@ export const ptMedals = {
 			desc: 'Jogue 10 rodadas de Paciência do Relógio.',
 		},
 	},
+	backgammon: {
+		first_win: {
+			title: 'Primeira Retirada',
+			desc: 'Vença sua primeira partida de Gamão.',
+		},
+		wins_10: {
+			title: 'Veterano do Tabuleiro',
+			desc: 'Vença 10 partidas de Gamão em sua carreira.',
+		},
+		gammon: {
+			title: 'Vitória em Dobro',
+			desc: 'Vença um jogo de Gamão por Gammon ou Backgammon.',
+		},
+		hits_5: {
+			title: 'Caçador de Peças',
+			desc: 'Capture 5 ou mais peças isoladas do adversário em uma única partida.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

@@ -161,6 +161,7 @@ const GAME_ID_LOOKUP = {
 	war: true,
 	pyramid: true,
 	'clock-patience': true,
+	backgammon: true,
 } as const satisfies Readonly<Record<GameId, true>>;
 
 const PLAY_MODE_SET: ReadonlySet<string> = new Set(GAME_PLAY_MODES);

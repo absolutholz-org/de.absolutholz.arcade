@@ -393,6 +393,12 @@ export interface MedalsSchema {
 		readonly expert_champion: { readonly title: string; readonly desc: string };
 		readonly played_10: { readonly title: string; readonly desc: string };
 	};
+	readonly backgammon: {
+		readonly first_win: { readonly title: string; readonly desc: string };
+		readonly wins_10: { readonly title: string; readonly desc: string };
+		readonly gammon: { readonly title: string; readonly desc: string };
+		readonly hits_5: { readonly title: string; readonly desc: string };
+	};
 }
 
 export type MedalsTranslationContract = MedalsSchema;

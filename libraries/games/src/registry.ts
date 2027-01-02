@@ -610,6 +610,28 @@ export const GAME_REGISTRY: Readonly<Record<GameId, GameMetadata>> = {
 			sessionLength: ['snack-under-3m'],
 		},
 	},
+	backgammon: {
+		id: 'backgammon',
+		route: '/backgammon',
+		assets: {
+			icon: '🎲',
+		},
+		i18nNamespace: 'backgammon',
+		mode: 'multiplayer',
+		statsOutcomeModel: 'win-loss',
+		players: { min: 2, max: 2 },
+		category: {
+			primary: 'card-board',
+			secondary: 'party-duel',
+		},
+		tags: {
+			mechanics: ['alignment-capture', 'number-logic', 'pattern-recognition'],
+			inputs: ['touch-optimized', 'keyboard-controls', 'tap-only'],
+			pacing: ['turn-paced', 'undo-friendly', 'zen-untimed'],
+			modes: ['pass-and-play', 'multiplayer-turn-based'],
+			sessionLength: ['standard-5-10m', 'deep-15m-plus'],
+		},
+	},
 };
 
 /**

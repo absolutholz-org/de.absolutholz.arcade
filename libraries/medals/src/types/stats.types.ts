@@ -155,6 +155,14 @@ export interface GameCustomStatsMap {
 	war: WarCustomStats;
 	pyramid: PyramidCustomStats;
 	'clock-patience': ClockPatienceCustomStats;
+	backgammon: BackgammonCustomStats;
+}
+
+export interface BackgammonCustomStats {
+	readonly gammonsWon?: number;
+	readonly backgammonsWon?: number;
+	readonly maxHitsInMatch?: number;
+	readonly totalHits?: number;
 }
 
 export interface ClockPatienceCustomStats {

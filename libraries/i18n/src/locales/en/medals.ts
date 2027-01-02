@@ -1264,4 +1264,22 @@ export const enMedals = {
 			desc: 'Play 10 deals of Clock Patience.',
 		},
 	},
+	backgammon: {
+		first_win: {
+			title: 'First Bearing Off',
+			desc: 'Win your first Backgammon match.',
+		},
+		wins_10: {
+			title: 'Tabletop Veteran',
+			desc: 'Win 10 Backgammon matches across your career.',
+		},
+		gammon: {
+			title: 'Double Trouble',
+			desc: 'Win a Backgammon game by Gammon or Backgammon.',
+		},
+		hits_5: {
+			title: 'Blot Hunter',
+			desc: 'Hit 5 or more opponent blots in a single match.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

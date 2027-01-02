@@ -34,6 +34,7 @@ export const DEFAULT_REGISTERED_GAMES: readonly string[] = [
 	'war',
 	'pyramid',
 	'clock-patience',
+	'backgammon',
 ];
 
 /**

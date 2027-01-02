@@ -31,6 +31,7 @@ export type GameId =
 	| 'war'
 	| 'pyramid'
 	| 'clock-patience'
+	| 'backgammon'
 	| (string & {});
 
 /**

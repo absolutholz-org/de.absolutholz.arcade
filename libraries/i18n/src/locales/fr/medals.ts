@@ -1265,4 +1265,22 @@ export const frMedals = {
 			desc: "Jouez 10 donnes d'Horloge Patience.",
 		},
 	},
+	backgammon: {
+		first_win: {
+			title: 'Première Sortie',
+			desc: 'Remportez votre premier match de Backgammon.',
+		},
+		wins_10: {
+			title: 'Vétéran du Plateau',
+			desc: 'Remportez 10 matchs de Backgammon au cours de votre carrière.',
+		},
+		gammon: {
+			title: 'Double Triomphe',
+			desc: 'Remportez une partie de Backgammon par Gammon ou Backgammon.',
+		},
+		hits_5: {
+			title: 'Chasseur de Blots',
+			desc: 'Frappez 5 blots adverses ou plus en un seul match.',
+		},
+	},
 } as const satisfies MedalsTranslationContract;

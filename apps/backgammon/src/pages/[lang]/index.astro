@@ -1,0 +1,45 @@
+---
+import { resources } from '@arcade/lib-i18n/config/i18n';
+import { SUPPORTED_LANGUAGES } from '@arcade/lib-i18n/constants/languages';
+import type { SupportedLanguageCode } from '@arcade/lib-i18n/types/i18n.types';
+import BaseLayoutWithSiteHeaderAndSiteFooter from '@arcade/lib-ui/layouts/BaseLayoutWithSiteHeaderAndSiteFooter/BaseLayoutWithSiteHeaderAndSiteFooter.astro';
+import { BackgammonLobby } from '../../components/BackgammonLobby/BackgammonLobby.tsx';
+
+export function getStaticPaths() {
+	return SUPPORTED_LANGUAGES.map((item) => ({
+		params: { lang: item.code },
+	}));
+}
+
+const { lang } = Astro.params;
+const currentLanguage = lang as SupportedLanguageCode;
+const currentBackgammon = resources[currentLanguage]?.backgammon ?? resources.en.backgammon;
+
+const videoGameJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'VideoGame',
+	name: currentBackgammon.title,
+	description: currentBackgammon.description,
+	genre: ['Board Game', 'Turn-Based Strategy'],
+	playMode: 'MultiPlayer',
+	applicationCategory: 'Game',
+	operatingSystem: 'Web Browser',
+	inLanguage: currentLanguage,
+	url: `https://arcade.absolutholz.de/backgammon/${currentLanguage}/`,
+};
+---
+
+<BaseLayoutWithSiteHeaderAndSiteFooter
+	titleOptions={{
+		scope: currentBackgammon.title,
+	}}
+	description={currentBackgammon.description}
+	lang={currentLanguage}
+	currentSlug=""
+>
+	<script
+		type="application/ld+json"
+		set:html={JSON.stringify(videoGameJsonLd)}
+	/>
+	<BackgammonLobby client:load lang={currentLanguage} />
+</BaseLayoutWithSiteHeaderAndSiteFooter>

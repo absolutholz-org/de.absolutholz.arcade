@@ -2,6 +2,7 @@ import i18next, { type i18n as I18nInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { SUPPORTED_LANGUAGES } from '../constants/languages.js';
 import { deAnagram } from '../locales/de/anagram.js';
+import { deBackgammon } from '../locales/de/backgammon.js';
 import { deBridges } from '../locales/de/bridges.js';
 import { deCascade } from '../locales/de/cascade.js';
 import { deClockPatience } from '../locales/de/clock-patience.js';
@@ -34,6 +35,7 @@ import { deUndead } from '../locales/de/undead.js';
 import { deUntangle } from '../locales/de/untangle.js';
 import { deWar } from '../locales/de/war.js';
 import { enAnagram } from '../locales/en/anagram.js';
+import { enBackgammon } from '../locales/en/backgammon.js';
 import { enBridges } from '../locales/en/bridges.js';
 import { enCascade } from '../locales/en/cascade.js';
 import { enClockPatience } from '../locales/en/clock-patience.js';
@@ -66,6 +68,7 @@ import { enUndead } from '../locales/en/undead.js';
 import { enUntangle } from '../locales/en/untangle.js';
 import { enWar } from '../locales/en/war.js';
 import { frAnagram } from '../locales/fr/anagram.js';
+import { frBackgammon } from '../locales/fr/backgammon.js';
 import { frBridges } from '../locales/fr/bridges.js';
 import { frCascade } from '../locales/fr/cascade.js';
 import { frClockPatience } from '../locales/fr/clock-patience.js';
@@ -98,6 +101,7 @@ import { frUndead } from '../locales/fr/undead.js';
 import { frUntangle } from '../locales/fr/untangle.js';
 import { frWar } from '../locales/fr/war.js';
 import { ptAnagram } from '../locales/pt/anagram.js';
+import { ptBackgammon } from '../locales/pt/backgammon.js';
 import { ptBridges } from '../locales/pt/bridges.js';
 import { ptCascade } from '../locales/pt/cascade.js';
 import { ptClockPatience } from '../locales/pt/clock-patience.js';
@@ -164,6 +168,7 @@ export const resources: TranslationResources = {
 		war: enWar,
 		pyramid: enPyramid,
 		'clock-patience': enClockPatience,
+		backgammon: enBackgammon,
 		medals: enMedals,
 		taxonomy: enTaxonomy,
 	},
@@ -198,6 +203,7 @@ export const resources: TranslationResources = {
 		war: deWar,
 		pyramid: dePyramid,
 		'clock-patience': deClockPatience,
+		backgammon: deBackgammon,
 		medals: deMedals,
 		taxonomy: deTaxonomy,
 	},
@@ -232,6 +238,7 @@ export const resources: TranslationResources = {
 		war: frWar,
 		pyramid: frPyramid,
 		'clock-patience': frClockPatience,
+		backgammon: frBackgammon,
 		medals: frMedals,
 		taxonomy: frTaxonomy,
 	},
@@ -266,6 +273,7 @@ export const resources: TranslationResources = {
 		war: ptWar,
 		pyramid: ptPyramid,
 		'clock-patience': ptClockPatience,
+		backgammon: ptBackgammon,
 		medals: ptMedals,
 		taxonomy: ptTaxonomy,
 	},
@@ -310,6 +318,7 @@ i18n.use(initReactI18next).init({
 		'war',
 		'pyramid',
 		'clock-patience',
+		'backgammon',
 		'medals',
 		'taxonomy',
 	],
